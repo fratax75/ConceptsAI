@@ -18,8 +18,9 @@ tools/eqlabels.py         writes docs/equations.dox from the .aux files of the m
 
 ## Build and run the tests (CMake)
 
-libtorch: either the lean CPU build, unpacked from `download.pytorch.org` into a folder such as `~/libtorch`
-(the `cxx11-abi` zip; the only one needed), or the `torch/` folder of a Python installation. Then
+libtorch: either the lean CPU build, `libtorch-shared-with-deps-<version>+cpu.zip` from
+`https://download.pytorch.org/libtorch/cpu/` (130 MB; 2.15.0 is the version tested), unpacked into a folder such as
+`~/libtorch`, or the `torch/` folder of a Python installation. Then
 
 ```
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DLIBTORCH_DIR=$HOME/libtorch
@@ -27,8 +28,9 @@ cmake --build build
 ctest --test-dir build --output-on-failure      # every test, or one of them: build/test_Concept
 ```
 
-`LIBTORCH_DIR` can be left out when `python3 -c "import torch"` works or `~/libtorch` exists. If libtorch was
-built with the old ABI (the zip without `cxx11-abi` in its name), add `-DLIBTORCH_CXX11_ABI=OFF`.
+`LIBTORCH_DIR` can be left out when `~/libtorch` exists or `python3 -c "import torch"` works. The zips of
+2.15 are built with the C++11 ABI, the default of g++; for an old zip built with the old ABI (`pre-cxx11` in its
+name), add `-DLIBTORCH_CXX11_ABI=OFF`.
 
 ## Build one test without CMake
 
