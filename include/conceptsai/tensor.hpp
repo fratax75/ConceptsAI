@@ -16,10 +16,9 @@
 #pragma once
 #include <torch/torch.h>
 
-namespace conceptsai {
+#include "conceptsai/real.hpp"
 
-/// The scalar type of every tensor and of every coefficient.
-using real = double;
+namespace conceptsai {
 
 /// Make `double` the default type of a tensor. Called once when this header is first included; harmless if called again.
 inline void use_double() { torch::set_default_dtype(caffe2::TypeMeta::Make<real>()); }

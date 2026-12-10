@@ -17,7 +17,7 @@ include(cmake/LibTorch.cmake)
 # ---------------------------------------------------------------- the library: one source per class
 # A class is added here when it is written: src/<Class>.cpp, with include/conceptsai/<Class>.hpp.
 set(CONCEPTSAI_SOURCES
-  # src/Concept.cpp
+  src/Concept.cpp
 )
 if(CONCEPTSAI_SOURCES)
   add_library(conceptsai STATIC ${CONCEPTSAI_SOURCES})
@@ -38,7 +38,7 @@ function(conceptsai_test name)
   add_test(NAME ${name} COMMAND ${name})
 endfunction()
 conceptsai_test(test_setup)     # the library is found, double is the default, the machine
-# conceptsai_test(test_Concept)
+conceptsai_test(test_Concept)   # the rule of the product, the plane, the sine, the degree, the kinds, the two orders
 
 # ---------------------------------------------------------------- documentation: cmake --build build --target doc
 find_package(Doxygen OPTIONAL_COMPONENTS dot)

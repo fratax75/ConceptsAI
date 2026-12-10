@@ -46,6 +46,16 @@ inline bool equal(const std::string& name, long value, long expected) {
     return ok;
 }
 
+/// Check that two texts are equal, and print the line.
+/// \param name what the text is, as printed    \param value the text computed    \param expected the text it should be
+/// \return whether the check passed
+inline bool same(const std::string& name, const std::string& value, const std::string& expected) {
+    const bool ok = value == expected;
+    std::printf("  %-48s = %s%s\n", name.c_str(), value.c_str(), ok ? "" : ("   FAILED (expected " + expected + ")").c_str());
+    if (!ok) ++failures;
+    return ok;
+}
+
 /// Print a line `-- text` that names the next group of checks.
 /// \param text the name of the group
 inline void section(const std::string& text) { std::printf("-- %s\n", text.c_str()); }

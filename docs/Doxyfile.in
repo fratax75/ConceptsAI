@@ -17,10 +17,11 @@ STRIP_FROM_INC_PATH    = "@CMAKE_CURRENT_SOURCE_DIR@/include"
 USE_MDFILE_AS_MAINPAGE = "@CMAKE_CURRENT_SOURCE_DIR@/docs/mainpage.md"
 
 # Every member is documented: an undocumented one is reported as a warning, and nothing is shown that is not.
+# The parameters are described in the sentence of the member, not one by one (WARN_NO_PARAMDOC off).
 EXTRACT_ALL            = NO
 EXTRACT_STATIC         = YES
 WARN_IF_UNDOCUMENTED   = YES
-WARN_NO_PARAMDOC       = YES
+WARN_NO_PARAMDOC       = NO
 WARN_AS_ERROR          = NO
 
 # Comments: `///` with the first sentence as the brief; formulas in LaTeX between \f$ ... \f$ and \f[ ... \f],
