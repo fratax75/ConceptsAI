@@ -1,0 +1,54 @@
+# Doxygen configuration of ConceptsAI. Configured by CMake into build/Doxyfile; the settings that differ from
+# the defaults of Doxygen are listed here, with a reason. `cmake --build build --target doc` runs it.
+
+PROJECT_NAME           = "ConceptsAI"
+PROJECT_NUMBER         = "@PROJECT_VERSION@"
+PROJECT_BRIEF          = "Learning by concepts: one code, built bottom up"
+OUTPUT_DIRECTORY       = "@CMAKE_CURRENT_BINARY_DIR@/doc"
+INPUT                  = "@CMAKE_CURRENT_SOURCE_DIR@/include" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/src" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/tests" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/docs" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/README.md"
+FILE_PATTERNS          = *.hpp *.cpp *.md *.dox
+RECURSIVE              = YES
+STRIP_FROM_PATH        = "@CMAKE_CURRENT_SOURCE_DIR@"
+STRIP_FROM_INC_PATH    = "@CMAKE_CURRENT_SOURCE_DIR@/include"
+USE_MDFILE_AS_MAINPAGE = "@CMAKE_CURRENT_SOURCE_DIR@/docs/mainpage.md"
+
+# Every member is documented: an undocumented one is reported as a warning, and nothing is shown that is not.
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = NO
+
+# Comments: `///` with the first sentence as the brief; formulas in LaTeX between \f$ ... \f$ and \f[ ... \f],
+# rendered by MathJax (loaded from its public site when the page is viewed).
+JAVADOC_AUTOBRIEF      = YES
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+
+# The equations of the manuscript. tools/eqlabels.py writes docs/equations.dox, one entry per label, titled with
+# the number of the equation. A comment writes the label of the manuscript, \eq{C-closure}, \sec{C-steps},
+# \fig{C-tree}, \si{concepts}, and Doxygen renders the number, linked to the page; the number lives only in
+# equations.dox, so the links stay right when the manuscript changes.
+ALIASES               += "eq{1}=\ref eq_\1"
+ALIASES               += "sec{1}=\ref sec_\1"
+ALIASES               += "fig{1}=\ref fig_\1"
+ALIASES               += "si{1}=\ref si_\1"
+
+# Pictures of the classes and of what they need, with graphviz.
+HAVE_DOT               = @DOXYGEN_DOT_FOUND@
+DOT_PATH               = "@DOXYGEN_DOT_PATH@"
+COLLABORATION_GRAPH    = YES
+INCLUDE_GRAPH          = YES
+CALL_GRAPH             = NO
+
+# Output: HTML only, with the tree on the left; the source is shown, since readability is the first rule.
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+QUIET                  = YES

@@ -1,0 +1,67 @@
+# ConceptsAI
+
+One code for learning by concepts, built bottom up in standard C++20 on libtorch. The classes, their order and
+the idea behind them are on the main page of the documentation (`docs/mainpage.md`); the plan is
+`conceptsai_plan.md` in the paper's package.
+
+## Layout
+
+```
+CMakeLists.txt            the build: the library, one test per class, the documentation
+cmake/LibTorch.cmake      finds libtorch (LIBTORCH_DIR) and makes the target conceptsai::torch
+include/conceptsai/       one header per class; tensor.hpp is the numerical base (double everywhere)
+src/                      one source per class
+tests/                    one small main per class, test_<Class>.cpp; check.hpp prints each number with its tolerance
+docs/                     mainpage.md; Doxyfile.in; equations.dox (generated: label -> number of the manuscript)
+tools/eqlabels.py         writes docs/equations.dox from the .aux files of the manuscript and the SI
+```
+
+## Build and run the tests (CMake)
+
+libtorch: either the lean CPU build, unpacked from `download.pytorch.org` into a folder such as `~/libtorch`
+(the `cxx11-abi` zip; the only one needed), or the `torch/` folder of a Python installation. Then
+
+```
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DLIBTORCH_DIR=$HOME/libtorch
+cmake --build build
+ctest --test-dir build --output-on-failure      # every test, or one of them: build/test_Concept
+```
+
+`LIBTORCH_DIR` can be left out when `python3 -c "import torch"` works or `~/libtorch` exists. If libtorch was
+built with the old ABI (the zip without `cxx11-abi` in its name), add `-DLIBTORCH_CXX11_ABI=OFF`.
+
+## Build one test without CMake
+
+Each test is one file that needs the headers and the two CPU libraries of libtorch; with `L=$HOME/libtorch`:
+
+```
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
+    -I include -I tests -isystem $L/include -isystem $L/include/torch/csrc/api/include -D_GLIBCXX_USE_CXX11_ABI=1 \
+    tests/test_setup.cpp src/*.cpp -o test_setup \
+    -L $L/lib -ltorch_cpu -lc10 -Wl,-rpath,$L/lib
+./test_setup
+```
+
+(`src/*.cpp` is empty until the first class is written; a test needs only the sources of the classes it uses.)
+
+## Documentation
+
+```
+cmake --build build --target doc          # -> build/doc/html/index.html
+```
+
+Doxygen 1.9 or later; graphviz for the pictures of the classes. Every member is documented, with its formula and
+the equation of the manuscript it comes from: a comment writes `\eq{C-closure}` and the reader sees "Eq. (23)",
+linked to the page *Equations of the manuscript*.
+
+## When the manuscript changes
+
+The equation numbers come from the `.aux` files that pdflatex writes. With the manuscript built in a folder `M`:
+
+```
+cmake -B build -DMANUSCRIPT_AUX_DIR=M            # once
+cmake --build build --target equations           # rewrites docs/equations.dox; commit it
+cmake --build build --target doc
+```
+
+or directly `python3 tools/eqlabels.py M/games_of_concepts.aux M/games_of_concepts_si.aux -o docs/equations.dox`.

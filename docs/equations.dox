@@ -1,0 +1,367 @@
+/**
+\page equations Equations of the manuscript
+
+Built on 2026-12-10 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
+A comment in the code refers to a label of the manuscript as `\eq{C-closure}`, `\sec{C-steps}`,
+`\fig{C-tree}` or `\si{concepts}`, and the number below is what the reader sees. When the manuscript
+changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.
+
+\section games_of_concepts The main text (`games_of_concepts.tex`): 99 labels
+
+\subsection sec_goal Section 1
+Label `sec:goal` of `games_of_concepts.tex`, page 2, in *The goal and the setting*.
+
+\subsection eq_response Eq. (1)
+Label `eq:response` of `games_of_concepts.tex`, page 2, in *The goal and the setting*.
+
+\subsection eq_observation Eq. (2)
+Label `eq:observation` of `games_of_concepts.tex`, page 2, in *The goal and the setting*.
+
+\subsection sec_predictor Section 2
+Label `sec:predictor` of `games_of_concepts.tex`, page 3, in *First-principles learning from fixed points*.
+
+\subsection eq_L-field Eq. (3)
+Label `eq:L-field` of `games_of_concepts.tex`, page 3, in *First-principles learning from fixed points*.
+
+\subsection eq_L-theta Eq. (4)
+Label `eq:L-theta` of `games_of_concepts.tex`, page 3, in *First-principles learning from fixed points*.
+
+\subsection eq_L-samples Eq. (5)
+Label `eq:L-samples` of `games_of_concepts.tex`, page 4, in *First-principles learning from fixed points*.
+
+\subsection fig_memory Fig. 1
+Label `fig:memory` of `games_of_concepts.tex`, page 5, in *What the law of the samples of a predictor, Eq.~eq:L-samples, asks of...*.
+
+\subsection sec_concepts Section 3
+Label `sec:concepts` of `games_of_concepts.tex`, page 5, in *Learning by concepts*.
+
+\subsection sec_C-triad Section 3.1
+Label `sec:C-triad` of `games_of_concepts.tex`, page 6, in *Concepts, implementation, and description*.
+
+\subsection eq_C-sine Eq. (6)
+Label `eq:C-sine` of `games_of_concepts.tex`, page 6, in *Concepts, implementation, and description*.
+
+\subsection eq_C-response Eq. (7)
+Label `eq:C-response` of `games_of_concepts.tex`, page 6, in *Concepts, implementation, and description*.
+
+\subsection sec_C-hidden Section 3.2
+Label `sec:C-hidden` of `games_of_concepts.tex`, page 7, in *The hidden concepts of a record*.
+
+\subsection eq_C-setting Eq. (8)
+Label `eq:C-setting` of `games_of_concepts.tex`, page 7, in *The hidden concepts of a record*.
+
+\subsection fig_C-tree Fig. 2
+Label `fig:C-tree` of `games_of_concepts.tex`, page 8, in *The hidden concepts of a record, on a video. Three records of a...*.
+
+\subsection sec_C-game Section 3.3
+Label `sec:C-game` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+
+\subsection eq_C-evidence Eq. (9)
+Label `eq:C-evidence` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+
+\subsection eq_C-F Eq. (10)
+Label `eq:C-F` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+
+\subsection eq_C-prediction Eq. (11)
+Label `eq:C-prediction` of `games_of_concepts.tex`, page 10, in *The self-consistent game of knowledge*.
+
+\subsection sec_C-pure Section 3.4
+Label `sec:C-pure` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-operator Eq. (12)
+Label `eq:C-operator` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-ground Eq. (13)
+Label `eq:C-ground` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-hf Eq. (14)
+Label `eq:C-hf` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-limit Eq. (15)
+Label `eq:C-limit` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-action Eq. (16)
+Label `eq:C-action` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-lax Eq. (17)
+Label `eq:C-lax` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-solitons Eq. (18)
+Label `eq:C-solitons` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-hartree Eq. (19)
+Label `eq:C-hartree` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-kp Eq. (20)
+Label `eq:C-kp` of `games_of_concepts.tex`, page 13, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-packet Eq. (21)
+Label `eq:C-packet` of `games_of_concepts.tex`, page 13, in *The evidence as a concept for pure states*.
+
+\subsection eq_C-bound Eq. (22)
+Label `eq:C-bound` of `games_of_concepts.tex`, page 13, in *The evidence as a concept for pure states*.
+
+\subsection sec_C-steps Section 3.5
+Label `sec:C-steps` of `games_of_concepts.tex`, page 13, in *The game, step by step*.
+
+\subsection eq_C-closure Eq. (23)
+Label `eq:C-closure` of `games_of_concepts.tex`, page 14, in *The game, step by step*.
+
+\subsection sec_C-text Section 3.6
+Label `sec:C-text` of `games_of_concepts.tex`, page 15, in *Text*.
+
+\subsection eq_C-text Eq. (24)
+Label `eq:C-text` of `games_of_concepts.tex`, page 15, in *Text*.
+
+\subsection eq_C-word Eq. (25)
+Label `eq:C-word` of `games_of_concepts.tex`, page 15, in *Text*.
+
+\subsection eq_C-pairs Eq. (26)
+Label `eq:C-pairs` of `games_of_concepts.tex`, page 16, in *Text*.
+
+\subsection sec_game Section 4
+Label `sec:game` of `games_of_concepts.tex`, page 16, in *The self-consistent game of concepts*.
+
+\subsection sec_G-orbit Section 4.1
+Label `sec:G-orbit` of `games_of_concepts.tex`, page 16, in *A function as an orbit*.
+
+\subsection eq_G-example Eq. (27)
+Label `eq:G-example` of `games_of_concepts.tex`, page 16, in *A function as an orbit*.
+
+\subsection eq_G-lie Eq. (28)
+Label `eq:G-lie` of `games_of_concepts.tex`, page 16, in *A function as an orbit*.
+
+\subsection eq_G-response Eq. (29)
+Label `eq:G-response` of `games_of_concepts.tex`, page 17, in *A function as an orbit*.
+
+\subsection sec_G-records Section 4.2
+Label `sec:G-records` of `games_of_concepts.tex`, page 17, in *What a record holds*.
+
+\subsection eq_G-setting Eq. (30)
+Label `eq:G-setting` of `games_of_concepts.tex`, page 18, in *What a record holds*.
+
+\subsection fig_tree Fig. 3
+Label `fig:tree` of `games_of_concepts.tex`, page 19, in *The tree of concepts of a record. The reversible concepts, symmetries...*.
+
+\subsection eq_G-prediction Eq. (31)
+Label `eq:G-prediction` of `games_of_concepts.tex`, page 19, in *What a record holds*.
+
+\subsection sec_G-game Section 4.3
+Label `sec:G-game` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection eq_G-joint Eq. (32)
+Label `eq:G-joint` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection eq_G-joint2 Eq. (33)
+Label `eq:G-joint2` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection eq_G-evidence Eq. (34)
+Label `eq:G-evidence` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection eq_G-F Eq. (35)
+Label `eq:G-F` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection eq_G-fixed Eq. (36)
+Label `eq:G-fixed` of `games_of_concepts.tex`, page 20, in *The game*.
+
+\subsection sec_G-learning Section 4.4
+Label `sec:G-learning` of `games_of_concepts.tex`, page 21, in *The evidence as a concept*.
+
+\subsection eq_G-walk Eq. (37)
+Label `eq:G-walk` of `games_of_concepts.tex`, page 21, in *The evidence as a concept*.
+
+\subsection eq_G-recursion Eq. (38)
+Label `eq:G-recursion` of `games_of_concepts.tex`, page 21, in *The evidence as a concept*.
+
+\subsection eq_G-step Eq. (39)
+Label `eq:G-step` of `games_of_concepts.tex`, page 21, in *The evidence as a concept*.
+
+\subsection eq_G-operator Eq. (40)
+Label `eq:G-operator` of `games_of_concepts.tex`, page 21, in *The evidence as a concept*.
+
+\subsection eq_G-ell Eq. (41)
+Label `eq:G-ell` of `games_of_concepts.tex`, page 22, in *The evidence as a concept*.
+
+\subsection eq_G-symmetric Eq. (42)
+Label `eq:G-symmetric` of `games_of_concepts.tex`, page 22, in *The evidence as a concept*.
+
+\subsection eq_G-ground Eq. (43)
+Label `eq:G-ground` of `games_of_concepts.tex`, page 22, in *The evidence as a concept*.
+
+\subsection eq_G-driven Eq. (44)
+Label `eq:G-driven` of `games_of_concepts.tex`, page 23, in *The evidence as a concept*.
+
+\subsection eq_G-hf Eq. (45)
+Label `eq:G-hf` of `games_of_concepts.tex`, page 23, in *The evidence as a concept*.
+
+\subsection eq_G-ell-training Eq. (46)
+Label `eq:G-ell-training` of `games_of_concepts.tex`, page 23, in *The evidence as a concept*.
+
+\subsection eq_G-concept Eq. (47)
+Label `eq:G-concept` of `games_of_concepts.tex`, page 23, in *The evidence as a concept*.
+
+\subsection sec_G-first-way Section 4.5
+Label `sec:G-first-way` of `games_of_concepts.tex`, page 24, in *The first way: the record as the potential*.
+
+\subsection eq_G-point-record Eq. (48)
+Label `eq:G-point-record` of `games_of_concepts.tex`, page 24, in *The first way: the record as the potential*.
+
+\subsection eq_G-record-potential Eq. (49)
+Label `eq:G-record-potential` of `games_of_concepts.tex`, page 24, in *The first way: the record as the potential*.
+
+\subsection eq_G-lax Eq. (50)
+Label `eq:G-lax` of `games_of_concepts.tex`, page 25, in *The first way: the record as the potential*.
+
+\subsection eq_G-lax-limit Eq. (51)
+Label `eq:G-lax-limit` of `games_of_concepts.tex`, page 25, in *The first way: the record as the potential*.
+
+\subsection eq_G-kdv Eq. (52)
+Label `eq:G-kdv` of `games_of_concepts.tex`, page 25, in *The first way: the record as the potential*.
+
+\subsection eq_G-reflectionless Eq. (53)
+Label `eq:G-reflectionless` of `games_of_concepts.tex`, page 25, in *The first way: the record as the potential*.
+
+\subsection eq_G-trace Eq. (54)
+Label `eq:G-trace` of `games_of_concepts.tex`, page 26, in *The first way: the record as the potential*.
+
+\subsection eq_G-point Eq. (55)
+Label `eq:G-point` of `games_of_concepts.tex`, page 26, in *The first way: the record as the potential*.
+
+\subsection eq_G-packet Eq. (56)
+Label `eq:G-packet` of `games_of_concepts.tex`, page 27, in *The first way: the record as the potential*.
+
+\subsection eq_G-hartree Eq. (57)
+Label `eq:G-hartree` of `games_of_concepts.tex`, page 28, in *The first way: the record as the potential*.
+
+\subsection eq_G-kp Eq. (58)
+Label `eq:G-kp` of `games_of_concepts.tex`, page 28, in *The first way: the record as the potential*.
+
+\subsection eq_G-chi Eq. (59)
+Label `eq:G-chi` of `games_of_concepts.tex`, page 29, in *The first way: the record as the potential*.
+
+\subsection eq_G-chi-var Eq. (60)
+Label `eq:G-chi-var` of `games_of_concepts.tex`, page 29, in *The first way: the record as the potential*.
+
+\subsection sec_G-practice Section 4.6
+Label `sec:G-practice` of `games_of_concepts.tex`, page 30, in *The game, step by step*.
+
+\subsection eq_G-closure Eq. (61)
+Label `eq:G-closure` of `games_of_concepts.tex`, page 31, in *The game, step by step*.
+
+\subsection fig_solitons Fig. 4
+Label `fig:solitons` of `games_of_concepts.tex`, page 33, in *The record in the reference frame as solitons. A stream of 400...*.
+
+\subsection sec_G-mixed Section 4.7
+Label `sec:G-mixed` of `games_of_concepts.tex`, page 33, in *Mixed states*.
+
+\subsection eq_G-rho Eq. (62)
+Label `eq:G-rho` of `games_of_concepts.tex`, page 33, in *Mixed states*.
+
+\subsection fig_video Fig. 5
+Label `fig:video` of `games_of_concepts.tex`, page 34, in *The first step of the game on a video. Top: three of the 36 records,...*.
+
+\subsection eq_G-gibbs Eq. (63)
+Label `eq:G-gibbs` of `games_of_concepts.tex`, page 34, in *Mixed states*.
+
+\subsection fig_one Fig. 6
+Label `fig:one` of `games_of_concepts.tex`, page 35, in *Two steps, and one maximisation. The content is two patches of a...*.
+
+\subsection eq_G-kinds Eq. (64)
+Label `eq:G-kinds` of `games_of_concepts.tex`, page 36, in *Mixed states*.
+
+\subsection eq_G-parts Eq. (65)
+Label `eq:G-parts` of `games_of_concepts.tex`, page 36, in *Mixed states*.
+
+\subsection sec_G-wave Section 4.8
+Label `sec:G-wave` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-pair Eq. (66)
+Label `eq:G-pair` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-heisenberg Eq. (67)
+Label `eq:G-heisenberg` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-action Eq. (68)
+Label `eq:G-action` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-phase Eq. (69)
+Label `eq:G-phase` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-flow Eq. (70)
+Label `eq:G-flow` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+
+\subsection eq_G-stream-bound Eq. (71)
+Label `eq:G-stream-bound` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+
+\subsection eq_G-ehrenfest Eq. (72)
+Label `eq:G-ehrenfest` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+
+\subsection eq_G-newton Eq. (73)
+Label `eq:G-newton` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+
+\subsection eq_G-gauss-stream Eq. (74)
+Label `eq:G-gauss-stream` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+
+\subsection eq_G-hartree-stream Eq. (75)
+Label `eq:G-hartree-stream` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+
+\section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 19 labels
+
+\subsection si_predictor Section S1
+Label `si:predictor` of `games_of_concepts_si.tex`, page 2, in *The predictor as a field*.
+
+\subsection si_eq_L-error Eq. (S1)
+Label `si:eq:L-error` of `games_of_concepts_si.tex`, page 2, in *The error and its force*.
+
+\subsection si_eq_L-record Eq. (S2)
+Label `si:eq:L-record` of `games_of_concepts_si.tex`, page 2, in *The samples and their clouds*.
+
+\subsection si_eq_L-cloud Eq. (S4)
+Label `si:eq:L-cloud` of `games_of_concepts_si.tex`, page 2, in *The error to the second order in the displacement*.
+
+\subsection si_eq_L-potential Eq. (S5)
+Label `si:eq:L-potential` of `games_of_concepts_si.tex`, page 3, in *The energy*.
+
+\subsection si_eq_L-posterior Eq. (S6)
+Label `si:eq:L-posterior` of `games_of_concepts_si.tex`, page 3, in *The prior and the most probable predictor*.
+
+\subsection si_eq_L-motion Eq. (S7)
+Label `si:eq:L-motion` of `games_of_concepts_si.tex`, page 3, in *The field equation*.
+
+\subsection si_eq_evidence Eq. (S11)
+Label `si:eq:evidence` of `games_of_concepts_si.tex`, page 4, in *The evidence*.
+
+\subsection si_eq_voronoi Eq. (S13)
+Label `si:eq:voronoi` of `games_of_concepts_si.tex`, page 4, in *Measuring the clouds*.
+
+\subsection si_law Section S2
+Label `si:law` of `games_of_concepts_si.tex`, page 4, in *The law of the samples*.
+
+\subsection si_eq_modes Eq. (S14)
+Label `si:eq:modes` of `games_of_concepts_si.tex`, page 5, in *The derivation*.
+
+\subsection si_eq_tail Eq. (S16)
+Label `si:eq:tail` of `games_of_concepts_si.tex`, page 5, in *The derivation*.
+
+\subsection fig_law Fig. S1
+Label `fig:law` of `games_of_concepts_si.tex`, page 6, in *The law of the samples of a predictor, Eq.~M-eq:L-samples of the main...*.
+
+\subsection si_oscillation Section S3
+Label `si:oscillation` of `games_of_concepts_si.tex`, page 7, in *The predictor as the interpolation of least oscillation*.
+
+\subsection si_concepts Section S4
+Label `si:concepts` of `games_of_concepts_si.tex`, page 7, in *Learning by concepts*.
+
+\subsection si_eq_C-stationarity Eq. (S23)
+Label `si:eq:C-stationarity` of `games_of_concepts_si.tex`, page 9, in *The evidence and its bound*.
+
+\subsection si_game Section S5
+Label `si:game` of `games_of_concepts_si.tex`, page 15, in *The self-consistent game of concepts*.
+
+\subsection si_eq_evidence-w Eq. (S46)
+Label `si:eq:evidence-w` of `games_of_concepts_si.tex`, page 16, in *One component on a ring*.
+
+\subsection si_eq_profile Eq. (S47)
+Label `si:eq:profile` of `games_of_concepts_si.tex`, page 16, in *One component on a ring*.
+
+*/
