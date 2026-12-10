@@ -1,0 +1,387 @@
+# The algebra of the concepts, and records as representations of it
+
+Notes for the classes `Algebra` and `Implementation`, 2026-12-10. They continue `polynomial_concepts.md` of the paper's
+package (its section 8: the algebra as a grammar, §8a; why the motions did not ask for one, §8b; one grammar, several
+languages, §8c; leaving the grid of the pixels, §8d). Sections 1 to 4 are the formulas that the class `Algebra` rests on;
+sections 5 to 7 take up the user's question of §8d and go further: a record as a vector in a representation of the
+algebra, a background that is not Gaussian, the matrix that is never formed, and what stays on the grid.
+
+Every number of sections 5 to 7 comes from `check_algebra_note.py` (results in `check_algebra_note_results.txt`; part E
+needs the runs of the Python prototype as its argument). The numbers of sections 2 to 4 are those of
+`theory_figures/check_grammar_maps.py` in the package, already quoted in `polynomial_concepts.md` §8c. General statements
+quoted from memory are marked, with the names under which they are known, and **none enters the paper before it is checked
+on a source** (standing rule).
+
+Convention throughout: $p=d/dx$ with no factor $i$, $[p,x]=1$, $e^{sp}f(x)=f(x+s)$.
+
+| | what it says | for the code |
+|---|---|---|
+| §1 | a set of concepts spans an algebra; its constants, its closure, its dimension | `Algebra`: the letters, the span, the closure under the commutator |
+| §2 | what does not depend on the alphabet: Killing, the commutators, the derivations, the ideals, the invariants | `Algebra`: the invariants of a grammar |
+| §3 | words: the standard form, equal meaning, a rule told | `Algebra`: `word`, `same`, `from_rule` |
+| §4 | a map between two alphabets, and its freedom | `Algebra`: `dictionary` (G10) |
+| §5 | a record is a vector in a representation; what a cut keeps exact; the matrix is assembled from the table | `Record`, `Implementation` |
+| §6 | the game in the record space: the kernel on the group; any background; the weights as a support from the data | `Potential`, `Closure`, later `ConceptLearner` |
+| §7 | what stays on the grid, and the split; the frame without a grid for a compact concept | `Implementation`, `Frame` |
+| §8 | the class `Algebra`: members and tests | |
+| §9 | what might enter the paper (to discuss), what is open, names to check | |
+
+---
+
+## 1. The algebra of a set of concepts
+
+**Letters.** A set of concepts $Q_1,\dots,Q_K$ (tables of the class `Concept`, on $n$ coordinates). Their linear span is a
+vector space; the constants of structure are the numbers $f_{kl}{}^m$ in
+$$[Q_k,Q_l]=\sum_m f_{kl}{}^m\,Q_m ,$$
+found by writing each commutator, computed exactly on the tables, on the letters: a least-squares fit on the coefficient
+vectors of the tables over the union of their monomials, with the remainder reported. The remainder is zero when the set
+**closes** under the commutator; then the span with the bracket is a Lie algebra of dimension $K$ (if the letters are
+independent), and the $f$ are its grammar in the sense of §8a: a finite table that fixes an infinite set of strings.
+
+**Closure and dimension.** When the set does not close, the algebra it generates is found by rounds: add the independent
+commutators, repeat, until no new direction appears or a cut is reached (a largest degree, or a largest dimension). The
+dimension after each round is the test of §8: $3,4,4,4$ for our model of text near a maximum (one concept, with $s$, $p$ and
+$1$), $3,4,5,6,7,\dots$ with a cubic term (no end), $3,5,8,14,23,36$ for two random matrices (the whole space). On the tables
+of $x$ and $p$ the rounds are exact; the independence is a rank, with a tolerance.
+
+**Degree.** The commutator of degrees $m$ and $n$ has degree at most $m+n-2$ (§6 of the note). Degree two closes (six
+letters, $1,x,p,x^2,xp,p^2$: the algebra of the harmonic oscillator, $\mathfrak{sl}_2$ with its Heisenberg part); degree three
+does not. A cut in degree is therefore a cut of the algebra, and the class reports where it was made.
+
+**Examples (the small languages of §8a).**
+
+| | letters | constants | dimension |
+|---|---|---|---|
+| G1 | $p_x,p_y$ | all zero | 2, closed |
+| G2 | $x,p,1$ | $[p,x]=1$, the rest zero (Heisenberg) | 3, closed |
+| G3 | $p_x,p_y,J$ | $[J,p_x]=-p_y$, $[J,p_y]=p_x$, $[p_x,p_y]=0$ (the motions of the plane) | 3, closed |
+| G4 | $1,x,p,x^2,xp,p^2$ | $[p^2,x^2]=4xp+2$, $[p^2,xp]=2p^2$, $[x^2,xp]=-2x^2$, … | 6, closed |
+| G5 | $p^2,x^3$ | none that is finite | 2, 3, 4, 5, … (cut) |
+
+---
+
+## 2. What does not depend on the alphabet
+
+A change of letters, $Q'_k=\sum_a M_k{}^aQ_a$ with $M$ invertible, changes the constants as a tensor,
+$f'_{kl}{}^m=M_k{}^aM_l{}^b\,f_{ab}{}^c\,(M^{-1})_c{}^m$. What is the same for every alphabet is what the class computes before
+any dictionary (§8c, G10 (a)):
+
+1. **The form of Killing**, $K_{ab}=\sum_{c,d}f_{ac}{}^d f_{bd}{}^c$, a symmetric matrix; its **signs** (the numbers of
+   positive, negative and zero eigenvalues) do not change under $M$ (the law of inertia of Sylvester). Degenerate ($K$ has
+   zero eigenvalues) for the plane and for Heisenberg; definite for the turns of space; indefinite for degree two.
+2. **The number of independent commutators**: the rank of the map $(Q_k,Q_l)\mapsto[Q_k,Q_l]$ from the pairs to the span
+   (the dimension of the derived algebra).
+3. **The derivations**: the linear maps $D$ with $D[Q_a,Q_b]=[DQ_a,Q_b]+[Q_a,DQ_b]$, found as the null space of a linear
+   system in the $K^2$ entries of $D$. Their number is the continuous **freedom that the grammar leaves to a dictionary**: a
+   map that keeps the constants is determined up to them. (The inner derivations, $D=\mathrm{ad}\,Q$, are the symmetries that
+   the algebra itself generates; the others are the outer ones.)
+4. **The ideals**: the subspaces $I$ with $[\mathfrak g,I]\subset I$. The ideal generated by a letter is the smallest such
+   subspace that holds it, found by rounds of commutators. A map that keeps the rules and is not one-to-one loses an ideal,
+   and only an ideal: **letters are lost together** (§8c, G12). The quotient $\mathfrak g/I$ is what the map keeps.
+5. **The invariants** (the elements of Casimir): the polynomials $C$ in the letters that commute with every letter,
+   $[Q_k,C]=0$. On the tables they are concepts, and the invariants of degree $\le q$ are the null space of
+   $C\mapsto([Q_1,C],\dots,[Q_K,C])$ on the span of the products of at most $q$ letters, computed with the exact product of
+   `Concept`. For the plane, $p_x^2+p_y^2$ (degree two); for the turns of space, $J_x^2+J_y^2+J_z^2$; for $\mathfrak{su}(3)$,
+   one of degree two and one of degree three (§4 of the note); for shifts and dilations of a line, none. When $K$ is not
+   degenerate the quadratic one is $K^{ab}Q_aQ_b$ with $K^{ab}$ the inverse of Killing; when it is degenerate (the plane) the
+   null space finds it anyway.
+
+**Numbers** (from `check_grammar_maps.py`, part B; the table of §8c):
+
+| grammar of three letters | signs of Killing $(+,-,0)$ | commutators | freedom |
+|---|---|---|---|
+| G2: $x,p,1$ | $(0,0,3)$ | 1 | 6 |
+| G3: $J,p_x,p_y$ | $(0,1,2)$ | 2 | 4 |
+| G3 in another alphabet | $(0,1,2)$ | 2 | 4 |
+| the turns of space | $(0,3,0)$ | 3 | 3 |
+| degree two: $x^2/2,\,xp+\tfrac12,\,p^2/2$ | $(2,1,0)$ | 3 | 3 |
+
+No two of the four translate one-to-one, and the numbers say so before any search. The four free numbers of the plane
+are the direction of the axes, the unit of length and the centre of the turn (§8c (c)).
+
+---
+
+## 3. Words: the standard form, equal meaning, a rule told
+
+A **word** is a string of letters, $Q_{i_1}Q_{i_2}\cdots Q_{i_m}$. On the tables its product is one table, in the standard
+order (every $x$ left of every $p$): the rule of §1 of the note, applied by `Concept`. Two words **mean the same** when their
+tables are equal (G3: a sentence of moves reduced to "one turn, one shift"; checked against the product of the matrices of
+an implementation, which is G7). In the abstract algebra, with the constants alone and no table, the standard form is the
+ordered product of the letters (the theorem of Poincaré, Birkhoff and Witt, from memory): a word is brought to it by the
+rules $Q_lQ_k=Q_kQ_l+[Q_l,Q_k]$ applied until the indices are ordered, each application paid with a sum of shorter words. The
+class does the first now (tables); the second is written when a language has letters with no table, which is text.
+
+A **rule told** (§8a, G8): from $J$, $p_x$ and the rule $[J,p_x]=-p_y$ the third letter is $p_y:=-[J,p_x]$, computed on the
+tables. In the count of Section 2 of the paper a rule is a fixed point that holds for every string: one rule saves a concept
+learned.
+
+The order of writing (G9, two languages of one concept with $x$ or $p$ to the left) is in `Concept` already (`p_left()`,
+`from_p_left()`), checked there and back on the five rows of §8c.
+
+---
+
+## 4. A map between two alphabets (G10)
+
+Two languages with the same grammar: tables $f$ and $f'$ of the same dimension. A **dictionary** is an invertible $M$ with
+$f'=M\cdot f$ in the sense of §2. The class finds it as a least-squares search on the $K^2$ entries of $M$ of the residual
+$\|f'-M\cdot f\|$, from several starts (the prototype found three different exact dictionaries, all with residual
+$10^{-14}$: the freedom of §2, item 3). What all dictionaries share is what is fixed by the grammar; what differs between
+them is a symmetry (a derivation exponentiated). Two words told fix the rest when the symmetries leave no freedom (§8c (d):
+two of three letters for the plane, to $10^{-16}$). With libtorch the search is `torch::optim::LBFGS` on a residual with
+automatic derivatives; in the prototype, `scipy.optimize.least_squares`.
+
+The same search between two **implementations** (G11, $SA_k=B_kS$ for every letter, an intertwiner) waits for the class
+`Implementation`; the lemma of Schur (one map up to a number when the representation cannot be split) is its test.
+
+---
+
+## 5. A record is a vector in a representation of the algebra
+
+**The statement.** The algebra of the concepts, $\mathcal A$, is the polynomials in $x_i$ and $p_i$ (the algebra of Weyl, in
+$n$ coordinates), or the subalgebra that the letters generate. A **representation** is a vector space $V$ with a matrix
+$\hat x_i$, $\hat p_i$ for each generator such that the rules hold, $[\hat p_i,\hat x_j]=\delta_{ij}$, and then a matrix
+$\hat Q=\sum c_{ab}\hat x^a\hat p^b$ for every concept, **assembled from the table**. A record is a vector of $V$. This is the
+distinction of Section 3.1 one level up: the concept is an element of $\mathcal A$, the implementation is its image in a
+representation, and the pixels are one representation among several.
+
+**No finite representation is exact.** The trace of a commutator is zero and the trace of $1$ is the dimension, so no
+finite set of matrices has $[\hat p,\hat x]=1$ exactly: on 12 functions of the oscillator the commutator is the identity
+except its last diagonal entry, $-11$ (checked, A). Every finite representation is a **cut**, and the question of §8d is
+which cut keeps exact what matters. (The infinite one is unique: the rule in its exponentiated form has one irreducible
+representation up to a change of basis, the theorem of Stone and von Neumann, from memory; the pixels, Fourier and the
+oscillator are three bases of it, each cut in its own way.)
+
+**Three cuts, and what each makes simple.**
+
+| representation | $\hat x$ | $\hat p$ | exact | not exact |
+|---|---|---|---|---|
+| pixels (lattice) | diagonal | a difference, or a resampling | selections (a support, a part, an occlusion: diagonal), shifts by whole pixels | $p$: the turn by interpolation loses norm (2% linear, 0.01% cubic, prototype) |
+| Fourier | a difference in frequency | diagonal, $ik$ | shifts (a phase), the blur | $x$: a selection is a convolution; the turn mixes frequencies |
+| oscillator (Hermite–Gauss) | band one | band one | every concept of degree $q$ is a band matrix; the turn and the degree-preserving concepts are **exact on any cut** (below) | selections are dense; shifts and dilations approximate at the top degree |
+
+That no representation makes both $x$ and $p$ simple is the rule $[p,x]=1$ itself: the two have no common eigenbasis.
+
+**What the oscillator cut keeps exact (checked, A).** With $a_{k,k+1}=\sqrt{k+1}$, $\hat x=(a+a^\top)/\sqrt2$ symmetric and
+$\hat p=(a-a^\top)/\sqrt2$ antisymmetric, exactly, on any number of functions. Hence:
+
+1. *The adjoint structure of the table is kept.* A concept with $Q^\dagger=-Q$ on the table (`Concept::is_unitary`) has an
+   antisymmetric matrix, and $e^{s\hat Q}$ is orthogonal to rounding whatever the cut: $J$ on 66 functions (degree $\le10$),
+   $e^{0.7J}$ orthogonal to $2\times10^{-14}$; the shift and the unitary dilation on a cut of 11 to 61 functions, the norm
+   changes by $4\times10^{-16}$ at most. **Unitarity is a property of the representation, not of the cut.** On the pixels
+   it was lost because a resampling is not the exponential of an antisymmetric matrix.
+2. *The concepts that keep the degree are exact.* The turn $J=a_x^\top a_y-a_y^\top a_x$, the two number operators
+   $x^2-p_x^2=2a_x^\top a_x+1$ and $y^2-p_y^2$, and $xy-p_xp_y$ keep the total degree, so a cut at a degree is an invariant
+   subspace: they close under the commutator on the cut to $3\times10^{-14}$ (the algebra $\mathfrak u(2)$), $J$ has no entry
+   between two degrees, and $e^{\theta J}$ is exact: a block rotation in each degree. This is why §8d found the turn exact to
+   $10^{-16}$.
+3. *The non-compact concepts cost at the top degree, and only there.* A shift $e^{sp}$ or a dilation changes the degree by
+   one or two; on a cut at $d$ the top coefficients are wrong, and the error is that of the cut on the function itself as
+   long as the step is small against the detail. For a smooth function of two bumps (A): at $s=0.1$ the shift is as good as
+   the expansion of the function ($7\times10^{-2}$ at $d=10$, $1\times10^{-5}$ at $d=60$); at $s=1$ it is still within a
+   factor two of it. The dilation, which moves the function at a rate that grows with $x$, needs a finer cut: $3\times10^{-3}$
+   at $d=40$ for $s=0.1$, and at $s=1$ the cut fails (the function is carried out of the Gaussian window). The norm is kept
+   in every case: on a cut the shift is **unitary but not quite the shift**, the opposite of the pixels, where it is the
+   shift but not quite unitary.
+4. *No finite cut is exact for the whole group of the plane.* A finite-dimensional unitary representation of the shifts and
+   turns together does not exist: restricted to the shifts it is a finite sum of characters $e^{i\mathbf k\cdot\mathbf s}$,
+   the turns rotate $\mathbf k$, a finite set invariant under all rotations is $\{0\}$, so the shifts act trivially (a
+   derivation, to check against a source). What can be made exact on finitely many numbers is the **compact part**, and the
+   cut should be chosen invariant under it: a degree in the oscillator basis, or a polar basis on a disc (Zernike, or
+   Fourier in the angle times a radial basis), both rotation-invariant.
+
+**How a concept is assembled on a cut (checked, A; a rule for `Implementation`).** The matrix of $x\,p_y$ restricted to the
+cut is *not* the product of the restricted $\hat x$ and $\hat p_y$: the path that goes up one degree and comes back is
+lost at the top. With $\hat x$ and $\hat p$ restricted first and then multiplied, $J$ is wrong by $2.7$ at the top degree
+(it keeps only half of the turn there); assembled on the cut plus the degree of the concept and then restricted, it is
+exact to $0$. **Rule: assemble the table on the cut plus the degree of the concept, then restrict.** The cost is nothing:
+the matrices of $\hat x$ and $\hat p$ are band one.
+
+**The memory question (user).** Three answers, in order of how far one goes.
+
+1. *On the pixels the matrix is never stored today either.* The turn of a $40\times56$ picture is a matrix of $5\times10^6$
+   entries per channel, and the prototype applies it as a resampling, $O(N)$. What is lost on the grid is exactness, not
+   memory.
+2. *In a basis, the table is the implementation.* $\hat Q=\sum c_{ab}\hat x^a\hat p^b$ is assembled from two universal band
+   matrices and a few coefficients, in $O(B\times\text{band})$ for $B$ functions, and it is sparse: a concept of degree $q$
+   has at most $B$ times the number of monomials of degree $\le q$ entries. There is no second object to keep beside the
+   table; the matrix is made when a vector is to be moved, and it is cheap. The flow $e^{s\hat Q}$ is applied to a vector
+   by a Taylor or Krylov series of the band matrix, or exactly block by block when $Q$ keeps the degree.
+3. *In the kernel form of §6, no matrix at all.* The data enter as a table of moments with the index of the concept, and a
+   concept acts on the data by a contraction of two tables.
+
+---
+
+## 6. The game in the record space
+
+**The first step through the kernel on the group.** With unitary concepts $g(\mathbf s)=e^{s_kQ^k}$ and a Gaussian
+background of variance $v$, the potential of Eq. 12 is
+$$\ell(\mathbf z_t,\mathbf s)=-\frac1{2v}\big(\|\mathbf z_t\|^2+\|\bar{\mathbf z}\|^2-2\langle\mathbf z_t|\,g(\mathbf s)\,|\bar{\mathbf z}\rangle\big)+\text{const},$$
+and the closure of Eq. 23 gives the held record as the posterior average of the records carried back,
+$\bar{\mathbf z}=\frac1T\sum_{t'}\int d\mathbf s'\,\rho_{t'}(\mathbf s')\,g(\mathbf s')^{-1}\mathbf z_{t'}$. Put together,
+$$\langle\mathbf z_t|\,g(\mathbf s)\,|\bar{\mathbf z}\rangle=\frac1T\sum_{t'}\int d\mathbf s'\,\rho_{t'}(\mathbf s')\,K_{tt'}\big(g(\mathbf s)g(\mathbf s')^{-1}\big),\qquad K_{tt'}(g)=\langle\mathbf z_t|\,g\,|\mathbf z_{t'}\rangle .$$
+**The records enter through $K$ alone**, a function on the group for each pair, and the held record is never formed (§8d,
+checked there to $3\times10^{-14}$). This is the removal of the grid of Section 2 of the paper, where the kernel between
+two samples replaced the grid; here the kernel is between two records and runs over the group. The product
+$g(\mathbf s)g(\mathbf s')^{-1}$ in the argument is where the algebra has to be stated once the pixels are left (§8b).
+
+**Small steps: the kernel is a table with the index of a concept.** For $g=e^{sQ}$ and $s$ small,
+$K(e^{sQ})=\sum_m\frac{s^m}{m!}\langle\mathbf z|Q^m|\mathbf z'\rangle$, and $Q^m$ is a table by the rule of §1, so everything
+is in the moments $M_{ab}=\langle\mathbf z|x^ap^b|\mathbf z'\rangle=\int z\,x^a\,\partial^bz'$: $\langle\mathbf z|Q|\mathbf z'\rangle=\sum c_{ab}M_{ab}$,
+a contraction of the two tables. The expansion parameter is the step against the finest detail kept (the degree of the
+records' coefficients, or their finest scale): a step of 0.1 on records of detail 1 is exact to $10^{-16}$ with twelve
+powers, a step of 1 on detail 0.3 is not (§8d, table).
+
+**The derivative of the evidence with respect to the table (the second step, Eq. 14), in the kernel.** By
+Hellmann and Feynman the derivative of the evidence with respect to a coefficient $c$ of the concept is the posterior
+average of $\partial\ell/\partial c$, and $\partial\ell/\partial c$ needs $\partial_cK(e^{s(Q+cX)})$, which is the formula of
+Duhamel,
+$$\frac{\partial}{\partial c}\Big\langle\mathbf z\Big|e^{s(Q+cX)}\Big|\mathbf z'\Big\rangle\Big|_{c=0}=\int_0^s du\;\Big\langle\mathbf z\Big|e^{uQ}\,X\,e^{(s-u)Q}\Big|\mathbf z'\Big\rangle
+= s\,\langle\mathbf z|X|\mathbf z'\rangle+\frac{s^2}2\langle\mathbf z|QX+XQ|\mathbf z'\rangle+O(s^3),$$
+with $X=x^ap^b$ the monomial of the coefficient. Checked (C): the integral against a finite difference to $7\times10^{-11}$;
+the first term alone is right to $10^{-2}$ for records whose coefficients fall with the degree at $s=0.01$, and with the
+second term to $5\times10^{-5}$; for records with every degree up to 8 the step must be ten times smaller for the same
+accuracy. So the gradient of the evidence with respect to the table of a concept is the posterior average of a
+**table of moments with the same index**, plus corrections that are again contractions of tables: **concept, data and
+gradient are three tables with one operation.** With libtorch the derivative comes from the evidence itself by automatic
+differentiation, and this formula is its check.
+
+**A background that is not Gaussian.** The paper's closure (Eq. 23) defines the background one value at a time: $\ln p(\mathbf z|\mathbf s)=\sum_i\lambda(e_i)$ with $\lambda=\ln p_e$ a function of one number and $e_i$ the residual at pixel $i$. Three facts (checked, B):
+
+1. *Such a background is not a function of the kernel.* Two records $\mathbf z'$ with the same norm and the same inner
+   product with $\mathbf z$, one with its residual on two pixels and one with it spread over all, give the same Gaussian
+   potential ($-8.000$ both) and different Student-t ($-5.20$ against $-9.58$) or Laplace ($-5.66$ against $-24.6$)
+   potentials. The kernel trick of the first step holds for every background whose logarithm is a function of the **norm**
+   of the residual (the Gaussian, and any spherical density: a Student-t *of the whole vector* for instance), and for no
+   background that is independent pixel by pixel and not Gaussian. The independence across pixels is a structure diagonal
+   in $x$: a selection, in the sense of §5.
+2. *The closure with any background is a weighted least squares, iterated.* Write $\lambda'(e)=-w(e)\,e$ with
+   $w(e)=-\lambda'(e)/e$ (for the Student-t with $\nu$ degrees of freedom and scale $v$: $w=(\nu+1)/(\nu v+e^2)$; for the
+   Gaussian: $w=1/v$). The third line of Eq. 23 becomes
+   $$\sum_t\Big\langle g(\mathbf s)^\top W_t(\mathbf s)\,\big(\mathbf z_t-g(\mathbf s)\bar{\mathbf z}^0\big)\Big\rangle_t=0,\qquad W_t=\mathrm{diag}\big(w(e_{t,i})\big),$$
+   the equation of a weighted least squares whose weights depend on the residuals: solved by iteration (the method of
+   iteratively reweighted least squares), each round a Gaussian closure with a weight field. Checked on a ring with five
+   records and Student-t noise: 37 rounds to $10^{-12}$, and the held record agrees with a direct maximisation of
+   $\sum_t\sum_i\lambda$ to $8\times10^{-8}$; the plain average (the Gaussian closure) is off by $0.12$ of the contrast.
+3. *The weights are a support that comes from the data.* $w(e_{t,i})$ is small where the residual is large: an occlusion,
+   a part that moves otherwise, a glint. A heavy-tailed background therefore produces, through Eq. 23 as it stands, the
+   object that §2 of the plan asked for ("the support has to come from the data"): a function of the coordinate that
+   multiplies, one for each record, found from the residuals and refined at each turn of the loop. It is diagonal on the
+   pixels and it is the thing that the record space does not hold.
+
+**The weighted kernel is again a table.** With a weight field $w(x)$ that is smooth, a polynomial in $x$ of low degree,
+$\langle\mathbf z|\,w\,e^{sQ}|\mathbf z'\rangle$ expands in the moments $\langle\mathbf z|\,w\,x^ap^b|\mathbf z'\rangle$, the same table with $w$
+absorbed in its index (checked, B: a quadratic $w$, sixteen moments, $2\times10^{-16}$ at $s=0.1$, $2\times10^{-14}$ at
+$0.3$). So each Gaussian round of the closure with a smooth weight runs in the record space; what the pixels are needed for
+is the **computation of the weights from the residuals, once per round**, $O(N)$ per record, and the residual itself is one
+projection back from the basis, $O(NB)$, with the matrix of $g$ never formed.
+
+---
+
+## 7. What stays on the grid, and what does not: the split
+
+Putting §5 and §6 together, the expectation of §8d is made precise.
+
+| off the grid (the record space: a basis, or the kernel) | on the grid (the pixels) |
+|---|---|
+| the concepts, assembled from their tables; exact unitarity; the turn exact | the selections: supports, parts, occlusions (diagonal) |
+| the first step with a Gaussian or spherical background, through $K_{tt'}(g)$ | the residuals and the weights of a background that is not Gaussian, once per round |
+| the moments $M_{ab}$ and the gradient of the evidence with respect to a table | the fine detail of a picture (edges), which no low degree holds (E) |
+| the frame of a compact concept, in Fourier modes of the group (below) | the projection of a prediction, once |
+
+**The degree a picture asks for (E; the open question 10 of the note).** On the held record of the controlled stream
+($56\times72$, 2983 pixels seen) and on the scene found from the real video ($112\times144$, 11745 seen), fitted on the
+pixels seen in the oscillator basis with the best of four scales:
+
+| | 66 functions | 231 | 496 | 861 | 1326 |
+|---|---|---|---|---|---|
+| controlled stream, as it is | 0.33 | 0.26 | 0.22 | 0.17 | 0.14 |
+| smoothed by 1 pixel | 0.20 | 0.11 | 0.06 | 0.03 | 0.016 |
+| smoothed by 2 pixels | 0.13 | 0.06 | 0.03 | 0.02 | 0.012 |
+| real video, as it is | 0.34 | 0.24 | 0.18 | 0.15 | 0.12 |
+| smoothed by 1 pixel | 0.30 | 0.18 | 0.12 | 0.07 | 0.05 |
+| smoothed by 2 pixels | 0.25 | 0.12 | 0.06 | 0.03 | 0.02 |
+
+(relative error of the reconstruction, grey). A picture as it is has edges, and a third of the pixel count in functions
+still leaves 14%; the same picture smoothed by two pixels is held to 1 to 2% by 900 to 1300 functions. **Coarse first**,
+as §8d said: the record space is
+the representation of the coarse levels, where the motions are found; the edges stay on the pixels, and they are selections
+in the sense of §5 (localised in $x$). A scene is then two things: a smooth part in the basis, with the concepts acting on
+it exactly, and a sharp part on the pixels, carried by the same frame once it is known. This is also the natural place for
+the **parts** of the plan: each part a smooth vector in a basis centred on it, with the turn and the dilation about its
+centre exact (in log-polar coordinates they are two commuting shifts, §5 of the note), and its centre a pair of numbers that
+the shifts move.
+
+**The frame of a compact concept without a grid (F).** The description side has the same choice. For the turn the frame is
+an angle, the posterior $\pi_t(\theta)$ a function on the circle, and the operator of the evidence,
+$\mathcal T=e^{\ell(\theta)}e^{D\partial_\theta^2}$, acts on its Fourier modes as a diagonal (the diffusion, $e^{-Dm^2}$)
+followed by a convolution (the potential): one step of the operator in 33 modes agrees with a fine grid of 1024 points to
+$5\times10^{-5}$, in 65 modes to $10^{-11}$, for a smooth potential. For a shift, which is not compact, the frame has no
+finite set of modes, and the packet of Eqs. 19 to 21 is its cut. The two are the harmonic analysis on the group of the
+frame (Fourier on the circle; for a compact group in general the theorem of Peter and Weyl, from memory).
+
+---
+
+## 8. The class `Algebra`
+
+Built on `Concept` and on `tensor.hpp` (the first class that holds numbers: coefficient vectors, ranks, least squares,
+eigenvalues, a search). What it holds, in the order of §1 to §4:
+
+| member | what it computes | section |
+|---|---|---|
+| `Algebra(letters)` | the letters, as concepts on the same coordinates; the union of their monomials; the coefficient matrix | §1 |
+| `dimension()`, `independent()` | the rank of the coefficient matrix | §1 |
+| `constants(remainder)` | $f_{kl}{}^m$ by least squares on the tables, with the largest remainder | §1 |
+| `closes(tolerance)` | whether the remainder vanishes | §1 |
+| `close(max_degree, max_dimension)` | the rounds of commutators; the dimension after each round | §1 |
+| `killing()`, `signature()` | $K_{ab}$ and its signs | §2.1 |
+| `commutators()` | the rank of the bracket | §2.2 |
+| `derivations()`, `freedom()` | the null space of the linear system; its dimension | §2.3 |
+| `ideal_of(letter)` | the ideal generated by a letter; its dimension | §2.4 |
+| `invariants(max_degree)` | the concepts that commute with every letter, up to a degree | §2.5 |
+| `word(indices)` | the product of letters, a concept | §3 |
+| `same(word, word)` | the distance of the two tables | §3 |
+| `from_rule(k, l, m, coefficient)` | a letter defined by a commutator told | §3 |
+| `dictionary(other, starts)` | $M$ with $f'=M\cdot f$, by `torch::optim::LBFGS`; several starts, the spread of the solutions | §4 |
+| `str()` | the constants as text, one line per commutator that does not vanish | |
+
+**Its test** (`tests/test_Algebra.cpp`), in this order: G1 to G5 of §8a (the constants, the closure, the dimensions, the
+growth of G5 under a cut); the invariants of §2 on G2, G3, the turns of space and degree two (the table above); the
+invariant $p_x^2+p_y^2$ of G3 found as a null space; G8 (a rule told gives $p_y$); G10 (the dictionary between G3 and a
+mixed alphabet: the invariants agree before the search, a dictionary is found to $10^{-12}$, two words told fix the third);
+G12 (the ideals of G2 and G3: the letter $1$ alone, the two shifts together). G6 (types) waits for the channels; G7 and G11
+for `Implementation`. The numbers to match are those of `check_grammar_maps.py`.
+
+---
+
+## 9. For the paper, what is open, names to check
+
+**What might enter the paper (to discuss; nothing of it is in the manuscript).**
+
+1. Section 3.1, one sentence: an implementation is a representation of the algebra of the concepts, and the pixels are one
+   representation among others; which representation makes a concept exact is a property of the concept (compact or not)
+   and of the cut.
+2. Section 3.4 or the SI: the first step in the kernel on the group, $K_{tt'}(g)$, with the parallel to Section 2 made
+   explicit (the grid removed in the same way), and its condition: a background that is a function of the norm.
+3. The closure with a general background as a weighted least squares iterated, and the weights as a support from the
+   data: this answers a question the paper leaves open (the support), with Eq. 23 as it stands.
+4. The split (§7) as the working form of the game: motions in the record space, selections on the pixels, coarse first.
+
+**Open.**
+
+1. The gradient with respect to a table beyond the small step (Duhamel at finite $s$ in the basis: a quadrature of band
+   matrices; cost against accuracy).
+2. The weight field as a low-degree polynomial: how low a degree holds a real occlusion; or a mixture of a few bumps.
+3. The scale and the centre of the oscillator basis for a picture (E used the best of four scales; a part has its own).
+4. A rotation-invariant cut on a disc (polar) against the oscillator cut: which holds a picture with fewer functions.
+5. Text: the frame of Section 3.6 is a representation with no grid from the start; the words as operators on it; the
+   selection structure (types, G6) is where the pixels' role is taken by something else, to find.
+6. Whether the kernel trick extends to a spherical non-Gaussian background with the closure in the kernel (the weights then
+   depend on the norm of the whole residual, one number per record: cheap, and no pixel needed at all).
+
+**Names quoted from memory, to check on sources.** Stone and von Neumann (one irreducible representation of the rule);
+Sylvester (the law of inertia); Poincaré, Birkhoff and Witt (the standard form); Casimir; Schur (the lemma); Duhamel (the
+derivative of an exponential); Hellmann and Feynman (already cited in the paper); iteratively reweighted least squares
+(Holland and Welsch 1977, for robust regression; the Student-t closure as an EM step: Lange, Little and Taylor 1989);
+Peter and Weyl; Hermite–Gauss functions and shapelets (Refregier 2003); Zernike. The argument that the plane has no
+finite-dimensional unitary representation that is faithful is written out above and is standard (Wigner's classification
+of the representations of the Euclidean group, from memory).

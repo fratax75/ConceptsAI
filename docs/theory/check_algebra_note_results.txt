@@ -1,0 +1,57 @@
+A. The basis of the harmonic oscillator: x and p of band one, the cut at a degree
+  1D, 12 functions: [p, x] - 1 is zero except the last diagonal entry, -12 (the trace of a commutator is zero);
+    largest entry elsewhere 5.1e-15; x symmetric to 0.0e+00, p antisymmetric to 0.0e+00
+  2D, degree <= 10 (66 functions), J = x p_y - y p_x, restrict x and p to the cut, then multiply:
+    antisymmetric to 0.0e+00; entries between different degrees 0.0e+00; exp(0.7 J) orthogonal to 6.0e-15; error at the top degree 2.7e+00
+  2D, degree <= 10 (66 functions), J = x p_y - y p_x, multiply on the cut plus the degree of the concept (2), then restrict:
+    antisymmetric to 0.0e+00; entries between different degrees 0.0e+00; exp(0.7 J) orthogonal to 1.7e-14; error at the top degree 0.0e+00
+    x^2 - p_x^2 is diagonal to 0.0e+00 with entries 2i+1 (i the degree in x): [1. 1. 1. 1. 1.]
+    the four degree-preserving generators J, x^2-p_x^2, y^2-p_y^2, xy-p_xp_y close under the commutator on the cut: remainder 2.6e-14 (the algebra u(2))
+    [J, x^2-p_x^2] = -2 (xy - p_xp_y)? remainder 2.0e-14
+  A non-compact concept on a cut (1D): the shift e^{s p} and the unitary dilation e^{s(xp+1/2)} of a smooth function
+    the sampled functions are orthonormal to 1.6e-13 (81 functions on 6401 points)
+    s = 0.1: d=10: f itself 6.3e-02, shift 6.6e-02, dilation 9.5e-02, |norm change| 2e-16;  d=20: f itself 8.7e-03, shift 8.0e-03, dilation 2.2e-02, |norm change| 4e-16;  d=40: f itself 3.2e-04, shift 3.5e-04, dilation 2.7e-03, |norm change| 2e-16;  d=60: f itself 1.3e-05, shift 1.4e-05, dilation 2.5e-04, |norm change| 4e-16;  
+    s = 0.5: d=10: f itself 6.3e-02, shift 6.6e-02, dilation 3.8e-01, |norm change| 0e+00;  d=20: f itself 8.7e-03, shift 1.0e-02, dilation 3.1e-01, |norm change| 0e+00;  d=40: f itself 3.2e-04, shift 3.9e-04, dilation 1.1e-01, |norm change| 0e+00;  d=60: f itself 1.3e-05, shift 1.9e-05, dilation 6.2e-02, |norm change| 2e-16;  
+    s = 1.0: d=10: f itself 6.3e-02, shift 7.9e-02, dilation 1.1e+00, |norm change| 0e+00;  d=20: f itself 8.7e-03, shift 1.2e-02, dilation 9.8e-01, |norm change| 0e+00;  d=40: f itself 3.2e-04, shift 4.5e-04, dilation 1.1e+00, |norm change| 2e-16;  d=60: f itself 1.3e-05, shift 2.2e-05, dilation 5.8e-01, |norm change| 2e-16;  
+    (the norm never changes: p and xp+1/2 are exactly antisymmetric on the cut; what the cut costs is the shape at the top degree)
+
+B. The background: Gaussian, a function of the norm, or one value at a time
+  Two records z' = z + e with the same norms and the same inner product with z: |z'| 2.382721 and 2.382721, <z|z'> 5.317362 and 5.317362
+    log p(z'|z) with a Gaussian background, one value at a time: -8.0000 for the residual on two pixels, -8.0000 for the spread one
+    log p(z'|z) with a Student-t (nu=3) background, one value at a time: -5.1971 for the residual on two pixels, -9.5765 for the spread one
+    log p(z'|z) with a Laplace background, one value at a time: -5.6569 for the residual on two pixels, -24.5685 for the spread one
+    (same kernel, different potential: a background that is not Gaussian is not a function of the pair kernel)
+  The closure for the held record with a Student-t background, Eq. (23): iterated weighted least squares against a direct maximisation
+    IRLS: 37 iterations to 1e-12; |held record (IRLS) - held record (L-BFGS)| = 7.8e-08; the Gaussian average differs from it by 0.120 (largest), against a scene of contrast 1
+  The weighted pair kernel <z| w(x) e^{s p} |z'> from the moments <z| w x^a p^b |z'>, w a polynomial in x
+    s = 0.1: exact 0.480815580102, from 16 moments 0.480815580102, relative difference 2.3e-16
+    s = 0.3: exact 0.350990112331, from 16 moments 0.350990112331, relative difference 2.1e-14
+    s = 1.0: exact 0.072683414132, from 16 moments 0.072684057990, relative difference 8.9e-06
+
+C. The derivative of <z| e^{s(Q + c X)} |z'> with respect to c at c = 0 (the second step, Eq. 14, in the kernel)
+    Duhamel -0.044659239836, finite difference -0.044659239906, difference 7.1e-11
+    records of every degree up to 8, s = 0.1: exact 1.6615973042; s <z|X|z'> = 0.7835389502 (relative error 5.3e-01); with the next term s^2/2 <z|QX+XQ|z'> = 1.5755577324 (5.2e-02)
+    records of every degree up to 8, s = 0.01: exact 0.0864106289; s <z|X|z'> = 0.0783538950 (relative error 9.3e-02); with the next term s^2/2 <z|QX+XQ|z'> = 0.0862740828 (1.6e-03)
+    smooth records (coefficients falling as e^{-degree}), s = 0.1: exact 0.0085546028; s <z|X|z'> = 0.0093755457 (relative error 9.6e-02); with the next term s^2/2 <z|QX+XQ|z'> = 0.0086048404 (5.9e-03)
+    smooth records (coefficients falling as e^{-degree}), s = 0.01: exact 0.0009297966; s <z|X|z'> = 0.0009375546 (relative error 8.3e-03); with the next term s^2/2 <z|QX+XQ|z'> = 0.0009298475 (5.5e-05)
+
+D. Counts: a concept, its matrix, a record, the moments
+    degree 6: 210 monomials of two coordinates; the table of the turn has 2 entries; the records of the prototype 36 x 6720 = 241920 numbers; the moments of all pairs 36^2 x 210 = 272160; of the 35 consecutive pairs 7350
+    degree 10: 1001 monomials of two coordinates; the table of the turn has 2 entries; the records of the prototype 36 x 6720 = 241920 numbers; the moments of all pairs 36^2 x 1001 = 1297296; of the 35 consecutive pairs 35035
+    the matrix of one implementation on the pixels of one channel: 5017600 entries, never stored (a resampling); in a basis of B functions a concept of degree q is a band matrix: at most (B x number of monomials of degree <= q) entries
+
+E. The degree a picture asks for, in the basis of the oscillator (relative error of the reconstruction, grey, best scale of the basis among a few)
+    stream_coarse4_interp3: 56 x 72 pixels (4032), 2983 of them seen; the fit is on the pixels seen
+      as it is:               d=10 (66): 0.332;  d=20 (231): 0.261;  d=30 (496): 0.216;  d=40 (861): 0.169;  d=50 (1326): 0.135;  
+      smoothed by 1 pixel(s): d=10 (66): 0.204;  d=20 (231): 0.107;  d=30 (496): 0.060;  d=40 (861): 0.029;  d=50 (1326): 0.016;  
+      smoothed by 2 pixel(s): d=10 (66): 0.131;  d=20 (231): 0.057;  d=30 (496): 0.032;  d=40 (861): 0.020;  d=50 (1326): 0.012;  
+    video_coarse2: 112 x 144 pixels (16128), 11745 of them seen; the fit is on the pixels seen
+      as it is:               d=10 (66): 0.342;  d=20 (231): 0.236;  d=30 (496): 0.183;  d=40 (861): 0.145;  d=50 (1326): 0.120;  
+      smoothed by 1 pixel(s): d=10 (66): 0.299;  d=20 (231): 0.177;  d=30 (496): 0.115;  d=40 (861): 0.072;  d=50 (1326): 0.047;  
+      smoothed by 2 pixel(s): d=10 (66): 0.249;  d=20 (231): 0.116;  d=30 (496): 0.059;  d=40 (861): 0.030;  d=50 (1326): 0.019;  
+
+F. The frame of a compact concept without a grid: the evidence operator for an angle, in Fourier modes of the angle
+    9 modes: relative error of one step of the operator 2.3e-01
+    17 modes: relative error of one step of the operator 2.3e-02
+    33 modes: relative error of one step of the operator 5.5e-05
+    65 modes: relative error of one step of the operator 9.5e-12

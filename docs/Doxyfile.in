@@ -12,6 +12,8 @@ INPUT                  = "@CMAKE_CURRENT_SOURCE_DIR@/include" \
                          "@CMAKE_CURRENT_SOURCE_DIR@/README.md"
 FILE_PATTERNS          = *.hpp *.cpp *.md *.dox
 RECURSIVE              = YES
+# The theory notes are Markdown with LaTeX formulas for GitHub, not Doxygen pages.
+EXCLUDE                = "@CMAKE_CURRENT_SOURCE_DIR@/docs/theory" "@CMAKE_CURRENT_SOURCE_DIR@/docs/manuscript"
 STRIP_FROM_PATH        = "@CMAKE_CURRENT_SOURCE_DIR@"
 STRIP_FROM_INC_PATH    = "@CMAKE_CURRENT_SOURCE_DIR@/include"
 USE_MDFILE_AS_MAINPAGE = "@CMAKE_CURRENT_SOURCE_DIR@/docs/mainpage.md"
