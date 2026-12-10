@@ -12,7 +12,8 @@ cmake/LibTorch.cmake      finds libtorch (LIBTORCH_DIR) and makes the target con
 include/conceptsai/       one header per class; tensor.hpp is the numerical base (double everywhere)
 src/                      one source per class
 tests/                    one small main per class, test_<Class>.cpp; check.hpp prints each number with its tolerance
-docs/                     mainpage.md; Doxyfile.in; equations.dox (generated: label -> number of the manuscript)
+docs/                     mainpage.md; Doxyfile.in; equations.dox (generated: label -> number of the manuscript);
+                          manuscript/ the .aux files of the manuscript and the SI, the one source of the numbers
 tools/eqlabels.py         writes docs/equations.dox from the .aux files of the manuscript and the SI
 ```
 
@@ -64,12 +65,12 @@ linked to the page *Equations of the manuscript*.
 
 ## When the manuscript changes
 
-The equation numbers come from the `.aux` files that pdflatex writes. With the manuscript built in a folder `M`:
+The equation numbers come from the `.aux` files that LaTeX writes, kept in `docs/manuscript/` (its README says
+how to get them from Overleaf). With the new `.aux` files in place:
 
 ```
-cmake -B build -DMANUSCRIPT_AUX_DIR=M            # once
 cmake --build build --target equations           # rewrites docs/equations.dox; commit it
 cmake --build build --target doc
 ```
 
-or directly `python3 tools/eqlabels.py M/games_of_concepts.aux M/games_of_concepts_si.aux -o docs/equations.dox`.
+or directly `python3 tools/eqlabels.py docs/manuscript/games_of_concepts.aux docs/manuscript/games_of_concepts_si.aux -o docs/equations.dox`.

@@ -51,13 +51,20 @@ if(DOXYGEN_FOUND)
 endif()
 
 # ---------------------------------------------------------------- the equation numbers of the manuscript
-# cmake -DMANUSCRIPT_AUX_DIR=<folder with games_of_concepts.aux and games_of_concepts_si.aux> ...
-# then: cmake --build build --target equations   (rewrites docs/equations.dox; commit it)
-set(MANUSCRIPT_AUX_DIR "" CACHE PATH "Folder that holds the .aux files of the manuscript and the SI")
+# The .aux files live in docs/manuscript (see its README.md); another folder: -DMANUSCRIPT_AUX_DIR=<folder>.
+# cmake --build build --target equations   rewrites docs/equations.dox from them (commit it).
+set(MANUSCRIPT_AUX_DIR "" CACHE PATH "Folder that holds the .aux files of the manuscript and the SI (empty: docs/manuscript)")
 if(MANUSCRIPT_AUX_DIR)
+  set(_aux_dir "${MANUSCRIPT_AUX_DIR}")
+else()
+  set(_aux_dir "${CMAKE_CURRENT_SOURCE_DIR}/docs/manuscript")
+endif()
+if(EXISTS "${_aux_dir}/games_of_concepts.aux")
   add_custom_target(equations
     COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/tools/eqlabels.py
-            ${MANUSCRIPT_AUX_DIR}/games_of_concepts.aux ${MANUSCRIPT_AUX_DIR}/games_of_concepts_si.aux
+            ${_aux_dir}/games_of_concepts.aux ${_aux_dir}/games_of_concepts_si.aux
             -o ${CMAKE_CURRENT_SOURCE_DIR}/docs/equations.dox
     COMMENT "Equation labels -> docs/equations.dox")
+else()
+  message(STATUS "no .aux files in ${_aux_dir}: the target 'equations' is not made")
 endif()
