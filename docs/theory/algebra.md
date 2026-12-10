@@ -385,3 +385,73 @@ derivative of an exponential); Hellmann and Feynman (already cited in the paper)
 Peter and Weyl; Hermite–Gauss functions and shapelets (Refregier 2003); Zernike. The argument that the plane has no
 finite-dimensional unitary representation that is faithful is written out above and is standard (Wigner's classification
 of the representations of the Euclidean group, from memory).
+
+---
+
+## 10. From the user, 2026-12-10, 17:42: quantum mechanics, angular momentum, multigrid, a data-driven basis
+
+**The user's questions.** $[p,x]=1$ is the canonical relation of quantum mechanics and the representations of §5 are the
+creation and destruction operators of quantum optics: has quantum mechanics met our problem and solved parts of it? Angular
+momentum obeys other commutators: anything for us? For the split of §7, can a multigrid representation serve, as the ladder
+of Section 4.1 of the paper did for the field equation? And is the problem of representing $x$ and $p$ not the uncertainty
+relation, so that Gauss–Hermite is the best balance, unless a data-driven basis does better?
+
+**Claude's reaction** (from memory; every statement here is to be checked on a source, and the three checks at the end are
+to be run before any of it is used).
+
+1. *The rule of the product is a star product.* The table $\sum c_{ab}x^ap^b$ is the symbol of the operator in standard
+   ordering, and the rule of §1 of the note is $A\star B=\sum_k\frac1{k!}\,\partial_p^kA\;\partial_x^kB$: the calculus of
+   Weyl and Moyal with $x$ left of $p$ in place of the symmetric ordering, with $\hbar=1$ and no $i$. The commutator on the
+   tables is the Moyal bracket in that ordering.
+2. *The matrix elements of our concepts are known in closed form in the Fock basis.* The shift is the displacement
+   operator $D(\alpha)=e^{\alpha a^\dagger-\alpha^*a}$; the unitary dilation $xp+\tfrac12=(a^2-a^{\dagger2})/2$ is the
+   generator of the squeezing operator $S(r)$; the turn in two coordinates is a rotation of phase space. Quantum optics has
+   $\langle m|D(\alpha)|n\rangle$ (Laguerre polynomials; Cahill and Glauber 1969) and $\langle m|S(r)|n\rangle$ analytically
+   (the transformation of Bogoliubov, $S^\dagger aS=a\cosh r-a^\dagger\sinh r$). In part A the error of the shift and the
+   dilation at large $s$ came from exponentiating the *truncated* generator; with the matrix elements of the group element
+   the only error left is the cut of the data. **Check 1:** the shift and the dilation of the same function by the
+   closed-form matrix elements on the cut, against part A.
+3. *The pixels and the Hermite basis are two faces of one space.* The discrete variable representation of chemical physics
+   (the Gauss–Hermite DVR; the Fourier grid Hamiltonian of Marston and Balint-Kurti; the sinc DVR of Colbert and Miller)
+   is the Hermite space written on its quadrature points: $x$ diagonal there, $p$ exact on the polynomials, and a fixed
+   unitary matrix between the two. The split-operator method (Feit, Fleck and Steiger) applies the functions of $x$ on the
+   grid and the functions of $p$ in Fourier, switching by FFT: the split of §7 as a numerical method with sixty years of
+   use. `Implementation` can hold both faces and switch.
+4. *The turn is diagonal in the Laguerre–Gauss basis* $a_\pm=(a_x\mp ia_y)/\sqrt2$, $J=i(a_+^\dagger a_+-a_-^\dagger a_-)$:
+   a phase $e^{im\theta}$ on the mode of angular momentum $m$ (the orbital angular momentum of light, Allen et al. 1992).
+   The Gaussian packet of the frame (Eqs. 19 to 21) is a coherent state.
+5. *Angular momentum, twice.* $[J_i,J_j]=\epsilon_{ijk}J_k$ is compact, and a compact algebra has exact finite
+   representations: the turns of a three-dimensional object on the spherical harmonics up to degree $\ell$, with Wigner's
+   $D$-matrices as closed-form group elements, are the counterpart in space of the exact turn of the plane, and the first
+   grammar that is non-abelian and compact at once (G3 is non-abelian through the shifts, which are what breaks
+   finiteness). And the theorem of Wigner and Eckart: for a compact algebra the matrix elements of a tensor operator are
+   fixed by the algebra up to a few reduced numbers. That is G11, "what the algebra fixes of an implementation and what is
+   free", as a theorem; Clebsch and Gordan say how two parts that turn together combine. Tests for `Algebra` and
+   `Implementation` in the compact case.
+6. *Multigrid is "coarse first" written as an algorithm.* The ladder of Section 4.1 of the paper (V-cycles of algebraic
+   multigrid on the field equation, `make_ladder_test.py`; the maximin levels of the meshless ladder,
+   `make_meshless_test.py`) has its counterpart on the record: a pyramid of the records (the `--coarse` of the prototype is
+   its first level); the frame found at the coarse level, where the concepts act on few numbers and exactly, prolonged as
+   the start of the next level, where what remains is local: the edges, the parts, the weights of a background that is not
+   Gaussian, as a smoother of multigrid is local. Restriction and prolongation are the projection to the basis and back.
+   The frame side has the same ladder: the packet first, the modes or the grid after. In the code: `Record::coarsened`,
+   a `Stream` at several levels, `Game` run level by level.
+7. *The uncertainty relation, and a basis from the data.* No representation makes $x$ and $p$ both sharp; the Gaussian is
+   the state of least uncertainty and the Hermite functions are the balanced cut, the eigenfunctions of $x^2-p^2$. For
+   bases the sharp statement is the theorem of Balian and Low: no orthonormal basis made of the shifts and modulations of
+   one well-localised window exists. So "best" depends on the concepts that are active. A basis from the data alone (the
+   principal components of the records carried back) holds the pictures in fewer functions than Hermite, but the concepts
+   are dense in it: the implementation problem again. **The proposal: the ladder of the algebra on a window fitted to the
+   data.** What is fixed is the ladder ($a$, $a^\dagger$): band matrices, the turn exact. What is free is the centre, the
+   scale and the axes of the window, and these are the four parameters that the grammar of the plane leaves to a
+   dictionary (§8c (c)), fixed here by the records, one window for each part. The dictionaries learned from natural images
+   (Olshausen and Field 1996) come out as Gabor-like windows for the same reason. **Check 2:** part E with the window fitted
+   on the second moments of the picture (centre, scale, anisotropy) instead of four scales. **Check 3:** the principal
+   components of the records as the lower bound on the number of functions, against the fitted ladder.
+8. *A basis from the data and the algebra together* already appears in the SI ("the record as the potential"): the
+   eigenfunctions of the symmetric operator of the evidence are structures of the record, a basis generated by the
+   operator that the data define. To keep in view for the parts.
+
+**Names quoted from memory in this section, to check:** Weyl, Moyal (the star product; the standard ordering); Cahill and
+Glauber 1969; Bogoliubov; the DVR (Light and co-authors; Colbert and Miller 1992; Marston and Balint-Kurti 1989); Feit,
+Fleck and Steiger 1982; Allen et al. 1992; Wigner, Eckart; Clebsch, Gordan; Balian, Low; Olshausen and Field 1996; Gabor 1946.
