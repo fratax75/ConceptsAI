@@ -5,12 +5,13 @@ compiled; they hold every label with its number and page. `tools/eqlabels.py` re
 `docs/equations.dox`, from which the documentation gets the equation numbers. They are kept here so that the
 numbers come from one source.
 
-**When the manuscript changes:** compile it (on Overleaf: *Logs and output files*, then *Other logs and files*,
-download the two `.aux`), put them here, then
+**When the manuscript changes:** whoever compiles it (pdflatex in Claude's workspace, by the standing rule;
+on Overleaf the files are under *Logs and output files*, *Other logs and files*) puts the two `.aux` here, then
 
 ```
 cmake --build build --target equations      # rewrites docs/equations.dox
 cmake --build build --target doc
 ```
 
-and commit the three files. Current version: the manuscript of 2026-12-10 (99 labels) and its SI (19 labels).
+and commits the three files. Current version: the manuscript of 2026-12-10 (99 labels) and its SI (19 labels),
+compiled with pdflatex (TeX Live 2023).
