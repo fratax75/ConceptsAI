@@ -18,9 +18,10 @@ tools/eqlabels.py         writes docs/equations.dox from the .aux files of the m
 
 ## Build and run the tests (CMake)
 
-libtorch: either the lean CPU build, `libtorch-shared-with-deps-<version>+cpu.zip` from
-`https://download.pytorch.org/libtorch/cpu/` (130 MB; 2.15.0 is the version tested), unpacked into a folder such as
-`~/libtorch`, or the `torch/` folder of a Python installation. Then
+libtorch: either the lean CPU build from `https://download.pytorch.org/libtorch/cpu/`, unpacked into a folder such
+as `~/libtorch` (Linux: `libtorch-shared-with-deps-<version>+cpu.zip`, 130 MB; macOS on Apple silicon:
+`libtorch-macos-arm64-<version>.zip`; 2.15.0 is the version tested), or the `torch/` folder of a Python
+installation. Then
 
 ```
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DLIBTORCH_DIR=$HOME/libtorch
@@ -44,7 +45,12 @@ g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
 ./test_setup
 ```
 
-(`src/*.cpp` is empty until the first class is written; a test needs only the sources of the classes it uses.)
+On macOS the same line with `clang++` and without `-D_GLIBCXX_USE_CXX11_ABI=1` (Apple's libc++ has no such switch).
+A test needs only the sources of the classes it uses; `test_Concept` needs no libtorch at all:
+
+```
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -I include -I tests tests/test_Concept.cpp src/Concept.cpp -o test_Concept
+```
 
 ## Documentation
 
