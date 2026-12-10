@@ -10,6 +10,7 @@
 #include <torch/fft.h>
 #include <torch/version.h>
 
+#include <cstdint>
 #include <cstdio>
 
 #include "check.hpp"
@@ -45,9 +46,9 @@ int main() {
     t::section("symmetric eigenvalues, rank, least squares");
     const auto K = torch::tensor({{0., 0., 0.}, {0., -1., 0.}, {0., 0., -1.}});  // signs (0, -, -): two negative, one zero
     const auto w = torch::linalg_eigvalsh(K);
-    t::equal("number of negative eigenvalues of K", (w < -1e-9).sum().item<long>(), 2);
-    t::equal("number of zero eigenvalues of K", (w.abs() <= 1e-9).sum().item<long>(), 1);
-    t::equal("rank of {J, p_x, p_y} as vectors", torch::linalg_matrix_rank(torch::stack({J.flatten(), Px.flatten(), Py.flatten()})).item<long>(), 3);
+    t::equal("number of negative eigenvalues of K", (w < -1e-9).sum().item<int64_t>(), 2);
+    t::equal("number of zero eigenvalues of K", (w.abs() <= 1e-9).sum().item<int64_t>(), 1);
+    t::equal("rank of {J, p_x, p_y} as vectors", torch::linalg_matrix_rank(torch::stack({J.flatten(), Px.flatten(), Py.flatten()})).item<int64_t>(), 3);
     const auto A = torch::tensor({{1., 0.}, {0., 1.}, {1., 1.}});
     const auto b = torch::tensor({{1.}, {2.}, {3.}});
     const auto x = std::get<0>(torch::linalg_lstsq(A, b, c10::nullopt, c10::nullopt));
@@ -56,7 +57,7 @@ int main() {
 
     t::section("Fourier transform: a cosine of 3 periods on 64 points");
     const auto f = torch::fft::rfft(torch::cos(2 * M_PI * 3 * torch::arange(64) / 64.0));
-    t::equal("bin of the largest amplitude", f.abs().argmax().item<long>(), 3);
+    t::equal("bin of the largest amplitude", f.abs().argmax().item<int64_t>(), 3);
     t::near("its amplitude (N/2 = 32)", f.abs()[3].item<double>(), 32.0, 1e-12);
 
     return t::summary();

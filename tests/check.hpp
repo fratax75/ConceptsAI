@@ -7,6 +7,7 @@
 /// check passed, so that `ctest` reports the result.
 #pragma once
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <string>
 
@@ -36,12 +37,12 @@ inline bool below(const std::string& name, double value, double bound) {
     return ok;
 }
 
-/// Check that two integers are equal, and print the line.
+/// Check that two integers are equal, and print the line (`int64_t`, which is what `.item<int64_t>()` gives).
 /// \param name what the number is, as printed    \param value the number computed    \param expected the number it should be
 /// \return whether the check passed
-inline bool equal(const std::string& name, long value, long expected) {
+inline bool equal(const std::string& name, std::int64_t value, std::int64_t expected) {
     const bool ok = value == expected;
-    std::printf("  %-48s = %-22ld (expected %ld)%s\n", name.c_str(), value, expected, ok ? "" : "   FAILED");
+    std::printf("  %-48s = %-22lld (expected %lld)%s\n", name.c_str(), static_cast<long long>(value), static_cast<long long>(expected), ok ? "" : "   FAILED");
     if (!ok) ++failures;
     return ok;
 }

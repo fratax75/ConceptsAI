@@ -11,10 +11,14 @@
 /// - A tensor is created in double; `conceptsai::real` is the name of the scalar type.
 /// - No in-place operation (the methods that end in `_`): a tensor is a value, a new tensor is a new name.
 /// - A view shares memory with its tensor (`slice`, `view`, `reshape`, `t()`); where a copy is meant, `clone()` says so.
-/// - A number is taken out of a tensor with `.item<real>()`, and nowhere else.
+/// - A number is taken out of a tensor with `.item<real>()` for a real and `.item<int64_t>()` for an integer, never
+///   `.item<long>()` or `.item<int>()`: libtorch instantiates `item<T>()` for its own scalar types only, and `int64_t` is
+///   `long` on Linux but `long long` on macOS, where `item<long>()` is an undefined symbol at link time.
 /// - Shapes are written in the comments of a function in the order of its arguments: `(T, n)` for `T` records of `n` values.
 #pragma once
 #include <torch/torch.h>
+
+#include <cstdint>
 
 #include "conceptsai/real.hpp"
 
