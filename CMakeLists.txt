@@ -18,6 +18,7 @@ include(cmake/LibTorch.cmake)
 # A class is added here when it is written: src/<Class>.cpp, with include/conceptsai/<Class>.hpp.
 set(CONCEPTSAI_SOURCES
   src/Concept.cpp
+  src/Algebra.cpp
 )
 if(CONCEPTSAI_SOURCES)
   add_library(conceptsai STATIC ${CONCEPTSAI_SOURCES})
@@ -39,6 +40,7 @@ function(conceptsai_test name)
 endfunction()
 conceptsai_test(test_setup)     # the library is found, double is the default, the machine
 conceptsai_test(test_Concept)   # the rule of the product, the plane, the sine, the degree, the kinds, the two orders
+conceptsai_test(test_Algebra)   # G1 to G5, the invariants of a grammar, G8, G10, G12
 
 # ---------------------------------------------------------------- documentation: cmake --build build --target doc
 find_package(Doxygen OPTIONAL_COMPONENTS dot)
