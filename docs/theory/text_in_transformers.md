@@ -207,9 +207,12 @@ model is an assumption: can this view improve it?
    the words share one algebra (§8 of the note) and the memories are orbits (this evening's exchange). (ii) On a trained
    model: whether the residual stream along a sentence is oscillatory in some subspace (a few frequencies at the scale of
    clauses and sentences), against a shuffled text.
-4. *Literature to read before any of this enters the paper* (from memory; none read): cortical rhythms in speech at the
-   syllable and phrase scales (Giraud and Poeppel 2012); music and language (Patel 2008; the shared syntactic integration
-   hypothesis, Patel 2003); sinusoidal positions (Vaswani et al. 2017, §3.5) and rotary positions (Su et al. 2021, RoPE).
+4. *Literature to read before any of this enters the paper* (from memory; none read): G. Buzsáki, *Rhythms of the
+   Brain* (Oxford University Press, 2006), suggested by the user (20:57): the experiments showing that neurons work with
+   rhythms, the natural extension of this view, since a brain that works with waveforms would base its learning on them;
+   cortical rhythms in speech at the syllable and phrase scales (Giraud and Poeppel 2012); music and language (Patel 2008;
+   the shared syntactic integration hypothesis, Patel 2003); sinusoidal positions (Vaswani et al. 2017, §3.5) and rotary
+   positions (Su et al. 2021, RoPE).
 
 ## 10. Sources
 
