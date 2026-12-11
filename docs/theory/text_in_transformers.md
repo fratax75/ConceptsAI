@@ -136,6 +136,49 @@ restarted if the guess is wrong, because the guess is data for `Algebra`, not it
 Tests 1 and 2 need `Algebra` and nothing else of the code; they are the first tests of `Algebra` on data that are
 not ours.
 
+### 7a. Test 1, run on 2026-12-11 (`check_word_algebra_gpt2.py`, results in `check_word_algebra_gpt2_results.txt`)
+
+GPT-2 small (12 layers, $d=768$, 124 M parameters), the context "The committee met on Tuesday to discuss the budget of
+the" and the token at the last position varied over 200 tokens; the operator of a token is the Jacobian $J_w$ of one
+block at that position; ranks on 32 768 sampled entries of the $768\times768$ matrices, relative tolerance $10^{-8}$; the
+closure as `Algebra::close`, two rounds, 6 tokens; the reference 200 and 6 random matrices of the same size and norm.
+
+| | layer 0 | layer 5 | layer 11 | 200 random matrices |
+|---|---|---|---|---|
+| dimension of the span of $\{J_w-1\}$, $n=5,10,20,50,100,200$ | $=n$ | $=n$ | $=n$ | $=n$ |
+| singular values, 2nd / 50th / last, relative to the first | 0.51 / 0.078 / 0.010 | 0.29 / 0.065 / 0.014 | 0.36 / 0.085 / 0.010 | 0.996 / 0.958 / 0.857 |
+| directions above 10% of the first | 22 | 16 | 33 | 200 |
+| closure of 6 tokens, dimension after rounds 1 and 2 | 21, 91 | 21, 91 | | 21, 91 |
+
+**What it says.**
+
+1. *Implementations only, as §8 of the note predicted for a learner of matrices.* The span of the operators grows with the
+   number of tokens at every layer, with no saturation at 200; and six tokens generate under the commutator exactly what six
+   letters with no relation at all generate (the counts of the free Lie algebra, Witt's formula: $6, 21, 91$), the same as
+   six random matrices. At the level of the Jacobians of a block, no two tokens share an operator and there is no small
+   algebra of word operators.
+2. *But the span is not that of random matrices.* Its singular values fall by two orders of magnitude where those of random
+   matrices stay flat: 16 to 33 directions carry more than a tenth of the first, against 200 for random. There is a
+   strongly shared part, a few tens of directions, and a long tail of a few per cent per token.
+3. *Why, from the structure of the block.* $J_w=1+J^{\text{attn}}_w+\sum_k\mathrm{gelu}'(\mathbf k_k\cdot\mathbf h_w)\,\mathbf v_k\mathbf k_k^\top$:
+   the feed-forward part is the sum of the 3072 memories of the layer, each a rank-one operator $\mathbf v_k\mathbf k_k^\top$,
+   **gated by the token** (which memories are on, and how much). Two tokens differ in their gates, so they never share an
+   operator; the span of the $J_w$ over many tokens is bounded by the number of memories plus the heads, a few thousand,
+   between 200 and 589 824, and would saturate there with thousands of tokens (a check for later; 1.7 s per Jacobian here).
+   The commutator of two rank-one memories, $[\mathbf v_a\mathbf k_a^\top,\mathbf v_b\mathbf k_b^\top]=(\mathbf k_a\!\cdot\!\mathbf v_b)\,\mathbf v_a\mathbf k_b^\top-(\mathbf k_b\!\cdot\!\mathbf v_a)\,\mathbf v_b\mathbf k_a^\top$,
+   is a new direction at every round: the free counts.
+4. *What the word is, then, in a transformer:* its vector, and through the keys, **a selection of the shared memories**, a
+   gating pattern. In the space of the keys (3072 coordinates) the gates are diagonal and commute with each other: a bag;
+   conjugated into the residual stream by $W_{\text{in}}$ and $W_{\text{out}}$ they do not. This is the user's intuition that
+   text has selections, products that vanish (G6 of §8a), seen in the trained net: the per-word part of the operator is a
+   selection, not a generator.
+5. *For the plan.* The hypothesis "one concept and a vector each" is not refuted and not confirmed by the Jacobians of a
+   trained net: there the word enters as a gating, and every gating is its own matrix. The hypothesis is tested on operators
+   fitted to text in our own form (tests 2 and 4), where the potential is the sum of bumps and the word's part is which
+   bumps it reads; and what this run adds to our model is the gate: a word is a vector *and a selection of the memories of
+   the potential*. Nothing changes for the class `Algebra`; what it would need to read a trained net directly is letters
+   given as matrices (G7), which is deferred to `Implementation`.
+
 ## 8. Sources
 
 - Elhage, N. et al., "A Mathematical Framework for Transformer Circuits", Transformer Circuits Thread, 2021. https://transformer-circuits.pub/2021/framework/index.html
