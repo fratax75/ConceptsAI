@@ -179,7 +179,39 @@ closure as `Algebra::close`, two rounds, 6 tokens; the reference 200 and 6 rando
    the potential*. Nothing changes for the class `Algebra`; what it would need to read a trained net directly is letters
    given as matrices (G7), which is deferred to `Implementation`.
 
-## 8. Sources
+## 9. From the user, 2026-12-11, 20:25: text as a 1-D flow, orbits as waveforms, and the harmonic potential
+
+**The user's point.** The "musicality" of a language is rhythm, a waveform: the nearest thing to an orbit that we feel. A
+text is a 1-D flow; the isometries of a line are the shifts; a shift moves an orbit, and a language has its own orbits,
+the waveforms with which it combines words. Vision is learned by orbits, so text could be; and since most of what we
+perceive comes from the eyes, the waveforms of a language may reflect the waves we see. The harmonic potential of our
+model is an assumption: can this view improve it?
+
+**Claude's reaction.**
+1. *The harmonic potential is ours and provisional.* It is the second-order expansion of $\ell_w$ about a maximum
+   (`equation_check.md` §34), the solvable case; Section 3.6 itself gives, from $\sum_we^{\ell_w}=1$, the log-sum-exp form
+   $\ell_w=\mathbf u_w\cdot\mathbf s-\ln\sum_{w'}e^{\mathbf u_{w'}\cdot\mathbf s}$; the trained net gives a sum of gated bumps (§7a).
+   Test 4 of §7 compares the forms.
+2. *What of the wave is already in the equations.* Eq. 6 is a waveform, $p^2+\omega^2$, the orbit of a shift; by Prony
+   (`polynomial_concepts.md` §3) any concept of a 1-D flow on $L$ channels is a polynomial in $p$ whose roots are
+   frequencies and decay rates: the orbit of a word along a text is a sum of damped waves, and rhythm is the invariant
+   $p^2$ of the shifts. The shift has no exact finite representation but through its compact part, rotations $e^{i\omega t}$
+   (`algebra.md` §5): this is why transformers write a position as sinusoids (Vaswani et al. 2017) or as rotations by
+   $\omega t$ (RoPE, Su et al. 2021): a position is a point on the orbit of a turn. The frame of a compact concept is in
+   Fourier modes (`algebra.md` §7 F).
+3. *What goes beyond, as a hypothesis with two tests.* That the trajectory $\mathbf s(t)$ of the frame along a text has
+   waveforms inherited from the concepts of the senses is the weak form of §8c plus a statement on the step of the frame
+   (the drift and $D$ of Eq. 12 along a text). (i) For `Potential`: the potential of a word as *one bump moved by the
+   concepts*, $\ell(\mathbf s)=\ln\sum_ke^{\lambda(\mathbf s-g_k\mathbf s_0)}$ with $g_k$ group elements, beside the harmonic and the
+   log-sum-exp forms, compared on one text at equal counts of parameters (test 4, extended); it is the form under which
+   the words share one algebra (§8 of the note) and the memories are orbits (this evening's exchange). (ii) On a trained
+   model: whether the residual stream along a sentence is oscillatory in some subspace (a few frequencies at the scale of
+   clauses and sentences), against a shuffled text.
+4. *Literature to read before any of this enters the paper* (from memory; none read): cortical rhythms in speech at the
+   syllable and phrase scales (Giraud and Poeppel 2012); music and language (Patel 2008; the shared syntactic integration
+   hypothesis, Patel 2003); sinusoidal positions (Vaswani et al. 2017, §3.5) and rotary positions (Su et al. 2021, RoPE).
+
+## 10. Sources
 
 - Elhage, N. et al., "A Mathematical Framework for Transformer Circuits", Transformer Circuits Thread, 2021. https://transformer-circuits.pub/2021/framework/index.html
 - Geva, M., Schuster, R., Berant, J., Levy, O., "Transformer Feed-Forward Layers Are Key-Value Memories", EMNLP 2021. https://arxiv.org/abs/2012.14913
