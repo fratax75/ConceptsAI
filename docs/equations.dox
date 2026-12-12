@@ -1,7 +1,7 @@
 /**
 \page equations Equations of the manuscript
 
-Built on 2026-12-10 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
+Built on 2026-12-12 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
 A comment in the code refers to a label of the manuscript as `\eq{C-closure}`, `\sec{C-steps}`,
 `\fig{C-tree}` or `\si{concepts}`, and the number below is what the reader sees. When the manuscript
 changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.
@@ -60,7 +60,7 @@ Label `sec:C-game` of `games_of_concepts.tex`, page 9, in *The self-consistent g
 Label `eq:C-evidence` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
 
 \subsection eq_C-F Eq. (10)
-Label `eq:C-F` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+Label `eq:C-F` of `games_of_concepts.tex`, page 10, in *The self-consistent game of knowledge*.
 
 \subsection eq_C-prediction Eq. (11)
 Label `eq:C-prediction` of `games_of_concepts.tex`, page 10, in *The self-consistent game of knowledge*.
@@ -254,17 +254,17 @@ Label `fig:solitons` of `games_of_concepts.tex`, page 33, in *The record in the 
 \subsection sec_G-mixed Section 4.7
 Label `sec:G-mixed` of `games_of_concepts.tex`, page 33, in *Mixed states*.
 
-\subsection eq_G-rho Eq. (62)
-Label `eq:G-rho` of `games_of_concepts.tex`, page 33, in *Mixed states*.
-
 \subsection fig_video Fig. 5
 Label `fig:video` of `games_of_concepts.tex`, page 34, in *The first step of the game on a video. Top: three of the 36 records,...*.
 
-\subsection eq_G-gibbs Eq. (63)
-Label `eq:G-gibbs` of `games_of_concepts.tex`, page 34, in *Mixed states*.
+\subsection eq_G-rho Eq. (62)
+Label `eq:G-rho` of `games_of_concepts.tex`, page 34, in *Mixed states*.
 
 \subsection fig_one Fig. 6
 Label `fig:one` of `games_of_concepts.tex`, page 35, in *Two steps, and one maximisation. The content is two patches of a...*.
+
+\subsection eq_G-gibbs Eq. (63)
+Label `eq:G-gibbs` of `games_of_concepts.tex`, page 35, in *Mixed states*.
 
 \subsection eq_G-kinds Eq. (64)
 Label `eq:G-kinds` of `games_of_concepts.tex`, page 36, in *Mixed states*.
@@ -285,10 +285,10 @@ Label `eq:G-heisenberg` of `games_of_concepts.tex`, page 37, in *The wave functi
 Label `eq:G-action` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
 
 \subsection eq_G-phase Eq. (69)
-Label `eq:G-phase` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+Label `eq:G-phase` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
 
 \subsection eq_G-flow Eq. (70)
-Label `eq:G-flow` of `games_of_concepts.tex`, page 37, in *The wave function of the frame*.
+Label `eq:G-flow` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
 
 \subsection eq_G-stream-bound Eq. (71)
 Label `eq:G-stream-bound` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
@@ -303,7 +303,7 @@ Label `eq:G-newton` of `games_of_concepts.tex`, page 38, in *The wave function o
 Label `eq:G-gauss-stream` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
 
 \subsection eq_G-hartree-stream Eq. (75)
-Label `eq:G-hartree-stream` of `games_of_concepts.tex`, page 38, in *The wave function of the frame*.
+Label `eq:G-hartree-stream` of `games_of_concepts.tex`, page 39, in *The wave function of the frame*.
 
 \section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 19 labels
 
