@@ -28,7 +28,8 @@ shift is that best skill.
 
 ## 2. The ladder of algebras, computed
 
-Each rung adds a concept to the ones before. On the exact tables, for the plane, and for one coordinate:
+Each rung adds a concept to the ones before. (In the names of `generators_and_laws.md`, 12-12: a rung adds a generator $Q_{\rm op}$, and
+the invariant that it demotes to an amount is a law $Q_{\rm law}$ of the algebra below, whose value was fixed and becomes a coordinate.) On the exact tables, for the plane, and for one coordinate:
 
 | rung | $K$ | signs of Killing | commutators | derivations | index | invariants up to degree 2 |
 |---|---|---|---|---|---|---|

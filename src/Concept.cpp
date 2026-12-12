@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 
@@ -332,6 +333,119 @@ Concept Concept::act(const Concept& f) const {
     for (const auto& [m, c] : product.table())
         if (m.degree_p() == 0) result.add(m, c);
     return result;
+}
+
+// ---------------------------------------------------------------- the implementation and the law of a generator
+namespace {
+
+/// Least squares for a small dense problem: the `m` coefficients `c` that bring `sum_j c_j a[j]` closest to `b`, with
+/// `a[j]` and `b` vectors of the same length. Normal equations, solved by elimination with partial pivoting; the
+/// remainder returned is relative, `|sum_j c_j a[j] - b| / |b|` (0 when `b` is zero). Throws when the `a[j]` are dependent.
+std::vector<real> least_squares(const std::vector<std::vector<real>>& a, const std::vector<real>& b, real& remainder) {
+    const int m = static_cast<int>(a.size());
+    std::vector<std::vector<real>> G(m, std::vector<real>(m + 1, 0));   // the normal equations, with the right-hand side as column m
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < m; ++j)
+            for (std::size_t r = 0; r < b.size(); ++r) G[i][j] += a[i][r] * a[j][r];
+        for (std::size_t r = 0; r < b.size(); ++r) G[i][m] += a[i][r] * b[r];
+    }
+    real scale = 0;
+    for (int i = 0; i < m; ++i) scale = std::max(scale, std::abs(G[i][i]));
+    for (int k = 0; k < m; ++k) {                                         // elimination with the largest pivot of the column
+        int pivot = k;
+        for (int i = k + 1; i < m; ++i) if (std::abs(G[i][k]) > std::abs(G[pivot][k])) pivot = i;
+        std::swap(G[k], G[pivot]);
+        if (std::abs(G[k][k]) <= 1e-13 * scale) throw std::invalid_argument("Concept: the family of functions is dependent");
+        for (int i = 0; i < m; ++i) {
+            if (i == k) continue;
+            const real f = G[i][k] / G[k][k];
+            for (int j = k; j <= m; ++j) G[i][j] -= f * G[k][j];
+        }
+    }
+    std::vector<real> c(m);
+    for (int i = 0; i < m; ++i) c[i] = G[i][m] / G[i][i];
+    real left = 0, size = 0;
+    for (std::size_t r = 0; r < b.size(); ++r) {
+        real value = -b[r];
+        for (int j = 0; j < m; ++j) value += c[j] * a[j][r];
+        left += value * value;
+        size += b[r] * b[r];
+    }
+    remainder = size > 0 ? std::sqrt(left / size) : 0;
+    return c;
+}
+
+/// The coefficient vector of a concept over a list of monomials (zero where the monomial is not in its table).
+std::vector<real> coefficients(const Concept& A, const std::vector<Monomial>& monomials) {
+    std::vector<real> v(monomials.size(), 0);
+    for (std::size_t r = 0; r < monomials.size(); ++r) v[r] = A.coefficient(monomials[r].x, monomials[r].p);
+    return v;
+}
+
+}  // namespace
+
+Matrix Concept::implementation(const std::vector<Concept>& family, real tolerance) const {
+    const int m = static_cast<int>(family.size());
+    if (m == 0) throw std::invalid_argument("Concept::implementation: an empty family");
+    std::vector<Concept> images;
+    std::set<Monomial> seen;
+    for (const Concept& f : family) {
+        if (f.coordinates() != n_) throw std::invalid_argument("Concept::implementation: a function on another number of coordinates");
+        if (f.degree_p() != 0) throw std::invalid_argument("Concept::implementation: the family must be functions, concepts with no p");
+        images.push_back(act(f));
+        for (const auto& [mono, c] : f.table()) seen.insert(mono);
+        for (const auto& [mono, c] : images.back().table()) seen.insert(mono);
+    }
+    const std::vector<Monomial> monomials(seen.begin(), seen.end());
+    std::vector<std::vector<real>> basis;
+    for (const Concept& f : family) basis.push_back(coefficients(f, monomials));
+    Matrix M(m, std::vector<real>(m, 0));
+    for (int j = 0; j < m; ++j) {                 // column j: the image of f_j on the family
+        real remainder = 0;
+        const std::vector<real> column = least_squares(basis, coefficients(images[j], monomials), remainder);
+        if (remainder > tolerance) {
+            std::ostringstream why;
+            why << "Concept::implementation: the generator does not carry the family into itself (relative remainder "
+                << remainder << " on function " << j << ")";
+            throw std::invalid_argument(why.str());
+        }
+        for (int i = 0; i < m; ++i) M[i][j] = column[i];
+    }
+    return M;
+}
+
+Concept Concept::law(const Matrix& matrix, real tolerance) const {
+    const int m = static_cast<int>(matrix.size());
+    if (m == 0) throw std::invalid_argument("Concept::law: an empty matrix");
+    for (const auto& row : matrix)
+        if (static_cast<int>(row.size()) != m) throw std::invalid_argument("Concept::law: the matrix must be square");
+    // the powers of the matrix as vectors of their entries: 1, M, M^2, ...
+    std::vector<std::vector<real>> powers;
+    std::vector<std::vector<real>> power(m, std::vector<real>(m, 0));
+    for (int i = 0; i < m; ++i) power[i][i] = 1;
+    auto flat = [m](const std::vector<std::vector<real>>& P) {
+        std::vector<real> v;
+        for (int i = 0; i < m; ++i) for (int j = 0; j < m; ++j) v.push_back(P[i][j]);
+        return v;
+    };
+    for (int k = 1; k <= m; ++k) {
+        powers.push_back(flat(power));
+        std::vector<std::vector<real>> next(m, std::vector<real>(m, 0));   // M^k = M^{k-1} M
+        for (int i = 0; i < m; ++i) for (int j = 0; j < m; ++j) for (int l = 0; l < m; ++l) next[i][j] += power[i][l] * matrix[l][j];
+        power = next;
+        real remainder = 0;
+        const std::vector<real> c = least_squares(powers, flat(power), remainder);
+        if (remainder <= tolerance) {
+            Concept law = pow(*this, k);
+            for (int j = 0; j < k; ++j) law -= c[j] * pow(*this, j);
+            return law.cleaned(tolerance * std::max(law.largest(), real(1)));
+        }
+    }
+    throw std::logic_error("Concept::law: no polynomial of degree up to the size of the matrix annihilates it (impossible by Cayley-Hamilton)");
+}
+
+Concept Concept::law(const std::vector<Concept>& family, real tolerance) const {
+    return law(implementation(family, tolerance), tolerance);
 }
 
 // ---------------------------------------------------------------- text

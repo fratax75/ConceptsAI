@@ -5,6 +5,7 @@
 /// Every number here is exact or a rounding: the tables of the examples have integer coefficients, and a difference
 /// of tables is checked to be zero. It needs the class Concept and nothing else (no libtorch).
 #include <cmath>
+#include <stdexcept>
 #include <vector>
 
 #include "check.hpp"
@@ -127,6 +128,38 @@ int main() {
         t::near(std::string("|back from P form of ") + r.name + " - original|", distance(Concept::from_p_left(1, r.inX.p_left()), r.inX), 0, 0);
     }
     t::near("|P form of J - J| (different coordinates commute)", distance(Concept(2, J.p_left()), J), 0, 0);
+
+    // ------------------------------------------------------------ 7. generator, law, implementation (generators_and_laws.md)
+    t::section("7. one concept, three objects: the generator Q_op, its implementation Q_mat on a family, and its law Q_law = m(Q_op)");
+    t::equal("the turn is a generator", J.is_generator(), 1);
+    t::equal("the dilation is a generator", D.is_generator(), 1);
+    t::equal("p^2 + omega^2 is not a generator (a law)", S.is_generator(), 0);
+    t::equal("the blur is not a generator", Blur.is_generator(), 0);
+    const Concept Xp = Concept::x(0, 2), Yp = Concept::x(1, 2);
+    const conceptsai::Matrix Mturn = J.implementation({Xp, Yp});
+    t::near("turn on {x, y}: M_01 = 1 (J y = x)", Mturn[0][1], 1, 0);
+    t::near("turn on {x, y}: M_10 = -1 (J x = -y)", Mturn[1][0], -1, 0);
+    t::near("turn on {x, y}: M_00 = 0", Mturn[0][0], 0, 0);
+    t::near("|law of the turn on {x, y} - (J^2 + 1)|", distance(J.law({Xp, Yp}), J * J + 1), 0, 1e-12);
+    t::near("|law of the turn on {x, y, r^2 x, r^2 y} - (J^2 + 1)| (the same sector, the same law)",
+            distance(J.law({Xp, Yp, (Xp * Xp + Yp * Yp) * Xp, (Xp * Xp + Yp * Yp) * Yp}), J * J + 1), 0, 1e-12);
+    t::near("|law of the turn on {x^2, x y, y^2} - J (J^2 + 4)| (sectors 0 and 2)", distance(J.law({Xp * Xp, Xp * Yp, Yp * Yp}), J * (J * J + 4)), 0, 1e-12);
+    t::near("|law of the dilation on the quadratics - (D - 2)|", distance(D.law({Xp * Xp, Xp * Yp, Yp * Yp}), D - 2), 0, 1e-12);
+    t::near("|law of the shift on {1, x, x^2} - p^3|", distance(P.law({ONE, X, X * X}), pow(P, 3)), 0, 1e-12);
+    const conceptsai::Matrix Msine = {{0, 1}, {-omega * omega, 0}};   // omega as in section 2
+    t::near("|law of the shift with the matrix of Eq. C-sine - sine(omega)|", distance(P.law(Msine), Concept::sine(omega)), 0, 1e-12);
+    t::same("that law, as text", P.law(Msine).str(), Concept::sine(omega).str());
+    // on two values a step h apart the step e^{hp} is the matrix with rows (2 cos(omega h), -1) and (1, 0), the next value from the
+    // last two (Section 3.1); its generator is the logarithm over h: with c = cos(omega h), s = sin(omega h), (1/h) log M = omega K,
+    // K = (M - c 1) / s, K^2 = -1. Another implementation of the same generator, and the same law.
+    const real h = 0.7, c = std::cos(omega * h), sn = std::sin(omega * h);
+    const conceptsai::Matrix Mstep = {{omega * c / sn, -omega / sn}, {omega / sn, -omega * c / sn}};
+    t::near("|law of the shift with its matrix on two values a step h apart - sine(omega)| (the same law in another representation)",
+            distance(P.law(Mstep), Concept::sine(omega)), 0, 1e-12);
+    for (const Concept& f : {Xp, Yp}) t::near("the law annihilates the family: |(J^2 + 1) f|", J.law({Xp, Yp}).act(f).largest(), 0, 1e-12);
+    bool thrown = false;
+    try { J.implementation({Xp}); } catch (const std::invalid_argument&) { thrown = true; }
+    t::equal("the turn does not carry {x} alone into itself: implementation() throws", thrown, 1);
 
     return t::summary();
 }

@@ -1,4 +1,4 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 12:30)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 19:30)
 
 This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
 notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
@@ -291,3 +291,12 @@ each sentence. More steps, each one under control.
   Main 46 → 22 pages, SI 29 → 16, no undefined reference, no overfull box; `tools/build_paper.sh` now recompiles the SI after the main text (needed in a
   clean build); `.aux` and `docs/equations.dox` (56 labels) regenerated, Doxygen clean. The ~120 check scripts of the old Section 4 stay in
   `paper/theory_figures/`, uncited, for the user to keep or archive. The mixed states are not read, by his instruction; next is his review of the diff.
+- **12-12, 19:30 (user's analysis of 18:14, decision of 18:41): generator, law, implementation.** The concept is the generator $Q_{\rm op}$
+  (a vector field, exponentiated: Lie) with its law $Q_{\rm law}$ (a polynomial in the generator set to a value, which moves nothing: the
+  Casimir with its value, Prony's minimal polynomial); $Q_{\rm mat}$, the matrix of a generator on a family, is an implementation, what
+  symmetry discovery and a trained network keep. Note `docs/theory/generators_and_laws.md` with its checks. Applied with the notation to the
+  manuscript (archived first: Eq. 6 in three parts, 3.1 with the four things, 3.2 the kinds, Section 2, the SI; equation numbers unchanged),
+  to every note, and to the code: `Concept` documents the roles and gets `is_generator()`, `implementation(family)`, `law(matrix)`,
+  `law(family)` (the law belongs to the concept, user); `Algebra` says its letters are generators and its invariants laws, no assertion. Test
+  §7 of `Concept`, 81 checks in all; every test, Doxygen, g++ and clang++ clean. `equation_check.md` §43. **Next:** the user's review; then
+  `algebra.md` §5–7 before `Lattice`, `Support`, `Record`.

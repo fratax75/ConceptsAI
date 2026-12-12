@@ -3345,3 +3345,43 @@ record of the tests of the game and may be needed when the game is rewritten in 
 
 **Not done, on purpose:** no equation, number or claim of Sections 1 to 3 changed; the mixed states not read; no conclusion written (the document ends on
 Section 3.7 as it ended on 4.8).
+
+## 43. Generator, law, implementation: the notation $Q_{\rm op}$, $Q_{\rm law}$, $Q_{\rm mat}$ (2026-12-12, user's analysis of 18:14 and decision of 18:41)
+
+**The point (user).** The turn can be written as a matrix on points, $Q_{\rm mat}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$; as the vector field on
+functions, $Q_{\rm op}=x\,\partial_y-y\,\partial_x$, with $e^{sQ_{\rm op}}f(\mathbf x)=f(e^{sQ_{\rm mat}}\mathbf x)$; and as the polynomial in the
+generator that the orbit obeys, $Q_{\rm law}=Q^2+1$, Prony's minimal polynomial. The manuscript's 3.1 and `polynomial_concepts.md` mixed the
+last two: "the concept is the operator $p^2+\omega^2$, defined in the form of Lie by $e^{s(p^2+\omega^2)}F=F$" exponentiates a law as if it
+were a generator. **Decision:** the concept is the generator with its law, $Q_{\rm op}$ and $Q_{\rm law}$, the two objects one needs to operate;
+$Q_{\rm mat}$ is an implementation, what symmetry discovery and a trained network keep. Checks in `docs/theory/check_generators_and_laws.py`
+(pullback to order $s^{11}$; the sign reversal of commutators under $A\mapsto(A\mathbf x)\cdot\nabla$; the kernel of $Q^2+1$ on polynomials,
+$2\lfloor(d+1)/2\rfloor$; the minimal polynomial of the matrix of Eq. 6 and $e^{sM}=c_0+c_1M$ with $m(d/ds)c_k=0$; $e^{s(Q^2+1)}$ a gain on the
+sectors), note `docs/theory/generators_and_laws.md`.
+
+**Manuscript (archives `archive/games_of_concepts_before_generator_law_2026-12-12.tex`, `_si_`).** Eq. 6 now has three parts: the law
+$(p^2+\omega^2)F=0$, the orbit of the generator $F(y_0+s)=e^{sp}F(y_0)$, and the implementation $\frac{d}{ds}(F,F')^\top=
+\begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}(F,F')^\top$ (the old second part, $e^{s(p^2+\omega^2)}F=F$, removed). 3.1: "Three things" became
+four; the paragraph "The concept is the operator..." replaced by two: the generator $Q_{\rm op}=p$ (the form of Lie), the law
+$Q_{\rm law}=p^2+\omega^2$ ("the law moves nothing"), the concept as the two together; the implementation $Q_{\rm mat}$ as the generator
+written in a representation, whose minimal polynomial is the law. *Corrected on the way:* the matrix on two values a step $h$ apart, rows
+$(2\cos\omega h,-1)$ and $(1,0)$, is the step $e^{hp}$, not the generator; the text now says so, and that the law of its logarithm is the
+same (checked in `tests/test_Concept.cpp` §7: $(1/h)\log M=\omega K$, $K=(M-\cos\omega h)/\sin\omega h$, $K^2=-1$, law $p^2+\omega^2$ to
+$2\times10^{-16}$). End of the paragraph: symmetry discovery and a trained network find $Q_{\rm mat}$; the concept is what all
+implementations share, the generator and the spectrum that the law states. Section 2: "the generators, as matrices, that the methods of
+symmetry discovery find". 3.2: the $Q^k$ of Eq. 8 are the generators "in their implementation on the record"; the unitary and invertible
+kinds are "properties of the generator, read from its adjoint"; "A selection is not a generator and has no exponential to take: it is a
+projector, $A^2=A$, on the functions that a law selects." SI, the form of the response: "the second of Eqs. (6)"; "$\omega$, the value that
+the law states". Equation numbers unchanged; 22 and 16 pages; no undefined reference, no overfull box.
+
+**Notes.** `polynomial_concepts.md` (both copies): a paragraph on the three roles at the head and a role line at the head of §2 to §8;
+`algebra.md` §1, `algebra_primer.md`, `concepts_algebra_skills_memory_game.md` §2, `text_in_transformers.md` §7a: one line each on what
+their $Q$ are (letters $Q_{\rm op}$, invariants $Q_{\rm law}$, matrices and Jacobians $Q_{\rm mat}$).
+
+**Code.** `Concept`: the class comment states the four things and that the class holds generators, laws and the operators of the game as
+tables, each named constructor with its role; `is_generator()`; `implementation(family)`, the matrix of a generator on a family of functions
+it carries into itself (least squares on the tables, remainder reported, throws otherwise); `law(matrix)`, the minimal polynomial of an
+implementation taken in the generator; `law(family)`. No libtorch in `Concept` still. Test §7 (21 checks, 81 in all): turn on $\{x,y\}$ gives
+the matrix with rows $(0,1),(-1,0)$ and the law $J^2+1$, the same on $\{x,y,r^2x,r^2y\}$; on the quadratics $J(J^2+4)$; dilation on the
+quadratics $D-2$; shift on $\{1,x,x^2\}$, $p^3$; shift with the matrix of Eq. 6, `sine(omega)` exactly; the law annihilates the family;
+$\{x\}$ alone throws. `Algebra`: the class comment says the letters are generators and the invariants laws, with no assertion (user).
+Doxygen clean; g++ and clang++ clean.

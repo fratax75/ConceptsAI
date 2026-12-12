@@ -10,13 +10,15 @@ its present number.
 
 The manuscript separates three things (\sec{C-triad}), and the code has one class for each.
 
-- A **concept** is an operator, the same in every representation: a polynomial in the coordinates \f$x\f$ and the
-  derivatives \f$p=\partial_x\f$, kept as a short table of coefficients. A shift is \f$p_x\f$, the turn
-  \f$x\,p_y-y\,p_x\f$, the dilation \f$x\,p_x+y\,p_y\f$, the sine of \eq{C-sine} is \f$p^2+\omega^2\f$. Sums,
-  products and commutators are computed on the table, exactly, by the one rule that moves a power of \f$p\f$
-  through a power of \f$x\f$. This is the class `Concept`.
-- Its **implementation** is the transformation written in a representation, numbers: the matrix that turns the
-  values of a record on a lattice, or in a basis (\eq{C-response}). This is the class `Implementation`.
+- A **concept** is a generator with its law, the same in every representation, both polynomials in the coordinates
+  \f$x\f$ and the derivatives \f$p=\partial_x\f$ kept as short tables of coefficients. The generator \f$Q_{\mathrm{op}}\f$
+  moves a function as a whole: a shift is \f$p_x\f$, the turn \f$x\,p_y-y\,p_x\f$, the dilation \f$x\,p_x+y\,p_y\f$.
+  The law \f$Q_{\mathrm{law}}\f$ is a polynomial in the generator that moves nothing and states what is kept: the sine of
+  \eq{C-sine} has the generator \f$p\f$ and the law \f$p^2+\omega^2\f$. Sums, products and commutators are computed on
+  the table, exactly, by the one rule that moves a power of \f$p\f$ through a power of \f$x\f$. This is the class `Concept`.
+- Its **implementation** \f$Q_{\mathrm{mat}}\f$ is the generator written in a representation, numbers: the matrix that turns the
+  values of a record on a lattice, or in a basis (\eq{C-response}); what symmetry discovery and a trained network keep.
+  This is the class `Implementation`.
 - Its **description** is the frame \f$s_k(t)\f$: which function of the concept a sample is, and along a stream a path.
 - With several concepts there is the **algebra**, their grammar: the constants of structure
   \f$[Q_k,Q_l]=f_{kl}{}^m Q_m\f$, whether the set closes, the standard form of a string of concepts, what does
@@ -29,8 +31,8 @@ every member documented with its formula.
 
 | level | class | what it is | needs |
 |---|---|---|---|
-| 0 | `Concept` | the operator: a polynomial in \f$x\f$ and \f$p\f$ (later times a matrix on the channels); sum, product, commutator; its kind | nothing |
-| 0 | `Algebra` | a set of concepts with its grammar: constants of structure, closure and dimension, standard form, invariants, maps between alphabets | `Concept` |
+| 0 | `Concept` | a polynomial in \f$x\f$ and \f$p\f$ (later times a matrix on the channels), in one of three roles: a generator \f$Q_{\mathrm{op}}\f$, a law \f$Q_{\mathrm{law}}\f$ (the concept is the two together), or an operator of the game; sum, product, commutator; its kind; the implementation \f$Q_{\mathrm{mat}}\f$ of a generator on a family of functions and its law | nothing |
+| 0 | `Algebra` | a set of generators \f$Q_{\mathrm{op}}\f$ with its grammar: constants of structure, closure and dimension, standard form, invariants, maps between alphabets | `Concept` |
 | 0 | `Lattice`, `Support` | where a record lives: pixels, channels, spacing; the weights that say which values count | nothing |
 | 0 | `Record`, `Stream` | the values of a record in a representation (the lattice of pixels first); an ordered set of records | `Lattice` |
 | 0 | `Density` | a density with its logarithm and its closure from weighted samples: the background \f$p_e\f$, the step \f$p_\xi\f$ | nothing |

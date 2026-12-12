@@ -8,6 +8,14 @@ those of §8d, added the same day, by `theory_figures/check_record_as_table.py` 
 The general statements are standard results quoted from memory, with the names under which they are known.
 **None is to enter the paper before it is checked on a source.**
 
+**The three roles (added 2026-12-12; `docs/theory/generators_and_laws.md`).** A polynomial in $x$ and $p$ plays one of three roles, and this
+note, written before the roles were named, mixes them: the **generator** $Q_{\rm op}$, a vector field (degree one in $p$) whose exponential moves
+a function as a whole; the **law** $Q_{\rm law}$, a polynomial in the generators set to a value, which moves nothing and whose kernel is a family
+(Prony's minimal polynomial, the Casimir with its value); and, outside the pair, the **operator of the game**, of degree two in $p$ ($Dp^2+\ell$,
+the blur), which generates a flow that is not a motion. The **concept is the generator with its law**, $Q_{\rm op}$ and $Q_{\rm law}$; the matrix
+of a generator on a finite family is its **implementation** $Q_{\rm mat}$, what symmetry discovery and a trained network keep. Each section below
+now opens with the role it is about.
+
 **The question (user).** We keep a concept in memory as a differential form, and make matrices only when an implementation is needed.
 For images the unitary and the invertible concepts are known to be polynomials in the coordinate and the derivative. Is that enough in general?
 Can a polynomial hold what a body of data has in common, compactly? Of which form: $p^2+L(q)$ as in quantum mechanics, or a general function of $p$?
@@ -55,6 +63,8 @@ The sine of Eq. 6: $p^2+\omega^2$.
 
 ## 2. A polynomial is always enough: the coordinate and the shift generate every matrix
 
+*Role: implementations, $Q_{\rm mat}$: every matrix is a polynomial in $x$ and $p$, which says nothing yet of which polynomials are short.*
+
 On a ring of $N$ points take the coordinate $X=\mathrm{diag}(0,1,\dots,N-1)$ and the shift $T$ by one point, which is $e^{p}$ on the ring. The $N^2$ products $X^aT^b$, $a,b=0,\dots,N-1$,
 are linearly independent, and so are the products of the "clock" $\mathrm{diag}(1,\omega,\omega^2,\dots)$, $\omega=e^{2\pi i/N}$, with the shift (the clock and shift matrices of Sylvester and Weyl).
 
@@ -67,6 +77,8 @@ $100\times100$ pixels is a matrix of $10^8$ entries and the table $x\,p_y-y\,p_x
 ---
 
 ## 3. One concept, a finite number of channels: a polynomial in $p$, of degree at most the number of channels
+
+*Role: the law, $Q_{\rm law}=m(Q_{\rm op})$, the minimal polynomial of an implementation $R$ taken in the generator $p=d/ds$; its roots are the spectrum.*
 
 Let a response of $L$ channels move along the frame by one generator, $F(s)=e^{sR}F(0)$ (Eq. 7 of the paper), with $R$ an $L\times L$ matrix. Let
 $m(\lambda)=\lambda^n+c_{n-1}\lambda^{n-1}+\dots+c_0$ be the minimal polynomial of $R$: the polynomial of least degree with $m(R)=0$; $n\le L$ (theorem of Cayley and Hamilton). Then
@@ -100,6 +112,8 @@ number of points.
 
 ## 4. Several concepts: how they commute, and invariants that need not be quadratic
 
+*Role: generators, $Q_{\rm op}$, for the constants of structure; laws, $Q_{\rm law}$, for the invariants and their values.*
+
 Two things are the same in every implementation of a set of concepts: **the constants of structure**, $[Q_k,Q_l]=f_{kl}{}^mQ_m$, and **the values of the invariants**, the polynomials
 in the generators that commute with all of them (the invariants of Casimir). The first say which group it is, the second which of its representations the data are.
 
@@ -120,6 +134,8 @@ numbers. The concept is then all in the constants of structure. For some groups 
 
 ## 5. Which variables: a concept is a plain shift in its own coordinate
 
+*Role: generators, $Q_{\rm op}$.*
+
 A single reversible concept of the first degree, $Q=v(x)\cdot\partial_x$, becomes $p_s=\partial/\partial s$ in the coordinate $s$ that grows at unit rate along its flow, $v\cdot\partial_xs=1$
 (the theorem that straightens a vector field; the canonical coordinates of Lie). That coordinate is the frame of the paper, and $e^{sp}$ is Eq. 6.
 
@@ -139,6 +155,8 @@ of low degree first, free in form later. The support of a part of a scene (the u
 
 ## 6. Degree: two closes, three does not
 
+*Role: generators, $Q_{\rm op}$, of degree one in $p$ close as vector fields; the degree-two chain $x^2,p^2,xp$ closes too but its elements are not motions of points.*
+
 The commutator of a polynomial of degree $m$ with one of degree $n$ has degree at most $m+n-2$.
 
 - **Degree up to two closes.** $1$, $x$, $p$, $x^2$, $xp$, $p^2$ commute into each other: $[p^2,x^2]=4xp+2$, $[p^2,xp]=2p^2$, $[x^2,xp]=-2x^2$. An evidence operator
@@ -149,6 +167,8 @@ The commutator of a polynomial of degree $m$ with one of degree $n$ has degree a
 ---
 
 ## 7. A function of $p$ that is no polynomial: the step of the walk
+
+*Role: the operator of the game, in the coordinates of the frame; neither a generator of a motion nor a law.*
 
 The step of the frame enters the evidence operator as $e^{K(p)}$, where $K$ is fixed by the density of the step: $e^{K(p)}=\int d\xi\,p_\xi(\xi)\,e^{-\xi p}$.
 
@@ -169,6 +189,8 @@ second. A walk that restarts from a selected earlier record (`equation_check.md`
 ---
 
 ## 8. Text: what can be said, and a test
+
+*Role: implementations, $Q_{\rm mat}$, one matrix per word; the test asks whether a small algebra of generators $Q_{\rm op}$ is behind them.*
 
 **If text is learned as one matrix for each word** (the operators of Jaeger, or the matrices of a trained network), an implementation is fixed up to a common change of basis,
 $R_w\to AR_wA^{-1}$. What every implementation shares is then the set of the traces of the products of the matrices along words, $\mathrm{tr}(R_{w_1}R_{w_2}\cdots)$

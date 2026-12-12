@@ -20,7 +20,13 @@ namespace conceptsai {
 /// `docs/theory/algebra.md`, sections 1 to 4, states every formula; `polynomial_concepts.md` §8a to §8c has the
 /// small languages G1 to G12 that are its tests.
 ///
-/// **The letters.** \f$K\f$ concepts \f$Q_1,\dots,Q_K\f$ on the same coordinates. Their coefficient vectors, over the union
+/// **The letters are generators, \f$Q_{\mathrm{op}}\f$** (the three objects of `Concept` and of `docs/theory/generators_and_laws.md`):
+/// \f$K\f$ concepts \f$Q_1,\dots,Q_K\f$ on the same coordinates, of degree one in \f$p\f$, the vector fields whose exponentials
+/// move a function; the algebra is theirs, and it is the same in every implementation \f$Q_{\mathrm{mat}}\f$ (up to the sign
+/// of the convention between matrices on points and fields on functions, fixed once in `Implementation`). The invariants
+/// below are laws, \f$Q_{\mathrm{law}}\f$: polynomials in the letters, which move nothing and take a value on a family. The
+/// commutator table is meaningful for any tables of `Concept`, and the class does not refuse others: the degree-two chain
+/// \f$x^2,p^2,xp\f$ of the test closes too, though its elements are not motions of points. Their coefficient vectors, over the union
 /// of their monomials, span a vector space; its dimension is the number of independent letters.
 ///
 /// **The constants of structure** (§1 of the note): the numbers \f$f_{kl}{}^m\f$ in

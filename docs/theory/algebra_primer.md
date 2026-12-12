@@ -3,7 +3,8 @@
 For reading the class `Algebra` and section 2 of `algebra.md`, 2026-12-11. Everything is done on four small algebras of
 three letters each, by hand, and the numbers are those printed by `check_algebra_primer.py` (results in
 `check_algebra_primer_results.txt`) and by `tests/test_Algebra.cpp`. Convention as in the code: $[p,x]=1$;
-$f_{kl}{}^m$ is the coefficient of $Q_m$ in $[Q_k,Q_l]$.
+$f_{kl}{}^m$ is the coefficient of $Q_m$ in $[Q_k,Q_l]$. The letters are generators, $Q_{\rm op}$, and the invariants of §6 are laws,
+$Q_{\rm law}$, in the names of `generators_and_laws.md` (12-12).
 
 The four examples:
 

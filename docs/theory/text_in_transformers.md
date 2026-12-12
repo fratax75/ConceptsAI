@@ -138,6 +138,9 @@ not ours.
 
 ### 7a. Test 1, run on 2026-12-11 (`check_word_algebra_gpt2.py`, results in `check_word_algebra_gpt2_results.txt`)
 
+*In the names of `generators_and_laws.md` (12-12): the Jacobians of a block are implementations, $Q_{\rm mat}$; the test asks whether
+generators $Q_{\rm op}$ are behind them, and finds none.*
+
 GPT-2 small (12 layers, $d=768$, 124 M parameters), the context "The committee met on Tuesday to discuss the budget of
 the" and the token at the last position varied over 200 tokens; the operator of a token is the Jacobian $J_w$ of one
 block at that position; ranks on 32 768 sampled entries of the $768\times768$ matrices, relative tolerance $10^{-8}$; the

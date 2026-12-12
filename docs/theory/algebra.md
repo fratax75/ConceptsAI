@@ -30,7 +30,9 @@ Convention throughout: $p=d/dx$ with no factor $i$, $[p,x]=1$, $e^{sp}f(x)=f(x+s
 
 ## 1. The algebra of a set of concepts
 
-**Letters.** A set of concepts $Q_1,\dots,Q_K$ (tables of the class `Concept`, on $n$ coordinates). Their linear span is a
+**Letters.** A set of concepts $Q_1,\dots,Q_K$ (tables of the class `Concept`, on $n$ coordinates). *In the names of
+`generators_and_laws.md` (12-12) the letters are generators, $Q_{\rm op}$, vector fields of degree one in $p$; the invariants of §2 are
+laws, $Q_{\rm law}$, polynomials in the letters with a value; and the matrices of sections 5 to 7 are implementations, $Q_{\rm mat}$.* Their linear span is a
 vector space; the constants of structure are the numbers $f_{kl}{}^m$ in
 $$[Q_k,Q_l]=\sum_m f_{kl}{}^m\,Q_m ,$$
 found by writing each commutator, computed exactly on the tables, on the letters: a least-squares fit on the coefficient

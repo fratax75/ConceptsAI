@@ -217,3 +217,9 @@ Package: `paper_handover_<date>.zip` of all of these.
 
 Section 4 and SI S5 cut to the mixed states (now Section 3.7 and an SI paragraph), all figures but Fig. 1 dropped to `archive/figures_dropped_2026-12-12/`,
 Sections 1 to 3 read once with equations and claims untouched: `equation_check.md` §42 has every cut and every remapped reference. Main text 22 pages, SI 16.
+
+## 2d. Generator, law, implementation (2026-12-12, 19:30)
+
+The user's analysis: the concept is the generator $Q_{\rm op}$ with its law $Q_{\rm law}$; $Q_{\rm mat}$ is an implementation. Applied to 3.1
+(Eq. 6 rewritten in three parts, the paragraph of the four things), 3.2 (the kinds), Section 2 (symmetry discovery finds matrices), the SI,
+every note, and the code (`Concept::is_generator`, `implementation`, `law`). `equation_check.md` §43; `docs/theory/generators_and_laws.md`.
