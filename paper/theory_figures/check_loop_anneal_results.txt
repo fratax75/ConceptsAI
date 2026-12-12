@@ -1,0 +1,6 @@
+sigma* = 1.0 (signal-to-noise of the strongest pixel 1.00), T = 300; ln p at the true reference record -55249.6; best found -55146.0
+  plain    : 4/10 starts within 1 of the best; ln p from -55157.3 to -55146.0; reference record rms error from 0.153 to 0.161; maps median 192
+  annealing: 5/10 starts within 1 of the best; ln p from -55147.1 to -55146.0; reference record rms error from 0.154 to 0.160; maps median 330
+sigma* = 1.4 (signal-to-noise of the strongest pixel 0.71), T = 300; ln p at the true reference record -67889.2; best found -67765.5
+  plain    : 0/10 starts within 1 of the best; ln p from -67788.9 to -67768.6; reference record rms error from 0.292 to 0.339; maps median 448
+  annealing: 1/10 starts within 1 of the best; ln p from -67789.1 to -67765.5; reference record rms error from 0.281 to 0.327; maps median 864

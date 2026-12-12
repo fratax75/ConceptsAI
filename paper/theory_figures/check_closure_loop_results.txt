@@ -1,0 +1,7 @@
+stream: ring 128, T = 400, structure height 1.0, width 2.0; true D* = 1.0, sigma* = 0.5. Start from the data: median 0.033, sigma from the MAD 0.5195; D = 5.0; template a point of height 1.56
+  plain EM: 113 maps to |change of ln p| < 1e-6; ln p(z_1:T) -37370.1550; D 1.0213, sigma 0.4974; template height 0.952, rms error against the true structure 0.0485; frames, rms error 0.773 px; evidence never decreasing: True
+  SQUAREM: 42 maps to |change of ln p| < 1e-6; ln p(z_1:T) -37370.1550; D 1.0213, sigma 0.4974; template height 0.952, rms error against the true structure 0.0485; frames, rms error 0.773 px; evidence never decreasing: True
+  Anderson (Pulay) mixing: 69 maps to |change of ln p| < 1e-6; ln p(z_1:T) -37370.1550; D 1.0213, sigma 0.4974; template height 0.952, rms error against the true structure 0.0485; frames, rms error 0.773 px; evidence never decreasing: True
+  deterministic annealing: 204 maps to |change of ln p| < 1e-6; ln p(z_1:T) -37370.1550; D 1.0212, sigma 0.4974; template height 0.952, rms error against the true structure 0.0485; frames, rms error 0.773 px; evidence never decreasing: True
+  profile of ln p(z_1:T) in D at the final template and sigma: D=0.25: -37512.23, D=0.5: -37403.41, D=0.75: -37375.95, D=1.0: -37370.18, D=1.25: -37372.44, D=1.5: -37378.17, D=2.0: -37393.60, D=3.0: -37427.02; largest at D = 1.0
+held record (one record repeated): lambda_0 at D = 0.1, 0.3, 1, 3, 10: 1.8899, 1.7432, 1.5586, 1.3130, 0.9759 -- monotonically falling: the held record cannot fix D

@@ -1,0 +1,7 @@
+# make_planck_graph_test.py (the graph of the clouds on the samples and 500 new contexts, quadrature weights 1/(n pbar); density varying by a factor 9)
+nu=1.5: predicted slope -3.0; temperature factor chosen by the evidence, median 4.0
+   graph    slope  -3.61 | errors 1.5e-02 4.4e-04 8.9e-04 2.3e-05 6.0e-06 | ratio to matern 49.4 8.1 5.3 10.4 13.6
+   graph c  slope  -2.87 | errors 2.2e-02 4.0e-03 2.1e-03 1.8e-04 4.0e-05 | ratio to matern 69.4 73.6 12.9 80.3 91.3
+   uniform  slope  -4.16 | errors 1.4e-03 1.2e-04 4.1e-04 3.9e-06 1.3e-06 | ratio to matern 4.6 2.1 2.5 1.8 2.9
+   matern   slope  -4.28 | errors 3.1e-04 5.5e-05 1.7e-04 2.2e-06 4.4e-07 | ratio to matern 1.0 1.0 1.0 1.0 1.0
+# the same with the covariance computed as (VR - VWV)^-1 - (VR)^-1: identical

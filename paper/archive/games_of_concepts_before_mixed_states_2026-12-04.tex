@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{theory_figures/}{figs/}}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,filecolor=red]{hyperref}
+\externaldocument[SI-]{games_of_concepts_si}
+\newcommand{\SIsec}[1]{SI, Section~\ref{SI-#1}, \emph{\nameref{SI-#1}}}
+
+\newtcolorbox{keyresult}{colback=yellow!6,colframe=Dandelion!80!black,
+  boxrule=0.6pt,arc=1mm,breakable}
+
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Learning from first principles via self-consistent games of concepts}
+\author{}
+\date{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{lineno}
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}{\linenomath\csname old#1\endcsname}{\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}\patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}\patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}\patchBothAmsMathEnvironmentsForLineno{multline}}
+
+\begin{document}
+\linenumbers
+\maketitle
+
+\begin{abstract}
+% to be written at the end
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==========================================================================
+\section*{Notation}\addcontentsline{toc}{section}{Notation}
+
+Four kinds of index are used:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index & Range & Labels\\
+\midrule
+$t$ & $0\le t\le B$ (or $1,\dots,B$) & sample counter; never summed implicitly\\
+$i,j,k,l$ & $1,\dots,M$ & the records, and their dual readings\\
+$a,b,c,d$ & $1,\dots,N$ & the components of the context\\
+$o$ & $1,\dots,L$ & the channels of the response\\
+\bottomrule
+\end{tabular}
+\end{center}
+A repeated index, once up and once down, is summed (Einstein's convention). \textbf{Bold} symbols are whole vectors, without indices, and plain
+symbols with indices are their components: $\mathbf z$ has components $z_i$ and ${\tilde{\mathbf x}}$ has components ${\tilde x}_a$; products of vectors are written as contractions of their components, such as $a^iz_i$ for any coefficients $a^i$. Recorded quantities carry a lower index, ${\tilde x}_a$, $z_i$; their dual readings, the
+coefficients of the response and its derivatives an upper one; metrics and covariances have lower indices, their inverses upper ones. $B$ is the number of samples, or their duration when time is treated as continuous. The scalar product
+of two functions of the samples is the average of their product over the samples, $(f,h)=\frac1B\int_0^Bf(t)\,h(t)\dd t$ (a sum over the samples, divided by $B$, when they are counted one by one), and
+$\avg{\cdot}$ is the ensemble average over the distribution of the fields at one time, to which $(\cdot,\cdot)$ tends on a long record, by stationarity and ergodicity.
+
+%==========================================================================
+%==========================================================================
+\section{The goal and the setting}\label{sec:goal}
+
+The goal is a theory of learning that builds on itself, with its implementation: a scheme in which what has been learned is used to learn what is more complex, at a cost that can be
+sustained as the scheme grows.
+
+Following the human experience, the learning of one task is taken in two stages, \textbf{training} and \textbf{practice}. Training is what teaching is to a person. An unknown function $\mathbf F$
+of $N$ fluctuating quantities, the \textbf{context} ${\tilde{\mathbf x}}(t)=({\tilde x}_1(t),\dots,{\tilde x}_N(t))$, is recorded as a \textbf{response} of $L$ channels, one value per channel and sample, all functions of the same context
+and each with an error $\eta_o$,
+\begin{equation}\label{eq:response}
+F_o(t)=F_o\big({\tilde{\mathbf x}}(t)\big)+\eta_o(t),\qquad o=1,\dots,L,
+\end{equation}
+where $t$ is the \textbf{sample counter}: each value of $t$ is one sample, a realisation of the context and of the response, and when the samples follow each other, as along a recording,
+$t$ is also their time. The context is never observed. What is observed are the \textbf{records}, $M$ quantities $z_i(t)$ on a grid, such as the pixels of an image or the samples of a sound,
+and in training each record comes with its response: the samples of training are labelled. Practice is what exercises are to a person. It is a stream of records alone, with no response,
+continuous in time, each record following the one before. Training is much shorter than practice, as experience has it. In the language of machine learning and statistics, the context is
+the set of latent variables, or generative factors, of the data; the records are the observations, the inputs of a model; the response is the target, or label.
+
+The setting is what a record contains. The records live in a space of their own, the \textbf{embedding space}, and
+\begin{equation}\label{eq:observation}
+z_i(t)=z_i\big({\tilde{\mathbf x}}(t)\big)+e_i(t).
+\end{equation}
+The first term is the part of a record that the context determines: a function of the $N$ components of the context, with $M\gg N$, which is not known and need not be linear. The second,
+$e_i(t)$, is the \textbf{background}, what the records hold besides the context: a process independent of it, with nothing in it to be learned. Nothing is assumed of the function. What it is made
+of is what the theory has to find.
+
+The problem has been met before, under other names. To follow, through records that each tell little, something that persists from one record to the next is the problem of
+filtering~\cite{zakai1969}. Summed over the histories of what persists, it is the sum over paths of Feynman and Kac~\cite{kac1949}, the partition function of a polymer in a random medium
+and the growth of a surface~\cite{kpz1986}, and the diffusion that Schr\"odinger set beside the wave function~\cite{schrodinger1931}; and when the weight of the histories is itself the most
+probable one, it is the nonlinear Schr\"odinger equation with its solitons~\cite{krajenbrink2021}. These are one structure, a variable that persists and a weight on each of its histories,
+and each of these fields has developed a part of its mathematics. This work brings those parts together.
+
+%==========================================================================
+\section{First-principles learning from fixed points}\label{sec:predictor}
+
+The learning of practice today uses a \textbf{predictor}: a function $P_o(\mathbf y)$ of an input $\mathbf y$ of $N$ components that returns a target. The target is a label of training, Eq.~\eqref{eq:response}, or a part of
+the data that a pretext game sets as target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is the context, or what a model has made of the
+records. The predictor is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this section studies learning from
+fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to extend it.
+
+The predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the samples. It is defined as a field, the solution of an equation on the
+space of the input whose sources are the samples. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its derivatives, the
+scale of the prior fixed by the evidence, and the Gaussian fields of the Mat\'ern family as priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
+From $B$ samples $(\mathbf y(t),F_o(t))$, with the targets of error variance $s_o^2$, the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes
+its constants,
+\begin{equation}\label{eq:L-field}
+\Big[\beta\Big(-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda\,(-\nabla^2)^m\Big)+\frac1{s_o^2}\sum_t\delta(\mathbf y-\mathbf y(t))\Big]P_o=\frac1{s_o^2}\sum_t F_o(t)\,\delta(\mathbf y-\mathbf y(t)) ,
+\end{equation}
+\begin{equation}\label{eq:L-theta}
+\hat\theta=\arg\max_\theta\,\ln p(\mathsf F_o\,|\,\theta),\qquad \theta=(m,\lambda,\beta,s_o^2),
+\end{equation}
+with $\partial^a=\partial/\partial y_a$. A new input is a sample and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a sample stands, its \textbf{cloud}, measured on the samples, with
+$\bar p$ the samples smoothed by their clouds; $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the samples do not resolve; $\beta$ is the inverse temperature of the
+prior; and $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ are the targets, whose probability with the field integrated out is the evidence. The four constants are those that make the evidence largest, and
+the data fix them. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and these four constants. The equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients are measured on the samples, plus the smoothness term and a term
+concentrated at the samples, which pins the field to the targets there. It has a single solution.
+
+Eq.~\eqref{eq:L-field} says what this learning is. In the imitation game of Turing a machine is judged by how well its answers pass for those of a person~\cite{turing1950}. Here the predictor
+is judged by how well its values pass for the targets, sample by sample: learning with a predictor is an imitation game. The imitation is not a repetition. It is the making and the
+validation of a model, the field, which the samples drive as its sources.
+
+The field equation sets how many samples the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a
+wavenumber $k_c$, in number proportional to the samples it keeps, and its error is the variance of the target in the variations beyond. With $L$ the size of the input, $\sigma_F^2$ the variance of
+the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its derivatives, the two statements are
+$B\propto V_N(Lk_c/2\pi)^N$ and $\varepsilon/\sigma_F^2=A\,(k_c\ell)^{-2\nu}$, and for a mean error $\varepsilon$ on new inputs (\SIsec{si:law})
+\begin{equation}\label{eq:L-samples}
+B\simeq2^{\Sigma(\varepsilon)\,N},\qquad \Sigma(\varepsilon)=\log_2\frac{L}{2\pi\ell}+\frac1{2\nu}\log_2\frac{A\,\sigma_F^2}{\varepsilon}+\frac1N\log_2V_N ,
+\end{equation}
+with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball in $N$ dimensions and $A=\Gamma(\nu+N/2)(2\nu)^\nu/\nu\,\Gamma(\nu)\Gamma(N/2)$ the amplitude of the tail of the spectrum of a target of the Mat\'ern family.
+$\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the accuracy $\varepsilon$: the samples grow as $(L/\ell)^N(\sigma_F^2/\varepsilon)^{N/2\nu}$, exponentially with the number of components, and every
+parameter of the task enters through this one number per component.
+
+Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built only from the smoothness of the target and the distances between the samples, with nothing of the field in
+it: for a target known by its smoothness, no function of $B$ samples has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the field with the prior of the target reaches it. The samples
+of Eq.~\eqref{eq:L-samples} are thus the fewest that the best predictor needs; a network, or any other predictor, needs as many or more. The same holds for the memory. The samples are the sources
+of Eq.~\eqref{eq:L-field}, and the field keeps them; any other way of keeping a predictor holds at least the least description of a function of this class to the accuracy $\varepsilon$, its entropy,
+which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and it is a lower bound. In the networks of practice, the foundation models among them, the same exponent, with the same
+dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of samples~\cite{sharma2022,bahri2024}, as if the parameters carry the
+equivalent information of fixed points.
+
+The law is seen on numerical simulations of the field equation (SI, Fig.~\ref{SI-fig:law}): targets of known smoothness, Gaussian fields of Mat\'ern spectrum with $\nu=3/2$ and $5/2$, on one to four
+components, learned from 30 to 6000 samples (\SIsec{si:law}). The samples at which each learning curve reaches an accuracy, from $50\%$ to $0.1\%$ of the variance, fall on the line of
+Eq.~\eqref{eq:L-samples} for both families: 52 points, with a slope of $0.96$ against one and a scatter of a factor $1.4$ in $B$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_memory.pdf}
+\caption{What the law of the samples of a predictor, Eq.~\eqref{eq:L-samples}, asks of the tasks of practice. (a) The exponents $\alpha$ of the learning curves of deep networks,
+error $\propto B^{-\alpha}$, measured in~\cite{hestness2017}; bars, the factor $2^{1/\alpha}$ by which the samples must grow to halve the error; right-hand axis, the time that factor takes at one doubling
+of the memory every two years. (b) The complexity gained against time, one bit for each doubling of what is kept: at the doubling time of the number of parameters of language models, 4 to 8
+months~\cite{sevilla2022} (band), and at that of Moore's law, two years (line) (script \texttt{make\_fig\_memory.py}).}
+\label{fig:memory}
+\end{figure}
+
+The law has been observed on the learners of practice. The error of deep networks falls as a power of the samples, $B^{-\alpha}$, in translation, language modelling, the classification of
+images and the recognition of speech, with exponents between $0.07$ and $0.35$ that do not depend on the architecture~\cite{hestness2017}; in controlled models the exponents are inversely proportional
+to the number of components that the data hold, close to four over their intrinsic dimension~\cite{sharma2022,bahri2024,spigler2020}, which is tens at most for natural
+images~\cite{pope2021}. In Eq.~\eqref{eq:L-samples} the exponent is $2\nu/N$, the same with a smoothness of two. Fig.~\ref{fig:memory}a reads the measured exponents with no constant of the law
+and no assumption on the task: to halve the error, the samples must grow by $2^{1/\alpha}$. That is a factor of 9 for the classification of images, 10 for the recognition of speech, 225 for
+translation, 1600 for a language model of characters and 36000 for one of words. An accuracy is always within reach of some memory; what the law sets is the price of the next step, and the price
+grows with the components of the task.
+
+For a learning that builds on itself, Fig.~\ref{fig:memory} is a requirement. A learner that has learned a task and learns a new one with what it has learned works on a context of more
+components, the old and the new together; so does a learner of one task of many components. In both cases the complexity adds, component by component, and the memory multiplies. The memory
+of our machines has itself grown as an exponential of time, the components of a circuit doubling every year at first and every two years since~\cite{moore1965,moore1975}. At that pace
+Eq.~\eqref{eq:L-samples} gives one bit of complexity for each doubling of the memory, half a bit a year, and the right-hand axis of Fig.~\ref{fig:memory}a gives the time for an error to be
+halved: six to seven years for images and speech, sixteen for translation, twenty to thirty for the models of language. With a predictor, an exponential growth of the memory is a linear
+growth of the complexity within reach. The field has asked for more than that pace: the compute of the largest trainings doubled every 3.4 months from 2012 to 2018~\cite{amodei2018}, and
+the parameters of language models have doubled every 4 to 8 months~\cite{sevilla2022}, which with the parameters as carriers of the fixed points is $1.5$ to 3 bits of complexity a year, against
+the half bit that the growth of the hardware sustains, Fig.~\ref{fig:memory}b. The difference is made up by building larger machines. Two ways are open. One is to go on so. The other is a learning whose memory does not hold the fixed points, in which the same growth of the memory
+would buy more, and the next section develops it.
+
+%==========================================================================
+\section{The self-consistent game of concepts}\label{sec:game}
+
+% DRAFT of 2026-11-30: the setting of learning on orbits. The three subsections at the end of the section are in the earlier notation and wait for this setting to be agreed.
+The predictor of Eq.~\eqref{eq:L-field} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least energy of its derivatives: the
+interpolation that oscillates the least (\SIsec{si:oscillation}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed points allow, and all
+that belongs to a task is in the fixed points. A learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. This is why it cannot
+leave the law of Fig.~\ref{fig:memory}: whatever it is given to learn, the concept is the same and the fixed points have to be kept.
+
+The other way is to learn the concept behind the data: a rule that belongs to the task, different for each task. A function that is not held at points has to be produced from one of its
+values, and what a rule produces from one value is an orbit. Learning then takes place on orbits. This is the way of Lie, in which a differential equation is known by the transformations
+that generate its solutions~\cite{olver1993}: the generator of the transformation is the whole of the equation, and one generator holds every solution of its orbit.
+
+\subsection{A function as an orbit}\label{sec:G-orbit}
+
+Take a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it by keeping the points. The same function obeys
+\begin{equation}\label{eq:G-example}
+\big(p^2+\omega^2\big)F=0,\qquad p=\frac{d}{dy} ,
+\end{equation}
+an equation with no source, built from $p$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$: a concept made of a concept already there. In the form of Lie, a concept generates a
+transformation, with a parameter $s$ of its own, and the functions that obey the concept are those that the transformation leaves as they are; on them the generator of the shifts is fixed,
+$p^2=-\omega^2$, that is $p=\pm i\omega$, and the shift from one point $y_0$ gives the function everywhere:
+\begin{equation}\label{eq:G-lie}
+e^{s\,(p^2+\omega^2)}F(y)=F(y),\qquad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s\quad\text{with}\quad p=\pm i\omega ,
+\end{equation}
+with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$: three numbers, whatever the number of points. The first equation says what the concept is, the transformation that
+moves every function except its own. The second says how its functions are produced, and two things are needed for it: the generator of the shifts, which is common to all functions, and
+the relation $p^2+\omega^2=0$, which is this one. The concept is the operator, and how the operator is implemented is a choice, as for the operators of quantum mechanics: on the pair
+$(F,F')$ the shift is generated by the matrix with rows $(0,1)$ and $(-\omega^2,0)$; on two values a step $h$ apart, $(F(y),F(y-h))$, the shift by one step is the matrix with rows $(2\cos\omega h,-1)$ and
+$(1,0)$, the next value from the last two; on the two exponentials $e^{\pm i\omega y}$ the generator is diagonal.
+
+In general, for a response of $L$ channels,
+\begin{equation}\label{eq:G-response}
+F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^{o'}\,c_{o'}+\eta_o(t),
+\end{equation}
+with a sum over $k$: $c$ is the response at a reference point, which can be chosen at will; the $R^k$ are the \textbf{generators}, the same for every sample, each the implementation, in a form
+of one's choice, of the operator that carries the functions of a concept along their orbit, as the shift does in Eq.~\eqref{eq:G-lie}, on the channels of the response and on as many more as that form needs, such as the derivative or the value one step before; $s_k(t)$ is one number for each generator
+and each sample, the position of the sample on the orbit; and $\eta_o$ is the error of Eq.~\eqref{eq:response}.
+
+The form is universal. A polynomial of the positions $s_k$ is of the form of Eq.~\eqref{eq:G-response}, with generators of which a power vanishes, and any continuous function on a bounded
+region is approximated by polynomials to any accuracy: so is it then by Eq.~\eqref{eq:G-response}, with generators of growing size. What changes with the function is the size it needs. For a target known only by its
+smoothness the size is bound from below by the same entropy as the fixed points of Section~\ref{sec:predictor}, and nothing is gained. For a target that follows a law, the size is that of
+the law: two channels for the sine, whatever the number of points and of components.
+
+Concepts compose, $e^{sR}e^{s'R'}$, into laws of more parameters, so that what is learned adds to what was learned before without being learned again; and a concept is undone by the same
+generator, $e^{-sR}$.
+
+\subsection{Concepts and information}\label{sec:data-spaces}
+
+Concepts are grouped by what they do to the information that the records hold on the context. That information is measured by a metric. Each space carries a metric: the distance between two nearby points is how well they can be told apart, on average over the samples. Applied to the background, to the context seen through
+the records, and to the context alone, the construction gives three metrics (\SIsec{si:info}),
+\begin{equation}\label{eq:Gpull}
+\begin{aligned}
+ds^2&=h^{ij}\,dz_i\,dz_j=G^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\\
+G^{ab}&=h^{ij}\,w_i{}^a\,w_j{}^b,\qquad w_i{}^a=\frac{\partial z_i}{\partial{\tilde x}_a},\qquad h^{ij}=\int p_e(\mathbf e)\;\varsigma^i(\mathbf e)\;\varsigma^j(\mathbf e)\dd\mathbf e ,\\
+ds_x^2&=K^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\qquad K^{ab}=\int p_x({\tilde{\mathbf x}})\;\varsigma^a({\tilde{\mathbf x}})\;\varsigma^b({\tilde{\mathbf x}})\dd{\tilde{\mathbf x}} ,
+\end{aligned}
+\end{equation}
+with $p_e$ and $p_x$ the densities of the background and of the context, $w_i{}^a$ the \textbf{footprint} of component $a$, the change of the records for a unit change of that component, and $\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$ and $\varsigma^a({\tilde{\mathbf x}})=-\partial\ln p_x/\partial{\tilde x}_a$ the derivatives of their logarithms. The first line is the metric of the
+embedding space, $h^{ij}$: $ds^2$ is twice the divergence of Kullback and Leibler between the distributions of the records at two nearby contexts, the information available to tell them
+apart. The second is the metric of the context space, $G^{ab}$, the metric of the embedding space pulled back by the footprints: the length of a displacement of the context is
+the length of the displacement of the records it causes. $G^{ab}$ is the Fisher information of the context given the records, and it is set by the observation alone, the footprints and the
+background. The third is the metric of the context alone, $K^{ab}$: $ds_x^2$ measures a displacement against the spread of the context, how unusual the displaced context is. $K^{ab}$ describes
+how the context fluctuates, $G^{ab}$ how well the records resolve it.
+
+The two metrics of the context space are set independently. Being two metrics on the same space, they have a ratio: the two lengths of one displacement, $G^{ab}d{\tilde x}_ad{\tilde x}_b$ against
+$K^{ab}d{\tilde x}_ad{\tilde x}_b$. The ratio depends on the direction of the displacement, and its stationary values over the directions, where its derivative in $d{\tilde x}_a$ vanishes, are the solutions of
+$(G^{ab}-\lambda K^{ab})\,d{\tilde x}_b=0$:
+\begin{equation}\label{eq:snr}
+\det\big(G^{ab}-\lambda\,K^{ab}\big)=0\quad\Longleftrightarrow\quad\lambda_k=\operatorname{eig}\big(K^{-1}G\big),
+\end{equation}
+the \textbf{signal-to-noise ratios} of the directions of the context space: along each direction, how much better the records resolve a displacement than the spread of the context does. The
+relative eigenvalues of two tensors do not depend on the coordinates, so that the signal-to-noise ratios are unchanged by any change of the coordinates of the context space.
+
+A concept acts on the records as $e^{s_kQ^k}$, with $Q^k$ a matrix on the records, and it changes the metric of the background seen through it from $h$ to
+$h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k}$, and with it $G^{ab}$. With $Q^\dagger=h^{-1}Q^\top h$ the adjoint of a generator in the metric of the background, every generator is the sum of a part that changes sign
+under the adjoint and a part that does not, and there are three cases. A generator with $Q^\dagger=-Q$ leaves the metric as it is, $h_{\mathbf s}=h$: it is a \textbf{symmetry}, and the information of the
+records on the context is unchanged; the shifts and the rotations of an image are of this kind. A generator with a part $Q^\dagger=Q$ changes the metric: the information is raised along some
+directions of the context and lowered along others; the transformation has an inverse, and undoing it returns the record with a changed background; a gain is of this kind. The third case is
+the limit of the second in which some directions are carried to nothing: the transformation has no inverse, and the information along those directions is lost; a projection is of this kind,
+and so is, in what it does to the information, a classification, which carries a record to one of a few labels. The
+three cases ask for different data. A symmetry and a gain carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. A concept that
+loses information carries a record out of the space of the records, and what it carries it to has to be given, by a label.
+
+\subsection{What a record holds}\label{sec:G-records}
+
+A record holds all the concepts that made it, as the block of marble holds the figure for Michelangelo: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo solo in s\'e non
+circonscriva}, the best of artists has no concept that a single block does not hold within itself (\emph{Rime}, 151, first printed in~\cite{varchi1549}). Those that a learner knows it can undo;
+what the others make is, to that learner, the context. With $Q^k$ the generators that are known and
+$s_k(t)$ the position of the sample on their orbits, its \textbf{frame}, Eqs.~\eqref{eq:observation} and~\eqref{eq:G-response} are
+\begin{equation}\label{eq:G-setting}
+z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j\big({\tilde{\mathbf x}}(t)\big)+e_i(t),\qquad
+F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^j\,\bar z_j\big({\tilde{\mathbf x}}(t)\big)+\eta_o(t),
+\end{equation}
+with $\bar z_j$ the record in a reference frame, the known concepts undone, a function of the context. The response is tied to the record through it. The $R^k$ are the generators of the new
+concept, and $(e^{s_kR^k})_o{}^j$ is their exponential written from the records to the channels of the response, as $(e^{s_kQ^k})_i{}^j$ is written from the records to the records; in the
+reference frame, $\mathbf s=0$, it is what carries the record into the response, in the place of the reference value of Eq.~\eqref{eq:G-response}.
+
+Learning one more concept has two steps. The first uses what is known: the records are aligned with the known concepts, which gives for each record its frame and the record in the reference
+frame. The second uses the pairs that the aligned records make with their responses: from them the $R^k$ are learned. The background is what no concept accounts for.
+
+\emph{The answer to a new record.} A record never seen is aligned with the concepts that are known, which gives its frame and its record in the reference frame, and the response is read from
+them,
+\begin{equation}\label{eq:G-prediction}
+\hat F_o=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;\big(e^{s_kR^k}\big)_o{}^j\,\bar z_j,
+\end{equation}
+with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame: no fixed point is consulted, and nothing of the samples is kept but the
+generators. The same relation read the other way, from a response that is asked for, returns the record, or the context, that corresponds to it.
+
+\subsection{The game}\label{sec:G-game}
+
+What a sample carries and is not observed is integrated out, not maximised over, and what is made largest is the probability of all the data, the \textbf{evidence}. The game has one such
+function, and the two steps of Section~\ref{sec:G-records} are its maximisation in the unknowns of each step.
+
+\emph{The first step: the known concepts undone.} The $Q^k$ are known. A record carries its frame $\mathbf s$ and its record in the reference frame, $\bar{\mathbf z}$, and with $p_e$ the density of the background,
+$\bar p$ the density of the records in the reference frame and $p(\mathbf s)$ the prior on the frame,
+\begin{equation}\label{eq:G-joint}
+\begin{aligned}
+p(\mathbf z,\bar{\mathbf z},\mathbf s)&=p_e\big(\mathbf z-e^{s_kQ^k}\bar{\mathbf z}\big)\;\bar p(\bar{\mathbf z})\;p(\mathbf s),\\
+p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z_t)&=\frac{p(\mathbf z_t,\bar{\mathbf z},\mathbf s)}{p(\mathbf z_t)},\qquad p(\mathbf z_t)=\int d\mathbf s\int d\bar{\mathbf z}\;p(\mathbf z_t,\bar{\mathbf z},\mathbf s).
+\end{aligned}
+\end{equation}
+The unknown of this step is $\bar p$, what the records have in common once the known concepts are undone, and it is the one that makes $\sum_t\ln p(\mathbf z_t)$ largest. The posterior of
+Eq.~\eqref{eq:G-joint} is the alignment: for each record, the probability of its frame, and with it the record in the reference frame, $e^{-s_kQ^k}\mathbf z_t$ freed of its background. This is
+how a known concept is undone and the context taken out.
+
+\emph{The second step: one more concept.} A sample of training has its response as well, and by Eq.~\eqref{eq:G-setting}, with $p_\eta$ the density of the error of the response,
+\begin{equation}\label{eq:G-joint2}
+p(\mathbf z,\mathbf F,\bar{\mathbf z},\mathbf s)=p_e\big(\mathbf z-e^{s_kQ^k}\bar{\mathbf z}\big)\;p_\eta\big(\mathbf F-e^{s_kR^k}\bar{\mathbf z}\big)\;\bar p(\bar{\mathbf z})\;p(\mathbf s) .
+\end{equation}
+The record and the response of a sample share its frame and its record in the reference frame, and it is the integral over these two that ties them. The unknowns are
+$\theta=(R^k,\bar p)$. A sample of practice has its record alone, a sample of training its record and its response, and the evidence is
+\begin{equation}\label{eq:G-evidence}
+L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in training}}\ln p(\mathbf z_t,\mathbf F_t),
+\end{equation}
+with $p(\mathbf z_t,\mathbf F_t)$ the integral of Eq.~\eqref{eq:G-joint2} over $\bar{\mathbf z}$ and $\mathbf s$, and $p(\mathbf z_t)$ its integral over $\mathbf F$ as well, which is that of Eq.~\eqref{eq:G-joint}. This is the one function:
+the first step is its maximisation in $\bar p$, on the records, and the second its maximisation in the $R^k$, on the pairs. The error of the response is not a second quantity to be
+made small: it is the logarithm of $p_\eta$ inside the evidence, for a Gaussian error the square of $\mathbf F-e^{s_kR^k}\bar{\mathbf z}$ weighted by $1/s_o^2$ and averaged over the posterior of the sample.
+Once $\theta$ is found, the posterior of a new record over its frame and its record in the reference frame is the one of Eq.~\eqref{eq:G-prediction}.
+
+The evidence has a self-consistent form. For any density $q$ of what a sample carries,
+\begin{equation}\label{eq:G-F}
+L\;\ge\;\mathcal F[\theta,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,\mathbf F_t,\bar{\mathbf z},\mathbf s)\big\rangle_q+H(q)\Big),
+\end{equation}
+with $H$ the entropy and the response absent from the samples of practice; the bound is reached when $q$ is the posterior of each sample. $\mathcal F$ is the \textbf{self-consistent evidence}: a
+function of the concepts and of the knowledge that the data have of each sample, made largest over both together. The game is that maximisation, and we call it the \textbf{self-consistent
+game of concepts}.
+
+To see what the game determines, let the data come from true unknowns $\theta^\ast$, and take the sums of Eq.~\eqref{eq:G-evidence} as averages over the density $p^\ast$ of the data. With $p_\theta$ the
+density of the data in the model of Eq.~\eqref{eq:G-joint2},
+\begin{equation}\label{eq:G-fixed}
+\frac1B\,L[\theta]\;\longrightarrow\;\big\langle\ln p_\theta\big\rangle_{p^\ast}=-H(p^\ast)-\mathrm{KL}\big(p^\ast\,\big\|\,p_\theta\big),\qquad \mathrm{KL}(p\,\|\,q)=\int p\,\ln\frac pq ,
+\end{equation}
+with $\mathrm{KL}$ the divergence of Kullback and Leibler of the data from the model. This is the quantity the game makes smallest. The divergence is positive, and it vanishes only where the two
+densities coincide: the evidence is largest at the true unknowns, and at those related to them by the \textbf{gauge}, the changes of the unknowns that leave the density of the data unchanged.
+The statement is exact, for any generator and any densities. If the data are not of the class of the model, the game returns the member of the class closest to them in divergence, and the
+evidence, compared between classes, says which class the data are in. How Eq.~\eqref{eq:G-evidence} is made largest, for the density of the first step and for the generators of the second,
+is the subject of Sections~\ref{sec:G-learning} to~\ref{sec:G-practice}.
+
+\subsection{The evidence as a concept}\label{sec:G-learning}
+
+% WORKING DRAFT of 2026-11-30, second version, for the user's pass through the equations.
+% To verify before citing: the formula of Feynman and Kac; the equation of filtering (Zakai); a review of the inverse scattering transform for its constants.
+The evidence is itself a concept, and it can be written in the way of Lie, as what an operator generates. This is the rule of Bayes seen from its generators.
+Eqs.~\eqref{eq:G-joint} to~\eqref{eq:G-evidence} do not need it, but it shows what the concepts do to what is known of a frame.
+
+\emph{The evidence of a stream.} In Eq.~\eqref{eq:G-evidence} the records of practice are independent, each with a frame of its own. Along a stream there is a memory: the frame of a sample is
+that of the sample before, moved by a random step,
+\begin{equation}\label{eq:G-walk}
+s_k(t+1)=s_k(t)+\xi_k(t),\qquad \avg{\xi_k}=0,\qquad \avg{\xi_k\,\xi_l}=2\,D^{kl} ,
+\end{equation}
+with $D^{kl}$ half the second moment of the step, a property of the stream, not known beforehand and found with the rest (Section~\ref{sec:G-practice}), and $p_\xi$ the density of the step. This is what the continuity of a stream in time is, for the frames:
+Eq.~\eqref{eq:G-walk} ties each frame to the one before, and $D^{kl}$ says how loosely. A record depends on its own frame alone. With $\mathbf z_{1:t}$ the records from the first to sample $t$ and
+$\mathbf s_t$ the frame of sample $t$, the rules of probability give, for the next sample,
+\begin{equation}\label{eq:G-recursion}
+\begin{aligned}
+p(\mathbf z_{1:t+1},\mathbf s_{t+1})&=\int d\mathbf s_t\;p(\mathbf z_{t+1}\,|\,\mathbf s_{t+1},\mathbf s_t,\mathbf z_{1:t})\;p(\mathbf s_{t+1}\,|\,\mathbf s_t,\mathbf z_{1:t})\;p(\mathbf z_{1:t},\mathbf s_t)\\
+&=p(\mathbf z_{t+1}\,|\,\mathbf s_{t+1})\int d\mathbf s_t\;p_\xi(\mathbf s_{t+1}-\mathbf s_t)\;p(\mathbf z_{1:t},\mathbf s_t) ,
+\end{aligned}
+\end{equation}
+the first line the joint probability written with its conditionals and summed over the frame before, the second with the two statements above: the record depends on its own frame, and the
+frame on the one before through the step. We write $\pi_t$ for the last factor as a function of the frame, $\pi_t(\mathbf s_t)=p(\mathbf z_{1:t},\mathbf s_t)$, the probability of
+the records up to sample $t$ together with the frame of sample $t$. The evidence of the stream is $\ln p(\mathbf z_{1:t})=\ln\int\pi_t(\mathbf s_t)\,d\mathbf s_t$, and the posterior of the frame is
+$p(\mathbf s_t\,|\,\mathbf z_{1:t})=\pi_t(\mathbf s_t)/\int\pi_t\,d\mathbf s_t$. In the integral of Eq.~\eqref{eq:G-recursion} the frame before is the new one less the step, $\mathbf s_t=\mathbf s_{t+1}-\boldsymbol\xi$, so that $\pi_t$ is taken at
+$\mathbf s_{t+1}-\boldsymbol\xi$. With $\mathbf s$ for the frame of the new sample, $\mathbf s_{t+1}=\mathbf s$, and $p_k=\partial/\partial s_k$ the generator of the shifts of the frame, $e^{a_kp_k}\pi(\mathbf s)=\pi(\mathbf s+\mathbf a)$,
+\begin{equation}\label{eq:G-step}
+\begin{aligned}
+\int d\mathbf s_t\;p_\xi(\mathbf s-\mathbf s_t)\,\pi_t(\mathbf s_t)&=\int d\boldsymbol\xi\;p_\xi(\boldsymbol\xi)\,\pi_t(\mathbf s-\boldsymbol\xi)=\int d\boldsymbol\xi\;p_\xi(\boldsymbol\xi)\,e^{-\xi_kp_k}\,\pi_t(\mathbf s)\\
+&=\Big(1+\tfrac12\avg{\xi_k\xi_l}\,p_kp_l+\dots\Big)\pi_t(\mathbf s)=e^{D^{kl}p_kp_l}\,\pi_t(\mathbf s),
+\end{aligned}
+\end{equation}
+exact for a Gaussian step of any size; for any other step the exponent is the generating function of its cumulants, $\ln\avg{e^{-\xi_kp_k}}$, of which $D^{kl}p_kp_l$ is the term of the
+second order. A probability is the exponential of its logarithm, $p(\mathbf z_t\,|\,\mathbf s)=e^{\ln p(\mathbf z_t|\mathbf s)}=e^{\ell(\mathbf z_t,\mathbf s)}$. Hence
+\begin{equation}\label{eq:G-operator}
+\begin{aligned}
+\pi_{t+1}&=\mathcal T_{t+1}\,\pi_t,\qquad \mathcal T_t=e^{\ell(\mathbf z_t,\mathbf s)}\;e^{D^{kl}p_kp_l},\qquad \ell(\mathbf z_t,\mathbf s)=\ln p(\mathbf z_t\,|\,\mathbf s),\\
+p(\mathbf z_{1:t})&=\int d\mathbf s\;\mathcal T_t\cdots\mathcal T_1\,\pi_0 ,
+\end{aligned}
+\end{equation}
+with $\pi_0$ the probability of the frame before any record. Eq.~\eqref{eq:G-operator} is exact. It is the form of Lie for a probability: each sample acts on the probability of the frame as
+exponentials of generators, the rule of Bayes, a product of probabilities, is the composition of these operators, and the logarithm of a probability, which is commonly taken for
+convenience, is a generator. As operators on $\pi_t$ the two factors do not commute, $\ell$ being a function of $\mathbf s$ and $p_k$ the derivative in $s_k$, $[p_k,\ell]=\partial\ell/\partial s_k$, as a potential and a
+momentum. Their order is the one of Eq.~\eqref{eq:G-recursion}: $e^{\ell}e^{D^{kl}p_kp_l}$ reads the record at the frame after the step, and $e^{D^{kl}p_kp_l}e^{\ell}$ would read it at the frame
+before, which is another model. They commute only when $D^{kl}=0$ or $\ell$ does not depend on the frame: their not commuting is the statement that the record says something of a frame
+that moves. The two exponentials are not one exponential of the sum, the product is kept as it stands, and the order of the samples matters. We call $\mathcal T_t$ the \textbf{operator of the evidence} of sample $t$. Written out, the evidence is a sum over the paths of the frame, each weighted by its steps and by the records along it, the formula of Feynman and Kac~\cite{kac1949}. In this form it
+is known under three names: in the theory of filtering, Eq.~\eqref{eq:G-operator} is the linear equation for the probability of a state given what is observed, not yet divided by the evidence~\cite{zakai1969}; in the physics
+of disordered systems it is the partition function of a directed polymer in a random medium, the path being the frame and the medium the records, whose logarithm, the evidence, obeys the
+equation of Kardar, Parisi and Zhang~\cite{kpz1986}, and which has been studied by replicas~\cite{parisi1990,mezardparisi1991}.
+
+\emph{Its two factors.} The factor of $\mathcal T_t$ that holds the $p_k$ does not depend on $\mathbf s$: it is the same wherever the frame is, and it holds nothing of the frame of any sample. On
+a line its exponent is $D\,p^2$, the frame being the position of a structure; for an image it is $D\,(p_1^2+p_2^2)+D_\theta\,p_\theta^2$, for the two shifts and the rotation. It is a diffusion: it
+spreads the probability of the frame from one sample to the next, and knowledge of the frame is lost at the rate $D^{kl}$. The other factor is where the record enters, and the only place
+where the frame of the sample does. By Eq.~\eqref{eq:G-joint},
+\begin{equation}\label{eq:G-ell}
+\ell(\mathbf z_t,\mathbf s)=\ln\int d\bar{\mathbf z}\;\bar p(\bar{\mathbf z})\;p_e\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big) :
+\end{equation}
+the logarithm of the probability that the record is a record of the reference frame carried to the frame $\mathbf s$, plus a background. It is large in the frames for which this is so and small
+in the others: it gathers the probability on those frames, and knowledge of the frame is gained. In the terms of Section~\ref{sec:data-spaces}, on the probability of the frame the factor of
+the record is a gain and the diffusion is a loss.
+
+\emph{A record that is held.} Let $\ell(\mathbf z_t,\mathbf s)$ be the same function of the frame for every sample of a stretch of the stream, $\ell(\mathbf z_t,\mathbf s)=\ell(\mathbf s)$, as for a record that does not
+change from $t=1$ to $t=T$. The same record, background and all, is seen at every sample while the frame may move with the step: the posterior of
+the frame that follows is the alignment of that record by such a learner, and it does not narrow with the number of samples, the walk spreading again what each repetition gathers. The operator is then the same at every sample, $\mathcal T_t=\mathcal T$. Each of its two factors is its own adjoint, $e^{\ell}$ being a real function of the frame and $p_kp_l$
+a second derivative; their product is not, since they do not commute, but it is turned into an operator that is by a change of the function it acts on,
+\begin{equation}\label{eq:G-symmetric}
+\mathcal S=e^{-\ell/2}\,\mathcal T\,e^{\ell/2}=e^{-\ell/2}\,e^{\ell}\,e^{D^{kl}p_kp_l}\,e^{\ell/2}=e^{\ell/2}\,e^{D^{kl}p_kp_l}\,e^{\ell/2} ,
+\end{equation}
+the functions of the frame commuting among themselves. $\mathcal S$ is its own adjoint and positive, and $\mathcal T$ has the same eigenvalues, which are therefore real and positive. We call $\mathcal S$ the
+\textbf{symmetric operator of the evidence}. With $\psi_n$ and
+$e^{\lambda_n}$ the eigenfunctions and the eigenvalues of $\mathcal S$, $\lambda_0$ the largest, and for a long stretch (\SIsec{si:game}),
+\begin{equation}\label{eq:G-ground}
+p(\mathbf z_{1:t})\propto e^{\lambda_0t},\qquad p(\mathbf s_t\,|\,\mathbf z_{1:t})\propto e^{\ell(\mathbf s_t)/2}\,\psi_0(\mathbf s_t),\qquad p(\mathbf s_t\,|\,\mathbf z_{1:T})=\psi_0(\mathbf s_t)^2 ,
+\end{equation}
+with no approximation. $\lambda_0$ is the evidence for each sample, how well the record agrees with what the learner knows. The second is the posterior of the frame of sample $t$ given the
+records up to that sample; the third is its posterior given all the records of the stretch, those before and those after, and the two are different. The third is the product of the
+solution of Eq.~\eqref{eq:G-operator} that runs forwards and the one that runs backwards, the structure that Schr\"odinger found for a diffusion and set beside the wave
+function~\cite{schrodinger1931}; here it is the rule of Bayes. In the theory of large deviations $\mathcal S$ is the tilted operator of the walk of the frame, and $\lambda_0$ the generating
+function of the cumulants of $\ell$ summed along it~\cite{chetrite2015}. Given all the records the frame is again a walk, with its steps weighted by the leading eigenfunction,
+\begin{equation}\label{eq:G-driven}
+p(\mathbf s_{t+1}\,|\,\mathbf s_t,\mathbf z_{1:T})=e^{-\lambda_0}\;\frac{\psi_0(\mathbf s_{t+1})}{\psi_0(\mathbf s_t)}\;\mathcal S(\mathbf s_{t+1},\mathbf s_t),
+\end{equation}
+with $\mathcal S(\mathbf s',\mathbf s)$ the integral kernel of $\mathcal S$, the function of two frames by which it acts, $(\mathcal Sf)(\mathbf s')=\int d\mathbf s\,\mathcal S(\mathbf s',\mathbf s)f(\mathbf s)$: the walk of the frame as the records leave it, of which $\psi_0^2$ is the stationary law. The evidence changes with any unknown $\theta$ of $\ell$ as
+\begin{equation}\label{eq:G-hf}
+\frac{\partial\lambda_0}{\partial\theta}=\int d\mathbf s\;\psi_0(\mathbf s)^2\,\frac{\partial\ell}{\partial\theta} ,
+\end{equation}
+the average over the posterior given all the records of the derivative of the logarithm of the probability: the stationarity of the game, here in the form of the theorem of Hellmann and Feynman. When the record of one sample
+says little and the step is short, the two small together at a given ratio (Section~\ref{sec:G-first-way}), $\mathcal S$ is the exponential of $\mathcal L=D^{kl}p_kp_l+\ell$ up to commutators of the two terms, of the third order in their size, and $-\mathcal L$, with $-\ell$ as its potential, has the form of
+Eq.~\eqref{eq:G-example}. $\mathcal L$ then generates the Schr\"odinger equation in imaginary time, $\partial_\tau\pi=D^{kl}p_kp_l\,\pi+\ell\,\pi$, with the samples as the time
+$\tau$, $\hbar=1$, the inverse of the mass $2D^{kl}$~\cite{nelson1966} and the potential $-\ell$: $\pi_t$ obeys it forwards, the probability of the records after sample $t$ given its
+frame obeys it backwards, and $\psi_0$ is its ground state, $\lambda_0$ minus its energy~\cite{zambrini1986}. Its square is the posterior, a wave function in the sense of Born with the
+rule of Bayes in place of the postulate.
+
+\emph{A frame on a chaotic orbit.} A frame need not walk: it can move by a law of its own, and that law can be chaotic, with two nearby frames parting at a rate $\lambda$, the Lyapunov
+exponent. Such a frame is followed if and only if a sample brings more information than the motion loses, the divergence of Kullback and Leibler of a sample above $\lambda$; below, what is
+not known of the frame still grows exponentially, at the rate of the difference~\cite{gerbino2025}. It is the condition under which two chaotic systems that are coupled follow each
+other, the exponent of what parts them being negative, and near it the agreement holds for long stretches broken by rare bursts~\cite{ott2002}. What chaos gives in return is that one
+generator holds a number of distinct orbits that grows exponentially with their length, any of which is held, and reached from any other, by small steps~\cite{ott2002}.
+
+\emph{Practice and training.} Nothing in what precedes is special to a record without a response. A sample of training has its response as well, and its operator is that of
+Eq.~\eqref{eq:G-operator} with, by Eq.~\eqref{eq:G-joint2},
+\begin{equation}\label{eq:G-ell-training}
+\ell(\mathbf z_t,\mathbf F_t,\mathbf s)=\ln\int d\bar{\mathbf z}\;\bar p(\bar{\mathbf z})\;p_e\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big)\;p_\eta\big(\mathbf F_t-e^{s_kR^k}\bar{\mathbf z}\big)
+\end{equation}
+in the place of $\ell(\mathbf z_t,\mathbf s)$: the record and the response enter together, tied by the record in the reference frame that they share. The evidence of all the data is the last of
+Eq.~\eqref{eq:G-operator} with the operator of each sample, with or without a response, in its place, and Eqs.~\eqref{eq:G-symmetric} to~\eqref{eq:G-hf}, and what is built on them below, hold for it as they stand. For samples that
+do not follow each other, the step is replaced by the probability of the frame before any record, and the product falls into the sum of Eq.~\eqref{eq:G-evidence}.
+
+\emph{The potential, in two ways.} In the first the learner knows nothing of the structure in the record and takes it for a point: the record itself, read at the place of the frame, is the
+potential, and nothing is learned but a scale (Section~\ref{sec:G-first-way}). In the second the logarithm $\ell$ is a law to be found, the same for every sample up to its frame, a combination with a few numbers of the products of the known
+generators and of the coordinates,
+\begin{equation}\label{eq:G-concept}
+\ell=\sum_\alpha\theta_\alpha\,W_\alpha ,
+\end{equation}
+ordered by the degree of the products, a constant for the sines and the exponentials, a straight line for the functions of Airy, a parabola for those of Hermite; the order in which the
+products are let in has a guide in the expansions on several scales, by which large classes of evolution equations reduce to a few model equations~\cite{calogeroeckhaus1987,calogero1991,calogero2000}.
+The numbers $\theta_\alpha$ are those that make the evidence largest, with Eq.~\eqref{eq:G-hf} as its derivative; without a background they are the direction that the data carry to zero, as in the method of Prony and its extension to linear
+operators~\cite{peter2013}, in the principal differential analysis~\cite{ramsay2005}, and in the recovery of a Hamiltonian from one of its eigenstates, where for an operator of the form of
+$\mathcal L$ one eigenfunction fixes the potential up to a constant~\cite{qi2019,bairey2019}. We study the first way first.
+
+\subsection{The first way: the record as the potential}\label{sec:G-first-way}
+
+\emph{The point and the scale.} Let the learner take the structure for a point of height $u$, and let the background be independent from one place to the next, with the density $q$ at
+each. Eq.~\eqref{eq:G-ell} is then, up to a constant,
+\begin{equation}\label{eq:G-point-record}
+\ell(\mathbf z,s)=f\big(z(s)\big),\qquad f(z)=\ln\frac{q(z-u)}{q(z)} :
+\end{equation}
+the record read at the place of the frame, through the logarithm of the ratio of the probability that the point is there to that of the background alone. In the theory of filtering this
+ratio is the weight of the change of measure by which the records are referred to those of a background alone~\cite{zakai1969}. Nothing else of the background
+enters, and what follows holds for any $q$. Writing $\ell=\gamma\,\zeta$, with $\gamma$ its size and $\zeta$ the record as the learner reads it, for one shift
+\begin{equation}\label{eq:G-record-potential}
+\mathcal S_\zeta=e^{\gamma \zeta/2}\,e^{D\,p^2}\,e^{\gamma \zeta/2}=1+\gamma\,\big(b^2\,p^2+\zeta(s)\big)+\dots,\qquad b^2=\frac{D}{\gamma} ,
+\end{equation}
+the expansion for a learner that takes little from each record and lets the frame move little at each sample, $\gamma$ and $D$ small at a given $b$. The two factors never commute, $[\zeta,p^2]=-\zeta''-2\zeta'p$
+whatever the size of the record; what is small is their product. In the logarithm of $\mathcal S_\zeta$ the first corrections are commutators of the third order, $-\frac1{24}[\gamma \zeta,[\gamma \zeta,Dp^2]]
++\frac1{12}[Dp^2,[Dp^2,\gamma \zeta]]$, a correction $-\gamma^3b^2\zeta'^2/12$ of the record and one of the step, of relative order $\gamma^2$ at a given $b$ (\SIsec{si:game}). A record that is
+small with a step that is long is the other limit, not this one. For a background that changes at every sample the limit is known as the intermediate disorder of the polymer: at a given
+step, with what is taken from each record falling as the power $-1/4$ of the number of samples, the evidence of a background alone tends to the solution of
+$\partial_\tau\pi=D\,p^2\pi+\ell\,\pi$ with $\ell$ white in the frame and in the sample, the stochastic heat equation, whatever the density of the background~\cite{alberts2014}. To this order $\mathcal S_\zeta=e^{\gamma\mathcal L_b}$ with $\mathcal L_b=b^2p^2+\zeta$, and what follows holds for any $\ell$ in this limit,
+$\mathcal L=D\,p^2+\ell$, with $D=\gamma b^2$. For a white Gaussian background of variance $\sigma^2$, $f$ is a straight line, $\ell=\gamma\,z(s)$ up to a constant with $\gamma=u/\sigma^2$, and $\zeta$ is the
+record itself: minus the record is the potential, as a field is the potential of a linear operator in the inverse scattering transform~\cite{ggkm1967}, and a signal in the analysis of signals by
+their spectrum~\cite{laleg2013}. For a background with heavier tails $f$ bends, and a large value of the record counts for little more than a moderate one. The bend is needed: read without it, a background
+whose large values have a probability that falls as a power of the value no faster than $1+2/d$, with $d$ the number of frame parameters, captures the frame with its largest values at
+any $\gamma$~\cite{zygouras2024}. Nothing is learned, and what is to be
+chosen is $\gamma$ and the scale $b$.
+
+\emph{Frames and invariants.} Let the same held record be seen in another frame. With one frame parameter a transformation of the frame is a point map, $s\to s_a$, with a generator
+of the first order, $M=v(s)\,p$ and $e^{aM}f(s)=f(s_a)$, $v(s)$ being the velocity with which it moves the frame: it carries a function of the frame into a function of the frame, and the record
+into the record read in the carried frame, $e^{aM}e^{\ell/2}e^{-aM}=e^{\ell(\mathbf z,s_a)/2}$. It leaves the step unchanged, $[M,D\,p^2]=0$, only when $v$ is a constant: the shift, $M=p$, $s_a=s+a$.
+Carried by it by an amount $a$, the symmetric operator of the evidence of that record is
+\begin{equation}\label{eq:G-lax}
+\mathcal S(a)=e^{aM}\,\mathcal S\,e^{-aM}=e^{\ell(\mathbf z,s_a)/2}\,e^{D\,p^2}\,e^{\ell(\mathbf z,s_a)/2},\qquad \frac{d\mathcal S}{da}=\big[M,\mathcal S(a)\big],
+\end{equation}
+with $s_a$ the frame carried by the transformation: only the factors of the record move, and the record is still held, $a$ being the amount of the transformation and
+not a sample. A dilation of the frame, $M=s\,p$, changes the step as well, and it moves the eigenvalues unless the step is changed with it. The shift changes sign under the
+adjoint, $p^\dagger=-p$, so that $e^{aM}$ is unitary and $\mathcal S(a)$ is $\mathcal S$ seen through a unitary change of the functions of the frame: its eigenvalues do not
+depend on $a$, $\lambda_n(a)=\lambda_n$, and its eigenfunctions are those of $\mathcal S$ carried by the transformation, $\psi_n(a)=e^{aM}\psi_n$, read in the carried frame. The posterior moves with the
+record and the eigenvalues stay: they are functions of the record up to the shifts. The eigenvalues are the \textbf{invariants}, what the records are whatever their frame;
+the places of the eigenfunctions are the frames. $\lambda_0$ is the evidence for each sample, and a record made of structures apart from each other holds an eigenfunction on each, with its own
+eigenvalue: one invariant for each structure. Eq.~\eqref{eq:G-lax} is the equation of Lax, in which a linear operator is moved by another with its eigenvalues
+unchanged~\cite{lax1968,ggkm1967}; it holds for the exact operator, for samples of any size.
+
+\emph{The hierarchy.} In the limit of small samples Eq.~\eqref{eq:G-lax} is an equation for $\mathcal L$, and since the step does not change with $a$, for the record:
+\begin{equation}\label{eq:G-lax-limit}
+\frac{d\mathcal L}{da}=\big[M,\mathcal L\big],\qquad \frac{\partial\ell}{\partial a}=\big[M,\mathcal L\big] ,
+\end{equation}
+which requires $[M,\mathcal L]$ to be a function of the frame. With one frame parameter, the transformations of Eq.~\eqref{eq:G-lax} that keep the operator of the form of a step and a record are the shifts, $M=p$, which carry the
+record, $\partial_a\ell=\ell'$. They are the first of a hierarchy. An operator of the third order keeps the form if it is built from the record, $M=4p^3+\frac3D(\ell p+p\ell)$: then
+$[M,\mathcal L]$ is a function of the frame, and Eq.~\eqref{eq:G-lax-limit} becomes an equation for the record alone,
+\begin{equation}\label{eq:G-kdv}
+\frac{\partial\ell}{\partial a}=\ell'''+\frac6D\,\ell\,\ell' ,
+\end{equation}
+the equation of Korteweg and de Vries; the operators of the fifth, the seventh and higher orders give the rest of its hierarchy, all of whose flows commute~\cite{ggkm1967,lax1968}. Each
+flow keeps every eigenvalue, and by the theorem of Hellmann and Feynman, Eq.~\eqref{eq:G-hf}, $d\lambda_n/da=\int\psi_n^2\,\partial_a\ell\,ds=0$: the flows are the directions in which the record
+can change without changing the evidence. The evidence fixes the invariants and leaves these directions free; the first of them is the frame.
+
+\emph{Solitons.} The spectrum of $\mathcal L$ has two parts: the bound levels, the eigenvalues above the value of the record far from its structures, each with an eigenfunction that
+stays on a structure; and below them a continuous part, of functions that run over all the frames, as waves, and are in part sent back by the record. A record is \emph{without reflection}
+when it sends back nothing, at any level: nothing of it is in the continuous part, and all of it is in its bound levels. Such a record is fixed by its $N$ eigenvalues $\lambda_n=D\kappa_n^2$ and by $N$ places $s_n$, and by nothing else~\cite{kay1956}:
+\begin{equation}\label{eq:G-reflectionless}
+\begin{gathered}
+\ell=2D\,\frac{d^2}{ds^2}\ln\det(1+A),\qquad A_{mn}=\frac{c_mc_n\,e^{-(\kappa_m+\kappa_n)s}}{\kappa_m+\kappa_n},\qquad c_n^2=2\kappa_n\,e^{2\kappa_ns_n},\\
+\psi_n=\sum_m\big[(1+A)^{-1}\big]_{nm}\,c_m\,e^{-\kappa_ms},
+\end{gathered}
+\end{equation}
+the eigenfunctions already normalised. The eigenvalues do not depend on the places, even when the structures overlap. The shift moves all the places together, the flow of Eq.~\eqref{eq:G-kdv}
+moves each at its own speed, $4\kappa_n^2$, the next flow at $16\kappa_n^4$: the first $N$ flows move the $N$ structures each on its own. No flow changes an eigenvalue, and the flows beyond the first $N$ are combinations of them on such a record: the $2N$ numbers of Eq.~\eqref{eq:G-reflectionless} are all that the hierarchy holds, and nothing is to be gained from its higher equations. The eigenvalues are the invariants and the places the
+frames, one invariant and one frame for each structure, exactly; the places are left free by the evidence and fixed by the posterior. In Eq.~\eqref{eq:G-setting} a record has one
+frame, the place of all that it holds; the places of the structures within it are frames in this second sense, those of a learner that takes each structure for a record of its own, and when
+the structures are carried together they are numbers of the record in the reference frame. The record is the sum of the squares of its own
+eigenfunctions,
+\begin{equation}\label{eq:G-trace}
+\ell=4D\sum_n\kappa_n\,\psi_n^2 ,
+\end{equation}
+each weighted by $4D\kappa_n=4\sqrt{D\lambda_n}$; for structures apart from each other $\psi_n^2$ is the posterior of a learner aligned on structure $n$. This is the representation of a signal
+of~\cite{laleg2013}, which any record approaches as the step shrinks, at the price of many levels for each structure; a structure of height $\ell_{\max}$ and width $w$ holds one level when
+$D\gtrsim\ell_{\max}w^2$, in the first way when $b\gtrsim w\sqrt{z_{\max}}$, the scale of the structure. For one structure the family in closed form beyond the parabola is the well of Pöschl and
+Teller~\cite{poschl1933}, $\ell=D\nu(\nu+1)\kappa^2/\cosh^2\kappa(s-s_0)$, with $\lambda_0=D\kappa^2\nu^2$ and $\psi_0\propto\cosh^{-\nu}\kappa(s-s_0)$, without reflection when $\nu$ is an integer: a structure
+that is not of this form is well guessed by it, height and curvature matched (\SIsec{si:game}).
+
+\emph{A potential found from the evidence.} The potential can itself be found from the posterior that it produces, and what that closure does is seen in the simplest case, a potential
+that is free, with a quadratic cost. Eq.~\eqref{eq:G-hf}, for a change of the potential at one frame, is $\delta\lambda_0/\delta\ell(\mathbf s)=\psi_0(\mathbf s)^2$: the evidence gains, where the
+potential is raised, what the posterior holds there. The potential that makes $\lambda_0[\ell]-\frac1{2g}\int\ell^2\,d\mathbf s$ largest is then proportional to the posterior that it produces,
+$\ell=g\,\psi_0^2$. With one frame parameter its solution is the record of Eq.~\eqref{eq:G-reflectionless} with one structure, for which Eq.~\eqref{eq:G-trace} reads
+$\ell=4D\kappa\,\psi_0^2$, so that $g=4D\kappa$: $\ell=2D\kappa^2/\cosh^2\kappa(s-s_0)$, the well of Pöschl and Teller with $\nu=1$, with
+$\psi_0=\sqrt{\kappa/2}/\cosh\kappa(s-s_0)$, $\kappa=g/4D$ and $\lambda_0=D\kappa^2=g^2/16D$, at a place $s_0$ that the evidence leaves free (\SIsec{si:game}). Put into $\mathcal L\psi_0=\lambda_0\psi_0$,
+the closure is the stationary nonlinear Schr\"odinger equation, $D\psi_0''+g\psi_0^3=\lambda_0\psi_0$, and this is its soliton. Eqs.~\eqref{eq:G-reflectionless} and~\eqref{eq:G-trace} hold for any
+record without reflection; what the closure adds is that, of all the potentials, the evidence selects one of these. For several structures Eq.~\eqref{eq:G-trace} is the same closure with a
+weight for each structure, $4D\kappa_n$; with a single $g$ all the structures would come out with the same evidence. When the potential changes from sample to sample the same
+closure, the potential proportional to the product of the solution that runs forwards and the one that runs backwards, is that of the most probable history of the equation of Kardar,
+Parisi and Zhang: the two solutions obey a pair of nonlinear equations, the nonlinear Schr\"odinger equation in imaginary time, with the Lax pair of Zakharov and Shabat, in which they are the two
+potentials, and it is solved by the inverse scattering transform~\cite{krajenbrink2021,krajenbrink2022}. The soliton above is its solution at rest. A potential found from the evidence
+under a Gaussian prior is thus a soliton, and its equation is integrable. A quadratic cost being the logarithm of the probability of a white field, the same soliton is the most probable
+way in which a background alone gives a large evidence, and the probability of it falls as the exponential of the power $3/2$ of that evidence~\cite{krajenbrink2021}. In the game the potential is
+tied to the records through a model, and what is free is the model; whether this structure is kept there is the next thing to be developed.
+
+\emph{Several frame parameters.} A transformation of the frame is again a point map, $\mathbf s\to\mathbf s_a$, with a generator of the first order,
+\begin{equation}\label{eq:G-point}
+M=v_k(\mathbf s)\,p_k,\qquad e^{aM}f(\mathbf s)=f(\mathbf s_a),\qquad e^{aM}\,e^{\ell/2}\,e^{-aM}=e^{\ell(\mathbf z,\mathbf s_a)/2},
+\end{equation}
+with $v_k(\mathbf s)$ the velocity with which it moves the frame. The operators of the first order that commute with $D^{kl}p_kp_l$ generate the isometries of the step: the shifts of each coordinate of the
+frame, $M=p_k$, and the rotations between two coordinates along which the step is the same, $M=s_kp_l-s_lp_k$; in $N$ frame parameters, $N$ shifts and $N(N-1)/2$ rotations, and no others. Each
+changes sign under the adjoint, and for each Eq.~\eqref{eq:G-lax} holds with $D^{kl}p_kp_l$ in the place of $D\,p^2$: the eigenvalues are the invariants up to the isometries of the step, and
+dilations and shears move them unless the step is moved with them. The step is made the same along all the frame parameters by a linear change of their coordinates, the principal axes of $D^{kl}$ rescaled, $D^{kl}p_kp_l=D\,p^2$
+exactly. A record that is a sum, $\ell=\sum_a\ell_a(s_a)$, separates, and not only in the limit: $\mathcal S$ is the product of the operators of each coordinate, its eigenvalues the products of theirs and
+its eigenfunctions the products, each coordinate with its own solitons, as particles that do not interact. Such a record is a set of ridges, not of structures: a structure ties its
+coordinates. For a record that is not a sum, no transformation other than the isometries is known that keeps the invariants~\cite{manakov1976,taimanov2022}; with two frame parameters
+there are flows that keep one level~\cite{veselov1984}, and we make no use of them. With one frame parameter what was said above is exact. With more, the isometries are exact and the
+rest is an approximation, one for all that follows: the packet.
+
+\emph{The packet.} Let a structure have a frame of its own: coordinates $\mathbf u$, which are those of the frame carried by point maps $M_\mu$ of Eq.~\eqref{eq:G-point} by amounts $a_\mu$
+that place them on the structure, turn them along it and, where needed, stretch or bend them. In these coordinates let the leading eigenfunction be a product of functions of one
+coordinate each:
+\[
+\Psi\propto e^{a_\mu M_\mu}\,\Phi,\qquad \Phi(\mathbf u)=\prod_a\phi_a(u_a) .
+\]
+This is the packet. Its unknowns are the amounts $a_\mu$, a few numbers, and the profiles $\phi_a$, functions of one coordinate, and the evidence fixes both. A function on which
+$\mathcal L$ is tried bounds the evidence from below, $\lambda_0\ge\avg{\Psi|\mathcal L|\Psi}=\avg{\ell}-D\int|\partial\Psi|^2d\mathbf s$, the record averaged over the packet less the cost of
+the width of the packet, and the best packet is the one for which this is largest.
+
+\emph{The frame of the packet.} Let the packet be carried a little further by one of the maps, $\Psi\to(1+\delta a\,M)\Psi$. The bound changes by
+$-\delta a\,\avg{\Psi|[M,\mathcal L]|\Psi}$, so that at the best amounts
+\begin{equation}\label{eq:G-packet}
+\avg{\Psi|\,[M_\mu,\mathcal L]\,|\Psi}=0\ \ \text{for each map}:\qquad
+\avg{\partial_k\ell}=0,\qquad 2D\!\int\!\partial_k\Psi\,\partial_l\Psi\,d\mathbf s=-\avg{(s-m)_k\,\partial_l\ell} ,
+\end{equation}
+the first for the shifts, $M=p_k$, and the second for the linear maps about the centre $\mathbf m$ of the packet, $M=(s-m)_kp_l$, the averages being over $\Psi^2$. Both can be read
+without the commutator. A shift of the packet by $\delta a$ along the coordinate $k$ leaves its width as it is and changes the average of the record by $\delta a\,\avg{\partial_k\ell}$:
+at the best place the record exerts no force on the packet. The map $(s-m)_kp_l$ moves each point of the packet along $l$ in proportion to its distance from the centre along $k$:
+with $k=l$ it stretches the packet along one axis, with $k\neq l$ it shears it. A stretch by $1+\delta a$ along $k$ divides the cost of the width along that axis, $D\int(\partial_k\Psi)^2$,
+by $(1+\delta a)^2$, a loss of $2\,\delta a$ times that cost, and it changes the average of the record by $\delta a\,\avg{(s-m)_k\partial_k\ell}$; at the best width the two cancel, which
+is the theorem of the virial. A shear does the same with the mixed terms. The difference of the shears $(k,l)$ and $(l,k)$ is a rotation, which is an isometry and costs no width,
+so that $\avg{(s-m)_k\partial_l\ell-(s-m)_l\partial_k\ell}=0$: the record exerts no torque on the packet, and this fixes its axes. The exact $\psi_0$ obeys the first of
+Eq.~\eqref{eq:G-packet} for every operator $M$, because $\mathcal L\psi_0=\lambda_0\psi_0$~\cite{hirschfelder1960}; a packet obeys it for the maps that it is free to make~\cite{epstein1961},
+and each map added brings it closer to $\psi_0$. For the isometries it is Eq.~\eqref{eq:G-lax}, the evidence that does not change: their amounts are the frame of the structure, its
+place and its orientation. The amounts of the other maps are its shape. The amounts are computed by turns with the profiles: with the profiles held, each amount is moved in the
+direction in which the bound grows, which the left sides of Eq.~\eqref{eq:G-packet} give, the centre along the force, the axes along the torque, the widths by the virial, until these
+vanish; or, the amounts being few, the bound is made largest in them directly. The start is in closed form. For a Gaussian profile of covariance $C$ the second of
+Eq.~\eqref{eq:G-packet} closes in $C$ alone, $C^{-1}DC^{-1}=-2\avg{\partial\partial\ell}$, the curvature of the record averaged over the packet, with
+$\avg{\Psi|\mathcal L|\Psi}=\avg{\ell}-\frac14D^{kl}(C^{-1})_{kl}$: the centre is where the record smoothed by the packet is largest, and the axes are those of $C$.
+
+\emph{The profile of the packet.} In the coordinates of the packet each profile is the leading eigenfunction of its coordinate, with the record averaged over the others,
+\begin{equation}\label{eq:G-hartree}
+\big(D\,p_a^2+\bar\ell_a\big)\phi_a=\mu_a\,\phi_a,\qquad \bar\ell_a(u_a)=\int\ell\prod_{b\neq a}\phi_b^2\,du_b ,
+\end{equation}
+solved by turns: the mean field of Hartree~\cite{hartree1928}, in the frame of the packet. Each $\bar\ell_a$ is fitted by Eq.~\eqref{eq:G-reflectionless} or by a well of Pöschl and
+Teller, so that the profile has the shape that the record gives it, which is not a Gaussian, and $\lambda_0$, $\psi_0$ and the frames follow in closed form. This is where the two ways
+meet: the packet keeps of the law of the second way the terms in one coordinate and the average of the others, and the first way fits each of its factors. With the profiles free the
+stretches along the axes are already in them, and the maps that count are those that tie the coordinates. The rotations leave the step as it is, and Eq.~\eqref{eq:G-hartree} holds
+with the same $D$. A map that is not an isometry changes the step, and the profiles are found with the step so changed: under a bend, $u_2\to u_2-c\,u_1^2$, $D\,p^2$ becomes
+$D\,[(p_1-2c\,u_1p_2)^2+p_2^2]$, which for a product is again one problem for each coordinate (\SIsec{si:game}). For a structure that is an ellipse turned by $34$ degrees from the axes
+of the frame, a product in the axes of the frame misses $3.6\%$ of the evidence; the packet turns by the angle of no torque, which is that of the ellipse, and misses $0.06\%$ ($0.4\%$ with
+the Gaussian profile of the start). For a structure that is curved the packet with a turn alone misses $4.3\%$ and with a bend $1.4\%$, the bend being less than half that of the
+structure: the posterior follows the curve less than the record does (\SIsec{si:game}).
+
+\emph{Many frame parameters.} Nothing in the packet needs a grid of frames. For $N$ frame parameters it is $N$ functions of one coordinate and of the order of $N^2$ amounts, with
+averages over a product, where a grid of $G$ values for each parameter has $G^N$ frames. With the Gaussian profile, along a stream, it is the filter of Kalman~\cite{kalman1960}, a step
+adding $2D^{kl}$ to the covariance and a record minus its averaged curvature to the inverse of it. For the paths of the frame in a random medium it is the variational method of Mézard and
+Parisi, which they show to be exact in the limit of many transverse components~\cite{mezardparisi1991}. These are our frame parameters: when a record ties each of them to many others,
+each meets the others through sums that do not fluctuate, and what the packet misses of the evidence does not grow while the evidence grows with their number (\SIsec{si:game}). Many
+frame parameters are where the packet is needed, and for such a record where it is right.
+
+\emph{Several structures.} A packet is for one structure. A record with several has a packet on each, each found alone, and this is the same approximation, not another: what is added
+is the weight of each packet. For a record that is held, after $T$ samples the probability of the frame is
+$\pi_T=\sum_\alpha e^{\lambda_\alpha T}\,e^{\ell/2}\psi_\alpha\,\avg{\psi_\alpha|e^{-\ell/2}\pi_0}$, each structure weighted by its own evidence, until the largest takes all. Until then the
+posterior is a mixture of the packets, and a single one would say that the frame is known when it is not. For two structures with the evidences $1.00$ and $0.86$ for each sample, the
+weights of the two packets are the exact ones to $0.002$ at every $T$; for two equal structures a single packet settles on one of them, with the evidence right to $0.2\%$ and the posterior
+wrong, all on one structure in the place of half on each (\SIsec{si:game}). It is the form that Mézard and Parisi find for a polymer in a given medium, states that are each a Gaussian
+packet, with weights the exponentials of minus their free energies~\cite{mezardparisi1991}; in the theory of filtering it is the sum of Gaussians, each a filter of Kalman weighted by its
+evidence~\cite{alspach1972}, and for a mean field its extension to mixtures~\cite{bishop1998}. The structures need not be real. A background alone makes structures by chance: for a
+record that is held and a white background the most probable of them is the soliton above, and their number with an invariant above $\lambda$, for each unit of the frame, falls as
+$\exp(-\frac83\sqrt D\,\lambda^{3/2}/W)$ with one frame parameter, $W$ being $\gamma^2\sigma^2$ times the spacing of the frames, and as the exponential of the power $2-d/2$ of $\lambda$
+with $d$ of them, below four~\cite{halperin1966,zittartz1966,yaida2016}. A structure holds the frame when its invariant is above the largest of these over the frames allowed. A learner
+that is fed a background alone, or that takes from each record more than it holds, has its weight on these packets of chance, on one and then on another as the records come: the sharp
+and wrong posterior of what follows. With the true model the weights are what the records warrant, and along a stream, when the frame is followed, the packet of the structure takes all of it.
+
+\emph{Records that change.} Along a stream whose records change the hierarchy is in the frame and the sample together. In the limit of small samples $\pi$ obeys
+$\partial_\tau\pi=D\,p^2\pi+\ell(s,\tau)\,\pi$, and the operator $-\partial_\tau+D\,p^2+\ell$ is the one whose flows are the hierarchy of Kadomtsev and Petviashvili, in its second
+form, the sample being its second coordinate~\cite{boiti2011}. Its records without reflection are, with $f$ any positive solution of the equation without a record,
+\begin{equation}\label{eq:G-kp}
+\ell(s,\tau)=2D\,\frac{\partial^2}{\partial s^2}\ln f,\qquad f=\sum_n a_n\,e^{\kappa_ns+D\kappa_n^2\tau},\qquad \beta=\frac1f ,
+\end{equation}
+$\beta$ being exactly the probability of the records to come given the frame, up to a constant, and $\pi\beta$ the posterior given all the records, with $\pi=(g'f-gf')/f$ and $g$ the term of $f$ of largest
+$\kappa$. With two terms it is the soliton of one structure that moves, at the velocity $-D(\kappa_1+\kappa_2)$, with the height $D(\kappa_1-\kappa_2)^2/2$; with more, structures that move each at
+its velocity and, what no record that is held does, meet and merge into one, or part (\SIsec{si:game}).
+
+\emph{Following the frame.} For a point that moves as a random walk in a white background the first way is the planted directed polymer~\cite{kim2025}: with one frame parameter the frame is followed
+at any strength of the structure, after a time that grows as the structure weakens, with no threshold. What a sample brings is there the divergence of Kullback and Leibler between a record
+with the structure at a frame and the background; when it is the same at every sample the entropy of the posterior of the frame settles at a value that is universal, and when it decays
+faster than $t^{-1/2}$ the frame is lost~\cite{gerbino2026}. These are results for a point, and they hold for a structure as long as it is narrower than what is known of its frame: two copies of the frame that see the same records
+attract each other through the correlation of $\ell$ between two frames, a point for a point and the width of the structure otherwise, and when the frame is known within that width the
+shape of the structure enters~\cite{calabrese2010}. The number of frame parameters decides the rest~\cite{jin2022,mcculloch2026}. With two, a learner whose model is the true one still follows the frame at any strength, but over a length
+that grows exponentially as the structure weakens; with three there is a threshold, that of the polymer between weak and strong disorder~\cite{zygouras2024}. Fed a background alone, a learner settles on a path of chance after a number
+of samples of the order of $D/(\gamma\sigma)^4$ with one frame parameter, $D$ in units of the spacing of the frames, and exponential in $D/(\gamma\sigma)^2$ with two; with three, never
+below the threshold~\cite{zygouras2024}. A learner that takes from each
+record more than it holds, $\gamma$ above the true $u/\sigma^2$, fails from two frame parameters on in a way of its own: its posterior is sharp, and in the wrong place. One that takes less, with three,
+has a posterior that spreads over all the frames. The true model is the best that a learner can assume, and at equilibrium inference with it has none of the glassy phases of disordered systems; what can remain is a hard phase, in
+which the posterior holds the answer and a loop started from nothing does not reach it~\cite{zdeborova2016}; and a learner that tries the values of what it assumes can tell from its own posterior when the frame is followed~\cite{mcculloch2026}.
+
+\emph{The record with its background.} Let the record be a structure at the frame $s_0$ plus a white Gaussian background, $z(s)=\bar z(s-s_0)+e(s)$, so that $\ell=\gamma z$. Without the background the operators of two records that differ
+by their frame are carried into each other by Eq.~\eqref{eq:G-lax}: the eigenvalues are the same, and the centre of the posterior, $\avg{s}=\int s\,\psi_0^2\,ds$, moves with the frame. The
+background changes both, and to the first order in it (\SIsec{si:game})
+\begin{equation}\label{eq:G-chi}
+\delta\avg{s}=\int\chi\,e\,ds,\qquad \chi=\gamma\,\psi_0\sum_{m>0}\coth\!\Big(\frac{\lambda_0-\lambda_m}{2}\Big)\avg{\psi_m|s|\psi_0}\,\psi_m,\qquad \delta\lambda_0=\gamma\int\psi_0^2\,e\,ds ,
+\end{equation}
+with the eigenfunctions and the eigenvalues those of $\mathcal S_{\bar z}$. A displacement of the structure by $a$ is the change $-a\,\partial_s\bar z$ of the record, and it moves the centre by $a$, so that
+$\int\chi\,(-\partial_s\bar z)\,ds=1$. For a white background of variance $\sigma^2$ the centre then reads the frame with the variance
+\begin{equation}\label{eq:G-chi-var}
+\avg{\delta\avg{s}^2}=\sigma^2\int\chi^2\,ds\;\ge\;\frac{\sigma^2}{\int(\partial_s\bar z)^2\,ds} ,
+\end{equation}
+by the inequality of Schwarz on the two functions of the identity. The right-hand side is the least variance of any reading of the frame, that of a filter matched to the structure, and it
+is reached when $\chi$ is proportional to $\partial_s\bar z$: the operator, which does not know the structure, reads its frame as well as a filter that does, to the extent that its leading
+eigenfunction has the shape of the structure, which the scale $b$ sets. The invariant is read with the variance $\gamma^2\sigma^2\int\psi_0^4\,ds$. For the records of Eq.~\eqref{eq:G-reflectionless}
+and the wells of Pöschl and Teller the eigenfunctions in these sums are known in closed form. The first order holds for a record taken to say little; with
+$\gamma$ of order one the background is at times read as a structure, the sharp and wrong posterior of a learner that takes too much.
+
+\subsection{The game, step by step}\label{sec:G-practice}
+
+\emph{The first step of the game.} With Eq.~\eqref{eq:G-record-potential} the first step of Section~\ref{sec:G-game} starts with no density of the records in the reference frame: what
+the records have in common is read from them, and what is assumed to read them is then fixed by the evidence, in a loop. Step by step:
+\begin{enumerate}
+\item \emph{What is given.} The records of practice $\mathbf z_t$, and the known generators $Q^k$, which fix the frame parameters $\mathbf s$ and how a record is carried, $e^{s_kQ^k}$.
+\item \emph{What is assumed, to be fixed by the loop.} The density $q$ of the background: the structures are localised, so that the bulk of the values of all the records is the
+background, and its histogram is the first $q$ (for a Gaussian, the median and the spread). When the content fills the record, as in a photograph, the bulk of the values is the content
+and not the background; the differences between neighbouring values, in which the content largely cancels, give the first $q$ instead. The step $D^{kl}$, a property of the stream (Eq.~\eqref{eq:G-walk}) that is not known: a first
+guess. The record in the reference frame: a point of height $u$, the first way, so that the scale follows, $b^2=D/\gamma$ (Eqs.~\eqref{eq:G-point-record} and~\eqref{eq:G-record-potential}).
+And the number $N$ of structures.
+\item \emph{What is integrated}, at the current assumptions. The potential of each record, $\ell_t(\mathbf s)$: for the point, Eq.~\eqref{eq:G-point-record}, the record read at the place to which the
+frame carries it; for a record in the reference frame $\bar{\mathbf z}$, $\ln q(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z})-\ln q(\mathbf z_t)$, which is Eq.~\eqref{eq:G-ell} for the simplest $\bar p$, all on one record:
+a context that does not vary from one sample to the next (for one that does, see below). The operator of each sample, $\mathcal T_t$
+of Eq.~\eqref{eq:G-operator}, or $\mathcal S_t$ of Eq.~\eqref{eq:G-symmetric} for a record that is held, applied and never formed: two multiplications and one step of the diffusion, by its
+integral kernel (Eq.~\eqref{eq:G-driven}) or by the transform of Fourier, in which $e^{D^{kl}p_kp_l}$ is a multiplication. Then, for a stream, the pass forwards with Eq.~\eqref{eq:G-operator}
+and backwards with its adjoint (\SIsec{si:game}): the posterior of each frame given all the records, $\pi_t\beta_t/p(\mathbf z_{1:T})$, that of each pair of consecutive frames, and the
+evidence $\ln p(\mathbf z_{1:T})$; for a record that is held, the leading eigenpairs of $\mathcal S_t$, started in closed form by the fits of Eqs.~\eqref{eq:G-reflectionless} and~\eqref{eq:G-hartree}
+or by wells of Pöschl and Teller, a projection on their span and an iteration by blocks (\SIsec{si:game}).
+\item \emph{What comes out}: the frame $\mathbf s_t$ of each record, with its posterior; for a record that is held, the places $\mathbf s_{t,n}$ of its structures (for structures that
+overlap, the places of the fit, since their eigenfunctions mix unless the record is without reflection) and the invariants $\lambda_{t,n}$ (Eq.~\eqref{eq:G-ground}); the posteriors of the frames; the evidence; and the records in the reference frame, each record carried back by its
+frame and averaged over the posterior of the frame given all the records, $\int d\mathbf s\,p(\mathbf s_t=\mathbf s\,|\,\mathbf z_{1:T})\,e^{-s_kQ^k}\mathbf z_t$, as in Eq.~\eqref{eq:G-joint}: the posterior is
+$\psi_{t,0}(\mathbf s)^2$ for a record that is held (Eq.~\eqref{eq:G-ground}), $\pi_t\beta_t/p(\mathbf z_{1:T})$ along a stream, and $e^{\ell_t(\mathbf s)}p(\mathbf s)/p(\mathbf z_t)$ for records that do not follow each other.
+\item \emph{The closure.} Three things were assumed in step 2 and are now computed anew: the density $q$ of the background, the density $p_\xi$ of the step, and the record in the
+reference frame $\bar{\mathbf z}$. All the rest is held as it stands: the records $\mathbf z_t$, which are given, and the posteriors of the frames that came out of steps 3 and 4, which were
+computed with the $q$, the $p_\xi$ and the $\bar{\mathbf z}$ of the turn before. The posteriors enter through the brackets, which are averages over them: for a function of the frame of record $t$, and for a function of the frames of records $t$ and $t+1$,
+\begin{gather*}
+\avg{f}_t=\frac1{p(\mathbf z_{1:T})}\int d\mathbf s\;f(\mathbf s)\;\pi_t(\mathbf s)\,\beta_t(\mathbf s),\\
+\avg{f}_{t,t+1}=\frac1{p(\mathbf z_{1:T})}\int d\mathbf s\int d\mathbf s'\;f(\mathbf s,\mathbf s')\;\beta_{t+1}(\mathbf s')\,e^{\ell_{t+1}(\mathbf s')}\,p_\xi(\mathbf s'-\mathbf s)\,\pi_t(\mathbf s) ,
+\end{gather*}
+the first over the posterior of the frame of record $t$ given all the records, $\pi_t\beta_t/p(\mathbf z_{1:T})$, the second over that of two consecutive frames, $\mathbf s$ of record $t$ and
+$\mathbf s'$ of record $t+1$. The sums over $t$ run over the $T$ records of the stream, and $i$ over the $n$ values of a record. With the posteriors held, the self-consistent evidence of Eq.~\eqref{eq:G-F} is largest,
+with nothing assumed of the form of the two densities, at
+\begin{equation}\label{eq:G-closure}
+\begin{gathered}
+q(e)=\frac1{Tn}\sum_{t,i}\Big\langle\delta\big(e-\big[\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big]_i\big)\Big\rangle_t,\qquad
+p_\xi(\boldsymbol\xi)=\frac1{T-1}\sum_t\Big\langle\delta\big(\boldsymbol\xi-\mathbf s'+\mathbf s\big)\Big\rangle_{t,t+1},\\
+\sum_t\Big\langle\big(e^{s_kQ^k}\big)^{\!\top}\,\frac{q'}{q}\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big)\Big\rangle_t=0 .
+\end{gathered}
+\end{equation}
+On the left of the first line are the new $q$ and the new $p_\xi$, and the second line is an equation for the new $\bar{\mathbf z}$, solved first, with the $q$ of the turn before; in the
+brackets $\mathbf s$ is the variable of the average, $\delta$ is the function of Dirac, and $q'/q$ is taken at each value of the record. In words: the new background is the density of what
+is left of the records once the structure is taken out, as the posteriors see it; the new step is the density of the differences between consecutive frames, as the posteriors see them,
+and it enters the operator with all its cumulants (Eq.~\eqref{eq:G-step}), not the second alone; the new record in the reference frame is the one for which what is left, weighted by the
+slope of $\ln q$ and carried back, averages to zero. A density is kept to what the data can fix, a histogram or its first cumulants, counted by the evidence. For a Gaussian background of
+variance $\sigma^2$, a Gaussian step and generators that are symmetries, Eq.~\eqref{eq:G-closure} is
+\begin{gather*}
+\bar{\mathbf z}=\frac1T\sum_t\Big\langle e^{-s_kQ^k}\mathbf z_t\Big\rangle_t,\qquad
+\sigma^2=\frac1{Tn}\sum_t\Big\langle\big|\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big|^2\Big\rangle_t,\\
+2D^{kl}=\frac1{T-1}\sum_t\Big\langle(\mathbf s'-\mathbf s)_k(\mathbf s'-\mathbf s)_l\Big\rangle_{t,t+1}.
+\end{gather*}
+Each of these is the derivative of the evidence in what is assumed, set to
+zero: Eq.~\eqref{eq:G-hf}, with the posterior of each sample in the place of $\psi_0^2$. It is also a statement about probabilities, the condition of
+Nishimori~\cite{iba1999,zdeborova2016}. Under the true model, a frame drawn from the posterior $p(\mathbf s_t\,|\,\mathbf z_{1:T})$ has, together with the records, the law of the true frame.
+The right sides of Eq.~\eqref{eq:G-closure}, computed with the true $q$, $p_\xi$ and $\bar{\mathbf z}$, then return on average that same $q$ and that same $p_\xi$: what is left of the
+records, and the differences between the frames, have as the posterior sees them the densities that were assumed. The closure imposes this on the data in hand, for whatever densities: its
+fixed point is where what is assumed is what the posteriors return. Steps 3 to 5
+are then repeated. The record in the reference frame need not be free, one number for each pixel: written as Eq.~\eqref{eq:G-reflectionless}, with its $\kappa_n$ and its places fitted at each turn,
+and across the frame parameters with Eq.~\eqref{eq:G-hartree}, it takes any shape with a few numbers, which are its invariants and its frames, and it takes up less of the noise; $N$ is chosen
+by the evidence with the count of what is fitted (\SIsec{si:game}). This is the algorithm of expectation and maximisation~\cite{dempster1977}, for a stream that of Baum and Welch~\cite{baum1970}, the two halves of the maximisation of
+$\mathcal F$ in the posteriors and in what is assumed, and no turn lowers the evidence; neither half needs to be done in full~\cite{neal1998}. It is the loop of the self-consistent field of
+the theory of the density, and the same means make it fast: a mixing of the last few turns, that of Pulay or of Anderson~\cite{pulay1980,walker2011}, or an extrapolation along the last
+two~\cite{varadhan2008}; the eigenfunctions updated together with what is assumed, one application of the operator for each turn, in the way of Car and Parrinello~\cite{car1985}; and, when
+the evidence has more than one maximum, an annealing, the logarithm of the probability divided by a temperature brought down to one, a learner that takes little from each record
+and then more~\cite{ueda1998}. After the first turn the record in the reference frame is no longer a point but the structure itself, and the scale of the point is no longer needed. From a point, from a random record,
+and from a step wrong by a factor of twenty, the loop reaches the same maximum, with the extrapolation of~\cite{varadhan2008} the fastest of these means and the annealing never needed
+in the cases tried (\SIsec{si:game}). The annealing earns its place for weak records that do not follow each other, where the loop has several maxima; it needs a small push of the
+record in the reference frame at each temperature, since a flat record is a fixed point of the loop at every temperature, the posterior of a flat record being flat.
+\item \emph{The choices that the loop does not make.} For a record that is held the evidence for each sample falls as the step grows (\SIsec{si:game}): the step is fixed only by a stream
+in which the frame moves. Records that do not follow each other have no step, their frames are independent with the prior $p(\mathbf s)$, and the loop runs on the record in the reference frame
+and on $q$ alone; the memory of a stream is then missing, and a record is at times aligned on the wrong structure, which along a stream does not happen (\SIsec{si:game}). The number $N$ of
+structures is compared between loops by the evidence, as any two classes of models are (Section~\ref{sec:G-game}), and so is the density of the background: a background with
+impulsive values is told from a Gaussian one by the evidence, and the $q$ fitted to the residual halves the error of the record in the reference frame (\SIsec{si:game}).
+\end{enumerate}
+What leaves the first step is, for each record, its frames, its invariants and its record in the reference frame, together with $q$, $D^{kl}$ and the evidence.
+
+\emph{Several records in the reference frame.} In Eq.~\eqref{eq:G-setting} the record in the reference frame depends on the context, and it differs from one sample to the next when the context
+does: $\bar p$ then has more than one record. Several structures that are carried together are not this case; they are one record. Two expressions change, and only two. The potential,
+Eq.~\eqref{eq:G-ell}, and the closure of the record in the reference frame, the last of Eq.~\eqref{eq:G-closure}: for a context of a few kinds, records $\bar{\mathbf z}_c$ with weights $\rho_c$, and a Gaussian background,
+\begin{equation}\label{eq:G-kinds}
+\ell(\mathbf z_t,\mathbf s)=\ln\sum_c\rho_c\,e^{\ell_c(\mathbf z_t,\mathbf s)},\qquad
+\bar{\mathbf z}_c=\frac{\sum_t\avg{\delta_c\,e^{-s_kQ^k}\mathbf z_t}_t}{\sum_t\avg{\delta_c}_t},\qquad \rho_c=\frac1T\sum_t\avg{\delta_c}_t ,
+\end{equation}
+with $\ell_c$ the potential of the record $\bar{\mathbf z}_c$ alone and the averages over the posterior of the frame and of the kind together, $p(\mathbf s,c\,|\,\cdot)\propto\rho_c\,e^{\ell_c}$ times that of
+the frame; for a context that varies continuously, $\bar{\mathbf z}=\bar w\,{\tilde{\mathbf x}}$ with $\bar w$ the footprints of Section~\ref{sec:data-spaces}, the sum is an integral, Gaussian for a Gaussian
+context and background, and the closure is that of the footprints, each record carried back and weighted by the context that it holds. With a response the same sum or integral is taken over
+the two factors of Eq.~\eqref{eq:G-ell-training} together, the record and the response of a sample being of the same kind. All the rest stands as it is: the operator of each sample, the
+pass forwards and backwards, the closures of $q$ and of the step, and what was said of the invariants, $\ell$ being a function of the frame whatever $\bar p$ is.
+
+\emph{The new concept.} What the first step hands to the second is, for each sample of training, its frame and its record in the reference frame, with its response. The new concept is what
+ties them, the $R^k$ of Eq.~\eqref{eq:G-setting}, and they are those that make the evidence largest, with Eq.~\eqref{eq:G-hf} and the $\ell$ of Eq.~\eqref{eq:G-ell-training} as its
+derivative. The closures are those of the first step with the response in the place of the record: the record in the reference frame as the response sees it, the responses
+carried back by $e^{-s_kR^k}$ and averaged over the posteriors; $p_\eta$, the density of what is left; and the $R^k$, the generators that make the responses carried back agree best
+(\SIsec{si:game}).
+
+\emph{One maximisation.} The two steps are turns of one maximisation, that of Eq.~\eqref{eq:G-F}, and they are not independent. With the response in hand the posterior of the frame of a
+sample is that given its record and its response, by the $\ell$ of Eq.~\eqref{eq:G-ell-training}, and not that given its record alone: the response is carried by the same frame, and it says
+where the frame is. Done once and in order, the first step to its end and the second on the posteriors that it leaves, the new concept is learned from frames that the response has not yet
+sharpened, and what is learned carries what is not known of them. The loop is therefore closed over everything: the posteriors given the records and the responses, then the closures of
+the first step and those of the second, by turns, with no turn lowering the evidence. Its start is the two steps done in order, and the order is needed. Started from nothing, the loop over everything lets the
+stronger of the record and the response fix the frame; when it is the response, the frame comes out as the new concept would have it, the known concept is read wrongly, and the loop stops
+on a lower maximum, which the evidence tells from the true one but the loop does not leave, as in the hard phase of inference~\cite{zdeborova2016}. The known concepts fix the frame; the new concept is learned on it; and all is then made largest
+together, which on a weak record and a strong response lowers the error of the record in the reference frame by a quarter to a half, that of the response four to five times, and removes the bias that the
+uncertain frames leave on the step (\SIsec{si:game}). In the second way the same derivative gives the numbers of Eq.~\eqref{eq:G-concept}. In both the potential is not given: it is found from the posterior that it produces, as in the potential found from the evidence above. The two ways
+may meet: the numbers $\kappa_n$ and $s_n$ of Eq.~\eqref{eq:G-reflectionless}, carried to several frame parameters by Eq.~\eqref{eq:G-hartree}, are a law of the form of Eq.~\eqref{eq:G-concept} whose numbers
+fall apart into invariants, which the evidence fixes, and frames, which it leaves free.
+
+\emph{On data.} Fig.~\ref{fig:solitons} is the record in the reference frame of a stream whose structure is not Gaussian, learned free and as solitons. Fig.~\ref{fig:video} is the
+first step on a video taken by a hand-held camera that looks at a still scene: nothing is given but the 36 records, and the scene, the background, the step and its drift are found by the
+loop. With two shifts for the frame the scene comes out turned on itself and the background ten times that of the pixels; with a turn added to the known concepts the scene is sharp, and
+the evidence rises by $9.6\times10^5$: it is the evidence that says that the hand turns the camera, by half a degree for each record. Fig.~\ref{fig:one} is the new concept learned from
+pairs, a response that moves twice as fast as the record and at right angles to it, in two steps and as one maximisation (\SIsec{si:game}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_solitons.pdf}
+\caption{\textbf{The record in the reference frame as solitons.} A stream of 400 records on a ring, the frame walking, a white Gaussian background of half the height of the
+structure. The structure (dashed), the record in the reference frame learned free, one number for each pixel (thin), and learned as a record without reflection, Eq.~\eqref{eq:G-reflectionless},
+with its $\kappa_n$ and its places fitted by the loop (thick). The number of solitons is chosen by the evidence with the count of what is fitted; the invariants $\beta^2\kappa_n^2$ are above each panel.}
+\label{fig:solitons}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_video.pdf}
+\caption{\textbf{The first step of the game on a video.} Top: three of the 36 records, a still scene seen by a hand-held camera (the test video \emph{realshort} of imageio). Middle: the
+scene learned by the loop, the record in the reference frame, with two shifts as the frame and with two shifts and a turn; $\sigma$ is the background that the loop finds and $\ln p$ the
+evidence. Bottom: the turn and the path of the frame found for each record.}
+\label{fig:video}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_one_maximisation.pdf}
+\caption{\textbf{Two steps, and one maximisation.} The content is two patches of a photograph; the record is the first, carried by a frame that walks, in a background 3.5 times its
+content; the response is the second, carried by the new concept, twice the frame turned by a quarter. Left: one record and its response, and the truth. Right: what is learned by the two
+steps in order, by the loop over everything started from them, and by the same loop started from nothing, with the error in each pixel and the evidence.}
+\label{fig:one}
+\end{figure}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

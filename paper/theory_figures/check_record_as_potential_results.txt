@@ -1,0 +1,3 @@
+(1) one bump, D = 2, g = 0.1: rms error of the position (pixels): centre of psi_0^2 0.85; matched filter with the true bump 0.90; centre of z^2 13.0; share of records with an error above 5 pixels 0.000
+(3) one bump, D = 20, g = 1: rms error of the position (pixels): centre of psi_0^2 1.09; matched filter with the true bump 0.91; centre of z^2 11.0; share of records with an error above 5 pixels 0.000
+(2) two bumps (E = 100, 50), D = 5, g = 0.1: lambda = 0.198 and 0.128, spreads 0.026 and 0.023; the leading eigenfunction is on the stronger bump in 0.980 of the records and the second on the weaker in 0.980; in those, rms error of the two positions 0.60 and 0.90 pixels

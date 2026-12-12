@@ -1,0 +1,69 @@
+% Archived SI sections: further details of the observation; the metric as a tensor.
+%--------------------------------------------------------------------------
+\section{Further details of the observation}\label{si:psf}
+
+This section collects further details of the observation: the covariance of the records, the convolution form of the embedding, the metric of footprints of one shape, and the reading of the context of least variance.
+
+\paragraph{The metric.} The records space carries the metric of the background, $h^{ij}$, the precision of the background for a Gaussian one ($\delta^{ij}/\sigma^2$ for white noise
+of variance $\sigma^2$). The metric of the context space, Eq.~\eqref{M-eq:Gpull}, is this metric pulled back by the footprints, $G^{ab}=h^{ij}w_i{}^aw_j{}^b$: the Fisher information (Section~\ref{si:fisher}) of
+the context given the records, which measures how well the records tell two contexts apart. It is diagonal only when the footprints do not overlap. With
+context and background independent, the covariance of the centred records is
+\begin{equation}
+\avg{z_iz_j}=w_i{}^a\,w_j{}^b\,C_{ab}+C^{(e)}_{ij},
+\end{equation}
+with $C^{(e)}_{ij}$ the covariance of the background on the records: two records are correlated through the context whenever they lie under the footprints of the same or of correlated
+fields, even if the fields themselves are independent ($C_{ab}$ diagonal). Only the combination $w_i{}^aw_j{}^bC_{ab}$ enters the second moments: a rescaling or a rotation of the
+context coordinates, compensated in $w$, is invisible to them, the gauge of the previous paragraphs.
+
+\paragraph{The convolution and the footprints.} With the context as a density of point sources, $\rho_t(\boldsymbol\xi)=\sum_a{\tilde x}_a(t)\,\delta(\boldsymbol\xi-\boldsymbol\xi_a)$, the convolution with the footprint read at
+the context-space point seen by record $i$ is
+\begin{equation}
+(w*\rho_t)\big(\varphi_t^{-1}(\boldsymbol\chi_i)\big)=\int w\big(\varphi_t^{-1}(\boldsymbol\chi_i)-\boldsymbol\xi\big)\,\rho_t(\boldsymbol\xi)\dd\boldsymbol\xi=\sum_aw\big(\varphi_t^{-1}(\boldsymbol\chi_i)-\boldsymbol\xi_a\big)\,{\tilde x}_a(t)=w_i{}^a(t)\,{\tilde x}_a(t),
+\end{equation}
+so that the two forms of Eq.~\eqref{M-eq:observation}, the convolution and the footprint matrix, agree. A context with a continuous density instead of point sources is treated in the
+same way, the sum becoming an integral, while sources of the background in the scene, blurred by the same footprint, are part of the background $e_i$, which stays independent of the context.
+
+\paragraph{The translation-invariant observer.} For footprints of one shape, $w_i{}^a=w(\boldsymbol\chi_i-\boldsymbol\xi_a)$ in an aligned frame, and white noise, the induced metric is the autocorrelation of the point-spread
+function at the separations of the fields in the context space,
+\begin{equation}
+G^{ab}=\frac1{\sigma^2}\sum_iw(\boldsymbol\chi_i-\boldsymbol\xi_a)\,w(\boldsymbol\chi_i-\boldsymbol\xi_b)\simeq\frac1{\sigma^2}\,(w\star w)(\boldsymbol\xi_a-\boldsymbol\xi_b),
+\end{equation}
+the sum over a dense grid becoming an integral (up to the area of a grid cell): fields close to each other in the context space are hard to tell apart, and the metric
+encodes the geometry of the context space. For a rigid change of frame and an isotropic footprint, $w(R\mathbf r)=w(\mathbf r)$, moving the grid and blurring commute: the records seen
+through the new frame are those of point sources moved by the transition map and blurred with the same footprint.
+
+\paragraph{Undoing the embedding.} Since $w$ has rank $N$, the context is recovered on its range by the reciprocal basis of the footprints in the metric of the background,
+\begin{equation}
+\hat{\tilde x}_a=\big(G^{-1}\big)_{ab}\,h^{ij}\,w_i{}^b\,z_j ,
+\end{equation}
+the weighted pseudoinverse: the dual basis of the footprints, biorthogonal to them in the metric of the background, $\big(G^{-1}\big)_{ab}\,h^{ij}\,w_i{}^b\,w_j{}^c=\delta_a{}^c$.
+
+%--------------------------------------------------------------------------
+\section{The metric as a tensor}\label{si:tensor}
+
+The metrics of the context space have the properties of a metric tensor in the sense of differential geometry and relativity; we state them for $G^{ab}$.
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{A line element.} By Section~\ref{si:fisher}, \emph{The line element of a family of distributions}, lengths are measured in units of distinguishability, and the length of a path, $\int ds$, counts the distinguishable states it crosses.
+\item \emph{Raising and lowering.} The inverse metric bounds the covariance of every unbiased estimate $\hat{\tilde x}_a$ of the context from below,
+  \begin{equation}
+  \avg{(\hat{\tilde x}_a-{\tilde x}_a)(\hat{\tilde x}_b-{\tilde x}_b)}\succeq(G^{-1})_{ab}
+  \end{equation}
+  (the Cramér--Rao bound), with equality for the reading $\hat{\tilde x}_a=(G^{-1})_{ab}h^{ij}w_i{}^bz_j$ of a Gaussian background, the reciprocal basis of the footprints (Section~\ref{si:psf}). The metric maps
+  displacements of the context to gradients, and its inverse maps gradients to ellipsoids of uncertainty. Since the coordinates ${\tilde x}_a$ carry lower indices, the metric that
+  contracts their displacements carries upper ones, the reverse of $g_{\mu\nu}\,dx^\mu dx^\nu$ in relativity.
+\item \emph{A tensor.} Under a change of coordinates of the context space, ${\tilde x}_a\to{\tilde x}'_a({\tilde{\mathbf x}})$, the line element is invariant when
+  \begin{equation}
+  G'^{ab}\,\frac{\partial{\tilde x}'_a}{\partial{\tilde x}_c}\,\frac{\partial{\tilde x}'_b}{\partial{\tilde x}_d}=G^{cd},
+  \end{equation}
+  the transformation law of a tensor of rank two; $K^{ab}$ transforms in the same way under linear changes of coordinates. The isometries of the embedding space, Eq.~\eqref{M-eq:isometry} of the main
+  text, leave $G^{ab}$ unchanged, as the Killing transformations of a spacetime leave its metric unchanged.
+\item \emph{An induced metric.} The footprints $w_i{}^a=\partial z_i/\partial{\tilde x}_a$ are the tangent vectors of the context space embedded in the embedding space, and $G^{ab}=h^{ij}w_i{}^aw_j{}^b$ is the metric
+  that the context space inherits from the embedding space, its first fundamental form: the analogue of the metric $h_{ij}=g_{\mu\nu}\,e^\mu{}_i\,e^\nu{}_j$ that a hypersurface inherits from
+  spacetime, with the footprints in the role of the tangent vectors $e^\mu{}_i$. The embedding is linear and $h^{ij}$ constant, so that $G^{ab}$ is constant and the context space is flat. A
+  nonlinear embedding, before it is absorbed into the coordinates of the context, gives a metric that depends on ${\tilde{\mathbf x}}$, with the connection, geodesics and curvature of
+  Riemannian geometry.
+\item \emph{Where the analogy stops.} The Fisher metric is positive definite, a Riemannian metric with no time-like directions; and it is not a dynamical field with equations
+  of its own, as the metric of relativity is: it is set by the observation, the footprints and the noise of the background, and a different observation of the same context
+  gives it a different geometry.
+\end{itemize}
+

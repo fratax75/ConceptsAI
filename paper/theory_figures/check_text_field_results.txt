@@ -1,0 +1,4 @@
+1. ln Z(u) - ln Z(0) with the operator on a grid: 1.34034838 ; (1/2) u G u: 1.34034838
+2. the interaction in the middle of the text, G(t, t+k) / G(t, t) for k = 1, 2, 4, 8: 0.8274, 0.6846, 0.4687, 0.2197 ; rho^k: 0.8274, 0.6846, 0.4687, 0.2197
+   G(t, t) = 0.1049 ; numbers kept: one vector for each word and D, c, against one matrix for each pair of words
+3. the vector of a word, text of 24 words: d ln p / d u_w from the posterior: +1.075982, -0.401054, -0.674928 ; by finite difference: +1.075982, -0.401054, -0.674928 ; largest difference 1.5e-10

@@ -1,0 +1,4 @@
+four corners (product of solitons) lam = 0.50000   leading eigenvalue = 0.50014 (next 0.31219)   overlap with 1/theta = 1.000000   |L psi - lam psi| = 1.5e-03   ell: max 1.000, at the edge 0.360
+three directions at 120 degrees    lam = 0.50000   leading eigenvalue = 0.50014 (next 0.35740)   overlap with 1/theta = 1.000000   |L psi - lam psi| = 1.3e-03   ell: max 1.000, at the edge 0.749
+48 directions, equal weights (round) lam = 0.50000   leading eigenvalue = 0.50012 (next 0.20529)   overlap with 1/theta = 1.000000   |L psi - lam psi| = 1.3e-03   ell: max 1.000, at the edge 0.071
+7 directions, a general D, weights lam = 0.50000   leading eigenvalue = 0.50008 (next 0.29738)   overlap with 1/theta = 1.000000   |L psi - lam psi| = 9.6e-04   ell: max 0.999, at the edge 0.398

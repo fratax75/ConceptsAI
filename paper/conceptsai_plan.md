@@ -1,0 +1,280 @@
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 11:00)
+
+This file is the starting point for a new chat. It goes with the package `paper_handover_2026-12-10.zip`
+(manuscript, SI, notes, reading lists, check scripts, the Python prototype). Upload both to the new chat.
+
+## 1. Decisions of the user (2026-12-09)
+
+1. **One code, built bottom up.** Classes that need nothing come first; each later class uses only the ones built before, as with inheritance in C++.
+   No more separate versions for separate tests: one code that grows, in which classes are added, cut and improved.
+2. **Each class has its own test**, a small main that uses only what the class needs, made from scratch or from more basic classes.
+3. **C++.** Readability first, optimisation at the end. Parallel runs later, on CPUs with MPI by preference.
+4. **Doxygen** for the documentation: every member commented, with formulas, and linked to the equations of the manuscript.
+5. **The structure is discussed first** (which classes, in which order, how they are related). Then one class at a time: Claude writes it with
+   its test and its documentation, the user goes over it, then the next.
+6. **Name:** ConceptsAI. A first simple version is completed, then theory and code go on together; the code is optimised when the theory is closed.
+
+## 2. Why now (the user's reasons, to keep in view)
+
+- **Learning a concept as a concept.** To make the pure states work, the response side $R$ has to be learned in its differential form, and kept in
+  memory in that form; matrices are implementations, made when needed. How to learn the differential form is open, and comes before the mixed states.
+- **Parts.** A held record means that a pure state is one object with concepts applied to it. In a video of a person walking, different parts move,
+  turn and dilate differently. Each part is a pure state: the records have to be decomposed into several held records, each with its own concepts.
+- **The support has to come from the data.** The disc about the centre of a record (Python prototype) will not serve in general.
+- **Text.** Whether text is a description, as Section 3.6 now says, or something more, is left open until the pure states are understood.
+  **12-11 (user, 10:22):** before `Algebra`, the best educated guess of where text sits in a transformer, so that the algebra of the words is interpreted in the right place:
+  `docs/theory/text_in_transformers.md`. The answer from three sides (the field's history from "a matrix per word" to "a vector per word and shared operators"; the transformer's
+  own structure; our §8 test, dimension four for any number of words): a word is a vector in the frame, the concepts are shared and few; the dictionary transformer → our equations
+  (residual stream = frame; embedding = $\mathbf u_w$; unembedding = the word as a told label, Eq. 24; QK = the posterior over the past; OV = a step of the frame; feed-forward = the
+  potential as a Hopfield sum of bumps; depth = turns of the loop); the width needed grows as the logarithm of the number of facts (Basareh et al. 2026). `Algebra` is the same class
+  for vision and text; the guess is data for it, not its structure. The first tests of `Algebra` on data not ours: the size of the algebra of the Jacobians of the tokens of a small
+  trained model (§7 of the note).
+- **Grammar (19:23).** The algebra of a set of concepts, how they commute and which products vanish, is what is called a grammar: the rules that make
+  text compact. A learner of matrices is the baby, with no rules and a great amount of data; the adult learns the rules, from examples and with a
+  teacher. To have a concept is also to have its algebra, and the code has a class for it, built on controlled examples first.
+- **Grammar, two more points (12-10, 09:47).** (i) The motions of the plane did not ask for a stated grammar because it was told (the chart, the function that turns a
+  picture) and because an implementation carries its grammar in its numbers; small steps hide the order, and the frames can all be visited. The grammar has to be stated
+  when a concept is kept in abstract form, so `Algebra` serves vision from the second step of the game. (ii) The algebra says what of a map between two languages is
+  fixed (the order, all of it; the alphabet, up to the symmetries of the grammar; the implementation, up to a number) and what is free; the free part is fixed by words
+  told or by the records. Whether languages share a grammar, or the frame they read, is an assumption to test. `polynomial_concepts.md` §8b, §8c.
+- Mixed states and text are expected to follow once this part is right. The order of the stages stays: pure states, mixed states, text
+  (`literature_text.md` §11).
+
+## 3. Structure (class plan agreed by the user, 2026-12-09, 19:05)
+
+**The idea that organises it:** the paper separates the concept, its implementation and its description. The code has one class for each.
+A concept is stored as what it is on the left of Eq. 6: a polynomial in the coordinates $x$ and the derivatives $p=\partial_x$ (a short table
+of coefficients), with, for colour, a small matrix on the channels. Examples: a shift $p_x$; the turn $x p_y-y p_x$; the dilation $x p_x+y p_y$;
+the sine of Eq. 6, $p^2+\omega^2$; a blur $p_x^2+p_y^2$. Commutators and what a concept does not move are computed on the table, exactly, with no grid.
+A learned concept is then a few coefficients of such a table.
+
+| level | class | what it is (in the words of the paper) | needs | its own test |
+|---|---|---|---|---|
+| 0 | `Concept` | the operator: a polynomial in $x$ and $p$, times a matrix on the channels; sum, product, commutator; kind (unitary, invertible, selection) | nothing | $[p,x]=1$; turn with shift gives shift; $p^2+\omega^2$ sends $\cos\omega x$ to zero; constants of structure of the plane |
+| 0 | `Algebra` | a set of concepts with its grammar: the constants of structure, whether it closes and its dimension, the standard form of a string of concepts; rules found or told (user, 19:23: the algebra is the grammar; `polynomial_concepts.md` §8a); what does not depend on the alphabet (signs of the form of Killing, number of commutators, freedom of a dictionary), the letters that go together, and the map between two alphabets (12-10; §8c) | `Concept` | the small languages G1 to G5 of `polynomial_concepts.md` §8a first; then G9, G10, G12 of §8c (G6 to G8 and G11 once `Implementation` exists) |
+| 0 | `Lattice`, `Support` | where a record lives: pixels, channels, spacing; the weights that say which values of a record count (now a disc; later from the data) | nothing | sizes, centres, sums of weights |
+| 0 | `Record`, `Stream` | the values on a lattice; an ordered set of records | `Lattice` | norms, inner products, coarsening by blocks |
+| 0 | `Density` → `GaussianDensity`, `HistogramDensity` | a density with its logarithm and its closure (fit from weighted samples): the background $p_e$, the step $p_\xi$ | nothing | samples in, parameters out; normalisation |
+| 1 | `Implementation` | a concept on a lattice: $Q\mathbf z$, $e^{sQ}\mathbf z$, its inverse; how far it is from unitary | `Concept`, `Record` | group law, inverse, the loss of norm against the order of interpolation, commutators against those of `Concept` |
+| 1 | `Frame` → `FrameGrid` (later `FramePacket`) | a distribution over the amounts $\mathbf s$: multiply by a potential, one step of the diffusion, moments | `Density` | the step against a Gaussian in closed form; later the packet against the grid |
+| 2 | `HeldRecord` | $\bar{\mathbf z}^0$ on its own lattice, with how much each place was seen | `Record`, `Support` | a window in, the same window out |
+| 2 | `StreamMaker` | a controlled stream with its truth, Eq. 8 read from right to left | `Implementation`, `Density` | carry forward then back returns the scene |
+| 2 | `Potential` | $\ell(\mathbf z_t,\mathbf s)=\ln p_e(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0)$ over a frame | `Implementation`, `HeldRecord`, `Density` | largest at the true frame, with the true scene |
+| 2 | `EvidenceOperator` | Eq. 12 applied along a stream, forwards and backwards: posteriors, pairs, evidence | `Frame`, `Potential` | a small case against the sum over all paths; the Gaussian case against Kalman |
+| 3 | `Closure` | Eq. 23: the held record, the background and the step from the posteriors | all above | no turn lowers the evidence |
+| 3 | `Game`, `Measures` | the loop of Section 3.5 and the four measures | all above | the numbers of the Python prototype (below) |
+| later | `ConceptLearner`, `FramePacket`, `Parts` | the second step (Eq. 14) on the coefficients of a `Concept`; Eqs. 19 to 21; several held records with their supports | | |
+
+**Order of building:** `Concept` (`Array` cut on 12-10: libtorch, §4 point 1); `Algebra`; `Lattice`, `Support`, `Record`; `Density`; `Implementation`; `StreamMaker`; `FrameGrid`; `HeldRecord`, `Potential`;
+`EvidenceOperator`; `Closure`; `Game`, `Measures`. One step at a time, each reviewed by the user before the next.
+
+**Documentation.** Doxygen with formulas. Equations of the manuscript are referred to by their label (`eq:C-setting`), and a small script reads the
+`.aux` file of the manuscript and writes the page that gives each label its present number, so that the links stay right when the paper changes.
+
+## 4. Choices still open
+
+1. **The numerical base: standard C++** (user, 19:05: "ok for standard c++"; what he wanted from libtorch is a NumPy and SciPy in C++ with tensors
+   and linear algebra on any architecture; he asked for a minimal library). *Claude's suggestion, to confirm at the start of the build:* C++20;
+   one small class of our own, `Array` (shape, values, indices), the first class written and tested, of which `Concept` needs nothing;
+   **PocketFFT** for the Fourier transforms (one header, the transform that NumPy and SciPy use); **stb_image** and **stb_image_write** for pictures
+   (two headers); **Eigen** (headers only, its own linear algebra on any architecture) brought in at the first class that needs a decomposition or
+   a matrix exponential. Nothing to install; everything visible. If readability suffers, libtorch stays the fallback, confined to `Array`.
+   No MPI for now (user): at the end.
+   **12-11 (user): the DVR/FFT faces, the Heisenberg balance and the multigrid ladder of `algebra.md` §10 are kept for `Implementation` and `Lattice`, not before.**
+   **Decided 2026-12-10, 10:55 (user): libtorch alone, the lean CPU build (`libtorch-cxx11-abi-shared-with-deps-<version>+cpu.zip`), in place of `Array`,
+   Eigen and PocketFFT.** One library for tensors, linear algebra and Fourier transforms; autograd for the derivatives of the evidence (Eq. 14) when `ConceptLearner`
+   comes; the same numerics as the Python prototype. `Array` is cut: `torch::Tensor` is the array, and `include/conceptsai/tensor.hpp` makes `double` the type of every
+   tensor and states the house rules. The tables of `Concept` and `Algebra` stay exact (`std::map`, no tensor). Tested on 2026-12-10 with torch 2.15.0 in C++20 (CMake,
+   `tests/test_setup.cpp`): commutators, `linalg_matrix_exp`, `linalg_eigvalsh`, `linalg_matrix_rank`, `linalg_lstsq`, `fft::rfft`, all in double. stb_image is
+   probably not needed either (the data preparation stays in Python and the C++ reads the tensors it saves; to check at `Record`). The user builds without CMake by
+   pasting the compiler arguments: each class note carries the plain `g++` line. The code lives in a local git repository (`ConceptsAI/`), one commit per reviewed
+   class. **12-10, 15:05: the repository is on the user's GitHub, `fratax75/ConceptsAI` (private, `main`), connected to the Claude organisation (Organization
+   settings > Git providers) and attached to the session with `add_repo`; cloned to `/home/claude/conceptsai`, which is the working copy from now on. Workflow: one
+   branch per class, pushed for the user's review, merged by him into `main`; at the start of a step, pull `main`.** (A new chat: `add_repo fratax75 ConceptsAI`
+   with push access, then clone.) **Changed 12-12, 10:18 (user): one branch, `main`, for both.** Claude pulls `main` at the start of each step and pushes to it at the
+   end of each step (a class, a note, a fix); the user pulls, works, pushes. No more class branches.
+   **Rules for writing with libtorch, from the user's Mac (Apple silicon, 12-10, 14:25), to keep:** (i) a number leaves a tensor by `.item<real>()` or
+   `.item<int64_t>()`, never `.item<long>()` or `.item<int>()`: libtorch instantiates `item<T>` for its own scalar types only, and `int64_t` is `long long` on macOS,
+   so `item<long>` is an undefined symbol at link time there (it links on Linux, which hides the error); (ii) the shared libraries are `.dylib` on macOS
+   (`CMAKE_SHARED_LIBRARY_SUFFIX` in `cmake/LibTorch.cmake`), and `_GLIBCXX_USE_CXX11_ABI` is Linux only; (iii) every class is compiled here with g++ and clang++,
+   and `-Wall -Wextra -Wpedantic` must be clean with both, since the user compiles with Apple clang.
+2. **What Claude's workspace had on 2026-12-09:** g++ 13.3, clang 18, CMake 3.28, make, pdflatex, ffmpeg; 2 cores, 7 GB. Not installed: Doxygen,
+   MPI, libtorch, Eigen, FFTW. The CPU index of PyTorch could not be reached; libtorch through the ordinary package index was not tried.
+   A new chat starts with a fresh workspace: check again.
+   **2026-12-10:** the same, plus Doxygen 1.9.8 and graphviz (`apt` works), sympy (`pip`), and libtorch: the PyPI wheel of torch 2.15.0 (4 GB, carries CUDA) works for C++
+   through `cmake/LibTorch.cmake`, which links `libtorch_cpu` and `c10` directly; the lean zip needs `download.pytorch.org` **and** `download-r2.pytorch.org` allowed
+   (Organization settings > Capabilities > Additional allowed domains); both allowed by the user on 12-10, 11:15. **The lean build is in:** `libtorch-shared-with-deps-2.15.0+cpu.zip`
+   (130 MB; the name no longer says `cxx11-abi`, the only ABI left is the C++11 one) unpacked in `/home/claude/libtorch`; the wheel was removed. `test_setup` passes
+   with CMake and with the plain `g++` line; configure 0.3 s, one file with `<torch/torch.h>` about 15 s.
+3. **Whether a polynomial in $x$ and $p$ is enough for a concept:** open, see §4a.
+4. **The representation of a record (user, 12-10, 10:20): can the game leave the grid of the pixels?** *To discuss when `Implementation` is reached; the order of
+   building does not change.* The user's idea: as in Section 2, where the grid was removed and the work is done in the space of the records, take the data on a grid to an
+   abstract representation in the space of the concept and its algebra, work there, and project only the predictions. Claude's reaction (`polynomial_concepts.md` §8d,
+   checked by `theory_figures/check_record_as_table.py`): yes for the motions. (i) In the basis of the harmonic oscillator $x$ and $p$ are of band one, a concept of degree
+   $d$ of band $d$, and the turn is exact (there and back $10^{-16}$, against 5.7% on pixels with linear interpolation). (ii) With a Gaussian background and unitary concepts
+   the first step needs the records only in the correlations of pairs, $\langle z_t|g|z_{t'}\rangle$, and for small steps these are a table of moments
+   $\langle z|x^ap^b|z'\rangle$ with the same index as the table of a `Concept`. What stays: a cut in degree in place of the grid; steps small against the finest detail;
+   the selections (supports, parts), which are simple on the pixels; a background that is not Gaussian. So `Record` is a vector in a representation, with the lattice of
+   pixels as the first, and `Implementation` is where the representation is chosen: the lattice first, a basis second, compared by G7 and G11.
+   **12-10, 16:30 (user): the note `docs/theory/algebra.md` of the code repository takes this up** (§5 to §7, checked by `docs/theory/check_algebra_note.py`): unitarity is a
+   property of the representation, not of the cut (the oscillator basis keeps $Q^\dagger=-Q$ exactly on any cut; the turn and the degree-preserving concepts, $\mathfrak u(2)$,
+   are exact there; shifts and dilations cost at the top degree only; no finite cut is exact for the whole group of the plane); the rule "assemble the table on the cut plus the
+   degree of the concept, then restrict"; the table is the implementation (a sparse band matrix assembled when needed, no second object to keep); the first step through the
+   kernel on the group holds for every background that is a function of the norm and for no background independent pixel by pixel that is not Gaussian; the closure with any
+   background is a weighted least squares iterated, and **the weights are a support that comes from the data** (Eq. 23 as it stands); a smooth weight field is absorbed in the
+   index of the table of moments; a real picture needs a third of its pixel count in functions as it is and 900 to 1300 functions at 1 to 2% once smoothed by two pixels
+   (coarse first); the frame of a compact concept in Fourier modes of the group. The split, made precise: motions, kernel, moments and gradient off the grid; selections,
+   residuals and weights, edges, and the projection of a prediction on it. §9 of the note lists what might enter the paper, to discuss.
+
+## 4a. Is a polynomial in $x$ and $p$ enough for a concept? (discussion of 2026-12-09; open)
+
+**The user's question.** For images the unitary and the invertible concepts are known to be polynomials. Is what a body of data has in common
+always expressible so, and compactly? In the form of quantum mechanics, $p^2+L(q)$, or with a general function of $p$? A face may need a nonlinear
+change of coordinates. For text it is not known. The user sees the value of the work here: a concept, where the others (Frey and Jojic, symmetry
+discovery, transformers) have matrices.
+
+**Claude's reaction** (standard results quoted from memory; to be checked on sources before any use in the paper).
+1. *Completeness is not the issue.* On a lattice of $N$ points the coordinate and the shift generate every $N\times N$ matrix: every implementation
+   is a polynomial in them, with $N^2$ coefficients. The question is whether the concept is a *short* polynomial, and in which variables.
+2. *One concept, a finite number of channels: always a polynomial in $p$, of degree at most the number of channels.* A response
+   $F(s)=e^{sR}F(0)$ is carried to zero by the minimal polynomial of $R$ taken in $p=d/ds$; Eq. 6 is the case of two channels. Its roots are the same
+   in every representation. This is Prony's method in its operator form (`literature_learning_a_concept.md` §1). The three kinds of concept are
+   three kinds of roots: imaginary (unitary), real (invertible), zero and one (a selection, $P^2=P$).
+3. *Several concepts.* What every representation shares is how the generators commute (the constants of structure) and the values of the invariants
+   built from the generators. For the compact groups, which are the unitary concepts, these invariants are polynomials in the generators, of degrees
+   fixed by the group: two for the turns of space, up to $n$ for $su(n)$. Polynomial, then, but beyond the quadratic. With dilations the
+   invariants can be rational or absent (the shifts and the dilations of a line have none); the constants of structure then carry the concept.
+4. *Which variables.* One reversible concept is a plain shift, $p$, in its own coordinate, and that coordinate is the frame of the paper. What can
+   be far from a polynomial is the map from the frame to the pixels (a face). Hence two objects in the code: `Concept`, a polynomial in the
+   variables of the frame, where the algebra is exact; and, inside `Implementation`, the field on the lattice that carries it: of low degree for
+   the motions of the plane, free in form later.
+5. *Degree.* Polynomials of degree up to two in $(s,p)$ close under the commutator: the case that is solved. A commutator of degrees $m$ and $n$
+   has degree $m+n-2$, so that from degree three on the algebra does not close and has to be cut: the place of the packet.
+6. *A function of the coordinate.* Our own model of text (`equation_check.md` §34) has $X_w=Dp^2+\ell_w(s)$ with $\ell_w$ not a polynomial in $s$.
+   `Concept` should allow coefficients that are functions of the coordinate, in a chosen basis; monomials first.
+7. *Text learned as matrices.* With one matrix for each word, what all implementations share is the set of the traces of the products of the
+   matrices along words: as many numbers as strings, unless the matrices close under the commutator on a small algebra. **A test, on a trained
+   model or on operators fitted to text:** the dimension of the algebra that the matrices of the words generate under the commutator. Small: text
+   has concepts in our sense. As large as the space: it has implementations only.
+
+**For the build:** `Concept` general in degree, with the exact algebra; begin with degree up to two.
+
+**The full note, with the mathematics and worked examples: `polynomial_concepts.md`** (every example checked by
+`theory_figures/check_polynomial_concepts.py`, those of §8b and §8c by `theory_figures/check_grammar_maps.py`, those of §8d by `theory_figures/check_record_as_table.py`). Its §1 has the rule of the product on which the class `Concept` rests, and a prototype of it in
+Python is at the top of that script.
+
+## 5. What exists to build on
+
+- **The Python prototype** (`game/` in the package; `equation_check.md` §39; `numerical benchmark tests.md` part G). It is the reference for
+  the numbers that `Game` must return, not the code to keep. Controlled stream, 36 colour records of 40 × 56, two shifts and the turn on an exact grid:
+  every frame the true one; held record at 0.05 of the contrast of the scene; the turn gains $1.53\times10^5$ in $\ln p$; a turn that is not in the
+  data costs $\ln 17$; $D$ and drift those of the true path. Our own video at half resolution: $(-8,2)$ pixels and $19.5°$ from first record to last.
+- **A finding to keep:** a turn read with linear interpolation is not unitary (it blurs) and biases the game; with a cubic spline the path is exact.
+  This is why `Implementation` reports its distance from unitary.
+- **The Python check scripts** (`theory_figures/check_*.py`, more than a hundred) stay as they are: one formula, one script. ConceptsAI is the one
+  code that grows.
+
+## 6. Prior work
+
+**6.1 Operators found as concepts, with no free matrix** (read earlier in this chat; table and notes in `literature_learning_a_concept.md` §1 to §5).
+Prony's method in its operator form (Peter and Plonka 2013; Stampfer and Plonka 2020): the polynomial of a known operator that carries a function to
+zero. Principal differential analysis (Ramsay 1996): the differential operator that carries a set of curves to zero. A Hamiltonian from one
+eigenstate (Qi and Ranard 2019; Bairey, Arad and Lindner 2019): the coefficients of a list of local terms. Equation discovery (Brunton et al. 2016;
+Rudy et al. 2017): the few terms of an equation from a library. The generator of Koopman (Klus et al. 2020). Guessing in computer algebra (Salvy
+and Zimmermann 1994). In all of them the unknown is a combination, with a few numbers, of operators already known, found as the direction that the
+data carry to zero. None has a record with a background and frames to be undone inside one evidence. Questions left there (§4): which operators and
+to what order; the potential as a function; from the least direction to the evidence; scattered samples; the two sides of a concept.
+
+**6.2 The first step on a grid** (found 2026-12-09; abstracts only). The user's note: these works hold matrices, and may serve as a method when a
+new concept is learned. In what was read the transformations are a given list, and what is learned is the appearance.
+
+The first step on an exact grid, with Gaussian densities and a list of given transformations, is close to work of Frey and Jojic, 1999 to 2003.
+It is the nearest leaf, and should be read before the code is described in the paper.
+- Frey, Jojic, "Transformation-invariant clustering using the EM algorithm", IEEE PAMI 25, 1 (2003).
+  https://courses.cs.washington.edu/courses/cse577/04sp/readings/jojicfrey.pdf
+- Frey, Jojic, "Fast, large-scale transformation-invariant clustering", NIPS 2001.
+  https://proceedings.neurips.cc/paper_files/paper/2001/file/95f6870ff3dcd442254e334a9033d349-Paper.pdf
+- Jojic, Frey, "Learning flexible sprites in video layers", CVPR 2001 (objects in layers, each with a mask: near the user's "parts").
+- Jojic, Petrovic, Frey, Huang, "Transformed hidden Markov models", CVPR 2000 (the transformations along a video).
+
+## 7. Where everything is (in the package)
+
+| file | what |
+|---|---|
+| `handover_summary.md` | the state of the paper and of the work, by date |
+| `games_of_concepts.tex`, `_si.tex`, `references.bib` | the manuscript (46 pages) and SI (29 pages); Section 3 is the new theory, 3.6 the first version on text. Section 3.1 closes with two paragraphs on the algebra of the concepts and the working assumption for text (added 12-10; PDF lines 225 to 254; SI S4, "The algebra of the concepts"): the class `Algebra` is documented against them |
+| `equation_check.md` | the notes, one section for each topic; §34–§39 are text, attention, the tree and its leaves, Section 3.6, the line of Vong, the first runs; §40 points to `polynomial_concepts.md` |
+| `literature_text.md` | the reading on text and transformers with links; §10 the line of Vong; §11 the plan of the stages and the shortlists; §13 maps between languages (to read) |
+| `literature_learning_a_concept.md` | the reading on operators found as concepts (Prony, principal differential analysis, Hamiltonian learning, equation discovery), and the discussion on invariants and the Lax pair |
+| `numerical benchmark tests.md` | the tests; part F for text, part G the four measures |
+| `polynomial_concepts.md` | whether a polynomial in $x$ and $p$ is enough for a concept: seven statements with examples; the algebra as a grammar (§8a), why the motions did not ask for one (§8b), maps between languages (§8c), leaving the grid of the pixels (§8d); what is open |
+| `writing rules.md` | the rules of the manuscript |
+| `theory_figures/` | the check scripts and the figures |
+| `game/` | the Python prototype of the first step |
+| **in the code repository** `docs/theory/` | the notes written beside the code from 12-10 on (user's decision, 16:32): `algebra.md` first; each with its check script and results; summarised in the paper later |
+| `archive/` | the manuscript before each edit |
+
+## 8. Standing rules (short)
+
+The manuscript changes only when the user decides, and is archived before each edit. **After every edit of the manuscript or the SI, Claude compiles it and
+commits the two `.aux` files to `docs/manuscript/` of the code, with the regenerated `docs/equations.dox` (user, 12-10, 15:48: the `.aux` come from Claude's side
+only, so that the equation numbers of the documentation have one source).** Every number comes from a script. Every reference is read before
+it is cited. The other works are leaves reached from our equations; the connection is not discussed in the paper. Positive language; one idea in
+each sentence. More steps, each one under control.
+
+## 9. Build log
+
+- **12-10, 11:25.** Layout, CMake on the lean libtorch 2.15.0+cpu, Doxygen (every member must be documented; `\eq{C-closure}` renders "Eq. (23)" from the
+  generated page `docs/equations.dox`, 118 labels of the manuscript and the SI), `tools/eqlabels.py`, `tests/check.hpp`, `test_setup`. Commits `7e21fdc`, `6d4f990`.
+- **12-10, 12:30. Class `Concept` written, test passes, awaiting the user's review** (commit `b6cedaa`; `ConceptsAI_Concept_2026-12-10.tar.gz`). The table
+  `std::map<Monomial, real>` over $n$ coordinates, no cut in degree, no libtorch (compiles in 3 s with plain g++); product by the rule of §1 of the note, applied
+  coordinate by coordinate; commutator, powers; named concepts (shift, turn, dilation, shear, blur, sine); `act` on a function given as a concept with no $p$ (the
+  product, with the terms in $p$ dropped); `adjoint` with the flat measure ($x^\dagger=x$, $p^\dagger=-p$) and the kind: unitary if $A^\dagger=-A$, selection if
+  $A^2=A$ (only 0 and 1 on the table alone), invertible otherwise, so the dilation is invertible and $D+n/2$ unitary; `p_left`/`from_p_left`, the two orders of writing
+  (G9 of §8c is covered here). Test: §1 ($[p,x]$, $[p^2,x^2]$, $[p^3,x^3]$ exact), the plane ($[J,p_x]=-p_y$ etc., the invariant), the sine on the series of
+  $\cos$ and $\sin$ ($3\times10^{-17}$, $4\times10^{-16}$), degree two closes and the chain 3,4,4,5, the kinds, G9 there and back. Not yet: the channel matrix,
+  coefficients as functions of the coordinate, a dense tensor of the table. Next: `Algebra` (G1 to G5, then G10 and G12).
+- **12-10, 17:30.** The `.aux` files in `docs/manuscript/` (Claude's side refreshes them); the user's makefile (`test_fratax75/`); the note `docs/theory/algebra.md`
+  with `check_algebra_note.py` (commit `6aee7f6`, on `main`). The user has reviewed nothing of `Concept` yet in writing; he compiles and plays with it. **Next:** his
+  review of `Concept` and of the note; then `Algebra` on the branch `class/Algebra` (members and tests in §8 of the note).
+- **12-10, 17:50.** §10 of `algebra.md` (commit `85f10c1`): the user's questions on quantum mechanics (the rule of the product is a star product; the shift, the dilation and
+  the turn are the displacement, squeezing and rotation of quantum optics, with closed-form matrix elements in the Fock basis; the DVR and the split-operator method are the
+  split of §7 as a numerical method), angular momentum (compact: exact finite representations; Wigner–Eckart as G11 in theorem form), multigrid (coarse first as a ladder,
+  as in Section 4.1 of the paper) and a basis from the data (the ladder of the algebra on a window fitted to the data: the free part of the basis is the freedom of the
+  dictionary of the plane). **Three checks to run** (listed in §10): the closed-form group elements against part A; part E with a window fitted on the second moments;
+  the PCA bound.
+- **12-11, 11:20.** `Concept` approved by the user ("perfect, all tested"). The note `docs/theory/text_in_transformers.md` written and pushed (`74bbd19`), from a search and
+  reading of the morning (sources listed in its §8, with how much of each was read). **Next:** the user's OK on the guess, then `Algebra` on `class/Algebra`.
+- **12-11, 12:10. Class `Algebra` written, test passes (88 checks), on the branch `class/Algebra` (commit `733f918`), awaiting the user's review.** Letters as
+  concepts; `constants` by least squares on the tables; `close` by rounds of commutators with the letters (an independent subset first; cuts in degree, dimension,
+  rounds); `killing`, `signature`, `commutators`, `derivations`/`freedom`, `ideal_of`, `is_invariant`/`invariants` (null space of the ad map on the words up to a
+  degree, with the exact product); `word`, `same`, `from_rule`, `in_alphabet`; `dictionary` by `torch::optim::LBFGS` from several starts. Every number of the
+  §8c table matched (Killing signs, commutators, freedom for G2, G3, so(3), degree two). Two corrections to the prototype, recorded in `algebra.md` §1 and §8: the
+  cubic text model gives dimensions 3,5,6,7,8 (the prototype's 3,4,5,6,7 came from its truncation of singular vectors at 1e-9); the dictionaries of G10 agree on the
+  first column up to the mirror sign. G5 by hand: 3,5,7,10. Doxygen clean; g++ and clang++ clean. **Next:** the user's review and merge; then `Lattice`, `Support`,
+  `Record`, with the discussion of §8d / `algebra.md` §5–7 before `Record` and `Implementation` (plan §4 point 4, the user's task c).
+- **12-11, 19:10. Test 1 of `text_in_transformers.md` §7 run on GPT-2 small** (`docs/theory/check_word_algebra_gpt2.py`, 18 min on 2 cores; the model in
+  `/home/claude/models/hf`, 526 MB, downloaded after the user allowed `huggingface.co`, `cas-server.xethub.hf.co`, `us.aws.cdn.hf.co`; torch 2.15 CPU and
+  transformers 5.27 installed by pip). Result (§7a of the note, on `main`, commit `14b1f6a`): the span of the Jacobians of a block over n tokens has dimension n up to 200
+  at layers 0, 5, 11; six tokens generate the free Lie algebra (6, 21, 91), as six random matrices do: **implementations only**, as `polynomial_concepts.md` §8 predicted
+  for a learner of matrices. But the spectrum is not random: 16 to 33 directions above a tenth of the first against 200 for random. Reading: the feed-forward part is a
+  sum of 3072 rank-one memories gated by the token; the per-word part of the operator is a **selection of the memories**, not a generator; the hypothesis "one concept
+  and a vector each" is to be tested on operators fitted in our form (tests 2 and 4), not on the Jacobians of a trained net. `Algebra` unchanged; letters as matrices
+  (G7) deferred to `Implementation`.
+- **12-12, 10:30. The user's thesis of the morning** (09:27): the closure and the dimension of the algebra set the stages of learning; skills (eyes, hands, memory)
+  are what performs the game; images before text because the eyes align without memory; the natural classification of concepts is by the algebra in which they are
+  invariants; software (one skill, gradient descent, everything in memory) against humans (many skills, time); the question of the best complete set of concepts given
+  an algebra and its closure. **Opened the working paper `docs/theory/concepts_algebra_skills_memory_game.md`** (on `main`, `76ba1cc`) with the ladder computed by
+  `check_ladder_of_algebras.py`: the invariants up to degree two fall 6 → 2 → 1 → 1 along shifts → +turn → +dilation → affine (learning a concept demotes an invariant
+  to an amount); the index (the number of invariants a stage must learn) 2, 1, 0, 0, Heisenberg 1, degree two 2; the order within a rung (commuting part first); closure
+  as the criterion. Claude's refinement: *grounding before meaning* rather than images before text (hearing is learned as a flow at 8–10 months, from memory, to
+  check); memory for a 1-D flow is the representation of Heisenberg, optimal as a bump with a wave (Gabor), redundant by Balian–Low. Correction of fact: the stored
+  (key, value) fixed points of a transformer are in the feed-forward layers, not in the attention. **A line for Section 2 of the manuscript is drafted in §5 of the
+  working paper; to apply only on the user's word, after the archive, with the reference Geva et al. 2021 added to the bib.** No change to `Concept` or `Algebra`;
+  later additions listed in §8 of the working paper. `Algebra` still awaits the user's review on `class/Algebra`.
+- **12-12, 11:00.** `Algebra` merged into `main` (`4af50a2`), three tests pass. **Manuscript edited** (user's decision): one line of three sentences in Section 2 naming
+  the fixed points of a transformer, reference `geva2021` added (read in part, recorded in the bib's comment); archived as
+  `archive/games_of_concepts_before_fixed_points_line_2026-12-12.tex`; equation numbers unchanged; the `.aux` committed to the code (`a1f8a18`); `equation_check.md` §41 and
+  `handover_summary.md` §2b record it; the changed files sent to the user as `manuscript_edit_2026-12-12.zip`. **The manuscript lives in the package on both sides, not
+  in the repository:** the user has the zip; Claude's copy is `/home/claude/handover/` (a new chat needs the package uploaded again, or the manuscript put in the repository,
+  which Claude proposed).

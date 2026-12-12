@@ -1,0 +1,34 @@
+collapse (a): 52 points; per family: nu=1.5: slope 0.78, intercept 1.25 (C = 2.4); nu=2.5: slope 0.77, intercept 1.68 (C = 3.2)
+universal line (b): 30 ratios, slope through the origin 0.802, scatter 0.45 bits (a factor 1.37 in B); nu=1.5: slope 0.810 on 13 ratios; nu=2.5: slope 0.798 on 17 ratios
+anchor: one component at 1% error, nu = 5/2, needs B = 30 samples (nu = 3/2 is below 1% already at 30)
+ratios (nu, eps, N0 -> N, Sigma (N - N0), log2 B/B0, law regime):
+   1.5 0.5 3->4: 2.33 1.91 False
+   1.5 0.3 3->4: 2.58 2.02 True
+   1.5 0.2 3->4: 2.77 2.18 True
+   1.5 0.1 2->3: 3.11 2.69 True
+   1.5 0.1 2->4: 6.21 5.27 True
+   1.5 0.05 2->3: 3.44 3.08 True
+   1.5 0.05 2->4: 6.88 6.01 True
+   1.5 0.03 2->3: 3.69 3.39 True
+   1.5 0.02 2->3: 3.88 3.59 True
+   1.5 0.01 2->3: 4.21 3.86 True
+   1.5 0.005 1->2: 4.55 2.85 True
+   1.5 0.002 1->2: 4.99 3.28 True
+   1.5 0.001 1->2: 5.32 3.69 True
+   2.5 0.3 3->4: 2.35 1.65 False
+   2.5 0.2 3->4: 2.46 1.56 True
+   2.5 0.1 3->4: 2.66 1.72 True
+   2.5 0.05 2->3: 2.86 2.90 True
+   2.5 0.05 2->4: 5.73 4.85 True
+   2.5 0.03 2->3: 3.01 2.86 True
+   2.5 0.03 2->4: 6.02 5.05 True
+   2.5 0.02 2->3: 3.13 3.00 True
+   2.5 0.02 2->4: 6.26 5.36 True
+   2.5 0.01 1->2: 3.33 1.81 True
+   2.5 0.01 1->3: 6.66 5.06 True
+   2.5 0.005 1->2: 3.53 2.09 True
+   2.5 0.005 1->3: 7.06 5.56 True
+   2.5 0.002 1->2: 3.79 2.44 True
+   2.5 0.002 1->3: 7.59 6.21 True
+   2.5 0.001 1->2: 3.99 2.75 True
+   2.5 0.001 1->3: 7.99 6.70 True

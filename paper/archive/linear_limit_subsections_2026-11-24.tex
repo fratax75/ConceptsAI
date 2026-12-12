@@ -1,0 +1,141 @@
+The
+second order, the metric, is exact for a Gaussian background and the second cumulant of any other, and it is where we start. At that order $\mathrm{KL}=\frac12\mathbf m^\top h_{\mathbf s}\mathbf m$ with
+\begin{equation}\label{eq:G-hs}
+h_{\mathbf s}=e^{s_kQ^{k\top}}\,h\,e^{s_kQ^k},
+\end{equation}
+the metric of the background seen in the frame $\mathbf s$, and the stationarity of Eq.~\eqref{eq:G-closure}, with the posterior of the context centred on ${\tilde{\mathbf x}}_t$ at the leading order so that
+${\tilde{\mathbf x}}_t{\tilde{\mathbf x}}^\top$ and ${\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top$ both average to $\Sigma_0$, reads
+\begin{equation}\label{eq:G-blur-general}
+\big\langle h_{\mathbf s}\big\rangle\,\bar w=\big\langle h_{\mathbf s}\,E\big\rangle\,\bar w^\ast,\qquad
+\big\langle s_k\,h\,e^{s_lQ^l}\big(E\,\bar w^\ast-\bar w\big)\big\rangle\,\Sigma_0\,\bar w^\top=0 ,
+\end{equation}
+with $E$ the exact operator of Eq.~\eqref{eq:G-E}, and the averages over the error $\boldsymbol\epsilon$, the frames $\mathbf s_t$ and the samples of the stream. Its physics is read by expanding $E$ to the
+first order, Eq.~\eqref{eq:G-E}: in the first equation the mismatch of the generators, linear in $\mathbf s_t$, drops with the mean of the frames of the stream, which is zero, and the estimated footprints
+are the true ones averaged over the error of the frame, in the metric of the background seen in the frame; in the second the mismatch survives through $s_ks_{t,l}$, and the covariance of the
+frame parameters being nondegenerate, $(Q^{\ast l}-Q^l)\bar w^\ast=0$: the game determines the generators through their action on the footprints and through nothing else, which, in the linear limit below, is what the stream shows of a generator.
+
+(iv) The symmetry, and the Gaussian error. For a symmetry of the background, $h_{\mathbf s}=h$ and the generators satisfy $Q^{k\top}h=-hQ^k$: the metric cancels in Eq.~\eqref{eq:G-blur-general}, and with the generators known, $E=e^{\epsilon_kQ^k}$, $\bar w=\langle e^{\epsilon_kQ^k}\rangle\bar w^\ast$. To reduce the average to a closed form, expand the log-posterior over the error to the second order: from Eq.~\eqref{eq:G-residual-exp} and the
+metric, $\ln p(\boldsymbol\epsilon\,|\,\mathbf z_t,{\tilde{\mathbf x}})=-\frac12\epsilon_kI_{kl}\epsilon_l+b_k\epsilon_k+$const, with $I_{kl}=\mathrm{tr}(\Sigma_0\bar w^\top Q^{k\top}hQ^l\bar w^\ast)$ the quadratic form of the metric on the tangents of the orbit,
+the estimated against the true, the information that the sample carries on its frame, which at this order may be written with either, and
+$b_k=-\big(e^{s_lQ^{l\top}}\boldsymbol\varsigma(\mathbf e_t)+h(\bar w^\ast{\tilde{\mathbf x}}_t-\bar w{\tilde{\mathbf x}})\big)^\top Q^k\bar w^\ast{\tilde{\mathbf x}}_t$ a shift of the error of first order in the mismatch, left aside. The error is then Gaussian of
+covariance $\delta^{kl}=(I^{-1})^{kl}$, its average is the generating function of its cumulants, $\langle e^{\epsilon_kQ^k}\rangle=e^{\frac12\delta^{kl}Q^kQ^l}$, and
+\begin{equation}\label{eq:G-blur}
+\bar w=e^{\frac12\,\delta^{kl}Q^kQ^l}\,\bar w^\ast,\qquad \delta^{kl}=\big(I^{-1}\big)^{kl},\qquad I_{kl}=\mathrm{tr}\big(\Sigma_0\,\bar w^\top Q^{k\top}h\,Q^l\bar w^\ast\big):
+\end{equation}
+the estimated footprints are the true ones diffused along their orbit by the error of the frame, and the error is set by the footprints through the energies of their tangents along the
+orbit. For one shift, $Q=-D$ and $\delta^2=1/I$, the operator $e^{\delta^2D^2/2}$ is the kernel of the heat equation, a Gaussian blur of width $\delta$ along the ring; for a dilation it blurs in
+scale, for a gain in amplitude; for several generators it diffuses along the orbit with the metric $\delta^{kl}$ of the frames. The Gaussian error is an analytic step and not a closure: on the
+data the average is taken over the exact posterior. On the ring, where that posterior can be computed on the grid (\SIsec{si:profile}), the Gaussian step loses $0.24$ nats per sample of the
+$27.5$ of the evidence at energy $50$, under one percent, and the loss grows toward the threshold, $8.7\%$ at energy $10$ and $16.5\%$ at energy $5$, where the exact posterior has a second peak
+above a tenth of the main one in $47\%$ and $73\%$ of the samples against $4\%$ at energy 50. The background enters only through its Fisher metric $h$, and the energy of a footprint is from
+here on measured in that metric, $E=\bar w^{\ast\top}h\,\bar w^\ast$.
+
+\subsection{The linear limit, and what it is for}\label{sec:G-theory}
+
+With the frames fixed, $\mathbf s=0$, the posterior over the frame is trivial, the self-consistent game reduces to a linear one, and it can be solved exactly; the solution serves the game as its
+start and its diagnosis, and this subsection and the next give it.
+
+
+What the step carries follows from Eq.~\eqref{eq:G-stream}. Inserted in the average $C_1(B)$, the records give
+\begin{equation}\label{eq:G-cross}
+C_1(B)=\big\langle e^{s_k(t+1)Q^k}\,\bar w\,\Sigma_1(B)\,\bar w^\top e^{s_k(t)Q^{k\top}}\big\rangle_{\mathbf s}+\delta C_1(B),
+\end{equation}
+with $\Sigma_1(B)=\avg{\tilde{\mathbf x}(t+1)\tilde{\mathbf x}(t)^\top}_B$ the one-step average of the context, which holds its dynamics, $\avg{\cdot}_{\mathbf s}$ the average over the frame parameters of the two times, $\mathbf s(t)$
+and $\mathbf s(t+1)$, with their joint distribution, correlated by the persistence of the frame, and $\delta C_1(B)$ the fluctuation of the finite stream: the cross terms between context and background and
+the background's own term, whose averages vanish as $B$ grows by the two independences of the background, and which are the noise of the next section. By Eq.~\eqref{eq:G-step}, the records $k$ steps ahead are $\mathcal P^k\mathbf z(t)$ plus innovations: the succession $\mathbf z(t),\mathbf z(t+1),\dots$ is the sequence of the powers of the step applied to one
+vector of the records, the sequence of the iteration of Arnoldi for the eigenvalues of an operator, here performed by the data as they arrive, the setting of the dynamic mode decomposition
+and of the Koopman operator~\cite{rowley2009,schmid2010,brunton2022}, with the samples in place of a flow. Nothing is stored but the two averages $C_1(B)$ and $C_0(B)$, updated at each sample,
+and from the step they give, $\mathcal P(B)$, the machinery of Arnoldi gives its $M$ eigenvalues and eigenvectors.
+
+What they are follows from Eq.~\eqref{eq:G-cross}. With the frames fixed, $\mathbf s=0$, $C_1=\bar w\,\Sigma_1\bar w^\top$ and $C_0=\bar w\,\Sigma_0\bar w^\top+C^{(e)}$, with $\bar w$ the footprints, of size $M\times N$, $\Sigma_1$ and
+$\Sigma_0=\avg{\tilde{\mathbf x}\tilde{\mathbf x}^\top}$ the one-step and the equal-time covariances of the context, both $N\times N$, and $C^{(e)}$ the covariance of the background, $M\times M$ as $C_0$ and $C_1$; the step on the
+footprints is
+\begin{equation}\label{eq:G-modes}
+\mathcal P\,\bar w=\bar w\;\big(\Sigma_1\Sigma_0^{-1}\big)\,\Gamma ,\qquad \Gamma=\Sigma_0\,\bar w^\top C_0^{-1}\bar w ,
+\end{equation}
+with $\Gamma$ of size $N\times N$. On the footprints the step is the product of two $N\times N$ matrices, and on their complement, of dimension $M-N$, it is zero: there its eigenvalues vanish, and
+in the estimate $\mathcal P(B)$ they form the bulk of the noise. The first factor, $\Sigma_1\Sigma_0^{-1}$, is the one-step evolution of the context: it carries $\tilde{\mathbf x}(t)$ into the part of $\tilde{\mathbf x}(t+1)$ that it
+determines. Its eigenvalues $\mu_a$ are the \textbf{persistence} of the components, the share of a component that survives one step: one for a component that does not change, zero for one
+without memory. The second factor, $\Gamma$, is the part of the context that the records let through the background, and it is set by the two metrics of Section~\ref{sec:data-spaces}: for a Gaussian
+background $\bar w^\top C_0^{-1}\bar w$ is the harmonic sum of the metric of the records and of that of the context, $(K^{-1}+G^{-1})^{-1}$ (\SIsec{si:ratio}), so that $\Gamma=\Sigma_0(K^{-1}+G^{-1})^{-1}$ and its
+eigenvalues are $\gamma_a=\lambda_a/(1+\lambda_a)$, with $\lambda_a$ the signal-to-noise ratios of Eq.~\eqref{eq:snr}: the share of the variance of a direction of the context that the records resolve above the
+background, one for a footprint far above it, zero for one buried in it. When the components of the context are independent of one another and the background does not couple them, both
+factors are diagonal in the components and the eigenvalues of the step are the products $\mu_a\gamma_a$; in general they are the eigenvalues of the product. The eigenvectors of the step follow from the same equation: if $\mathbf v$ is an eigenvector of the $N\times N$ product
+$(\Sigma_1\Sigma_0^{-1})\Gamma$ with eigenvalue $a$, then $\mathcal P\,(\bar w\mathbf v)=a\,(\bar w\mathbf v)$, so that the $N$ eigenvectors of the step with non-zero eigenvalue are the footprints combined by the
+eigenvectors of the product, $\bar w\mathbf v$, vectors of the records within the span of the footprints, and the footprints themselves, $\bar w_a$, when the product is diagonal in the components. What
+thus emerges as the dominant eigenvectors of the step of the records is the span of the footprints, and with it the context up to a linear combination of its components, without labels and
+without inverting any transformation. It emerges above the background: the eigenvalues $\mu_a\gamma_a$ stand above the zero of the complement by what the records let through, which the
+covariance of the background, $C^{(e)}$, sets through $\Gamma$, and how far they stand is what decides, in the next section, how many samples the stream needs and how many applications of
+the step separate the modes from the noise. With the frames moving, the columns of $C_1$ are the footprints seen through the frame of the next time, $e^{s_k(t+1)Q^k}\bar w$,
+averaged over the frames, and the eigenvectors span
+\begin{equation}\label{eq:G-krylov}
+\mathrm{range}\,\mathcal P=\mathrm{span}_{\mathbf s}\big\{e^{s_kQ^k}\,\bar w_a\big\}=\mathrm{span}\{\bar w_a,\;Q^k\bar w_a,\;Q^kQ^l\bar w_a,\;\dots\},
+\end{equation}
+the exponential expanded in $\mathbf s$ to the order that the spread of the frame reaches: the footprints and their orbit under the frames (\SIsec{si:games}), the directions of the orbit carrying
+the persistence of the frame as the footprints carry that of the context. What the stream returns is this span, not its directions, which the estimated step, not symmetric, recovers poorly:
+the context with its orbit, up to the transformations within the span, the gauge of Section~\ref{sec:frame}.
+
+
+\subsection{The noise, and what the stream needs}\label{sec:G-noise}
+
+Estimated from a finite stream, the step carries a fluctuation, and this is where the noise is removed. Its spectrum has a random bulk, that of a random matrix with independent entries
+of finite variance, whatever the distribution of the background beyond its second moments, and the edge of the bulk falls as the square root of the records over the samples; a direction of the
+Krylov space is found only when its eigenvalue stands above the edge. For the step across samples, estimated from $T$ steps, the bulk fills a disc of radius $\sqrt{M/T}$, the circular law,
+and a mode of eigenvalue $\mu_a\gamma_a$ emerges when
+\begin{equation}\label{eq:G-nextstep}
+T>\frac{M}{(\mu_a\gamma_a)^2} ,
+\end{equation}
+earliest for the modes that persist longest: applied again and again, the step multiplies each mode by its eigenvalue, as a cavity multiplies each of its modes by its gain at each round trip,
+the background has no gain, and the slowest modes grow above all others, as the modes of a laser above threshold. Within one sample, the squared canonical correlations form a bulk, and a
+component of squared canonical correlation $r$ separates from it~\cite{bao2019} when, with the records split in two halves and $B$ samples,
+\begin{equation}\label{eq:G-threshold}
+B>\frac M2\Big(1+\frac1r\Big) .
+\end{equation}
+Both thresholds are linear in the number of records, fall with the strength of the footprints against the background, and do not depend on the number of components: finding the context
+escapes the law of Eq.~\eqref{eq:L-samples}, which applies only to learning the response on the context found. On records with a white background (\SIsec{si:games}) the components within one
+sample emerge at a number of samples that doubles as the records double, about $5M$ at $r=0.3$, and grows from 600 to 1600 samples for 1 to 16 components on 200 records; across samples the
+modes emerge at the steps of Eq.~\eqref{eq:G-nextstep}, the slowest first, and a random vector of the records turns into the span of the footprints in 5 to 10 applications of the step.
+Finding the span and recovering its directions are not the same: the angle between the directions found and the footprints falls as the inverse of the square root of the samples, from about
+$50^\circ$ at the threshold to about $30^\circ$ at twelve times the records. The threshold across samples can be lowered by letting more of the stream into the step, averaging the steps at
+lags 1 to $K$, a polynomial filter in the Krylov sense; the bulk falls by $\sqrt K$ when the samples are many and by much less near the threshold, where every lag shares the same ill-conditioned
+inverse of the sample covariance, so that the slowest component emerges at $T\simeq600$ instead of $1200$ and the fastest is lost (\SIsec{si:games}). A function of the single-lag step alone,
+the resolvent included, moves nothing, having the same eigenvectors in the same order.
+
+Once the stream has found its span, a sample is read by one projection of its records on it, at the work of a product, and the field learns the response on the context read. The reading
+carries the background seen through the footprints, a cloud about the context of covariance $(1+w^\top w)^{-1}$ for a white background and a context of unit variance, the inverse of the
+information $J=K+G$ of Eq.~\eqref{eq:info-sum}, the bound of van Trees on any reading of one sample. Carried to the response by its gradient, it is the error that the field cannot pass,
+\begin{equation}\label{eq:G-floor}
+\varepsilon_{\min}\simeq\big\langle\partial^aF\,\big((1+w^\top w)^{-1}\big)_{ab}\,\partial^bF\big\rangle ,
+\end{equation}
+the variance of the response that the records of one sample do not determine. The stream has also given the dynamics of the context, and the samples before a sample read it further: a filter
+of Kalman on the dynamics found shrinks the cloud to the steady solution of its equation of Riccati, the continuity in time paying a second time, after finding the context, in reading it. On
+records with three components that evolve in time (\SIsec{si:games}) the field on the context read falls to the floor of Eq.~\eqref{eq:G-floor}, $0.41$ at 800 samples against $0.42$ predicted at a
+footprint energy of 5, the floor scaling as $1/(1+w^\top w)$ at energies 50 and 500; the filter reduces the cloud from $0.203$ to $0.092$, as its equation of Riccati predicts, and the error from $0.41$
+to $0.27$ against a floor of $0.23$.
+
+\subsection{What the stream shows of the frames}\label{sec:G-krylov}
+
+The orbit in Eq.~\eqref{eq:G-krylov} is the second limit of the linear step, after the noise: the space it returns is as large as the frames make it, the state of a nonlinear system enlarged
+until its dynamics close linearly, the closure problem of Koopman theory~\cite{brunton2022}. On the ring of Section~\ref{sec:G-noise} with three components and a frame that shifts the records by
+a few pixels from sample to sample, the step across samples returns 11 to 14 directions for 3 components, the footprints and their first and second derivatives along the ring, $99$, $89$
+and $77\%$ of each inside the span at energy 50; a background that persists from sample to sample inflates the span further, to 38 directions, because the part of its persistence that survives
+the frame is predictable too. The step cannot tell the context from its orbit, and a learner that reads the enlarged space pays for every direction of it as Eq.~\eqref{eq:L-samples}
+requires, for a context of 3 components learned as one of 11.
+
+What the stream shows of a generator is set by its two parts, $Q=A+S$, antisymmetric and symmetric, the symmetries and the frames that change the background of Section~\ref{sec:frame}
+(\SIsec{si:games}). The games of second order, which read the covariance of the records, see the generator only through its orbit on the footprints, Eq.~\eqref{eq:G-krylov}, and nothing of its action
+on the background: a generator whose orbit stays in the span of the footprints is invisible to them. The antisymmetric part leaves every moment of the background unchanged, $e^{sA}$ being
+orthogonal; the symmetric part alone changes the covariance of the background, without sign, its fourth moments, with sign, and the determinant of the likelihood of a frame. A shift is all $A$
+and its orbit leaves the span, so the games find it in their span; a gain is all $S$ and its orbit on a narrow footprint stays in the span, $a(p)w_a(p)\simeq a(c_a)w_a(p)$, so the games find nothing of it
+there, three directions for three components, and find it instead in the covariance of the energies of the background records, $\mathrm{cov}(z_p^2,z_q^2)\propto a(p)a(q)$, which the part of the background
+transformed with the scene carries to every record. The bound of the statement is the width of the footprint against the profile of the gain: with footprints five times wider, $23\%$ of the orbit
+leaves the span and the game finds five directions. The frames are thus found by the linear step, in the span or in the energies, but not removed: removing them is a nonlinear game, which
+integrates the frame instead of enlarging the space, and which the field theory of Section~\ref{sec:learn-context} supplies.
+
+\emph{Where the linear step enters.} The self-consistent game is played on the same stream, and the linear limit gives it three things. The number of components: the eigenvalues of the step above
+the edge of the noise, above, fix the size $N$ of $\bar w$. The start of the footprints: the span of Eq.~\eqref{eq:G-krylov} restricted to its leading directions, the footprints blurred by
+the frames, which the game then sharpens. And the start of the generators: the directions that the span adds to the footprints, their orbit, from which the action of each
+generator on the footprints is read, the second equation of Eq.~\eqref{eq:G-blur-general} then holding the generators to that action. The choice of the game, the rule
+that forms input and output on the stream, Section~\ref{sec:G-rule}, is made once and serves both.
+
+

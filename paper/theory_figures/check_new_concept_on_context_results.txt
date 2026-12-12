@@ -1,0 +1,8 @@
+step 1: footprint from practice, agreement 0.9990
+        context read against the true one: correlation 0.9895 (sign of the reading -1, a gauge)
+floor: the true law at the contexts read: 0.101 of the variance
+step 2, n =  4 labelled samples: error of the answer 0.149; |om| found 1.90 (true 2.0)
+step 2, n =  6 labelled samples: error of the answer 0.121; |om| found 2.05 (true 2.0)
+step 2, n =  8 labelled samples: error of the answer 0.142; |om| found 2.05 (true 2.0)
+step 2, n = 16 labelled samples: error of the answer 0.095; |om| found 1.85 (true 2.0)
+step 2, n = 32 labelled samples: error of the answer 0.101; |om| found 1.88 (true 2.0)

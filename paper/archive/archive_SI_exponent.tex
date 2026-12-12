@@ -1,0 +1,15 @@
+% Archived SI section: the error of exponent alpha averaged over a cloud (nonlinear first-order route, not adopted).
+%--------------------------------------------------------------------------
+\section{The error of exponent $\alpha$ averaged over a cloud}\label{si:pnorm}
+
+This section gives the average of Eq.~\eqref{M-eq:L-cloud} of the main text. With the field expanded to the first order across the cloud of a sample, $\hat F({\tilde{\mathbf x}}_t+\boldsymbol\xi)\simeq\hat F+\xi_a\partial^a\hat F$, and the cloud Gaussian of zero mean and second
+moment $\Sigma_{ab}$, the displacement along the gradient, $z=\xi_a\partial^a\hat F$, is Gaussian of zero mean and variance $\sigma^2=\Sigma_{ab}\partial^a\hat F\partial^b\hat F$, and the error of the sample over its cloud is the absolute moment of order $\alpha$ of
+the Gaussian $r-z$, of mean $r$ and variance $\sigma^2$,
+\begin{equation}
+\big\langle|r-z|^\alpha\big\rangle=\sigma^\alpha\,\frac{2^{\alpha/2}\Gamma\big(\frac{\alpha+1}2\big)}{\sqrt\pi}\;{}_1F_1\Big(\!-\frac\alpha2;\frac12;-\frac{r^2}{2\sigma^2}\Big).
+\end{equation}
+For $\alpha=2$ it is $r^2+\sigma^2$. Where the field fits the sample, $|r|\ll\sigma$, it is $c_\alpha\sigma^\alpha+\frac{\alpha(\alpha-1)}2c_{\alpha-2}\sigma^{\alpha-2}r^2$ to the second order in $r$; where it does not, $|r|\gg\sigma$, it is $|r|^\alpha+\frac{\alpha(\alpha-1)}2|r|^{\alpha-2}\sigma^2$. The closed form
+agrees with a Monte Carlo average over four million draws within $0.3\%$ for $\alpha$ from 2 to 6 and $|r|/\sigma$ from $0.05$ to 20 (script \texttt{check\_pnorm\_cloud.py}). For each displacement the error $|r-\xi_a\partial^a\hat F|^\alpha$ is a convex function of the
+residual and the gradient together, and so is its average: the coupled average is convex. Splitting it into an error on the record and an energy of the gradient, as in Eq.~\eqref{M-eq:L-potential}, keeps the two limits and drops the
+coupling, whose leading term, $\sigma^{\alpha-2}r^2$, is not convex in the residual and the gradient together for $\alpha>2$; the functional of Eq.~\eqref{M-eq:L-potential} is convex.
+

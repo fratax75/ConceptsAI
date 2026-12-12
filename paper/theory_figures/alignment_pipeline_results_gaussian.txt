@@ -1,0 +1,12 @@
+stage 1: footprint from 6000 unlabelled records: agreement with the true one 0.9993 after a shift of the reference by 0 pixels, sign +1 (the gauge)
+floor (the true law through the posteriors of the new records): 0.392 of the variance; fraction of new records whose posterior over the frame has a spread above 2 pixels: 0.34
+n =   3 labels: error of the concept 0.942 (its generator: om = 0.393, true 0.393); error of the examples 1.014
+n =   4 labels: error of the concept 0.731 (its generator: om = 0.160, true 0.393); error of the examples 1.282
+n =   6 labels: error of the concept 0.877 (its generator: om = 0.265, true 0.393); error of the examples 1.173
+n =   8 labels: error of the concept 0.673 (its generator: om = 0.373, true 0.393); error of the examples 0.766
+n =  12 labels: error of the concept 0.490 (its generator: om = 0.378, true 0.393); error of the examples 1.024
+n =  16 labels: error of the concept 0.444 (its generator: om = 0.378, true 0.393); error of the examples 0.928
+n =  24 labels: error of the concept 0.491 (its generator: om = 0.381, true 0.393); error of the examples 0.840
+n =  32 labels: error of the concept 0.475 (its generator: om = 0.378, true 0.393); error of the examples 0.637
+n =  64 labels: error of the concept 0.470 (its generator: om = 0.366, true 0.393); error of the examples 0.509
+n = 128 labels: error of the concept 0.497 (its generator: om = 0.363, true 0.393); error of the examples 0.487

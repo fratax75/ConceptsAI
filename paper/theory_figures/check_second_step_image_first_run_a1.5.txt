@@ -1,0 +1,7 @@
+check_loop_video_rot21_results.txt
+check_loop_video_rot21_scene.png
+  (S) two steps                               :  46 turns; a = 0.870, phi = 93.0 deg (true 1.5, 90.0); D = 1.975 (walk 1.755); sigma_z 1.197, sigma_F 0.341; error of patch A 0.1078, of patch B 0.3537 (content rms 0.345, 0.377); frames: lost (> 2 px) 72.0%, rms of the rest 1.18 px; ln p(z, F) -389802.4
+  (J) one maximisation, from the end of (S)   :  47 turns; a = 0.960, phi = 93.0 deg (true 1.5, 90.0); D = 4.290 (walk 1.755); sigma_z 1.231, sigma_F 0.163; error of patch A 0.2289, of patch B 0.4464 (content rms 0.345, 0.377); frames: lost (> 2 px) 83.0%, rms of the rest 1.27 px; ln p(z, F) -268785.4; evidence monotone True
+  (J) one maximisation, from scratch          :  22 turns; a = 1.040, phi = 1.5 deg (true 1.5, 90.0); D = 3.956 (walk 1.755); sigma_z 1.244, sigma_F 0.162; error of patch A 0.3236, of patch B 0.6230 (content rms 0.345, 0.377); frames: lost (> 2 px) 94.5%, rms of the rest 1.57 px; ln p(z, F) -270339.6; evidence monotone after the first 10 turns True
+
+[exited with code 0]

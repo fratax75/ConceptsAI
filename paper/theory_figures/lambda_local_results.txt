@@ -1,0 +1,13 @@
+nu=0.5: predicted slope -1.0; degree chosen, global [12  0  0], clouds [4 1 7] (m = 1, 2, 3)
+   global  slope  -1.41 | errors 2.0e-01 7.7e-02 3.5e-02 1.1e-02 | ratio to matern 1.02 0.99 0.99 1.01
+   clouds  slope  -1.26 | errors 1.9e-01 7.3e-02 3.6e-02 1.3e-02 | ratio to matern 1.02 0.93 1.03 1.18
+   matern  slope  -1.43 | errors 1.9e-01 7.8e-02 3.5e-02 1.1e-02 | ratio to matern 1.00 1.00 1.00 1.00
+nu=1.5: predicted slope -3.0; degree chosen, global [ 0 12  0], clouds [ 0  0 12] (m = 1, 2, 3)
+   global  slope  -3.35 | errors 7.3e-03 7.2e-04 8.5e-05 7.0e-06 | ratio to matern 1.17 1.02 0.78 1.15
+   clouds  slope  -3.08 | errors 2.1e-02 8.2e-04 6.9e-04 1.1e-05 | ratio to matern 3.37 1.15 6.32 1.88
+   matern  slope  -3.43 | errors 6.3e-03 7.1e-04 1.1e-04 6.1e-06 | ratio to matern 1.00 1.00 1.00 1.00
+nu=2.5: predicted slope -5.0; degree chosen, global [ 0  0 12], clouds [ 0  2 10] (m = 1, 2, 3)
+   global  slope  -3.04 | errors 6.0e-02 2.7e-01 5.5e-02 4.0e-03 | ratio to matern 29.83 10634.96 5375.32 8822.86
+   clouds  slope  -0.79 | errors 4.6e-03 3.5e-03 7.8e+00 1.2e-03 | ratio to matern 2.28 136.70 762530.18 2571.83
+   matern  slope  -2.90 | errors 2.0e-03 2.5e-05 1.0e-05 4.5e-07 | ratio to matern 1.00 1.00 1.00 1.00
+# nu = 5/2: both priors fail numerically (errors above the variance): the precision with differences of order 3 on 1024 nodes has a condition number near 1e18, and its inverse is inaccurate; not a verdict on the priors

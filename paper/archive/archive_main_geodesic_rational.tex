@@ -1,0 +1,263 @@
+% Archived main-text subsections: statistical geodesic learning (previous formulation) and convex rational predictors.
+\subsection{Statistical geodesic learning (previous formulation, kept for reference)}\label{sec:geodesic-learning}
+
+Learning takes place in a space of its own, the \textbf{learning space}, distinct from the context space and from the embedding space: the space of particles, one for each channel of the response,
+whose coordinates $\beta_o{}^A$ move as learning proceeds. The coordinates are the coefficients of a prediction of the channel, and capital indices $A,B,C,D$ run over all of them; when the prediction has
+several families of coefficients, the capital index is a multi-index that runs over each family in turn.
+
+As in general relativity, a free particle moves along the geodesics of the space, which carries a metric $\gamma_{AB}$, an average over the ensemble of the samples as every metric is (Section~\ref{sec:data-spaces}): the paths
+that minimise the time of travel $\tau$ between two of its points, $A$ and $B$,
+\begin{equation}\label{eq:s-action}
+\delta\Big[\int_A^B\mathcal L\,d\tau\Big]=0,\qquad \mathcal L=\gamma_{AB}\,\frac{d\beta_o{}^A}{d\tau}\,\frac{d\beta_o{}^B}{d\tau} ,
+\end{equation}
+with $\mathcal L$ the \textbf{Lagrangian}, the square of the speed, which gives the same paths as the length travelled, without its square root. The paths that make the integral stationary satisfy the equations of
+Euler and Lagrange, $\frac{d}{d\tau}\big(\partial\mathcal L/\partial(d\beta_o{}^A/d\tau)\big)=\partial\mathcal L/\partial\beta_o{}^A$, which are the geodesic equations,
+\begin{equation}\label{eq:s-geodesic}
+\frac{d^2\beta_o{}^A}{d\tau^2}+\Gamma^A{}_{BC}\,\frac{d\beta_o{}^B}{d\tau}\,\frac{d\beta_o{}^C}{d\tau}=0,\qquad \Gamma^A{}_{BC}=\tfrac12\,\gamma^{AD}\big(\partial_B\gamma_{DC}+\partial_C\gamma_{DB}-\partial_D\gamma_{BC}\big),
+\end{equation}
+with $\gamma^{AB}$ the inverse matrix of $\gamma_{AB}$, $\gamma^{AD}\gamma_{DB}=\delta^A{}_B$, $\Gamma^A{}_{BC}$ the Christoffel symbols, built from the metric and so averages as well, and $\partial_A=\partial/\partial\beta_o{}^A$. Along them the \textbf{speed} $v$,
+\begin{equation}\label{eq:s-speed}
+v^2=\gamma_{AB}\,u^Au^B=\mathcal L,\qquad u^A=\frac{d\beta_o{}^A}{d\tau} ,
+\end{equation}
+is constant: the Lagrangian does not depend on the time, so that its energy, $u^A\,\partial\mathcal L/\partial u^A-\mathcal L$, which for a Lagrangian quadratic in the velocity is the Lagrangian itself, is conserved (\SIsec{si:speed}). The
+length travelled is then $ds=v\,d\tau$, proportional to the time.
+
+Eq.~\eqref{eq:s-geodesic} is of the second order, and through every point of the space there passes a geodesic in every direction: the metric fixes the family of the possible motions, not the motion of a particle.
+To fix it, the minimisation of Eq.~\eqref{eq:s-action} needs the two ends of the path, $A$ and $B$; in learning the end is what is not known, the best prediction, and the motion is fixed instead by where it starts and
+in which direction. Three things are therefore needed: the metric $\gamma_{AB}$, which fixes the possible paths; the starting configuration $\boldsymbol\beta_o(0)$, which is free, as the initial position of a body is; and the
+initial direction, which is not free, since of all the geodesics that leave the start only those that bring the particle towards knowledge are learning. The speed $v$, constant along the path by
+Eq.~\eqref{eq:s-speed}, has the value set at the start, and fixes the scale of the time. What remains is to specify the metric and the initial direction.
+
+We specify them from the data, not from a predictor. In optimisation as it is usually done, the predictor is chosen first, its error is written as a function of its coefficients, and that function is
+optimised: the landscape, its gradients and its minima are defined in the coordinates of that predictor, and change with it. Here the data are what is fixed, the distribution of the contexts, the response,
+and the way an error is measured, while the predictor is what may change. The geometry is built from the data first, and a predictor enters it only as the set of predictions that it can reach, so that what
+follows from the geometry holds for every predictor alike.
+
+The data fix a space of functions of the context, in which every prediction lies, with the scalar product $\avg{fh}$, the average over the ensemble of the samples, each with its own context; quantities without
+brackets are those of one sample, and on data each average is estimated by the average over the record. For a prediction $f$, the data fix the residual, the error of one sample and the mean error,
+\begin{equation}\label{eq:s-error}
+r_o=F_o-f,\qquad \mathcal E_o=\tfrac12\,r_o^2,\qquad d\avg{\mathcal E_o}=-\avg{r_o\,df} ,
+\end{equation}
+the last being the change of the mean error in a change $df$ of the prediction: in the space of functions the gradient of the mean error is minus the residual, which none of the predictors has chosen.
+
+A predictor enters as a constraint. Its coefficients realise the predictions $\hat F_o({\tilde{\mathbf x}};\boldsymbol\beta_o)$, and setting $f=\hat F_o(\cdot\,;\boldsymbol\beta_o)$ in Eq.~\eqref{eq:s-error} gives its residual, $r_o=F_o-\hat F_o$, and its
+changes, which can only be $df=d\hat F_o=\partial_A\hat F_o\,d\beta_o{}^A$: the predictions that it can reach form a surface in the space of functions, the \textbf{fabric}. The data measure a displacement on the fabric by how much it changes the prediction, and give the gradient of the mean error on it,
+\begin{equation}\label{eq:s-fabric}
+\avg{(d\hat F_o)^2}=\tilde\gamma_{AB}\,d\beta_o{}^Ad\beta_o{}^B,\qquad \tilde\gamma_{AB}=\avg{\partial_A\hat F_o\,\partial_B\hat F_o},\qquad \partial_A\avg{\mathcal E_o}=-\avg{r_o\,\partial_A\hat F_o} ,
+\end{equation}
+with $\tilde\gamma^{AB}$ the inverse matrix of $\tilde\gamma_{AB}$: the metric of the predictions, and the part of the residual along the directions in which the predictor can change. Both are the quantities of Eq.~\eqref{eq:s-error} restricted
+to the fabric; the predictor fixes only where the fabric lies and what shape it has.
+
+On a fixed fabric we take as the length of a displacement the error that it removes, $ds=|d\avg{\mathcal E_o}|$: this is the choice of our metric, and the Cauchy--Schwarz inequality bounds it by the most error that
+the displacement can remove,
+\begin{equation}\label{eq:s-cs}
+\begin{aligned}
+ds^2=|d\avg{\mathcal E_o}|^2&=\partial_A\avg{\mathcal E_o}\,\partial_B\avg{\mathcal E_o}\,d\beta_o{}^Ad\beta_o{}^B\\
+&\le|\nabla\avg{\mathcal E_o}|^2\,\avg{(d\hat F_o)^2}=|\nabla\avg{\mathcal E_o}|^2\,\tilde\gamma_{AB}\,d\beta_o{}^Ad\beta_o{}^B ,
+\end{aligned}
+\end{equation}
+with $|\nabla\avg{\mathcal E_o}|^2=\tilde\gamma^{AB}\partial_A\avg{\mathcal E_o}\,\partial_B\avg{\mathcal E_o}$ and equality only along the gradient of the error raised by the metric of the predictions. The metric of the learning space is thus bounded, as a quadratic form,
+$\partial_A\avg{\mathcal E_o}\,\partial_B\avg{\mathcal E_o}\le\gamma_{AB}\le|\nabla\avg{\mathcal E_o}|^2\,\tilde\gamma_{AB}$, between the error that a displacement removes and the most that it could remove, the two bounds meeting along the gradient: Eq.~\eqref{eq:s-cs} fixes the range in
+which the metric is to be chosen, not yet the metric, and once it is chosen the motion follows from Eq.~\eqref{eq:s-geodesic}. For a particle that learns, minimising the time of travel between two levels of the error means
+removing at every step the most error that a displacement can remove: moving on the upper bound of Eq.~\eqref{eq:s-cs}, along the gradient, where the two bounds meet and the length travelled is the error removed. Its
+paths are geodesics when the metric is the upper bound itself, $\gamma_{AB}=|\nabla\avg{\mathcal E_o}|^2\,\tilde\gamma_{AB}$: in this metric the gradient of the error has unit length, so that the error measures the distance across its own
+levels, and the lines that follow the gradient of a distance are geodesics (\SIsec{si:conformal}). The upper bound thus fixes at once the metric and the initial direction, along the gradient.
+
+The problem left is the choice of the fabric. Choosing a fabric is choosing a predictor, and a bias: on that fabric the particle can reach at best the best prediction that the fabric holds, and what the fabric cannot
+represent stays in the residual. We therefore treat the fabric itself as a field, shaped by the data, as space is shaped by matter in general relativity: the data, through the residual, tell the fabric how to
+shape itself, and the fabric tells the coefficients how to move, through the metric that it bounds, Eq.~\eqref{eq:s-cs}, and the geodesics, Eq.~\eqref{eq:s-geodesic}. The fabrics form a space of their own, each carrying its space of coefficients, and the field equations of the fabric are to
+follow from a principle that ranks the fabrics without a further choice above them. With the averages of the ensemble the ranking would be trivial, since any fabric that passes through the unknown function
+leaves no residual; with $B$ samples it is not, since a larger fabric leaves a smaller residual but is estimated less well on the record. The principle is therefore the error on new samples, which the record
+estimates, or the error on the record together with a cost of the size of the fabric, and the field theory of the fabric is a theory of how learning depends on the number of samples.
+
+We take the prediction itself as the field, $\hat F({\tilde{\mathbf x}};\boldsymbol\beta)$, with its form left free: its coefficients may be as many as needed, and in the limit its values at every context. The metric of
+the predictions is the scalar product of its changes, $\avg{(\delta\hat F)^2}=\int p({\tilde{\mathbf x}})\,\big(\delta\hat F({\tilde{\mathbf x}};\boldsymbol\beta)\big)^2d{\tilde{\mathbf x}}$, with $p({\tilde{\mathbf x}})$ the distribution of the contexts, and Eqs.~\eqref{eq:s-action} and~\eqref{eq:s-geodesic} keep their form, the sums over the coordinates
+becoming integrals over the contexts. The channel index is dropped. What the field minimises is the mean error of its predictions, whose functional derivative is the force on the field at each context,
+\begin{equation}\label{eq:F-force}
+\avg{\mathcal E}[\hat F]=\tfrac12\int p({\tilde{\mathbf x}})\,\big(F({\tilde{\mathbf x}})-\hat F({\tilde{\mathbf x}};\boldsymbol\beta)\big)^2d{\tilde{\mathbf x}},\qquad \frac{\delta\avg{\mathcal E}}{\delta\hat F({\tilde{\mathbf x}};\boldsymbol\beta)}=-p({\tilde{\mathbf x}})\,r({\tilde{\mathbf x}};\boldsymbol\beta) :
+\end{equation}
+the residual there, weighted by how often that context occurs. With the averages of the ensemble the field relaxes context by context to the unknown function, $\hat F=F$ wherever $p>0$, along the gradient
+$\partial_\vartheta\hat F=r$, so that $r({\tilde{\mathbf x}},\vartheta)=r({\tilde{\mathbf x}},0)\,e^{-\vartheta}$: nothing couples one context to another, because the mean error does not. On a record the distribution is that of the samples,
+$p({\tilde{\mathbf x}})\to\frac1B\sum_t\delta({\tilde{\mathbf x}}-{\tilde{\mathbf x}}_t)$, the force acts only at the contexts that were sampled, and between them nothing fixes the field: minimising the error on the record fits the samples and says
+nothing of new contexts. This is the choice of the fabric in the language of fields: something must couple neighbouring contexts.
+
+What couples neighbouring points of a field is a term with its derivatives, as $|\nabla\phi|^2$ in electrostatics, and here it follows from the samples themselves. A sample says nothing of the contexts between the
+samples, and stands for those around it: a cloud of contexts ${\tilde{\mathbf x}}_t+\boldsymbol\xi$, with $\avg{\boldsymbol\xi}=0$ and $\avg{\xi_a\xi_b}=\sigma^2\delta_{ab}$, of the size of the distance between neighbouring samples, which shrinks as $B^{-1/N}$ for $N$ components of
+the context. Expanding the prediction across the cloud, $\hat F({\tilde{\mathbf x}}_t+\boldsymbol\xi;\boldsymbol\beta)\simeq\hat F+\boldsymbol\xi\cdot\nabla\hat F+\frac12\boldsymbol\xi^\top\nabla\nabla\hat F\,\boldsymbol\xi$, the error of the sample, averaged over its cloud, is
+\begin{equation}\label{eq:F-cloud}
+\tfrac12\Big\langle\big(F({\tilde{\mathbf x}}_t)-\hat F({\tilde{\mathbf x}}_t+\boldsymbol\xi;\boldsymbol\beta)\big)^2\Big\rangle_{\boldsymbol\xi}\simeq\tfrac12\,r_t^2+\frac{\sigma^2}2\,\big|\nabla\hat F({\tilde{\mathbf x}}_t;\boldsymbol\beta)\big|^2-\frac{\sigma^2}2\,r_t\,\nabla^2\hat F({\tilde{\mathbf x}}_t;\boldsymbol\beta) ,
+\end{equation}
+with $r_t=r({\tilde{\mathbf x}}_t;\boldsymbol\beta)$: the gradient term comes from the first order of the expansion, and the last, a residual times a curvature, becomes small as the field fits the samples. Averaged over the samples,
+which are drawn from the distribution of the contexts, the gradient term becomes the average over the ensemble, and the quantity whose decrease defines the length of Eq.~\eqref{eq:s-cs} becomes the error on the record
+together with a \textbf{field term}, of strength $\lambda=\sigma^2$,
+\begin{equation}\label{eq:F-potential}
+U[\hat F]=\avg{\mathcal E}_{\rm rec}[\hat F]+\frac\lambda2\,\avg{|\nabla_{\tilde{\mathbf x}}\hat F|^2},\qquad \avg{|\nabla_{\tilde{\mathbf x}}\hat F|^2}=\int p({\tilde{\mathbf x}})\,\big|\nabla_{\tilde{\mathbf x}}\hat F({\tilde{\mathbf x}};\boldsymbol\beta)\big|^2\,d{\tilde{\mathbf x}} ,
+\end{equation}
+which replaces the mean error in Eq.~\eqref{eq:s-cs}: the metric is $|\nabla U|^2$ times the metric of the predictions, the particles follow its geodesics, Eq.~\eqref{eq:s-geodesic}, unchanged, and the motion ends at the minimum of $U$, where
+$\delta U/\delta\hat F=0$. This is the \textbf{field equation},
+\begin{equation}\label{eq:F-field}
+-\lambda\,\nabla\cdot\big(p\,\nabla\hat F\big)=\frac1B\sum_tr({\tilde{\mathbf x}}_t;\boldsymbol\beta)\,\delta({\tilde{\mathbf x}}-{\tilde{\mathbf x}}_t),\qquad \hat F({\tilde{\mathbf x}};\boldsymbol\beta)=\sum_t\beta^t\,G({\tilde{\mathbf x}},{\tilde{\mathbf x}}_t),\quad \beta^t=\frac{r({\tilde{\mathbf x}}_t;\boldsymbol\beta)}{\lambda B} ,
+\end{equation}
+with $G$ the Green's function of the operator on the left: the samples are point sources, their residuals the charges, and the field is the sum of the fields of the charges, up to the functions that the field
+term leaves free, the constants. The coefficients of the prediction are the charges, one for each sample, and the functions that they multiply, $G({\tilde{\mathbf x}},{\tilde{\mathbf x}}_t)$, are fixed by the field term and by where the samples
+fell. The charges follow from the samples by a linear system, since the residual at each sample depends on the field there, $r({\tilde{\mathbf x}}_t;\boldsymbol\beta)=F({\tilde{\mathbf x}}_t)-\sum_{t'}\beta^{t'}G({\tilde{\mathbf x}}_t,{\tilde{\mathbf x}}_{t'})$, so that
+$\sum_{t'}\big(\lambda B\,\delta_{tt'}+G({\tilde{\mathbf x}}_t,{\tilde{\mathbf x}}_{t'})\big)\beta^{t'}=F({\tilde{\mathbf x}}_t)$: the field term is quadratic, the field equation linear, and the problem convex, with a single solution in closed form. This is the structure of splines, of the
+methods of kernels and of Gaussian processes, here obtained as the field of a set of charges, and the equivalence of a cloud around each sample with a term in the gradient is known from training with
+noise on the inputs~\cite{bishop1995}. For a context of $N$ components the field of a point charge is finite only if the field term holds derivatives of
+an order above $N/2$; the first derivatives of Eq.~\eqref{eq:F-potential} suffice for one component, and more components need higher ones.
+
+The field equation is that of quantum mechanics in its stationary form. With a uniform distribution of the contexts it reads $(1-\lambda\nabla^2)\hat F=F$ on the ensemble, the screened equation of Poisson, or of Yukawa, the
+stationary equation of Schr\"odinger with a constant potential and a source: the field term plays the part of the kinetic energy, with $\lambda$ in place of $\hbar^2/m$, and the field of a charge decays over the length
+$\sqrt\lambda=\sigma$, the distance between neighbouring samples, so that each charge reaches about as far as its neighbours. With the distribution of the contexts, the change $\hat F=\psi/\sqrt p$ turns the operator into the
+plain one with a potential, $-\nabla\cdot\big(p\nabla(\psi/\sqrt p)\big)=\sqrt p\,\big(-\nabla^2\psi+(\nabla^2\sqrt p/\sqrt p)\,\psi\big)$, the quantum potential of Bohm: where contexts are rare the field is weakly held, as by a barrier, and the
+predictions there are uncertain. The motion of learning, the descent in the time of the iterations, $\partial_\vartheta\hat F=\lambda\nabla\cdot(p\nabla\hat F)+p\,(F-\hat F)$, is of the first order in time, a diffusion, which is the equation of
+Schr\"odinger in imaginary time: every component of the error decays at its own rate, the slowest last, and learning relaxes the field to the minimum of $U$, as evolution in imaginary time relaxes a quantum system
+to its ground state.
+
+The fabric is then no longer chosen: it is the span of the fields of the samples, and it emerges from the field equation, the data, as masses, shaping the field. What is left to choose is the field term, its
+derivatives and its strength, as the Lagrangian of a field is chosen in physics. The strength sets how far the field reaches from each sample, as the size of a fabric did: a strong field term spreads each
+charge widely and holds the field smooth, a weak one lets the field follow each sample. Since the field term is there only because the averages are taken on a record, its strength is set by the number of
+samples, $\lambda=\sigma^2\propto B^{-2/N}$, and vanishes as the record grows and the averages approach those of the ensemble.
+
+\vspace{2\baselineskip}
+
+The particles move as light, along its geodesics,
+\begin{equation}\label{eq:g-geodesic}
+\frac{d^2\beta_o{}^A}{d\tau^2}+\Gamma^A{}_{BC}\,\frac{d\beta_o{}^B}{d\tau}\,\frac{d\beta_o{}^C}{d\tau}=0,\qquad \Gamma^A{}_{BC}=\tfrac12\,\gamma^{AD}\big(\partial_B\gamma_{DC}+\partial_C\gamma_{DB}-\partial_D\gamma_{BC}\big),
+\end{equation}
+the paths of least travel time, $\int d\tau=\frac1{c_0}\int\big(\gamma_{AB}\,d\beta_o{}^Ad\beta_o{}^B\big)^{1/2}$ (the principle of Fermat), with $\gamma^{AB}$ the inverse matrix of $\gamma_{AB}$, $\gamma^{AD}\,\gamma_{DB}=\delta^A{}_B$, $\Gamma^A{}_{BC}$ the Christoffel symbols
+and $\partial_B=\partial/\partial\beta_o{}^B$. Light moves at the speed $c_0$, along the null curves of the continuum,
+\begin{equation}\label{eq:g-speed}
+c_0^2\,d\tau^2=\gamma_{AB}\,d\beta_o{}^Ad\beta_o{}^B .
+\end{equation}
+What remains is the medium in which the particles travel, Fig.~\ref{fig:picture}.
+
+Each configuration of the coefficients carries a prediction of the response, $\hat F_o({\tilde{\mathbf x}};\boldsymbol\beta_o)$, a function of the context, and with it a \textbf{residual}, what the particle still has to learn to complete its
+knowledge. Quantities without brackets are those of one sample, and $\avg{\cdot}$ is the average over the ensemble of the samples, each with its own context; on data each average is estimated by the average
+over the record. The residual sets the \textbf{material} in which the particles travel, an inhomogeneous medium whose refractive index is the length of the residual,
+\begin{equation}\label{eq:g-material}
+r_o=F_o({\tilde{\mathbf x}})-\hat F_o({\tilde{\mathbf x}};\boldsymbol\beta_o),\qquad n=\avg{r_o^2}^{1/2},\qquad ds^2=n^2\,\avg{(d\hat F_o)^2} ,
+\end{equation}
+with $ds$ the optical path of a change $d\hat F_o$ of the prediction, its length weighted by the index, as in optics, where the index is the ratio of the speed of light in vacuum to its speed in the medium. With
+$\mathcal E_o=\frac12r_o^2$ the error of one sample, a change of the prediction changes the mean error by $d\avg{\mathcal E_o}=-\avg{r_o\,d\hat F_o}$, and by the Cauchy--Schwarz inequality $|\avg{r_o\,d\hat F_o}|\le n\,\avg{(d\hat F_o)^2}^{1/2}=ds$: the optical
+path is the largest change of the error, reached only by a change along the residual, the one that reduces the residual fastest, which the light takes. The index defines the wavefronts of the light, the levels
+of a phase $S$ whose gradient has the length of the index, $n=|\nabla S|$, the eikonal equation of optics; here the phase is the mean error, $S=\avg{\mathcal E_o}=\frac12\avg{r_o^2}$, whose gradient with respect to the prediction
+is the residual. Along a ray the optical path is the error removed, and the time, the optical path over $c_0$, is the error removed over $c_0$ (\SIsec{si:mass}).
+
+A prediction of a given form cannot change in every direction. As its coefficients vary, its changes are $d\hat F_o=\partial_A\hat F_o\,d\beta_o{}^A$, and the predictions that it can reach form a surface, the \textbf{fabric}, on which a
+displacement of the coefficients is measured by how much it changes the prediction, the \textbf{vacuum},
+\begin{equation}\label{eq:g-induced}
+\avg{(d\hat F_o)^2}=\tilde\gamma_{AB}\,d\beta_o{}^Ad\beta_o{}^B,\qquad \tilde\gamma_{AB}=\avg{\partial_A\hat F_o\,\partial_B\hat F_o} ,
+\end{equation}
+with $\tilde\gamma^{AB}$ its inverse matrix. On the fabric the light follows the same wavefronts, and its rays are their normals on the fabric. As a bead on a wire feels only the part of a force along the wire,
+the particle feels only the part of the residual along the directions in which the prediction can change, the \textbf{pull}, $-\partial_A\avg{\mathcal E_o}=\avg{r_o\,\partial_A\hat F_o}$, and by the eikonal equation the index on the fabric is the
+length of the pull measured in the vacuum,
+\begin{equation}\label{eq:g-conformal}
+|\nabla S|^2=\tilde\gamma^{AB}\,\partial_AS\,\partial_BS,\qquad \gamma_{AB}=n^2\,\tilde\gamma_{AB} ,
+\end{equation}
+which sets the metric of Eqs.~\eqref{eq:g-geodesic} and~\eqref{eq:g-speed}. The index is always the length of the gradient of the phase in the space in which the light moves: in all the directions it is the length of the residual,
+and on the fabric the length of the pull, smaller unless the residual lies along the fabric. The fabric does not keep the index of all the directions, as light in a waveguide would: that index does not vanish
+where the prediction cannot represent the unknown function, and its rays would not stop.
+
+The rays converge on the point of the fabric where the pull, and with it the index, vanishes, $\avg{r_o\,\partial_A\hat F_o}=0$: the best prediction, the knowledge that the particle can draw from the unknown function. The residual left
+there is the part of the unknown function that the prediction cannot represent, and it vanishes when the prediction can represent it; there lengths shrink, and the time of learning freezes, as at a horizon.
+Any motion of the particle is a model of learning, and which to choose depends on how the residual bends the fabric. Where the error has a single minimum, every ray reaches it, and tracing rays, along which
+the particle learns as much as is physically possible, is the best; where it has several, the rays split between them, Fig.~\ref{fig:picture}(c), and other motions, with the kicks of single samples or with inertia, may
+be needed to leave a false focus. We trace rays, and set $c_0=1$ in units of error per unit of time, keeping it in the formulas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_picture}
+\caption{The physical picture of learning, for a context of three equally likely values. (a)~The material that the residual sets, in a plane of predictions: the refractive index is the length of the residual,
+Eq.~\eqref{eq:g-material}, which vanishes where the prediction equals the unknown function ($r=0$); the wavefronts (white) are the circles on which the residual has the same length, and the rays (red) change the
+prediction along the residual. (b),~(c)~The motion in the learning space, over the two coefficients of a prediction: the colour is the refractive index on the fabric, the length of the pull measured in the
+vacuum, Eq.~\eqref{eq:g-conformal}; the white curves are the wavefronts, the levels of the mean error, and the red curves the rays, the paths of learning, from twelve starts. (b)~A curved fabric with a single minimum:
+every ray ends where the index vanishes (star). (c)~A folded fabric with two minima and a saddle between them (cross): the index vanishes at all three, and the rays split between the minima, six starts ending
+at each.}\label{fig:picture}
+\end{figure}
+
+Learning proceeds by iterations, each of which computes on the record the gradient of the error and the vacuum at the current coefficients, and moves the coefficients; the iterations have a time of their
+own, $\vartheta$, distinct from the sample counter $t$. Along a ray, in the time of learning and in that of the iterations (\SIsec{si:velocity}),
+\begin{equation}\label{eq:g-velocity}
+\frac{1}{c_0}\,\frac{d\beta_o{}^A}{d\tau}=-\gamma^{AB}\,\partial_B\avg{\mathcal E_o},\qquad \frac{d\tau}{d\vartheta}=\frac{|\nabla\avg{\mathcal E_o}|^2}{c_0} ,
+\end{equation}
+with $\gamma^{AB}=\tilde\gamma^{AB}/|\nabla\avg{\mathcal E_o}|^2$ the inverse of $\gamma_{AB}$. The rate of the time of learning is set by the steepness of the error, as the rate of a clock in relativity is set by the gravitational field: near the
+minimum, where the gradient vanishes, each new iteration removes less error, and the particle reaches the best prediction after a finite length and an infinite number of iterations, as a clock seen from far
+away freezes at a horizon. In the time of the iterations the motion becomes, with $d\beta_o{}^A/d\vartheta=(d\tau/d\vartheta)\,d\beta_o{}^A/d\tau$,
+\begin{equation}\label{eq:g-natural}
+\frac{d\beta_o{}^A}{d\vartheta}=-\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E_o} ,
+\end{equation}
+the descent of the error along its gradient raised by the vacuum, known as the natural gradient of Amari~\cite{amari1998}, which the methods of Gauss--Newton and of Levenberg--Marquardt approximate with finite steps.
+
+The particles are statistical, as the context is. Each sample gives the particle of channel $o$ its own kick, $-\partial_A\mathcal E_o=r_o\,\partial_A\hat F_o$, the direction in which the error of that sample falls, so that the coordinates of the
+particles form a statistical field, driven by the samples of the context, while the medium, an average, is the same for every sample. The motion of Eqs.~\eqref{eq:g-velocity} and~\eqref{eq:g-natural} is the mean motion, driven by the
+mean of the kicks, $\avg{-\partial_A\mathcal E_o}=-\partial_A\avg{\mathcal E_o}$, and the kicks of single samples scatter the particle around it.
+
+The rays are the geodesics of Eq.~\eqref{eq:g-geodesic}: in the metric $\gamma$ the gradient of the error has unit length, so that the error measures the distance across its own levels, and the lines that follow
+the gradient of a distance are geodesics (\SIsec{si:conformal}). Fig.~\ref{fig:learning} shows the motion on a learning space of two coordinates. On one channel, $\tanh(8{\tilde x})$, predicted by a ratio of two polynomials,
+the paths of the descent from three starting points turn away from the geodesics of the vacuum, $\tilde\gamma$, with a geodesic curvature of median 0.24 to 1.43, and from those of $\gamma$ with a median of $6.5\times10^{-7}$ to
+$5.6\times10^{-6}$, zero within the accuracy of the computation; their lengths in $\gamma$, 0.032012, 0.058511 and 0.146677, equal the decrease of the error to the six digits computed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_learning}
+\caption{Learning as free motion, on a learning space of two coordinates: one channel, a context uniform on $[-1,1]$, the response $\tanh(4{\tilde x})$, and the prediction $a\,{\tilde x}/(1+c^2{\tilde x}^2)$, a ratio
+whose denominator is one plus a square, with coordinates $a$ and $c$. (a)~The levels of the error and the paths of learning, the descent of Eq.~\eqref{eq:g-natural}, from four starts, all ending at the minimum
+(star); dashed, the plain descent along the gradient, not raised by the metric. (b)~The predictions along one path, at increasing times of the iterations, approaching the response (dashed). (c)~The length
+in the metric $\gamma$ against the error removed: equal along the paths of learning, to within $2\times10^{-3}$, and larger, by a fifth at the end, along the plain descent, as the Cauchy--Schwarz inequality requires.
+(d)~The two times along one path: the error removed rises and saturates, while its rate, $d\tau/d\vartheta=|\nabla\avg{\mathcal E}|^2/c_0$ with $c_0=1$, falls from $0.57$ to $2\times10^{-11}$, the time of learning freezing near the minimum.}\label{fig:learning}
+\end{figure}
+
+\subsection{Convex rational predictors}\label{sec:rational}
+
+The form of the prediction is free, and three properties guide its choice: it should approximate any response, with as few coefficients as possible, and be learned to the global minimum of
+its error. We take a ratio of polynomials,
+\begin{equation}\label{eq:g-rational}
+\hat F_o({\tilde{\mathbf x}})=\frac{a_o{}^\nu f_\nu({\tilde{\mathbf x}})}{\hat P_o({\tilde{\mathbf x}})},\qquad \hat P_o({\tilde{\mathbf x}})=1+\mathbf m({\tilde{\mathbf x}})^\top S_o\,\mathbf m({\tilde{\mathbf x}}),\qquad S_o=L_oL_o^\top ,
+\end{equation}
+with the predictor functions $f_\nu$ polynomials of the context up to the degree of the numerator, $a_o{}^\nu$ their coefficients, $\mathbf m$ the vector of the monomials up to half the degree of the
+denominator and $S_o$ a positive semi-definite matrix, written with a lower triangular matrix $L_o$ so that it stays positive semi-definite whatever the entries of $L_o$: the denominator is one plus a
+sum of squares, never below one, and the prediction has no pole wherever a sample may fall. The coordinates of the particle are the coefficients of the numerator and the entries $c_o{}^\kappa$ of $L_o$. A ratio of polynomials contains the polynomials, and so approximates any continuous response; it represents sharp
+responses with far fewer coefficients, the error of the best approximation of $|{\tilde x}|$ falling as $e^{-c\sqrt n}$ with $n$ coefficients, against $1/n$ for a polynomial~\cite{newman1964}; and a numerator of degree not above that of the
+denominator keeps the prediction bounded far from the data.
+
+The error of a ratio is not convex in its coefficients, and the descent of Eq.~\eqref{eq:g-natural} converges to a point where the gradient vanishes, which need not be the global minimum. Part of the problem
+is convex, however: for a fixed denominator the prediction of Eq.~\eqref{eq:g-rational} is linear in the numerator, its error is a convex quadratic in the coefficients of the numerator, and its minimum is the
+least-squares fit of the response by the functions $f_\nu/\hat P_o$, found exactly and uniquely, as in a linear prediction:
+\begin{equation}\label{eq:g-numerator}
+a_o{}^\nu(\mathbf c_o)=\big[(\phi,\phi)^{-1}\big]^{\nu\mu}\,(\phi_\mu,F_o),\qquad \phi_\nu=\frac{f_\nu}{\hat P_o},
+\end{equation}
+with $(\phi,\phi)$ the matrix of the scalar products of the functions $\phi_\nu$ over the record. We therefore fix the numerator to be, for every denominator, this least-squares solution, and move the denominator alone, as in the variable projection of Golub and Pereyra~\cite{golub1973}. The error then depends on the coordinates of
+the denominator only, $\avg{\mathcal E_o}(\mathbf c_o)$, and the predictions that are best for each denominator form a surface of as many dimensions as the denominator has coordinates, a handful, on which the curvature
+of the predictions lies. Learning iterates on this surface: at every step the numerator is solved by Eq.~\eqref{eq:g-numerator}, and the coordinates of the denominator move along the gradient of the error raised by
+the metric of the surface, Eq.~\eqref{eq:g-natural} in the coordinates $c_o{}^\kappa$, so that the particle follows the geodesic of Eq.~\eqref{eq:g-geodesic}, each step removing as much error as its length, until the gradient vanishes.
+
+The descent needs a starting point, and a close one is given by a problem that is convex in all the coefficients. Multiplied by its denominator, the difference between the response and the prediction
+becomes linear in the numerator and in the denominator, $F_o\hat P_o-a_o{}^\nu f_\nu=\hat P_o\,(F_o-\hat F_o)$, and its mean square is a convex function of the numerator and of the matrix $S_o$, itself confined to the convex set of
+positive semi-definite matrices:
+\begin{equation}\label{eq:g-start}
+\min_{a_o,\;S_o\succeq0}\;\Big(F_o\hat P_o-a_o{}^\nu f_\nu,\;F_o\hat P_o-a_o{}^\nu f_\nu\Big),
+\end{equation}
+a semi-definite programme~\cite{parrilo2003}, whose global minimum is found exactly; multiplying by the denominator is the linearisation of Sanathanan and Koerner~\cite{sanathanan1963}. It is the minimum of the error weighted by the square of the denominator, a problem close to the one we want but not the same, since
+the weight rewards a small denominator; its denominator is the start of the descent.
+
+We choose the polynomials of the Wiener--Askey scheme~\cite{xiu2002}, those orthogonal for the distribution of the context: Hermite polynomials for a Gaussian context, after whitening by $C^{-1/2}$, Legendre
+polynomials for a uniform context on a box, Laguerre polynomials for a gamma distribution and Jacobi polynomials for a beta distribution, with products of them for several components, up to a total
+degree $d$, with $\binom{N+d}{d}$ coefficients, which suits a context of few components, as ours is. With them the predictor functions are orthonormal and the metric of a linear prediction is the identity.
+The basis does not change what is learned: within one space of polynomials every basis gives the same predictions, since the least-squares fit of Eq.~\eqref{eq:g-numerator} and the descent of
+Eq.~\eqref{eq:g-natural} depend only on the predictions and on their error; it sets how well the metric can be inverted, and the orthogonal basis inverts it best. The Chebyshev polynomials, which in one
+dimension oscillate least, do not keep that property in several, where no system of functions supports the equioscillation that characterises them (the theorem of Mairhuber and Curtis~\cite{mairhuber1956,curtis1959}).
+
+On two Gaussian components, the polynomials of total degree 4 and 8, written as Hermite polynomials, as powers and as Chebyshev polynomials, give the same errors on new samples, with condition
+numbers of the metric of $26$, $7.0\times10^2$ and $5.0\times10^4$ at degree 4 and $3.6\times10^5$, $1.1\times10^8$ and $2.2\times10^8$ at degree 8 (\SIsec{si:basis}). The same test shows why the prediction is a ratio: at degree 8
+the median squared error on new samples is $2.1\times10^{-3}$, but the mean is $3.4$ and the largest $6.4\times10^4$, set by the rare samples beyond the range of the record, where a polynomial grows without
+bound, while a ratio whose numerator has a degree not above that of its denominator stays bounded.
+
+In the tests the method finds the best minimum (\SIsec{si:rational}). On one channel learned from 200 and from 1000 samples with a noise of standard deviation 0.02, for $\tanh(8{\tilde x})$ and $1/(1+25{\tilde x}^2)$
+with a denominator of degree 2, the convex problem of Eq.~\eqref{eq:g-start} alone stops 4 to 21 times above the best error, and the descent started from it reaches the best error, in 29 to 44 evaluations of the prediction.
+That error is the global minimum as far as the tests can tell: from 40 random starts the descent over the denominator alone, and the descent over all the coefficients, reach the same error every
+time, as they do for $\tanh(20{\tilde x})$ and $|{\tilde x}|$ with a numerator of degree 5 and a denominator of degree 4. On these examples the error of a ratio whose denominator is bounded below has a single
+minimum, which the geodesic reaches from anywhere. The rectifier of neural networks, $\max(0,{\tilde x})$, whose kink no polynomial follows, is learned in the same way: with a
+numerator of degree 5 and a denominator of degree 4, twelve coefficients, the ratio predicts new samples with a mean squared error of $2.1\times10^{-5}$ from 200 samples and $8.1\times10^{-6}$ from 1000, against
+$5.7\times10^{-5}$ and $4.4\times10^{-5}$ for a polynomial with as many coefficients and $2.9\times10^{-5}$ and $2.0\times10^{-5}$ for one of degree 16, and every one of 40 random starts reaches the same minimum.
+

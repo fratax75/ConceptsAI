@@ -1,0 +1,5 @@
+realshort.mp4 with a turn: 25 turns; ln p 2278276.3; evidence monotone in the plain loop True; sigma 0.0374 (shifts alone: 0.0860)
+  step: v = (-0.46 px, 0.11 px, 0.47 deg), D = (0.381 px^2, 0.536 px^2, 0.242 deg^2)
+  turn of the camera along the video: from -4.5 to 12.0 degrees; path of the shifts (16, 13) px, against the accumulated phase correlation (shifts only) rms 9.20 px
+
+[exited with code 0]

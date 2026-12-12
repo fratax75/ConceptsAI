@@ -1,0 +1,13 @@
+(a) 52 points: log2 B = Sigma N + 1.56 on average, c = 2.94 samples per mode resolved; scatter about the line 0.51 bits (a factor 1.42 in B); free fit: slope 0.955, intercept 1.85
+    nu = 1.5: slope 0.992, mean offset 1.71 bits
+    nu = 2.5: slope 0.931, mean offset 1.42 bits
+    N = 1: mean offset 2.31 bits (7 points)
+    N = 2: mean offset 1.44 bits (15 points)
+    N = 3: mean offset 1.62 bits (18 points)
+    N = 4: mean offset 1.16 bits (12 points)
+(a) image classification: alpha = 0.309: samples x9 to halve the error, 6.5 years at one doubling every two years; N = 4/alpha = 13 if nu = 2
+(a) speech recognition: alpha = 0.299: samples x10 to halve the error, 6.7 years at one doubling every two years; N = 4/alpha = 13 if nu = 2
+(a) machine translation: alpha = 0.128: samples x225 to halve the error, 15.6 years at one doubling every two years; N = 4/alpha = 31 if nu = 2
+(a) language model, characters: alpha = 0.094: samples x1,594 to halve the error, 21.3 years at one doubling every two years; N = 4/alpha = 43 if nu = 2
+(a) language model, words: alpha = 0.066: samples x36,397 to halve the error, 30.3 years at one doubling every two years; N = 4/alpha = 61 if nu = 2
+(b) complexity gained in 10 years: 15 to 30 bits at a doubling every 8 to 4 months, 5 bits at a doubling every 2 years; per year 1.5 to 3.0 against 0.5

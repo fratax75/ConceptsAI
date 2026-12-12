@@ -1,0 +1,8 @@
+1. practice (generator known): agreement of the start with the true footprint 0.9918, after 8 iterations 0.9990; evidence per record 21.740 -> 22.130, never decreasing: True   (2 s)
+2. generator by the evidence: theta = (3.078, 0.0431), truth (3, 0); agreement of the footprint 0.9990; evidence per record 22.133 (with the true generator 22.130)   (14 s)
+3. generator from the increments, context constant: stencil [-0.07 -0.14 -0.71  0.12  0.38  0.07  1.  ] (largest entry set to 1), antisymmetric share 0.84; the true footprint moved by 1, 2, 4, 6 pixels with the learned generator agrees with the true frame at 0.999, 0.998, 0.992, 0.985   (27 s)
+3. generator from the increments, context changing (persistence 0.995): stencil [0.75 0.84 0.95 1.   0.93 0.77 0.75] (largest entry set to 1), antisymmetric share 0.02; the true footprint moved by 1, 2, 4, 6 pixels with the learned generator agrees with the true frame at 0.985, 0.941, 0.814, 0.690   (39 s)
+4. training and the answer: footprint from practice 0.9995; floor (the true law through the posteriors of the new records) 0.076 of the variance
+   n =  4 samples of training: error of the answer 0.135 of the variance (median of 5 draws); generator of the response om = 1.14 (true 1.2)   (43 s)
+   n =  8 samples of training: error of the answer 0.164 of the variance (median of 5 draws); generator of the response om = 1.00 (true 1.2)   (43 s)
+   n = 32 samples of training: error of the answer 0.088 of the variance (median of 5 draws); generator of the response om = 1.20 (true 1.2)   (44 s)

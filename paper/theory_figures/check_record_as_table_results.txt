@@ -1,0 +1,23 @@
+1. THE BASIS OF THE HARMONIC OSCILLATOR, 10 functions
+   x and p connect a coefficient to its two neighbours: band of x = 1, of p = 1, of x^2 p^2 = 4, of x p^3 = 4 (a concept of degree d has a band d)
+   [p, x] on the diagonal: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -9.0] : one everywhere but in the last place, where the cut shows (the trace of a commutator is zero)
+   [p^2, x^2] - (4xp + 2): largest entry in the first 8 rows and columns 1.1e-14 ; in the last two 42.43
+2. THE TURN, J = x p_y - y p_x
+   a picture of 66 coefficients (degree up to 10), turned by 10 degrees: the coefficients from the turned picture and from e^{theta J} on the coefficients differ by 2.4e-14
+   in the basis: | U^T U - 1 | = 3.9e-15 ; there and back, relative change 1.6e-16 ; the degree of each term is kept (largest coefficient above degree 10: 0.0e+00)
+   the same picture on 64 x 64 pixels, interpolation of order 1: norm after the turn 0.9806 of the norm before ; there and back, relative change 0.0570
+   the same picture on 64 x 64 pixels, interpolation of order 3: norm after the turn 0.9999 of the norm before ; there and back, relative change 0.0009
+3. THE DATA AS A TABLE: M[a, b] = <z| x^a p^b |z'> = integral of z(x) x^a (d/dx)^b z'(x)
+   a concept on the data is the contraction of two tables: <z|Q|z'> = -0.0375652725 from the tables, -0.0375652725 from the functions
+   two concepts in a row, with the one rule of the product: <z|Q Q'|z'> = -0.5077114726 from the tables, -0.5077114726 from the functions ; three: -1.0283446055 against -1.0283446055
+   a shift that is not small needs the whole series: <z| e^{sp} |z'> = sum of s^b / b! M[0, b], kept up to b = 12
+     finest detail of the records 1.0: relative error  s = 0.1: 1.7e-16 ; s = 0.3: 6.2e-15 ; s = 1.0: 3.3e-08
+     finest detail of the records 0.3: relative error  s = 0.1: 3.0e-14 ; s = 0.3: 4.5e-08 ; s = 1.0: 2.6e-01
+   the first order: a record and the same record shifted by s0; the shift from three moments, s = -M[0,1] / M[0,2]
+     detail 1.0, s0 = 0.05: found 0.0500
+     detail 1.0, s0 = 0.20: found 0.2028
+     detail 1.0, s0 = 1.00: found 1.5114
+     detail 0.3, s0 = 0.20: found 0.2772
+4. THE FIRST STEP ON PAIRS OF RECORDS: a ring of 64, 5 records, shifts, Gaussian background
+   the potential of every record at every shift, from the pixels and from the 25 correlations of pairs alone: largest difference 2.8e-14 (values of order 77)
+   the pixels are used once, for the correlations; the held record is never formed.

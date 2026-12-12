@@ -1,0 +1,60 @@
+M=200 N=1 r=0.3: predicted threshold n > 433 (r_c = r there)
+   n=   229 (r_c=0.775 >= r): components found  0.0 of 1, largest angle to the footprints  87.9 deg
+   n=   280 (r_c=0.556 >= r): components found  0.0 of 1, largest angle to the footprints  85.2 deg
+   n=   303 (r_c=0.493 >= r): components found  0.0 of 1, largest angle to the footprints  86.6 deg
+   n=   360 (r_c=0.385 >= r): components found  0.0 of 1, largest angle to the footprints  84.0 deg
+   n=   433 (r_c=0.300 >= r): components found  0.0 of 1, largest angle to the footprints  73.7 deg
+   n=   500 (r_c=0.250 < r): components found  0.0 of 1, largest angle to the footprints  67.4 deg
+   n=   606 (r_c=0.198 < r): components found  1.0 of 1, largest angle to the footprints  57.2 deg
+   n=   700 (r_c=0.167 < r): components found  1.0 of 1, largest angle to the footprints  51.8 deg
+   n=  1000 (r_c=0.111 < r): components found  1.0 of 1, largest angle to the footprints  42.0 deg
+   n=  1600 (r_c=0.067 < r): components found  1.0 of 1, largest angle to the footprints  32.4 deg
+   n=  2400 (r_c=0.043 < r): components found  1.0 of 1, largest angle to the footprints  27.5 deg
+M=200 N=4 r=0.3: predicted threshold n > 433 (r_c = r there)
+   n=   229 (r_c=0.775 >= r): components found  0.0 of 4, largest angle to the footprints  88.8 deg
+   n=   280 (r_c=0.556 >= r): components found  0.0 of 4, largest angle to the footprints  87.2 deg
+   n=   303 (r_c=0.493 >= r): components found  0.0 of 4, largest angle to the footprints  89.5 deg
+   n=   360 (r_c=0.385 >= r): components found  0.0 of 4, largest angle to the footprints  83.7 deg
+   n=   433 (r_c=0.300 >= r): components found  1.0 of 4, largest angle to the footprints  87.8 deg
+   n=   500 (r_c=0.250 < r): components found  0.0 of 4, largest angle to the footprints  82.2 deg
+   n=   606 (r_c=0.198 < r): components found  2.0 of 4, largest angle to the footprints  67.6 deg
+   n=   700 (r_c=0.167 < r): components found  2.0 of 4, largest angle to the footprints  59.0 deg
+   n=  1000 (r_c=0.111 < r): components found  4.0 of 4, largest angle to the footprints  49.0 deg
+   n=  1600 (r_c=0.067 < r): components found  4.0 of 4, largest angle to the footprints  36.9 deg
+   n=  2400 (r_c=0.043 < r): components found  4.0 of 4, largest angle to the footprints  29.1 deg
+M=200 N=16 r=0.3: predicted threshold n > 433 (r_c = r there)
+   n=   229 (r_c=0.775 >= r): components found  0.0 of 16, largest angle to the footprints  88.8 deg
+   n=   280 (r_c=0.556 >= r): components found  0.0 of 16, largest angle to the footprints  88.7 deg
+   n=   303 (r_c=0.493 >= r): components found  0.0 of 16, largest angle to the footprints  88.2 deg
+   n=   360 (r_c=0.385 >= r): components found  0.0 of 16, largest angle to the footprints  88.4 deg
+   n=   433 (r_c=0.300 >= r): components found  2.0 of 16, largest angle to the footprints  88.4 deg
+   n=   500 (r_c=0.250 < r): components found  2.0 of 16, largest angle to the footprints  83.8 deg
+   n=   606 (r_c=0.198 < r): components found  5.0 of 16, largest angle to the footprints  81.9 deg
+   n=   700 (r_c=0.167 < r): components found  7.0 of 16, largest angle to the footprints  73.1 deg
+   n=  1000 (r_c=0.111 < r): components found 13.0 of 16, largest angle to the footprints  56.6 deg
+   n=  1600 (r_c=0.067 < r): components found 16.0 of 16, largest angle to the footprints  41.3 deg
+   n=  2400 (r_c=0.043 < r): components found 16.0 of 16, largest angle to the footprints  34.5 deg
+M=100 N=4 r=0.3: predicted threshold n > 217 (r_c = r there)
+   n=   114 (r_c=0.781 >= r): components found  0.0 of 4, largest angle to the footprints  86.5 deg
+   n=   140 (r_c=0.556 >= r): components found  0.0 of 4, largest angle to the footprints  86.4 deg
+   n=   151 (r_c=0.495 >= r): components found  0.0 of 4, largest angle to the footprints  83.5 deg
+   n=   180 (r_c=0.385 >= r): components found  0.0 of 4, largest angle to the footprints  84.3 deg
+   n=   216 (r_c=0.301 >= r): components found  0.0 of 4, largest angle to the footprints  87.2 deg
+   n=   250 (r_c=0.250 < r): components found  0.0 of 4, largest angle to the footprints  73.2 deg
+   n=   303 (r_c=0.198 < r): components found  1.0 of 4, largest angle to the footprints  76.1 deg
+   n=   350 (r_c=0.167 < r): components found  2.0 of 4, largest angle to the footprints  63.9 deg
+   n=   500 (r_c=0.111 < r): components found  4.0 of 4, largest angle to the footprints  50.8 deg
+   n=   800 (r_c=0.067 < r): components found  4.0 of 4, largest angle to the footprints  39.4 deg
+   n=  1200 (r_c=0.043 < r): components found  4.0 of 4, largest angle to the footprints  32.8 deg
+M=400 N=4 r=0.3: predicted threshold n > 867 (r_c = r there)
+   n=   459 (r_c=0.772 >= r): components found  0.0 of 4, largest angle to the footprints  89.3 deg
+   n=   560 (r_c=0.556 >= r): components found  0.0 of 4, largest angle to the footprints  88.8 deg
+   n=   606 (r_c=0.493 >= r): components found  0.0 of 4, largest angle to the footprints  87.9 deg
+   n=   720 (r_c=0.385 >= r): components found  0.0 of 4, largest angle to the footprints  89.1 deg
+   n=   866 (r_c=0.300 >= r): components found  0.0 of 4, largest angle to the footprints  84.2 deg
+   n=  1000 (r_c=0.250 < r): components found  1.0 of 4, largest angle to the footprints  83.5 deg
+   n=  1213 (r_c=0.197 < r): components found  2.0 of 4, largest angle to the footprints  75.1 deg
+   n=  1400 (r_c=0.167 < r): components found  3.0 of 4, largest angle to the footprints  59.8 deg
+   n=  2000 (r_c=0.111 < r): components found  4.0 of 4, largest angle to the footprints  47.5 deg
+   n=  3200 (r_c=0.067 < r): components found  4.0 of 4, largest angle to the footprints  36.2 deg
+   n=  4800 (r_c=0.043 < r): components found  4.0 of 4, largest angle to the footprints  29.6 deg

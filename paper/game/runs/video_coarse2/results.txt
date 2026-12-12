@@ -1,0 +1,7 @@
+configuration: Config(coarse=2, record=(80, 112), max_shift=16, max_angle=21.0, angle_step=1.5, interpolation=3, D0=(2.0, 2.0, 4.0), anneal=(100.0, 30.0, 10.0, 3.0, 1.5), turns=40, tol=1e-06)
+records: 36, values of each record explained: 14376
+turns: 7, of which the first 5 with the potential divided ; ln p at the last: 990139.79 ; for each value: 1.9132
+background: variance 1.2753e-03 (standard deviation 0.0357)
+step: D = [0.1453 0.1412 0.3269] ; drift = [-0.2286  0.0571  0.5571]  (s_y and s_x in pixels, the turn in degrees)
+path from the first record to the last: [-8.   2.  19.5] ; widths of the posteriors, mean: [0. 0. 0.]
+evidence with the two shifts alone: ln p = 669147.78 ; with the turn added: 990139.79 ; the turn gains 320992.01

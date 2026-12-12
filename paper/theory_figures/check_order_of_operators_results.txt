@@ -1,0 +1,5 @@
+(b) step then record, Eq. 21 as written: largest relative difference from the sum over all paths 1.7e-15
+(c) record then step, the other order:   13.48
+(d) kernel form, entries exp(ell(s')) p_xi(s' - s), products of numbers: 1.7e-15
+(c) against the sum over all paths of the OTHER model, in which the record of sample t is read at the frame s_(t-1) before the step: 3.2e-15
+as functions, the two factors of Eq. 19 commute: max |f g - g f| = 0.0e+00; as operators on pi_t they do not: max |E K - K E| = 0.30

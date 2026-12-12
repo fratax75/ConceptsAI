@@ -1,0 +1,29 @@
+\subsection{Learning a concept}\label{sec:G-learning}
+
+% DRAFT of 2026-11-30: the statement of the problem and a first route. To be developed after the study of the literature (see the handover).
+The unknowns of the second step are the generators of the new concept. As matrices they have as many entries as the square of the size of what they act on, and the samples of training are
+few. The example of Section~\ref{sec:G-orbit} shows that this is not the count that matters: the concept there is $p^2+\omega^2$, one number, and its matrices follow from it in whatever form is
+chosen. A concept made of concepts already there is a combination of their products,
+\begin{equation}\label{eq:G-concept}
+C=\sum_\alpha\theta_\alpha\,W_\alpha ,
+\end{equation}
+with $W_\alpha$ the products of the known generators up to a given length, $1$, $p$, $p^2$ for one generator, and $\theta_\alpha$ numbers. The products are in hand, since the known generators are
+implemented; what is to be learned is the $\theta_\alpha$, a few numbers whatever the size of the records, and the data that obey the concept are those that it carries to zero, $C\,F=0$ up to their
+error. The $\theta_\alpha$ are then the direction least present in the data: with $\mathbf d_t$ the data of sample $t$, the direction of least $\sum_t|\sum_\alpha\theta_\alpha W_\alpha\mathbf d_t|^2$. For the sine of
+Eq.~\eqref{eq:G-example} given at consecutive points, with the shift by one step as the known concept, five values return the frequency to one part in ten with an error of $5\%$ on each value,
+and eight values to three parts in a hundred, together with the form of the concept, which is not put in (\SIsec{si:game}).
+
+With the coordinate $q$, the multiplication by $y$, among the known concepts, the combinations of second order in $p$ are $p^2+V(q)$, with $V$ a function to be found. Every linear equation
+of second order can be brought to this form, and the functions in common use obey it with a potential of low degree: a constant for the sines and the exponentials, a straight line for the
+functions of Airy, a parabola for those of Hermite. Any function obeys it with $V=-F''/F$; what makes a concept is that $V$ is simple, and the degree of $V$ orders the concepts from the
+plainest on. For a function of Hermite on 31 points, the least direction among $p^2$, $1$, $q$ and $q^2$ returns the potential $4.9-0.98\,q^2$ for the true $5-q^2$, and it is biased when the
+error of the values, amplified by the second difference, is no longer small (\SIsec{si:game}). The order in which the products of Eq.~\eqref{eq:G-concept} are let in has a guide in the
+expansions on several scales, by which large classes of evolution equations reduce to a few model equations whatever the equation they start
+from~\cite{calogeroeckhaus1987,calogero1991,calogero2000}: about a carrier, an operator is its expansion in powers of $p$, the first power a transport, the second a dispersion, and so on.
+
+In this form the estimation of an operator from data has been studied. For a sum of eigenfunctions of a known operator, the polynomial of the operator that carries it to zero is found from
+twice as many values as there are terms, the method of Prony and its extension to linear operators~\cite{peter2013}; for a set of curves, the linear differential operator that carries them
+to zero is found by least squares, the principal differential analysis~\cite{ramsay2005}. The same operator ties this section to the one before: the predictor of
+Eq.~\eqref{eq:L-field} with the energy of $C\,P_o$ in the place of the energy of its derivatives returns a function that obeys the concept from as many fixed points as the concept has
+solutions.
+

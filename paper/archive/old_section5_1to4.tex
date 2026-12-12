@@ -1,0 +1,103 @@
+\section{The context from pretext games (working draft)}\label{sec:outlook}
+
+\subsection{The configuration}\label{sec:G-config}
+
+Section~\ref{sec:learn-context} learns a response from its context, $\tilde{\mathbf x}$, known at each sample. What is observed is not the context but the records, $\mathbf z\in\mathbb R^M$, which by Eq.~\eqref{eq:observation} are the context
+imprinted by the footprints and added to a background,
+\begin{equation}\label{eq:G-records}
+\mathbf z(t)=w(t)\,\tilde{\mathbf x}(t)+\mathbf e(t),
+\end{equation}
+with $w(t)$ the footprints of sample $t$, of size $M\times N$, and $\mathbf e(t)$ the background, independent of the context. Three problems follow, in order of difficulty: the context known, which is
+Section~\ref{sec:learn-context}; the footprints the same for every sample, $w(t)=w$, the context to be found in the records; and the footprints changing from sample to sample with the frame,
+$w(t)=T(t)\,w$ by Section~\ref{sec:frame}, the context to be found together with its frames. The law of Eq.~\eqref{eq:L-samples} binds every learner, and so also any step that learns the transformations of the samples:
+aligning a sample to a reference needs examples of its transformation, which a single new sample does not give, and a prior for the alignment would itself have been learned from aligned data.
+The context is therefore not to be found by inverting a class of transformations chosen in advance.
+
+The models trained on large data without labels take the other way: they learn from \textbf{pretext games} played on the records themselves, in which some records are predicted from others, so
+that every sample supplies its own targets and the samples are as many as the data~\cite{lee2021,haochen2021}. The games are pretexts: their targets are not the response, and what is learned from them is
+what makes the records predictable from one another, the context. Since the field is linear and the embedding of Eq.~\eqref{eq:G-records} is linear in the context, what a pretext game learns can be derived.
+
+A linear predictor of records from records is a Krylov iteration. Fitted by least squares, its powers carry any direction into the sequence of its images, and what it returns, its leading spectrum, is the smallest
+space that the step of the data leaves invariant, the space of what is predictable; this is the Arnoldi reading of the dynamic mode decomposition and of the Koopman operator~\cite{rowley2009,brunton2022},
+with the samples in place of a flow. Two limits follow, and the section measures both. The background sets a floor: the predictor is estimated from a finite number of samples, its spectrum has a random
+bulk, and only the directions above the edge of the bulk are found, with a threshold in samples that the reading of the context inherits as its floor. And the invariant space is as large as the data
+make it: a frame that moves the footprints from sample to sample adds to the context their images under the generator of the frame, and the space found grows with the spread of the frame beyond the
+components it holds, as the state of a nonlinear system must be enlarged until its dynamics close linearly, the closure problem of Koopman theory~\cite{brunton2022}. The first limit is the noise, the
+second the linearity, and the second is where the frames enter: removing them is a nonlinear game, which integrates the frame instead of enlarging the space, and whose family the evidence fixes.
+Two things make this possible, and both come from Section~\ref{sec:learn-context}. The field equation is linear in the field, so that the game that learns the context and the field that learns the
+response compose, and what a game returns can be derived rather than observed; and the posterior that defines the field, applied to the frames, is one object of which the two routes of practice,
+equivariance, which aligns, and invariance, which discards, are two readings, so that the nonlinear game is universal across the streams of Section~\ref{sec:frame} and not a choice among transformations.
+In this picture the games encode and the evidence of Section~\ref{sec:learn-context} decodes; the frames are where the two are joined.
+
+The data are of two kinds: many samples of records with no response, on which the games are played, and $B$ samples with their responses, on which the response is learned. The method has five
+steps. In the \emph{game}, a predictor of some records from others is fitted on the samples with no response: its input and its output are records, of the same sample or of two samples that follow
+each other. In \emph{finding the context}, the spectrum of the predictor is read: the directions that stand out of the random bulk of the estimation span the context. In \emph{reading}, each sample, old or
+new, is projected on the span found, which gives its context up to a change of coordinates within the span. In \emph{training}, the field of Section~\ref{sec:learn-context} learns the response on the contexts read
+of the $B$ samples with a response. In \emph{testing}, new samples are read and their responses predicted, and the error is measured on samples that took part in none of the steps before.
+
+\subsection{The masked game}\label{sec:G-masked}
+
+The records of each sample are split into two disjoint sets, $A$ the input and $B$ the output, and the records of $B$ are predicted from those of $A$. The linear predictor, fitted on the samples with no
+response, is $\mathsf P=\mathsf C_{BA}\mathsf C_{AA}^{-1}$, with $\mathsf C$ the covariances of the records over the samples. By Eq.~\eqref{eq:G-records}, with the footprints fixed and the background independent between the two sets,
+\begin{equation}\label{eq:G-cross}
+\mathsf C_{BA}=\big\langle\mathbf z_B\,\mathbf z_A^\top\big\rangle=w_B\,\Sigma_{\tilde x}\,w_A^\top ,
+\end{equation}
+with $w_A$ and $w_B$ the rows of the footprints on the two sets and $\Sigma_{\tilde x}$ the covariance of the context: the background, whatever its distribution on each set, drops out of the cross-covariance,
+which has rank $N$. The predictor has rank $N$, its range is the span of the footprints on $B$ and its row space that on $A$: the context emerges as the dominant singular subspace of the predictor
+of records from records, without labels and without inverting any transformation. Its singular values are the canonical correlations between the two sets, as large as the footprints are
+strong against the background, the ratio of Eq.~\eqref{eq:snr}.
+
+With a finite number of samples the canonical correlations are estimated with a fluctuation, and their squares form a bulk; a component of the context, of squared canonical correlation $r$,
+separates from it only above a threshold, $r>r_c=\sqrt{c_Ac_B/((1-c_A)(1-c_B))}$ with $c_A$ and $c_B$ the ratios of the records of each set to the samples~\cite{bao2019}, which, with the records split in two halves
+and the number of samples written $B$, is
+\begin{equation}\label{eq:G-threshold}
+B>\frac M2\Big(1+\frac1r\Big) :
+\end{equation}
+the samples needed to find the context grow linearly with the number of records and fall with the strength of the footprints against the background, but do not depend on the number of
+components. Finding the context escapes the law of Eq.~\eqref{eq:L-samples}, which applies only to learning the response on the context found. On records with a white background and $r=0.3$ for every
+component (\SIsec{si:games}), the components emerge past the threshold, all of them at a number of samples that doubles as the records double, about $5M$, and that grows mildly, not exponentially,
+with the components, from 600 to 1600 samples for 1 to 16 components on 200 records. Finding the context and recovering its directions are not the same: the components are found at the threshold,
+while the angle between the directions found and the footprints falls as the inverse of the square root of the samples, from about $50^\circ$ where all are found to about $30^\circ$ at twelve times the
+records.
+
+\subsection{The next-step game}\label{sec:G-nextstep}
+
+The samples follow each other in time, and the records of a sample, the output, are predicted from those of the sample before, the input. If the context evolves linearly, $\tilde{\mathbf x}(t+1)=\mathsf M\,\tilde{\mathbf x}(t)+\mathbf u(t)$,
+and the background is white in time, the predictor of $\mathbf z(t+1)$ from $\mathbf z(t)$ is $\mathsf C_{t+1,t}\mathsf C_{tt}^{-1}=w\,\mathsf M\,\Sigma_{\tilde x}w^\top\mathsf C_{tt}^{-1}$, of rank $N$, whose eigenvalues other than zero are those of $\mathsf M\,\mathsf K$, with
+$\mathsf K=\Sigma_{\tilde x}w^\top\mathsf C_{tt}^{-1}w$ the part of the context that the records let through the background, those of $\mathsf M$ where the background vanishes: the modes of the dynamics of the context,
+the modes of Koopman that dynamic mode decomposition extracts from data by the iterations of Arnoldi~\cite{rowley2009,schmid2010}. The predictor is a map of the records into themselves, and its spectrum is that of a
+dynamical system. Estimated from $T$ steps, the predictor carries a fluctuation whose eigenvalues fill a disc of radius $\sqrt{M/T}$, the circular law of random matrices, and a mode of the context, of
+eigenvalue $\mu_aK_a$, emerges from it when
+\begin{equation}\label{eq:G-nextstep}
+T>\frac{M}{(\mu_aK_a)^2} ,
+\end{equation}
+again linear in the records, and earliest for the modes that persist longest. Applying the predictor again and again multiplies each mode by its eigenvalue at each application, as a cavity
+multiplies each of its modes by its gain at each round trip: the background, white, has no gain, the modes of the context persist, and the slowest of them grow above all others, as the modes
+of a laser above threshold. On records with four components of persistence $\mu=0.98$, $0.9$, $0.7$ and $0.3$ (\SIsec{si:games}), the disc has the radius $\sqrt{M/T}$ within a few per cent, the eigenvalues converge
+to $\mu_aK_a$, and the components emerge at the steps of Eq.~\eqref{eq:G-nextstep}, the slowest first, at numbers of steps that double as the records double; a random vector of the records, applied to the
+predictor, turns into the span of the footprints, its overlap with it rising from about $0.2$ to between $0.9$ and $0.98$ in 5 to 10 applications once the context has emerged. What emerges robustly is
+the span of the context, not its separate modes, whose directions the estimated predictor, not symmetric, recovers poorly: the context up to the transformations within its span, the
+gauge of Section~\ref{sec:frame}. The threshold can be lowered, within limits, by letting more of the data into the predictor: averaging the predictors at lags $1$ to $K$, a polynomial filter in the
+Krylov sense, keeps the eigenvectors of the context, gives them the eigenvalue $K_a$ times the mean of $\mu_a^k$ over the lags, and lowers the bulk, by $\sqrt K$ when the samples are many and by much less
+near the threshold, where every lag shares the same ill-conditioned inverse of the sample covariance: on the same records the slowest component emerges at $T\simeq600$ instead of $1200$ with $K=4$ to $8$, a
+factor of about two, and the fastest, of persistence $0.3$, is lost at every $K$ (\SIsec{si:games}). A function of the single-lag predictor alone, the resolvent included, moves nothing, having the same
+eigenvectors in the same order. Both games assume a background white between the records that they predict from one another.
+
+\subsection{Reading the context and learning the response}\label{sec:G-reading}
+
+Once the game has found the context, a sample is read by one projection of its records on the subspace found, at the work of a product with no new training, and the field of
+Section~\ref{sec:learn-context} learns the response on the context read. The reading carries the background seen through the footprints, a cloud of covariance $(1+w^\top w)^{-1}$ about the context for a white
+background of unit variance and a context of unit variance, the inverse of the information $J^{ab}=K^{ab}+G^{ab}$ of Eq.~\eqref{eq:info-sum} with $K^{ab}=\delta^{ab}$ for the context and $G^{ab}=(w^\top w)^{ab}$ for the
+background, the bound of van Trees of Section~\ref{sec:frame} on any reading of one sample; carried to the response by its gradient, the bound is the error that the field cannot pass, and the field learns as the law of Eq.~\eqref{eq:L-samples} requires down to the error that this cloud leaves,
+\begin{equation}\label{eq:G-floor}
+\varepsilon_{\min}\simeq\big\langle\partial^aF\,\big((1+w^\top w)^{-1}\big)_{ab}\,\partial^bF\big\rangle ,
+\end{equation}
+the variance of the response that the records of one sample do not determine, which no learner reading one sample lowers. The game that found the context has also learned its dynamics, and the
+samples before a sample read it further: a filter of Kalman on the dynamics learned, its matrices taken from the covariances of the coordinates found at lags zero and one, shrinks the cloud to the
+steady solution of its equation of Riccati, where the reading of one sample is less precise than the change of the context from one step to the next, the continuity in time of the samples
+paying a second time, after finding the context, in reading it. On the records of the next-step game with three components, of persistence $0.95$ (\SIsec{si:games}), the game finds the three components, the
+footprints lying in the subspace found to within $0.986$ to $1.000$, and the field on the context read falls to the floor of Eq.~\eqref{eq:G-floor}: $0.41$ at 800 samples against $0.42$ predicted for footprints of
+energy 5, the floor scaling as $1/(1+w^\top w)$ for energies 50 and 500; the filter reduces the cloud from $0.203$ to $0.092$ at energy 5, as its equation of Riccati predicts, and the error at 800 samples from $0.41$
+to $0.27$, against a floor of $0.23$, and little at energy 50, where the reading of one sample is already more precise than the change of the context in one step. With the footprints the same for every
+sample, the problem is solved: the context is found without labels, read in one product, and the response learned on it as Section~\ref{sec:learn-context} learns it, down to the floor of the reading.
+

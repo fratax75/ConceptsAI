@@ -1,0 +1,15 @@
+energy 50.0: shifts after alignment, spread 4.11; alignment explains 0.9834; bayesian explains 0.9835; invariants explains 0.9538; coordinates explains 0.9673
+   B=100: truth 4.42e-03 | alignment 1.08e-01 | bayesian 1.03e-01 | invariants 1.61e-01 | coordinates 4.08e-01
+   B=400: truth 3.55e-04 | alignment 8.03e-02 | bayesian 7.90e-02 | invariants 1.59e-01 | coordinates 2.19e-01
+energy 5.0: shifts after alignment, spread 5.31; alignment explains 0.8097; bayesian explains 0.8306; invariants explains 0.7721; coordinates explains 0.7831
+   B=100: truth 4.42e-03 | alignment 1.11e+00 | bayesian 8.72e-01 | invariants 9.41e-01 | coordinates 9.13e-01
+   B=400: truth 3.54e-04 | alignment 6.09e-01 | bayesian 5.49e-01 | invariants 6.14e-01 | coordinates 6.79e-01
+energy 500.0: shifts after alignment, spread 4.03; alignment explains 0.9983; bayesian explains 0.9983; invariants explains 0.9927; coordinates explains 0.9955
+   B=100: truth 4.42e-03 | alignment 2.40e-01 | bayesian 2.40e-01 | invariants 3.22e-02 | coordinates 5.14e-01
+   B=400: truth 3.54e-04 | alignment 1.41e-02 | bayesian 1.41e-02 | invariants 2.15e-02 | coordinates 7.80e-02
+energy 2.0: shifts after alignment, spread 6.56; alignment explains 0.5360; bayesian explains 0.6030; invariants explains 0.6083; coordinates explains 0.6109
+   B=100: truth 4.42e-03 | alignment 1.63e+00 | bayesian 1.32e+00 | invariants 1.13e+00 | coordinates 1.29e+00
+   B=400: truth 3.53e-04 | alignment 1.24e+00 | bayesian 1.06e+00 | invariants 9.89e-01 | coordinates 1.09e+00
+energy 1.0: shifts after alignment, spread 7.51; alignment explains 0.2650; bayesian explains 0.3630; invariants explains 0.4373; coordinates explains 0.4306
+   B=100: truth 4.42e-03 | alignment 1.77e+00 | bayesian 1.72e+00 | invariants 1.90e+00 | coordinates 1.56e+00
+   B=400: truth 3.53e-04 | alignment 1.58e+00 | bayesian 1.46e+00 | invariants 1.40e+00 | coordinates 1.32e+00

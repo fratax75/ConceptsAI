@@ -1,0 +1,83 @@
+\subsection{Concepts and information}\label{sec:data-spaces}
+
+Concepts are grouped by what they do to the information that the records hold on the context. That information is measured by a metric. Each space carries a metric: the distance between two nearby points is how well they can be told apart, on average over the samples. Applied to the background, to the context seen through
+the records, and to the context alone, the construction gives three metrics (\SIsec{si:info}),
+\begin{equation}\label{eq:Gpull}
+\begin{aligned}
+ds^2&=h^{ij}\,dz_i\,dz_j=G^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\\
+G^{ab}&=h^{ij}\,w_i{}^a\,w_j{}^b,\qquad w_i{}^a=\frac{\partial z_i}{\partial{\tilde x}_a},\qquad h^{ij}=\int p_e(\mathbf e)\;\varsigma^i(\mathbf e)\;\varsigma^j(\mathbf e)\dd\mathbf e ,\\
+ds_x^2&=K^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\qquad K^{ab}=\int p_x({\tilde{\mathbf x}})\;\varsigma^a({\tilde{\mathbf x}})\;\varsigma^b({\tilde{\mathbf x}})\dd{\tilde{\mathbf x}} ,
+\end{aligned}
+\end{equation}
+with $p_e$ and $p_x$ the densities of the background and of the context, $w_i{}^a$ the \textbf{footprint} of component $a$, the change of the records for a unit change of that component, and $\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$ and $\varsigma^a({\tilde{\mathbf x}})=-\partial\ln p_x/\partial{\tilde x}_a$ the derivatives of their logarithms. The first line is the metric of the
+embedding space, $h^{ij}$: $ds^2$ is twice the divergence of Kullback and Leibler between the distributions of the records at two nearby contexts, the information available to tell them
+apart. The second is the metric of the context space, $G^{ab}$, the metric of the embedding space pulled back by the footprints: the length of a displacement of the context is
+the length of the displacement of the records it causes. $G^{ab}$ is the Fisher information of the context given the records, and it is set by the observation alone, the footprints and the
+background. The third is the metric of the context alone, $K^{ab}$: $ds_x^2$ measures a displacement against the spread of the context, how unusual the displaced context is. $K^{ab}$ describes
+how the context fluctuates, $G^{ab}$ how well the records resolve it.
+
+The two metrics of the context space are set independently. Being two metrics on the same space, they have a ratio: the two lengths of one displacement, $G^{ab}d{\tilde x}_ad{\tilde x}_b$ against
+$K^{ab}d{\tilde x}_ad{\tilde x}_b$. The ratio depends on the direction of the displacement, and its stationary values over the directions, where its derivative in $d{\tilde x}_a$ vanishes, are the solutions of
+$(G^{ab}-\lambda K^{ab})\,d{\tilde x}_b=0$:
+\begin{equation}\label{eq:snr}
+\det\big(G^{ab}-\lambda\,K^{ab}\big)=0\quad\Longleftrightarrow\quad\lambda_k=\operatorname{eig}\big(K^{-1}G\big),
+\end{equation}
+the \textbf{signal-to-noise ratios} of the directions of the context space: along each direction, how much better the records resolve a displacement than the spread of the context does. The
+relative eigenvalues of two tensors do not depend on the coordinates, so that the signal-to-noise ratios are unchanged by any change of the coordinates of the context space.
+
+A concept acts on the records as $e^{s_kQ^k}$, with $Q^k$ a matrix on the records, and it changes the metric of the background seen through it from $h$ to
+$h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k}$, and with it $G^{ab}$. With $Q^\dagger=h^{-1}Q^\top h$ the adjoint of a generator in the metric of the background, every generator is the sum of a part that changes sign
+under the adjoint and a part that does not, and there are three cases. A generator with $Q^\dagger=-Q$ leaves the metric as it is, $h_{\mathbf s}=h$: it is a \textbf{symmetry}, and the information of the
+records on the context is unchanged; the shifts and the rotations of an image are of this kind. A generator with a part $Q^\dagger=Q$ changes the metric: the information is raised along some
+directions of the context and lowered along others; the transformation has an inverse, and undoing it returns the record with a changed background; a gain is of this kind. The third case is
+the limit of the second in which some directions are carried to nothing: the transformation has no inverse, and the information along those directions is lost; a projection is of this kind,
+and so is, in what it does to the information, a classification, which carries a record to one of a few labels. The
+three cases ask for different data. A symmetry and a gain carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. A concept that
+loses information carries a record out of the space of the records, and what it carries it to has to be given, by a label.
+
+\subsection{What a record holds}\label{sec:G-records}
+
+A record holds all the concepts that made it, as the block of marble holds the figure for Michelangelo: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo solo in s\'e non
+circonscriva}, the best of artists has no concept that a single block does not hold within itself (\emph{Rime}, 151, first printed in~\cite{varchi1549}). Those that a learner knows it can undo;
+what the others make is, to that learner, the context. This can be written. With $Q^k$ the generators that are known and
+$s_k(t)$ the position of the sample on their orbits, its \textbf{frame}, and with $\tilde Q^a$ the generators that are not known yet, Eqs.~\eqref{eq:observation} and~\eqref{eq:G-response} are
+\begin{equation}\label{eq:G-setting}
+\begin{gathered}
+z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j\big({\tilde{\mathbf x}}(t)\big)+e_i(t),\qquad
+F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^j\,\bar z_j\big({\tilde{\mathbf x}}(t)\big)+\eta_o(t),\\
+\bar z_j\big({\tilde{\mathbf x}}\big)=\big(e^{{\tilde x}_a\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
+\end{gathered}
+\end{equation}
+with $\bar z_j$ the record in a reference frame, the known concepts undone. The second line says what the context is: the frame of the sample in the concepts that are not known yet,
+${\tilde x}_a(t)$ one number for each of them and each sample. $\bar{\mathbf z}^0$ is the record with all its concepts undone, and it does not depend on the sample: a record that is
+\textbf{held}. For a camera that moves in front of a still scene it is the scene, larger than any one record, of which each record is a window. The context is not a quantity besides the
+concepts. It is where the sample stands along those that the learner has not learned, and it shrinks as concepts are learned.
+
+The footprints of Eq.~\eqref{eq:Gpull} are then not assumed. At the reference frame $w_i{}^a=\partial z_i/\partial{\tilde x}_a=(\tilde Q^a\bar{\mathbf z}^0)_i$: the footprint of a concept is its generator
+acting on the record, the derivative of an image for a shift, $(x\partial_y-y\partial_x)$ of it for a rotation. $G^{ab}$ is the information of the records on the frames and $K^{ab}$ that
+of the frames alone, and each ratio of Eq.~\eqref{eq:snr} is the curvature of the record in a frame against the step of that frame, the number that sets the width of the posterior of the
+frame in Section~\ref{sec:G-first-way}. The square of a footprint is, once normalised, a probability over the values of the record, $h^{ii}(w_i{}^a)^2/G^{aa}$ with no sums: the share of
+the value $i$ in what the records tell of the frame of $a$. It says on which part of the record the concept acts.
+
+The first line ties the response to the record through $\bar{\mathbf z}$. The $R^k$ are the generators of the new
+concept, and $(e^{s_kR^k})_o{}^j$ is their exponential written from the records to the channels of the response, as $(e^{s_kQ^k})_i{}^j$ is written from the records to the records; in the
+reference frame, $\mathbf s=0$, it is what carries the record into the response, in the place of the reference value of Eq.~\eqref{eq:G-response}.
+
+\emph{What is left.} A learner that undoes the concepts it knows is left with $\bar{\mathbf z}({\tilde{\mathbf x}}(t))$, which still changes from one sample to the next. To the first order
+in the frames that are not undone the change is a sum of footprints, $\bar{\mathbf z}-\bar{\mathbf z}^0={\tilde x}_a\tilde Q^a\bar{\mathbf z}^0$. Its leading directions, those whose ratios of
+Eq.~\eqref{eq:snr} stand above what the background gives, are generators acting on the record, one for each concept still to be learned; when none stands above it, what is left is the
+background. For the records of a camera held by hand (Section~\ref{sec:G-practice}), the two shifts leave $15\%$ of the change from one record to the next. What they leave has a cosine of
+$0.66$ with the generator of the rotation acting on the record; with the rotation among the concepts $5\%$ is left, the angle summed along the records being $18.7$ degrees where the game
+with the rotation among its frame parameters finds $19.5$, and a dilation then adds nothing (\SIsec{si:game}). The number of concepts of a record is the least number that, undone, leaves a
+record that is held and a background, and it is the evidence that counts them (Section~\ref{sec:G-game}).
+
+\emph{The chain of concepts.} The three kinds of Section~\ref{sec:data-spaces} enter differently. The symmetries and the concepts that have an inverse are undone on the records, and
+nothing of what could be learned is lost by undoing them. A concept that loses information selects: a part of the record, one kind among several, one channel of a response. It is not
+undone, and after it the concepts go on, on what was selected. The concepts of a record are then a tree. The reversible ones are its trunk, each selection is a branching, and a branch ends
+where the record has been carried to a few numbers, a response; the same record can be descended along different branches. What a selection selects is told by a label in training; when it
+is not told it is summed over, and the record is in a mixed state (Section~\ref{sec:G-mixed}). The test of a set of concepts is that the record is returned: what its branches
+give, put together, is the record up to the background, and what is left has the density of the background and nothing in it to be learned (Section~\ref{sec:G-practice}).
+
+Learning one more concept has two steps. The first uses what is known: the records are aligned with the known concepts, which gives for each record its frame and the record in the reference
+frame. The second uses the pairs that the aligned records make with their responses: from them the $R^k$ are learned. The background is what no concept accounts for.
+

@@ -1,0 +1,14 @@
+Gaussian footprint, width 2.0, shift: E_c = 5.196 (3 sqrt 3 = 5.196)
+Gaussian footprint, width 4.0, shift: E_c = 5.196 (3 sqrt 3 = 5.196)
+Gaussian footprint, width 8.0, shift: E_c = 5.196 (3 sqrt 3 = 5.196)
+200 random footprints, shift: E_c from 3.22 to 8.60, median 4.68; bound e = 2.718
+narrow-band footprint (a wave packet), shift: E_c = 2.722 (approaches e)
+Gaussian width 4, shift with a constant gain a = 0.0: E_c = 5.196
+Gaussian width 4, shift with a constant gain a = 0.1: E_c = 5.569
+Gaussian width 4, shift with a constant gain a = 0.25: E_c = 6.730
+Gaussian width 4, shift with a constant gain a = 0.5: E_c = 7.602
+pure constant gain: E_c = 8.155 (3e = 8.155)
+Gaussian width 4, shift with a constant smoothing nu = 0.0 (eigenvalues sigma = -nu k^2, beta = -k): E_c = 5.196
+Gaussian width 4, shift with a constant smoothing nu = 1.0 (eigenvalues sigma = -nu k^2, beta = -k): E_c = 5.753
+Gaussian width 4, shift with a constant smoothing nu = 2.0 (eigenvalues sigma = -nu k^2, beta = -k): E_c = 6.932
+Gaussian width 4, shift with a constant smoothing nu = 4.0 (eigenvalues sigma = -nu k^2, beta = -k): E_c = 9.788

@@ -1,0 +1,22 @@
+# make_meshless_test.py
+check N=2 B=1000: difference to the exact posterior mean 8.3e-03 | error on new contexts meshless 1.60e-04, exact 1.47e-04 | CG 57 it
+check N=4 B=1000: difference to the exact posterior mean 3.5e-02 | error on new contexts meshless 2.31e-03, exact 1.45e-03 | CG 8 it
+# scaling, AMG preconditioner (N=2)
+scale N=2 B=   500 nodes=  1500: prior factor    0.2 s, nnz/node  49.9 | graph  0.0 s | AMG setup  0.0 s, 2 levels | CG  197 it   0.2 s | error 2.43e-04
+scale N=2 B=  2000 nodes=  3000: prior factor    0.6 s, nnz/node  53.8 | graph  0.0 s | AMG setup  0.0 s, 2 levels | CG  188 it   0.3 s | error 7.99e-05
+scale N=2 B=  8000 nodes=  9000: prior factor    3.0 s, nnz/node  56.8 | graph  0.0 s | AMG setup  0.2 s, 3 levels | CG  731 it   5.5 s | error 2.98e-05
+# scaling, incomplete LU drop 1e-5 fill 20
+scale N=2 B=   500 nodes=  1500: prior factor    0.2 s, nnz/node  49.9 | graph  0.0 s | preconditioner setup  0.1 s | CG    4 it   0.0 s | error 2.43e-04
+scale N=2 B=  2000 nodes=  3000: prior factor    0.6 s, nnz/node  53.8 | graph  0.0 s | preconditioner setup  0.2 s | CG    4 it   0.0 s | error 7.99e-05
+scale N=2 B=  8000 nodes=  9000: prior factor    2.9 s, nnz/node  56.8 | graph  0.0 s | preconditioner setup  0.9 s | CG    7 it   0.0 s | error 2.98e-05
+scale N=4 B=   500 nodes=  1500: prior factor    1.5 s, nnz/node 550.8 | graph  0.0 s | preconditioner setup  0.3 s | CG    3 it   0.0 s | error 1.50e-02
+scale N=4 B=  2000 nodes=  3000: prior factor    3.3 s, nnz/node 731.4 | graph  0.0 s | preconditioner setup  1.6 s | CG    3 it   0.0 s | error 2.30e-03
+scale N=4 B=  8000 nodes=  9000: prior factor   12.6 s, nnz/node 980.0 | graph  0.0 s | preconditioner setup 24.7 s | CG    3 it   0.1 s | error 4.85e-04
+# scaling, diagonal preconditioner
+scale N=2 B=   500 nodes=  1500: prior factor    0.2 s, nnz/node  49.9 | graph  0.0 s | preconditioner setup  0.0 s | CG  874 it   0.1 s | error 2.43e-04
+scale N=2 B=  2000 nodes=  3000: prior factor    0.5 s, nnz/node  53.8 | graph  0.0 s | preconditioner setup  0.0 s | CG 1049 it   0.2 s | error 7.99e-05
+scale N=2 B=  8000 nodes=  9000: prior factor    2.8 s, nnz/node  56.8 | graph  0.0 s | preconditioner setup  0.0 s | CG 4569 it   2.1 s | error 2.98e-05
+scale N=4 B=   500 nodes=  1500: prior factor    1.3 s, nnz/node 550.8 | graph  0.0 s | preconditioner setup  0.0 s | CG   40 it   0.0 s | error 1.50e-02
+scale N=4 B=  2000 nodes=  3000: prior factor    3.2 s, nnz/node 731.4 | graph  0.0 s | preconditioner setup  0.0 s | CG   34 it   0.1 s | error 2.30e-03
+scale N=4 B=  8000 nodes=  9000: prior factor   12.9 s, nnz/node 980.0 | graph  0.0 s | preconditioner setup  0.0 s | CG   26 it   0.2 s | error 4.85e-04
+# N=4: ILU settings: B=2000 drop 1e-3: setup 0.5 s 5 it; drop 1e-2: 0.3 s 9 it; drop 1e-1: 0.2 s 37 it; diagonal 34 it. B=8000: 6.4 s 5 it; 2.5 s 7 it; 1.3 s 19 it; diagonal 26 it

@@ -1,0 +1,12 @@
+nu=0.5: compressed field with k modes (B = 4000): slope -0.87, predicted -1.0
+   k             8       16       32       64      128      256
+   err(k)  7.1e-02  4.4e-02  2.4e-02  1.3e-02  7.3e-03  4.0e-03
+   full field with B = k samples:  1.4e-01  1.3e-01  6.9e-02  4.3e-02  2.3e-02  1.0e-02   ratio full/compressed:    2.0    2.9    2.9    3.4    3.2    2.6
+nu=1.5: compressed field with k modes (B = 4000): slope -2.80, predicted -3.0
+   k             8       16       32       64      128      256
+   err(k)  2.2e-02  2.9e-03  5.9e-04  6.9e-05  9.1e-06  8.8e-07
+   full field with B = k samples:  6.2e-02  2.3e-02  1.7e-02  1.0e-03  1.0e-04  2.5e-05   ratio full/compressed:    2.8    8.0   28.4   14.4   11.1   28.7
+nu=2.5: compressed field with k modes (B = 4000): slope -4.81, predicted -5.0
+   k             8       16       32       64      128      256
+   err(k)  6.3e-03  3.9e-04  1.5e-05  7.5e-07  1.5e-08  1.3e-09
+   full field with B = k samples:  2.1e-02  6.8e-03  2.3e-04  2.5e-05  2.9e-06  1.1e-07   ratio full/compressed:    3.3   17.7   15.8   34.1  187.7   78.8

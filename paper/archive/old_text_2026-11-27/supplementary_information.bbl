@@ -1,0 +1,119 @@
+\begin{thebibliography}{10}
+
+\bibitem{mackay1992}
+David J.~C. MacKay.
+\newblock Bayesian interpolation.
+\newblock {\em Neural Computation}, 4(3):415--447, 1992.
+
+\bibitem{spigler2020}
+Stefano Spigler, Mario Geiger, and Matthieu Wyart.
+\newblock Asymptotic learning curves of kernel methods: empirical data versus
+  teacher--student paradigm.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment}, page
+  124001, 2020.
+
+\bibitem{wendland2005}
+Holger Wendland.
+\newblock {\em Scattered Data Approximation}, volume~17 of {\em Cambridge
+  Monographs on Applied and Computational Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2005.
+
+\bibitem{narcowich2005}
+Francis~J. Narcowich, Joseph~D. Ward, and Holger Wendland.
+\newblock Sobolev bounds on functions with scattered zeros, with applications
+  to radial basis function surface fitting.
+\newblock {\em Mathematics of Computation}, 74(250):743--763, 2005.
+
+\bibitem{biau2015}
+G\'erard Biau and Luc Devroye.
+\newblock {\em Lectures on the Nearest Neighbor Method}.
+\newblock Springer Series in the Data Sciences. Springer, Cham, 2015.
+
+\bibitem{stein1999}
+Michael~L. Stein.
+\newblock {\em Interpolation of Spatial Data: Some Theory for Kriging}.
+\newblock Springer Series in Statistics. Springer, New York, 1999.
+
+\bibitem{hestness2017}
+Joel Hestness et~al.
+\newblock Deep learning scaling is predictable, empirically.
+\newblock arXiv:1712.00409, 2017.
+
+\bibitem{vecchia1988}
+Aldo~V. Vecchia.
+\newblock Estimation and model identification for continuous spatial processes.
+\newblock {\em Journal of the Royal Statistical Society, Series B},
+  50:297--312, 1988.
+
+\bibitem{katzfuss2021}
+Matthias Katzfuss and Joseph Guinness.
+\newblock A general framework for {Vecchia} approximations of {Gaussian}
+  processes.
+\newblock {\em Statistical Science}, 36(1):124--141, 2021.
+
+\bibitem{schafer2021kl}
+Florian Sch\"afer, Matthias Katzfuss, and Houman Owhadi.
+\newblock Sparse {Cholesky} factorization by {Kullback--Leibler} minimization.
+\newblock {\em SIAM Journal on Scientific Computing}, 43(3):A2019--A2046, 2021.
+
+\bibitem{schafer2021compression}
+Florian Sch\"afer, T.~J. Sullivan, and Houman Owhadi.
+\newblock Compression, inversion, and approximate {PCA} of dense kernel
+  matrices at near-linear computational complexity.
+\newblock {\em Multiscale Modeling \& Simulation}, 2021.
+
+\bibitem{owhadi2017}
+Houman Owhadi.
+\newblock Multigrid with rough coefficients and multiresolution operator
+  decomposition from hierarchical information games.
+\newblock {\em SIAM Review}, 2017.
+
+\bibitem{paciorek2006}
+Christopher~J. Paciorek and Mark~J. Schervish.
+\newblock Spatial modelling using a new class of nonstationary covariance
+  functions.
+\newblock {\em Environmetrics}, 17(5):483--506, 2006.
+
+\bibitem{lemm1999}
+J{\"o}rg~C. Lemm.
+\newblock Bayesian field theory: nonparametric approaches to density
+  estimation, regression, classification, and inverse quantum problems.
+\newblock arXiv:physics/9912005, 1999.
+
+\bibitem{orchard1972}
+Terence Orchard and Max~A. Woodbury.
+\newblock A missing information principle: theory and applications.
+\newblock In {\em Proceedings of the Sixth Berkeley Symposium on Mathematical
+  Statistics and Probability}, volume~1, pages 697--715. University of
+  California Press, 1972.
+
+\bibitem{louis1982}
+Thomas~A. Louis.
+\newblock Finding the observed information matrix when using the {EM}
+  algorithm.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  44(2):226--233, 1982.
+
+\bibitem{rowley2009}
+Clarence~W. Rowley, Igor Mezi\'c, Shervin Bagheri, Philipp Schlatter, and
+  Dan~S. Henningson.
+\newblock Spectral analysis of nonlinear flows.
+\newblock {\em Journal of Fluid Mechanics}, 641:115--127, 2009.
+
+\bibitem{schmid2010}
+Peter~J. Schmid.
+\newblock Dynamic mode decomposition of numerical and experimental data.
+\newblock {\em Journal of Fluid Mechanics}, 656:5--28, 2010.
+
+\bibitem{brunton2022}
+Steven~L. Brunton, Marko Budi{\v{s}}i{\'c}, Eurika Kaiser, and J.~Nathan Kutz.
+\newblock Modern {Koopman} theory for dynamical systems.
+\newblock {\em SIAM Review}, 64(2):229--340, 2022.
+
+\bibitem{bao2019}
+Zhigang Bao, Jiang Hu, Guangming Pan, and Wang Zhou.
+\newblock Canonical correlation coefficients of high-dimensional {Gaussian}
+  vectors: finite rank case.
+\newblock {\em The Annals of Statistics}, 47(1):612--640, 2019.
+
+\end{thebibliography}

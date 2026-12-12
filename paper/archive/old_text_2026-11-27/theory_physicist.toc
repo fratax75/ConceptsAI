@@ -1,0 +1,13 @@
+\contentsline {section}{Notation}{3}{section*.2}%
+\contentsline {section}{\numberline {1}The problem}{3}{section.1}%
+\contentsline {section}{\numberline {2}The data spaces and their metrics}{4}{section.2}%
+\contentsline {section}{\numberline {3}The frame}{5}{section.3}%
+\contentsline {section}{\numberline {4}Learning by examples, and its exponential limit}{7}{section.4}%
+\contentsline {section}{\numberline {5}Learning by concepts: the self-consistent game}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The stream}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The self-consistent game}{12}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}The solution}{14}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}The scheme, and a new sample}{15}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Prediction by alignment}{16}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Numerics}{17}{subsection.5.6}%
+\contentsline {section}{\numberline {6}The scripts behind the figures and the tests}{21}{section.6}%

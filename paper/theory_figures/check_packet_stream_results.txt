@@ -1,0 +1,13 @@
+exact:  ln Z = 5.101819  (free frame: 0);  posterior mean from 1.448 to 1.212, variance from 1.724 to 2.063
+A. the bound at the exact pair
+   bound = 5.102657   ln Z = 5.101819   difference = 8.4e-04
+B. Ehrenfest
+   tau = 1.5:  d<s>/dtau = +0.20240, -2D<sigma'> = +0.20237;   d<sigma'>/dtau = +0.29754, <ell'> = +0.29748
+   tau = 3.0:  d<s>/dtau = -0.28122, -2D<sigma'> = -0.28116;   d<sigma'>/dtau = +0.22527, <ell'> = +0.22521
+   tau = 4.5:  d<s>/dtau = -0.22407, -2D<sigma'> = -0.22404;   d<sigma'>/dtau = -0.24173, <ell'> = -0.24170
+C. the Gaussian packet along the stream
+   bound of the Gaussian packet = 5.03314   ln Z = 5.10182   missed: 0.06868 (1.35 %)
+   mean:     largest |m - exact| = 0.0424  (the record moves over 2.95)
+   variance: packet from 1.544 to 1.694 (exact 1.724 to 2.063); largest |C - exact|/exact = 0.240
+   Newton:   largest |m'' + 2D<ell'>| = 0.000  of  0.372
+   width:    largest |Bdot - (2DB^2 + <ell''> + D/2C^2)| = 0.001  of  0.483

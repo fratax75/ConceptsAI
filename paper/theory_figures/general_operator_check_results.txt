@@ -1,0 +1,7 @@
+symmetry                    : residual/Delta 2.7e-03 at Delta = 1e-3, 2.7e-04 at 1e-4 (ratio 10.0, second order if ~10)
+A + 0.5 S                   : residual/Delta 7.4e-03 at Delta = 1e-3, 7.4e-04 at 1e-4 (ratio 10.0, second order if ~10)
+A + S                       : residual/Delta 5.0e-02 at Delta = 1e-3, 5.1e-03 at 1e-4 (ratio 10.0, second order if ~10)
+half line, contracting S    : residual/Delta 3.5e-01 at Delta = 1e-3, 3.5e-02 at 1e-4 (ratio 9.9, second order if ~10)
+gain: |(Q^2 + 2Q^T Q) + (D^2 + 2aD - a' - 3a^2)| on a smooth profile 6.6e-15 (relative)
+smoothing: |(Q^2 + 2Q^T Q) + (D^2 + 2nu D^3 - 3nu^2 D^4)| 3.2e-13 (relative)
+gain, gauge v = e^(int a) w: |e^G(-L)e^-G - (D^2 - 2a' - 4a^2)| 4.0e-03 (relative; the cumulative sum stands for int a on the grid)

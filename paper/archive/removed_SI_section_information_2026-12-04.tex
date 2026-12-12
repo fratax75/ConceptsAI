@@ -1,0 +1,63 @@
+\section{Information in the embedding space}\label{si:info}
+
+This section derives the three metrics of Eq.~\eqref{M-eq:Gpull} of the main text from one result, the metric of a family of distributions shifted by a displacement, and shows that the
+signal-to-noise ratios of Eq.~\eqref{M-eq:snr} do not depend on the coordinates of the context. The records are $z_i({\tilde{\mathbf x}})+e_i$, Eq.~\eqref{M-eq:observation}, and $w_i{}^a=\partial z_i/\partial{\tilde x}_a$ are the footprints.
+
+\paragraph{The line element of a family of distributions.} Let $p(\mathbf v\,|\,\boldsymbol\theta)$ be a family of densities of data $\mathbf v$, with parameters $\theta_\alpha$. How well the data tell
+$\boldsymbol\theta$ from $\boldsymbol\theta+d\boldsymbol\theta$ apart is measured by the Kullback--Leibler divergence between the two distributions,
+\begin{equation}
+D(p\,\|\,q)=\int p(\mathbf v)\,\ln\frac{p(\mathbf v)}{q(\mathbf v)}\dd\mathbf v ,\qquad p=p(\mathbf v\,|\,\boldsymbol\theta),\quad q=p(\mathbf v\,|\,\boldsymbol\theta+d\boldsymbol\theta),
+\end{equation}
+the average log-likelihood ratio, which is the information available to discriminate $p$ from $q$; it is zero only when the two coincide. Expanding $\ln q$, with $\partial^\alpha=\partial/\partial\theta_\alpha$,
+\begin{equation}
+\ln q=\ln p+d\theta_\alpha\,\partial^\alpha\ln p+\tfrac12\,d\theta_\alpha\,d\theta_\beta\,\partial^\alpha\partial^\beta\ln p+O(d\theta^3),
+\end{equation}
+and averaging $\ln p-\ln q$ over $p$,
+\begin{equation}
+D(p\,\|\,q)=-d\theta_\alpha\,\avg{\partial^\alpha\ln p}-\tfrac12\,d\theta_\alpha\,d\theta_\beta\,\avg{\partial^\alpha\partial^\beta\ln p}+O(d\theta^3).
+\end{equation}
+The first average vanishes, $\avg{\partial^\alpha\ln p}=\int\partial^\alpha p\dd\mathbf v=\partial^\alpha\int p\dd\mathbf v=0$, since $p$ is normalised for every value of the parameters. The derivative can be taken out of the
+integral because the integration is over the data, of which the parameters are not a variable; this needs the range of the data not to depend on the parameters (a range that moves
+with them, as for a uniform distribution on $[0,\theta]$, brings boundary terms, and the metric is then not defined). Differentiating $\avg{\partial^\beta\ln p}=\int p\,\partial^\beta\ln p\dd\mathbf v=0$ once more gives
+$\avg{\partial^\alpha\partial^\beta\ln p}+\avg{\partial^\alpha\ln p\,\partial^\beta\ln p}=0$. Hence
+\begin{equation}\label{si:eq:Dquad}
+D(p\,\|\,q)=\tfrac12\,\mathcal I^{\alpha\beta}(\boldsymbol\theta)\,d\theta_\alpha\,d\theta_\beta+O(d\theta^3),\qquad \mathcal I^{\alpha\beta}(\boldsymbol\theta)=\avg{\partial^\alpha\ln p\;\partial^\beta\ln p}:
+\end{equation}
+the divergence has no term of order zero or one, its second-order term is a positive quadratic form, since $\mathcal I^{\alpha\beta}$ is a covariance, and to this order it is symmetric in the two points,
+the expansion of $D(q\,\|\,p)$ being the same. Twice the divergence is therefore a squared length,
+\begin{equation}
+ds^2=2\,D(p\,\|\,q)=\mathcal I^{\alpha\beta}(\boldsymbol\theta)\,d\theta_\alpha\,d\theta_\beta\qquad\text{to second order in }d\boldsymbol\theta,
+\end{equation}
+with $\mathcal I^{\alpha\beta}$ the Fisher information metric of the family. The choice of the divergence does not matter: any divergence of the form $D_f(p\,\|\,q)=\int p\,f(q/p)$, with $f$ convex, smooth and
+$f(1)=0$, gives to second order $D_f=\frac12f''(1)\,\mathcal I^{\alpha\beta}\,d\theta_\alpha\,d\theta_\beta$, the same metric up to the constant $f''(1)$, which is 1 for the Kullback--Leibler divergence, $f=-\ln$.
+
+\paragraph{A distribution shifted by a displacement.} The three metrics of the main text come from families of one kind: the data are a random vector $\mathbf u$, of density $p_u$,
+shifted by a linear image of the parameters,
+\begin{equation}\label{si:eq:shift}
+v_k=A_k{}^\alpha\,\theta_\alpha+u_k ,\qquad p(\mathbf v\,|\,\boldsymbol\theta)=p_u(\mathbf v-A\boldsymbol\theta).
+\end{equation}
+The parameters enter only through the shift, so that by the chain rule $\partial^\alpha\ln p=A_k{}^\alpha\,\varsigma^k(\mathbf u)$ at $\mathbf u=\mathbf v-A\boldsymbol\theta$, with $\varsigma^k(\mathbf u)=-\partial\ln p_u(\mathbf u)/\partial u_k$ the derivative of the
+log-density of what is shifted. Eq.~\eqref{si:eq:Dquad} then gives, with the change of variables from $\mathbf v$ to $\mathbf u$, of unit Jacobian,
+\begin{equation}\label{si:eq:Fshift}
+\mathcal I^{\alpha\beta}=A_k{}^\alpha\,A_l{}^\beta\,H^{kl},\qquad H^{kl}=\avg{\varsigma^k\,\varsigma^l}=\int p_u(\mathbf u)\,\varsigma^k(\mathbf u)\,s^l(\mathbf u)\dd\mathbf u :
+\end{equation}
+the metric of a shift is the covariance of the derivatives of the log-density of what is shifted, pulled back by the map $A$. It does not depend on the parameters, since a shift does not
+change $p_u$, so that the family is flat; and the condition found for the line element above holds when $p_u$ is defined on the whole space, whose range then does not move with the shift.
+
+\paragraph{The three metrics.} The three metrics of the main text are three choices of the data, of what is shifted, and of the map:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{The metric of the embedding space}: the records shifted directly, $\mathbf v=\mathbf z$, $\mathbf u=\mathbf e$ and $A=\delta$, so that the parameter is the shift of the records, $dz_i$. Eq.~\eqref{si:eq:Fshift} gives
+  $h^{ij}=\avg{\varsigma^i\,\varsigma^j}$, with $\varsigma^i=-\partial\ln p_e/\partial e_i$: the line element $ds^2=h^{ij}\,dz_i\,dz_j$, the same everywhere in the embedding space.
+\item \emph{The metric of the context space seen through the records}: the records of Eq.~\eqref{M-eq:observation}, $\mathbf v=\mathbf z$, $\mathbf u=\mathbf e$, with a displacement of the context as parameter: $p(\mathbf z\,|\,{\tilde{\mathbf x}})=p_e(\mathbf z-\mathbf z({\tilde{\mathbf x}}))$, and a displacement
+  $d{\tilde x}_a$ moves the records by $dz_i=w_i{}^a\,d{\tilde x}_a$, so that the map is the footprints at that context, $A_i{}^a=w_i{}^a$. Eq.~\eqref{si:eq:Fshift} gives $G^{ab}=h^{ij}\,w_i{}^a\,w_j{}^b$, the metric of the embedding
+  space pulled back by the footprints, with the line element $ds^2=G^{ab}\,d{\tilde x}_a\,d{\tilde x}_b$; it depends on the context where the footprints do.
+\item \emph{The metric of the context alone}: the context itself, displaced, $\mathbf v={\tilde{\mathbf x}}$, $p({\tilde{\mathbf x}}\,|\,\boldsymbol\theta)=p_x({\tilde{\mathbf x}}-\boldsymbol\theta)$ and $A=\delta$. Eq.~\eqref{si:eq:Fshift} gives $K^{ab}=\avg{\varsigma^a\,\varsigma^b}$, with
+  $\varsigma^a=-\partial\ln p_x/\partial{\tilde x}_a$, and the line element $ds_x^2=K^{ab}\,d{\tilde x}_a\,d{\tilde x}_b$.
+\end{itemize}
+These are Eq.~\eqref{M-eq:Gpull} of the main text. The last two are both metrics of the context space, with line elements of the same form but different meaning: $G^{ab}$ measures a displacement of
+the context against the background, through the records, and diverges without background, while $K^{ab}$ measures it against the spread of the context, and involves no records at all.
+
+\paragraph{The signal-to-noise ratios and the coordinates.} Under a change of the coordinates of the context, ${\tilde x}_a\to{\tilde x}'_a$ with $d{\tilde x}_a=\Lambda_a{}^b\,d{\tilde x}'_b$, both metrics of the context space transform as tensors,
+$G'=\Lambda^\top G\Lambda$ and $K'=\Lambda^\top K\Lambda$, since each is defined by a squared length that the change leaves unchanged. Then $\det(G'-\lambda K')=\det(\Lambda)^2\det(G-\lambda K)$, and the two determinants
+vanish at the same values of $\lambda$: the signal-to-noise ratios are the same in every system of coordinates.
+

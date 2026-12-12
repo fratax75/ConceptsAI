@@ -1,0 +1,9 @@
+curved structure, D = 0.5: exact lambda_0 0.80309
+  (1) exact factorisation: leading eigenvalue of D p1^2 + ell_eff 0.80575; its eigenfunction against sqrt(marginal): overlap 1.000000; the three terms of ell_eff at s1 = 0: conditional mean 1.3816, -D int (dPhi/ds2)^2 -0.3111, -D int (dPhi/ds1)^2 -0.0000
+  (2) lower bounds: Hartree 0.76877; Born-Oppenheimer 0.73185 (its one-parameter eigenvalue 0.73271); product basis K = 1, 2, 3, 5, 8: 0.76877, 0.76877, 0.77067, 0.77605, 0.78326
+  (3) <ell> = 1.23868, (D/4) I = 0.43560, difference 0.80309 = lambda_0; Fisher of the joint (I1, I2) = (1.228, 2.257), of the marginals (J1, J2) = (1.057, 2.079): the dependence carries 0.350
+tilted ellipse (in the axes of the frame, not its own), D = 0.5: exact lambda_0 1.14754
+  (1) exact factorisation: leading eigenvalue of D p1^2 + ell_eff 1.14814; its eigenfunction against sqrt(marginal): overlap 1.000000; the three terms of ell_eff at s1 = 0: conditional mean 1.7359, -D int (dPhi/ds2)^2 -0.1612, -D int (dPhi/ds1)^2 -0.0299
+  (2) lower bounds: Hartree 1.10630; Born-Oppenheimer 1.06028 (its one-parameter eigenvalue 1.06069); product basis K = 1, 2, 3, 5, 8: 1.10630, 1.13574, 1.13954, 1.14161, 1.14489
+  (3) <ell> = 1.50467, (D/4) I = 0.35713, difference 1.14754 = lambda_0; Fisher of the joint (I1, I2) = (1.621, 1.236), of the marginals (J1, J2) = (1.414, 1.080): the dependence carries 0.363
+(4) common potential ell = sum_n g_n psi_n^2, g = [4.0, 2.4], D = 1.0: 400 iterations, last change 3.4e-08; eigenvalues [ 1.000274  0.360036 -0.003305] (record without reflection, kappa_n = g_n/4D: 1.0000, 0.3600, and nothing else bound); centres of psi_n^2 -5.000, 5.000; int ell = 6.40000 (4D sum kappa = 6.40000)

@@ -1,0 +1,87 @@
+\subsection{The solution, its physics, and its tests}\label{sec:G-solution}
+
+\emph{Step 4, the Gaussian background: the game on the data.} For a Gaussian context and background the integrals of Eq.~\eqref{eq:G-score} are explicit, and the game can be solved on the data as it stands. $h=(C^{(e)})^{-1}$ by Eq.~\eqref{eq:hmetric}, the score is linear, $\boldsymbol\varsigma(\mathbf e)=h\,\mathbf e$, and
+given $\mathbf s$ the record is $\mathbf z\sim\mathcal N(0,\Sigma_{\mathbf s})$ with $\Sigma_{\mathbf s}=e^{s_kQ^k}\bar w\,\Sigma_0\,\bar w^\top e^{s_kQ^{k\top}}+C^{(e)}$. By the identity of Woodbury its log-density is, up to a constant,
+\begin{equation}\label{eq:G-loglik}
+\begin{aligned}
+\log p(\mathbf z\,|\,\mathbf s)&=-\tfrac12\,\mathbf z^\top h\,\mathbf z+\tfrac12\,\mathbf u(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u(\mathbf s)-\tfrac12\log\det\big(\Sigma_0J_{\mathbf s}\big),\\
+\mathbf u(\mathbf s)&=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z,\qquad J_{\mathbf s}=\Sigma_0^{-1}+\bar w^\top h_{\mathbf s}\,\bar w .
+\end{aligned}
+\end{equation}
+Two objects of the earlier sections appear here. $\mathbf u(\mathbf s)$, a vector of $N$ numbers, is the \textbf{match} of the record with the footprints in the frame $\mathbf s$: the record projected on $e^{s_kQ^k}\bar w$ in the metric
+$h$, the matched filter, which for a shift is the cross-correlation of the footprints with the record at the shift $s$. $J_{\mathbf s}$ is the information of one sample on its context in the frame $\mathbf s$, Eq.~\eqref{eq:info-sum},
+$K+G$ with $K=\Sigma_0^{-1}$ and $G=\bar w^\top h_{\mathbf s}\bar w$ the metric of Eq.~\eqref{eq:Gpull} pulled back by the footprints in that frame; for a symmetry of the background, $h_{\mathbf s}=h$, it does not
+depend on $\mathbf s$, $J_{\mathbf s}=J$, and the determinant is a constant. The posterior of the context given the record and the frame is Gaussian, with mean and covariance
+\begin{equation}\label{eq:G-xhat}
+\hat{\mathbf x}(\mathbf s)=J_{\mathbf s}^{-1}\,\mathbf u(\mathbf s),\qquad \mathrm{cov}\big({\tilde{\mathbf x}}\,|\,\mathbf z,\mathbf s\big)=J_{\mathbf s}^{-1},
+\end{equation}
+the cloud of Eq.~\eqref{eq:G-floor}, the bound of van Trees, now with its mean. The averages of Eq.~\eqref{eq:G-score} run over the posterior $p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t)$ of Step 1; integrated over the context it is the \textbf{posterior over the frame} of sample $t$,
+$p(\mathbf s\,|\,\mathbf z_t)=p(\mathbf s)\int d{\tilde{\mathbf x}}\,p_x({\tilde{\mathbf x}})\,p_e(\mathbf e_t({\tilde{\mathbf x}},\mathbf s))/p(\mathbf z_t)$, the weight of each frame in the evidence. For the Gaussian background the evidence per sample and this
+posterior are
+\begin{equation}\label{eq:G-evidence}
+\begin{aligned}
+\ell_t&=\log\int d\mathbf s\;p(\mathbf s)\,\exp\Big(\tfrac12\,\mathbf u_t(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u_t(\mathbf s)-\tfrac12\log\det\Sigma_0J_{\mathbf s}\Big)+\text{const},\\
+p(\mathbf s\,|\,\mathbf z_t)&\propto p(\mathbf s)\,\exp\Big(\tfrac12\,\mathbf u_t(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u_t(\mathbf s)-\tfrac12\log\det\Sigma_0J_{\mathbf s}\Big),
+\end{aligned}
+\end{equation}
+a softmax in the match: the linear step reads the records once, in their frames as they are; the game reads each record in every frame, and weighs the frames by how probable they
+make the record. The field equation \eqref{eq:G-score}, with the linear score and the Gaussian posterior of the context, $\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}=\hat{\mathbf x}\hat{\mathbf x}^\top+J_{\mathbf s}^{-1}$, becomes, for a symmetry of
+the background,
+\begin{equation}\label{eq:G-profile}
+\bar w=\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\;e^{-s_kQ^k}\mathbf z_t\,\hat{\mathbf x}_t(\mathbf s)^\top\Big]\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\,\big(\hat{\mathbf x}_t(\mathbf s)\hat{\mathbf x}_t(\mathbf s)^\top+J^{-1}\big)\Big]^{-1},
+\end{equation}
+the \textbf{profile equation}: the reference footprints are the records brought back to the reference by their posterior over the frame, weighted by the context they carry and normalised by its
+second moment. It is the fixed point of the iteration of expectation and maximisation on the evidence, Eq.~\eqref{eq:G-score} solved on the data, and Eq.~\eqref{eq:G-blur} is what it converges to. For a frame that is not a symmetry of the background, $e^{s_kQ^{k\top}}h$ replaces
+$h\,e^{-s_kQ^k}$ in the numerator and the determinant of $J_{\mathbf s}$ enters the posterior; the equation keeps its form. For another density of the background the score is not linear and Eq.~\eqref{eq:G-score}
+is solved as it stands, with the posterior of Step 1; the density can be estimated from the stream itself, the backgrounds of the records at their most probable context and frame being samples of it.
+
+\emph{Step 5, the equation of motion and its class.} The iteration of Eq.~\eqref{eq:G-profile} is a flow of the footprints in the time $\vartheta$ of the iterations, $\partial_\vartheta\bar w=-\bar w+e^{\frac12\delta^{kl}[\bar w]Q^kQ^l}\bar w^\ast$,
+forced by the data through $\bar w^\ast$, whose stationary state is Eq.~\eqref{eq:G-blur}. For one shift, expanded to the first order in $\delta^2$,
+\begin{equation}\label{eq:G-nls}
+\bar w=A\Big(1+\frac{\delta^2[\bar w]}2\,\partial_p^2\Big)\bar w^\ast,\qquad \delta^2[\bar w]=\frac{\sigma^2}{\langle\tilde x^2\rangle\,\int\big(\partial_p\bar w\big)^2dp}
+\end{equation}
+for a white background of variance $\sigma^2$ and one component: a second-order equation along the ring whose coefficient is a functional of the solution through one integral of it. This is
+the structure of the strongly nonlocal nonlinear Schr\"odinger equation of Snyder and Mitchell~\cite{snyder1997}, in which the nonlinear response of the medium depends on the power of the beam,
+an integral of the field, rather than on its intensity, so that the equation is linear in the field at a given power and closes through a scalar self-consistency. That equation is not integrable
+by the inverse scattering transform but it is exactly solvable: its solutions are solitary waves, robust and interacting, and for a Gaussian beam they form the family of the Hermite--Gauss
+modes of a harmonic oscillator whose frequency the power sets. Here the role of the power is played by the gradient energy of the footprints, the information they carry on their frame, and
+the medium is the posterior over the frame: linear in $\bar w$ at a given $\delta$, with $\delta$ fixed by the information of Eq.~\eqref{eq:G-blur}, and therefore solvable in closed form, which a local cubic nonlinearity would
+not allow. The correspondence is in this structure; the operators differ, the heat kernel along the orbit here, the harmonic potential there, and so do the families of solutions: here the
+family is the set of components, each footprint $\bar w_a$ obeying Eq.~\eqref{eq:G-blur} with its own energy.
+
+\emph{Step 6, the solution, and the threshold.} For a Gaussian footprint $\bar w^\ast$ of width $a$ and energy $E=\bar w^{\ast\top}h\bar w^\ast$, with $\langle\tilde x^2\rangle=1$ and a white background of variance
+$\sigma^2$, $h=1/\sigma^2$, $e^{\delta^2D^2/2}\bar w^\ast$ is Gaussian of width $\sqrt{a^2+\delta^2}$, and with the information written on the estimated footprints alone, $I=|D\bar w|^2/\sigma^2=Ea^2/2\sigma^2(a^2+\delta^2)^{3/2}$,
+Eq.~\eqref{eq:G-blur} closes on the scalar equation for $y=\delta^2/a^2$,
+\begin{equation}\label{eq:G-scalar}
+y=\kappa\,(1+y)^{3/2},\qquad \kappa=\frac{2\sigma^2}{E},
+\end{equation}
+whose right-hand side grows faster than the left: a solution exists only if $\kappa\le\max_yy/(1+y)^{3/2}=2/3^{3/2}$, reached at $y=2$, that is only above an energy
+\begin{equation}\label{eq:G-Ec}
+E_c\simeq3\sqrt3\,\sigma^2\simeq5.2\,\sigma^2 ,
+\end{equation}
+whatever the width of the footprint; above it the fixed point is wider than the footprint by $\sqrt{1+y}$, with $y\simeq\kappa$ at high energy, $1.02$ at $E=50\sigma^2$; below it no localised profile is
+self-consistent, the blur widens the estimate, its information on the frame falls, the posterior spreads, and the estimate widens further: the frame cannot be removed. The value of $E_c$ is
+that of this closure: the information written on the estimated and the true footprints together, as in Eq.~\eqref{eq:G-blur}, gives a lower estimate, the two differing by terms of the order
+the derivation drops, and the ring places the threshold between energies 5 and 10, where the closure test above shows its mechanism, the posterior over the frame growing a second peak in
+most samples. What is established is the threshold itself and its order, a few times the variance of the background per record, and that it is where the second-order closure fails. It is
+where, in the tests of the linear limit (\SIsec{si:games}), the routes crossed and alignment failed, between energies 2 and 5, and why energy 5 behaves marginally in every test of this paper.
+
+\emph{Step 7, the test.} On the ring (\SIsec{si:profile}), started from the profile the linear step returns, the footprint blurred by the whole spread of the frame, width $5.1$ for a footprint of
+width $4$, the iteration of Eq.~\eqref{eq:G-profile} collapses to width $4.0$ in one to five iterations at every energy above the threshold, with an agreement with the true footprint of $0.9991$ at
+$E=50$ against $0.9995$ predicted by Eq.~\eqref{eq:G-blur}, and $1.0000$ at $E=500$; at $E=5$, below $E_c$, the agreement decays with the iterations instead. In the language of nonlinear waves the linear step
+returns the radiation, the footprint dispersed over its orbit, and the nonlinear game the solitary wave, the footprint in its own frame, which forms above a threshold of energy and not below.
+
+\emph{Step 8, what the nonlinear game finds.} The game has no target, and what it returns is not the context of a task but the context of the stream: every structure of the stream whose footprint has
+an energy above $E_c$ becomes a component, each solving Eq.~\eqref{eq:G-blur} with its own energy, and what lies below $E_c$ stays radiation and is removed. A stream of video with houses, people
+and cars carries all of them, and their motions and interactions, and the game keeps whatever persists above the background, which is what can be learned. A task uses a subspace of that
+context, often a small one, and the field of Section~\ref{sec:learn-context} selects it: its prior, with one correlation length per direction, compacts the context from $N$ to the $N'$ directions on
+which the response depends, learned from a labelled set that can be small because the context is already found (\SIsec{si:numerics}). The two steps are those that practice arrived at by
+trial, a model trained on unlabelled data at scale and adapted to a task with few labels; here they are one theory, the nonlinear game on the stream for the context and the field on the
+context for the task, and the threshold of the first and the law of the second say what each can learn.
+
+\emph{Step 9, a new sample.} Once the game is solved on the stream, $\bar w$ and the $Q^k$ are known and a new record $\mathbf z$ needs no iteration. Its posterior over the frame, Eq.~\eqref{eq:G-evidence},
+is one match per frame of a grid, $\mathbf u(\mathbf s)=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z$, a cross-correlation for a shift, computed at once by a Fourier transform; its context is read as the posterior mean
+averaged over the frames, $\hat{\mathbf x}=\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z)\,J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$, with the cloud of Eq.~\eqref{eq:G-floor} about it; and the response is the field of Section~\ref{sec:learn-context}
+evaluated at $\hat{\mathbf x}$. The frame of the sample, if wanted, is the mode of its posterior. In the flux, the new sample also updates the game: the sums of Eq.~\eqref{eq:G-profile} are running averages, to
+which the sample adds its own term, so that the footprints and the generators are learned as the stream arrives, with nothing stored but those averages.
+

@@ -1,0 +1,122 @@
+The stationarity of $\mathcal F$ in the unknowns, with $q$ the posterior, is the posterior average of the derivative of the logarithm of Eq.~\eqref{eq:G-joint}. The unknowns enter through the
+background and the error that a sample would have at a hypothesised context and frame, $\mathbf e_t=\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}}$ and $\boldsymbol\eta_t=\mathbf F_t-e^{s_kR^k}c\,{\tilde{\mathbf x}}$, and the derivatives bring out the scores of the two
+densities, $\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$ and $\varsigma^o(\boldsymbol\eta)=-\partial\ln p_\eta/\partial\eta_o$:
+\begin{equation}\label{eq:G-score}
+\begin{aligned}
+\frac{\partial L}{\partial\bar w_j{}^a}&=\sum_t\Big\langle\big(e^{s_kQ^k}\big)_i{}^j\,\varsigma^i(\mathbf e_t)\,{\tilde x}_a\Big\rangle_t=0,&
+\frac{\partial L}{\partial(Q^k)_i{}^j}&=\sum_t\Big\langle s_k\,\varsigma^i(\mathbf e_t)\,\bar w_j{}^a{\tilde x}_a\Big\rangle_t=0,\\
+\frac{\partial L}{\partial c_{o'}{}^a}&=\sum_{t\,\in\,\text{training}}\Big\langle\big(e^{s_kR^k}\big)_o{}^{o'}\varsigma^o(\boldsymbol\eta_t)\,{\tilde x}_a\Big\rangle_t=0,&
+\frac{\partial L}{\partial(R^k)_o{}^{o'}}&=\sum_{t\,\in\,\text{training}}\Big\langle s_k\,\varsigma^o(\boldsymbol\eta_t)\,c_{o'}{}^a{\tilde x}_a\Big\rangle_t=0,
+\end{aligned}
+\end{equation}
+the equations of the generators to the first order in $\mathbf s$ (\SIsec{si:profile}). They hold for any densities. The first line is summed over all the samples, the second over those of training
+alone, since a sample of practice has no response to compare.
+
+\subsection{Training and practice}\label{sec:G-stages}
+
+The two stages of Section~\ref{sec:goal} have each their part in Eq.~\eqref{eq:G-score}, and each is needed for a different thing.
+
+\emph{Practice} teaches the alignment. The stream carries the information on $\bar w$ and the $Q^k$, the left of Eq.~\eqref{eq:G-setting}, and with them the posterior of a record over its frame. A record says
+nothing of $c$ and the $R^k$: no stream teaches the law of a response it never shows.
+
+\emph{Training} teaches the law. The samples with response carry all the information on $c$ and the $R^k$, the right of Eq.~\eqref{eq:G-setting}. These are few numbers, and the samples needed are of
+their order. Training also fixes the gauge. The stream leaves free the reference frame and the scale of each frame parameter, since no record says where the origin of an orbit is; the law of
+the response is written in them, and the responses determine them. In this sense the responses name the points of the orbit that the stream has found.
+
+What is learned is kept, and what is new decides the stage. A new response of the frames already known, a new $c$ and new $R^k$ on the same $\mathbf s$, asks for training alone: its few samples are
+aligned with the concepts in hand, and nothing of the stream is practised again; so does a response of several frames already known, whose law is on their orbits together. A new transformation of the records, a generator $Q$ not yet known, asks for practice on a stream that
+holds it, and then for the training that names it. Aligning a sample gives its frame and its context, not its response; the response is read from the law at the frame found, and that reading
+needs no further sample.
+
+\subsection{The solution}\label{sec:G-solution}
+
+\emph{The Gaussian case.} For a Gaussian context, background and error the integrals of Eq.~\eqref{eq:G-evidence} are explicit. With $h$ the metric of the background of Eq.~\eqref{eq:Gpull}, the inverse of its
+covariance, $\Sigma_0=\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}$ the covariance of the context, and $h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k}$ the metric of the background seen in the frame $\mathbf s$, the record given its frame is Gaussian, and by
+the identity of Woodbury,
+\begin{equation}\label{eq:G-loglik}
+\begin{aligned}
+\log p(\mathbf z\,|\,\mathbf s)&=-\tfrac12\,\mathbf z^\top h\,\mathbf z+\tfrac12\,\mathbf u(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u(\mathbf s)-\tfrac12\log\det\big(\Sigma_0J_{\mathbf s}\big)+\text{const},\\
+\mathbf u(\mathbf s)&=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z,\qquad J_{\mathbf s}=\Sigma_0^{-1}+\bar w^\top h_{\mathbf s}\,\bar w .
+\end{aligned}
+\end{equation}
+$\mathbf u(\mathbf s)$ is the \textbf{match} of the record with the footprints in the frame $\mathbf s$: the record projected on $e^{s_kQ^k}\bar w$ in the metric $h$, a cross-correlation when the frame is a shift.
+$J_{\mathbf s}$ is the information of the sample on its context in that frame, the sum $K+G$ of the two metrics of Section~\ref{sec:data-spaces}. The posterior over the frame of a record is
+$p(\mathbf s\,|\,\mathbf z_t)\propto p(\mathbf s)\,e^{\frac12\mathbf u_t(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u_t(\mathbf s)-\frac12\log\det\Sigma_0J_{\mathbf s}}$: the frames that align the record with the footprints are those that make the match
+large. The context given the frame has mean $\hat{\mathbf x}(\mathbf s)=J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$ and covariance $J_{\mathbf s}^{-1}$. A sample of training has the response as further rows of its record, with $c$, $R^k$ and
+$1/s_o^2$ in the places of $\bar w$, $Q^k$ and $h$, and its posterior is sharper for it. For a frame that keeps the metric of the background, $h_{\mathbf s}=h$, a \textbf{symmetry}, the first of
+Eq.~\eqref{eq:G-score} is
+\begin{equation}\label{eq:G-profile}
+\bar w=\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\;e^{-s_kQ^k}\mathbf z_t\,\hat{\mathbf x}_t(\mathbf s)^\top\Big]\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\,\big(\hat{\mathbf x}_t(\mathbf s)\hat{\mathbf x}_t(\mathbf s)^\top+J^{-1}\big)\Big]^{-1},
+\end{equation}
+the records brought back to the reference by their posterior over the frame, weighted by the context they carry and normalised by its second moment; the equation of $c$ is the same on the
+responses of training. For a frame that is not a symmetry, $e^{s_kQ^{k\top}}h$ replaces $h\,e^{-s_kQ^k}$ and the determinant of $J_{\mathbf s}$ enters the posterior.
+
+\emph{How the frames are removed.} By Eq.~\eqref{eq:G-fixed} the true footprints solve Eq.~\eqref{eq:G-profile}, and it is worth seeing how. Take one component, the frame of a sample as its own less an error
+$\boldsymbol\epsilon$, $\mathbf s=\mathbf s_t-\boldsymbol\epsilon$, and the record brought back, $e^{-s_kQ^k}\mathbf z_t=e^{\epsilon_kQ^k}(\bar w^\ast{\tilde x}_t+\tilde{\mathbf e}_t)$, with $\tilde{\mathbf e}_t$ the background brought to the frame of the sample. The numerator of
+Eq.~\eqref{eq:G-profile} has two parts. The part from the signal, averaged over the posterior of the error, is $\avg{e^{\epsilon_kQ^k}}\bar w^\ast$, the true footprint diffused along its orbit by the error of
+the frame: for a shift, a blur. The part from the background does not average to zero, because the posterior over the frame of a sample is displaced by that sample's own background, toward
+the frame in which the background resembles the footprint; brought back with that frame, the background adds what the diffusion took. To the second order in the error, for one shift along
+a coordinate $p$, the two are $+\Delta\,\partial_p^2\bar w^\ast$ and $-\Delta\,\partial_p^2\bar w^\ast$, with $\Delta$ the variance of the posterior over the error, and they cancel (\SIsec{si:profile}). An alignment that estimates the frame of each
+record and averages the records as if the error were independent of them keeps the first part alone, and returns the footprints blurred; the game carries the dependence in its posterior, and
+returns them as they are.
+
+\emph{The samples of practice.} With $B$ records the footprints and the generators that the game returns scatter about the true ones, with a covariance that is the inverse of $B$ times the
+information $\mathcal I$ that one sample carries on them. A sample whose context and frame are not known carries what it would if they were, less what their uncertainty
+removes~\cite{orchard1972,louis1982}:
+\begin{equation}\label{eq:G-information}
+\mathcal I=\Big\langle\big\langle-\partial\partial\ln p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)\big\rangle_t\Big\rangle-\Big\langle\mathrm{Cov}_t\big(\partial\ln p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)\big)\Big\rangle ,
+\end{equation}
+the derivatives taken in the unknowns, the inner average and the covariance over the posterior of sample $t$, the outer average over the samples: the complete information less the missing
+one. For the footprint of one component, a shift along a ring of coordinate $p$ and a white background of variance $\sigma^2$, the complete information is $\avg{{\tilde x}^2}/\sigma^2$ on every direction of the records,
+and on a Fourier mode $e^{ikp}$ on which the footprint has no signal,
+\begin{equation}\label{eq:G-transfer}
+\mathcal I_k=\frac1{\sigma^2}\Big\langle\Big|\big\langle\hat x(s)\,e^{-iks}\big\rangle_t\Big|^2\Big\rangle ,\qquad \rho_k=\frac{\sigma^2\,\mathcal I_k}{\avg{{\tilde x}^2}}\simeq1-\frac1E-\frac{k^2}{I} ,
+\end{equation}
+the posterior average, over the frame of the sample, of the context read times the phase that the frame gives to the mode, squared, and averaged over the samples; $\rho_k$ is the fraction of the
+complete information that is retained, and its last form is its leading order, with $E=\avg{{\tilde x}^2}|\bar w|^2/\sigma^2$ the \textbf{energy} of the footprint and $I=\avg{{\tilde x}^2}|\partial_p\bar w|^2/\sigma^2$ the information of a sample on its
+frame. The error of the frame is the resolution of the footprints: a mode finer than $I^{-1/2}$ is learned slowly or not at all, and the modes of the footprint itself at nearly the rate of a
+known frame when its energy is large. For a footprint with $M_w$ modes of its own, learned to a relative error $\varepsilon_w$,
+\begin{equation}\label{eq:G-law}
+B\simeq\frac{M_w}{\varepsilon_w\,E\,\rho(E)} ,
+\end{equation}
+with $\rho(E)$ the fraction retained on those modes: linear in the size of the footprint, inverse in its energy, and without the number of components, since the same records serve every
+component of the context. This is the law of the samples of practice for a concept whose generator is known, shown here for a shift; for the generators themselves and for frames that are
+not symmetries Eq.~\eqref{eq:G-information} holds as it stands, and its closed form is the next step of this work.
+
+\emph{The samples of training.} The law of the response is $c$ and the $R^k$, a number of unknowns that does not grow with the samples, and each sample of training gives on them an information
+of the order of $\avg{{\tilde x}^2}/s_o^2$, less what the uncertainty of its frame removes. The samples of training needed are thus of the order of the number of those unknowns, whatever the number of
+components of the context and the volume it spans.
+
+\emph{The memory.} What the game keeps is $\theta$: the footprints $\bar w$ and $c$, of $M+L$ numbers for each component, and the generators, which for transformations of a grid are a few fields
+along it. Nothing of the samples is kept, and the memory grows as the number of concepts, not as $2^{\Sigma N}$. On the scale of Fig.~\ref{fig:memory}, where a growth of the memory by an exponential
+of time buys a linear growth of the complexity with a predictor, it buys here a growth of the number of concepts that is itself an exponential of time, for the tasks whose responses are
+laws.
+
+\subsection{The scheme, and the answer to a new record}\label{sec:G-scheme}
+
+\emph{The equations that are integrated.} The theory stops where its equations can be integrated numerically, and that point is Eq.~\eqref{eq:G-score}: its equations, with the posterior of each
+sample inside the averages, are solved on the data by the iteration of expectation and maximisation~\cite{dempster1977} on $\mathcal F$. For the Gaussian case every step is explicit. Given the
+unknowns, the posterior of each sample over its frame is computed on a grid of the frames from the match, Eq.~\eqref{eq:G-loglik}, one product per frame, with the context read in each frame.
+Given the posteriors, the footprints are Eq.~\eqref{eq:G-profile}, in closed form, and the generators are moved along the right-hand equations of Eq.~\eqref{eq:G-score}, which are the gradient of
+$\mathcal F$ in them. The two steps are repeated until $\mathcal F$ stops growing. Eq.~\eqref{eq:G-fixed} is not integrated: it says where the iteration ends. The iteration needs a start, and the stream
+gives one: with a flat posterior over the frames, Eq.~\eqref{eq:G-profile} is the leading eigenvectors of the covariance of the records, a linear problem, which gives the number of components,
+the footprints blurred by the frames, and the directions of their orbit for the generators (\SIsec{si:games}). One cost is not in the memory or in the samples: the grid of the frames has as many
+dimensions as a sample has frame parameters, and beyond a few of them the posterior has to be found by a search from its peaks, which is not tested here.
+
+\emph{The answer to a new record.} Once $\theta$ is learned, a new record is answered by aligning it and reading the response on its orbit,
+\begin{equation}\label{eq:G-prediction}
+\hat F_o=\int d\mathbf s\;p(\mathbf s\,|\,\mathbf z)\,\big(e^{s_kR^k}\big)_o{}^{o'}c_{o'}{}^a\,\hat x_a(\mathbf s),
+\end{equation}
+with the posterior over the frame and the context read of Eq.~\eqref{eq:G-loglik}: one match per frame of the grid, no iteration, no neighbour among the samples consulted. The error of the answer
+has a floor, the spread of the posterior over the frame carried to the response by the law; a record that holds little of a component says little of its frame, and its response cannot be
+read. A response outside the class of Eq.~\eqref{eq:G-setting} is not learned this way, and the evidence, compared with that of the predictor of Section~\ref{sec:predictor} on the context and the
+frame read, says which of the two a response calls for.
+
+
+% numerics paragraph archived with the analysis
+\emph{The samples of practice.} The game iterated from the true footprint on 12000 samples, four streams. On the modes of the footprint itself, 39 modes, the relative error is $8.5\times10^{-5}$,
+$1.8\times10^{-4}$, $3.8\times10^{-4}$, $1.1\times10^{-3}$ and $5.2\times10^{-3}$ at $E=50$, 20, 10, 5 and 2, against $7.0\times10^{-5}$, $2.0\times10^{-4}$, $4.5\times10^{-4}$, $1.2\times10^{-3}$ and $5.3\times10^{-3}$ from
+Eq.~\eqref{eq:G-transfer}; it falls as $1/B$, from $2.6\times10^{-3}$ at 750 samples to $4.4\times10^{-5}$ at 48000 for $E=20$; and it exceeds the value for known frames and contexts by factors of
+$1.3$, $1.1$, $1.2$, $1.7$ and $3.2$: not knowing the frames costs little above an energy of about 10, and a factor three at 2. The fraction retained falls with the fineness of the mode: at
+$k=0.25$, $0.5$, 1 and 2 radians per pixel it is $0.95$, $0.87$, $0.68$, $0.36$ at $E=50$ and $0.79$, $0.60$, $0.27$, $0.04$ at $E=10$.
+

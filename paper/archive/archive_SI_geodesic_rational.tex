@@ -1,0 +1,246 @@
+% Archived SI sections of the geodesic formulation and of the rational predictors.
+%--------------------------------------------------------------------------
+\section{The speed along a geodesic}\label{si:speed}
+
+This section shows that the speed of Eq.~\eqref{M-eq:s-speed} of the main text, $v^2=\gamma_{AB}u^Au^B$ with $u^A=d\beta^A/d\tau$, is constant along the geodesics of Eq.~\eqref{M-eq:s-geodesic}, in two ways. The channel index is dropped.
+
+\paragraph{From the geodesic equations.} Along the path the metric changes because the particle moves, $d\gamma_{AB}/d\tau=\partial_C\gamma_{AB}\,u^C$, so that
+\begin{equation}
+\frac{dv^2}{d\tau}=\partial_C\gamma_{AB}\,u^Cu^Au^B+2\gamma_{AB}\,u^A\frac{du^B}{d\tau} .
+\end{equation}
+The geodesic equations give $du^B/d\tau=-\Gamma^B{}_{CD}u^Cu^D$, and with $\gamma_{AB}\Gamma^B{}_{CD}=\frac12\big(\partial_C\gamma_{AD}+\partial_D\gamma_{AC}-\partial_A\gamma_{CD}\big)$ the second term is
+\begin{equation}
+-2\gamma_{AB}\Gamma^B{}_{CD}\,u^Au^Cu^D=-u^Au^Cu^D\big(\partial_C\gamma_{AD}+\partial_D\gamma_{AC}-\partial_A\gamma_{CD}\big)=-\partial_C\gamma_{AD}\,u^Cu^Au^D ,
+\end{equation}
+since each of the three terms, contracted with the symmetric product $u^Au^Cu^D$, becomes $u^Au^Cu^D\,\partial_C\gamma_{AD}$ by a relabelling of the summed indices. It cancels the first term, and $dv^2/d\tau=0$.
+
+\paragraph{From the Lagrangian.} The Lagrangian $\mathcal L=\gamma_{AB}u^Au^B$ does not depend on $\tau$ explicitly, so that its energy, $u^A\,\partial\mathcal L/\partial u^A-\mathcal L$, is conserved along the stationary paths of Eq.~\eqref{M-eq:s-action}. Since $\mathcal L$ is quadratic
+in the velocity, $u^A\,\partial\mathcal L/\partial u^A=2\mathcal L$, and the energy is $\mathcal L$ itself, the square of the speed.
+
+\paragraph{The value.} The geodesic equations keep the speed constant but do not fix its value, which is that of the initial velocity: choosing it chooses how fast the time runs along the path, the scale of the time.
+
+%--------------------------------------------------------------------------
+\section{The material of the residual}\label{si:mass}
+
+This section derives the material of Eq.~\eqref{M-eq:g-material} of the main text, whose refractive index is the length of the residual, its wavefronts and its rays, and the index on the fabric of Eq.~\eqref{M-eq:g-conformal}. The channel
+index is dropped.
+
+\paragraph{The error and its change.} A prediction $\hat F({\tilde{\mathbf x}};\boldsymbol\beta)$ leaves the residual $r=F-\hat F$, a function of the context, and the mean error $\avg{\mathcal E}=\frac12\avg{r^2}$. A change $d\hat F$ of the prediction, any small
+function of the context, changes it by
+\begin{equation}
+d\avg{\mathcal E}=-\avg{(F-\hat F)\,d\hat F}=-\avg{r\,d\hat F} ,
+\end{equation}
+so that, with the scalar product $\avg{fh}$ as metric, the gradient of the mean error with respect to the prediction is $-r$: the residual is the change of the prediction that lowers the error fastest.
+
+\paragraph{The index.} By the Cauchy--Schwarz inequality for the scalar product,
+\begin{equation}
+|d\avg{\mathcal E}|=|\avg{r\,d\hat F}|\;\le\;\avg{r^2}^{1/2}\,\avg{(d\hat F)^2}^{1/2}=n\,\avg{(d\hat F)^2}^{1/2}=ds ,
+\end{equation}
+with equality only when $d\hat F$ points along $r$. The optical path of a change, $ds^2=n^2\avg{(d\hat F)^2}$, is the most error that it can remove, and the index, $n=\avg{r^2}^{1/2}$, the length of the residual, is the length of the gradient
+of the mean error, as the eikonal equation of optics requires of the index and the phase.
+
+\paragraph{The rays.} With $\rho=\avg{r^2}^{1/2}$, the wavefronts, the levels of the mean error $\frac12\rho^2$, are the spheres on which the residual has the same length, and the rays, normal to them, change the prediction along the
+residual, straight to the point where it vanishes. Along a ray $\avg{(d\hat F)^2}^{1/2}=|d\rho|$, and
+\begin{equation}
+ds=\rho\,|d\rho|=\big|d\big(\tfrac12\rho^2\big)\big|=|d\avg{\mathcal E}| :
+\end{equation}
+the optical path along a ray is the error removed, and the time, the optical path over $c_0$, the error removed over $c_0$. In polar coordinates around the point where the residual vanishes the metric is
+$ds^2=\rho^2\,(d\rho^2+\rho^2d\Omega^2)$, symmetric about it, so that its radial lines are its geodesics.
+
+\paragraph{On the fabric.} A prediction of a given form changes by $d\hat F=\partial_A\hat F\,d\beta^A$ only, and the same steps hold with the gradient on the fabric, $\partial_A\avg{\mathcal E}=-\avg{r\,\partial_A\hat F}$, whose length in the metric of the
+fabric, $|\nabla\avg{\mathcal E}|$, is that of the part of the residual along the directions in which the prediction can change: the index on the fabric is $n=|\nabla\avg{\mathcal E}|$, Eq.~\eqref{M-eq:g-conformal} of the main text, and the same
+inequality makes the optical path the most error that a displacement on the fabric can remove. The index that the material has in all directions, $\avg{r^2}^{1/2}$, kept on the fabric, would give the metric $\avg{r^2}\tilde\gamma_{AB}$, in which the gradient of
+the mean error has the length $|\nabla\avg{\mathcal E}|/\avg{r^2}^{1/2}$, the cosine of the angle between the residual and the fabric, not one: the error would not be a distance, and the rays of that metric would not follow the pull.
+
+%--------------------------------------------------------------------------
+\section{The velocity of learning}\label{si:velocity}
+
+This section derives Eqs.~\eqref{M-eq:g-velocity} and~\eqref{M-eq:g-natural} of the main text, the velocity of the particle in the two times, the time of learning $\tau$ and the time of the iterations $\vartheta$. The channel index is dropped; $\mathcal E=\frac12(F-\hat F)^2$ is the error of one sample and $\avg{\mathcal E}$ its mean; $\tilde\gamma_{AB}$ is the metric of the predictions and $\gamma_{AB}=|\nabla\avg{\mathcal E}|^2\tilde\gamma_{AB}$
+the metric of the learning space, whose inverse is $\gamma^{AB}=\tilde\gamma^{AB}/|\nabla\avg{\mathcal E}|^2$.
+
+\paragraph{The direction.} By the Cauchy--Schwarz inequality, a displacement $d\beta^A$ of given length in the metric of the predictions, $|d\beta|_{\tilde\gamma}$, changes the error by at most $|\nabla\avg{\mathcal E}|\,|d\beta|_{\tilde\gamma}$, its
+length in $\gamma$, and by exactly that when it points along the gradient raised by that metric, $d\beta^A\propto-\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E}$, the sign making the error decrease: the step of largest removal of the error. That is also the direction of
+the gradient raised by $\gamma$, since the two inverse metrics differ by a factor.
+
+\paragraph{The velocity in the time of learning.} Along a null geodesic of the continuum the length is $ds=c_0\,d\tau$ and the error falls by the length, $d\avg{\mathcal E}=-ds$. The velocity
+$d\beta^A/d\tau=-c_0\,\gamma^{AB}\partial_B\avg{\mathcal E}$ has both properties: the gradient has unit length in $\gamma$, $\gamma^{CD}\partial_C\avg{\mathcal E}\,\partial_D\avg{\mathcal E}=\tilde\gamma^{CD}\partial_C\avg{\mathcal E}\,\partial_D\avg{\mathcal E}/|\nabla\avg{\mathcal E}|^2=1$, so that
+\begin{equation}
+\begin{aligned}
+&\gamma_{AB}\,\frac{d\beta^A}{d\tau}\,\frac{d\beta^B}{d\tau}=c_0^2\,\gamma^{CD}\,\partial_C\avg{\mathcal E}\,\partial_D\avg{\mathcal E}=c_0^2,\\
+&\frac{d\avg{\mathcal E}}{d\tau}=\partial_A\avg{\mathcal E}\,\frac{d\beta^A}{d\tau}=-c_0\,\gamma^{AB}\,\partial_A\avg{\mathcal E}\,\partial_B\avg{\mathcal E}=-c_0 .
+\end{aligned}
+\end{equation}
+
+\paragraph{The velocity in the time of the iterations.} Each iteration computes the statistics of the error on the record at the current coefficients, its gradient $\partial_A\avg{\mathcal E}$ and the metric of the predictions
+$\tilde\gamma_{AB}$, and moves the coefficients along the gradient raised by that metric: in a time $d\vartheta$ of the iterations, $d\beta^A=-\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E}\,d\vartheta$, the descent of the error. The gradient is the
+mean over the samples of the kick of each, $-\partial_A\mathcal E=(F-\hat F)\,\partial_A\hat F$; for a prediction linear in its coefficients and at the start of learning, where the prediction vanishes, it is the
+kick of the particle of a linear prediction. The error then falls at the rate
+\begin{equation}
+\frac{d\avg{\mathcal E}}{d\vartheta}=\partial_A\avg{\mathcal E}\,\frac{d\beta^A}{d\vartheta}=-\tilde\gamma^{AB}\,\partial_A\avg{\mathcal E}\,\partial_B\avg{\mathcal E}=-|\nabla\avg{\mathcal E}|^2 ,
+\end{equation}
+so that the time of learning runs at the rate $d\tau/d\vartheta=-d\avg{\mathcal E}/(c_0\,d\vartheta)=|\nabla\avg{\mathcal E}|^2/c_0$.
+
+\paragraph{The two together.} The velocities in the two times are related by that rate,
+\begin{equation}
+\begin{aligned}
+\frac{d\beta^A}{d\vartheta}&=\frac{d\tau}{d\vartheta}\,\frac{d\beta^A}{d\tau}=-\frac{|\nabla\avg{\mathcal E}|^2}{c_0}\,c_0\,\gamma^{AB}\,\partial_B\avg{\mathcal E}\\
+&=-|\nabla\avg{\mathcal E}|^2\,\frac{\tilde\gamma^{AB}}{|\nabla\avg{\mathcal E}|^2}\,\partial_B\avg{\mathcal E}=-\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E} ,
+\end{aligned}
+\end{equation}
+which is Eq.~\eqref{M-eq:g-natural} of the main text, free of $c_0$.
+
+%--------------------------------------------------------------------------
+\section{The length of the path of learning}\label{si:length}
+
+This section derives the statement that follows Eq.~\eqref{M-eq:g-conformal} of the main text: along the path of learning the length in the metric $\gamma$ is the error removed, and no path between the same two levels of the error is
+shorter. The channel index is dropped.
+
+\paragraph{One step.} In a time $d\vartheta$ of the iterations the coefficients move by $d\beta^A=-\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E}\,d\vartheta$, Eq.~\eqref{M-eq:g-natural}. The length of this displacement in the metric of the predictions is, with $\tilde\gamma_{AB}\tilde\gamma^{AC}=\delta_B{}^C$,
+\begin{equation}
+\begin{aligned}
+|d\beta|_{\tilde\gamma}^2&=\tilde\gamma_{AB}\,d\beta^Ad\beta^B=\tilde\gamma_{AB}\,\tilde\gamma^{AC}\partial_C\avg{\mathcal E}\;\tilde\gamma^{BD}\partial_D\avg{\mathcal E}\;d\vartheta^2\\
+&=\tilde\gamma^{CD}\,\partial_C\avg{\mathcal E}\,\partial_D\avg{\mathcal E}\;d\vartheta^2=|\nabla\avg{\mathcal E}|^2\,d\vartheta^2 ,
+\end{aligned}
+\end{equation}
+and its length in the metric of the learning space, $\gamma_{AB}=|\nabla\avg{\mathcal E}|^2\tilde\gamma_{AB}$,
+\begin{equation}
+ds^2=\gamma_{AB}\,d\beta^Ad\beta^B=|\nabla\avg{\mathcal E}|^2\,|d\beta|_{\tilde\gamma}^2=|\nabla\avg{\mathcal E}|^4\,d\vartheta^2,\qquad ds=|\nabla\avg{\mathcal E}|^2\,d\vartheta .
+\end{equation}
+In the same step the error changes by
+\begin{equation}
+d\avg{\mathcal E}=\partial_A\avg{\mathcal E}\,d\beta^A=-\partial_A\avg{\mathcal E}\;\tilde\gamma^{AB}\partial_B\avg{\mathcal E}\;d\vartheta=-|\nabla\avg{\mathcal E}|^2\,d\vartheta ,
+\end{equation}
+so that $ds=-d\avg{\mathcal E}$: the length of each step is the error that it removes.
+
+\paragraph{The whole path.} Adding the steps,
+\begin{equation}
+\int_{\rm path}ds=-\int_{\rm path}d\avg{\mathcal E}=\avg{\mathcal E}(\text{start})-\avg{\mathcal E}(\text{end}),
+\end{equation}
+and the travel time, the length over $c_0$, is the error removed over $c_0$. The same result follows in one line from the Cauchy--Schwarz inequality: any step satisfies $|d\avg{\mathcal E}|\le|\nabla\avg{\mathcal E}|\,|d\beta|_{\tilde\gamma}=ds$,
+with equality only along the gradient raised by $\tilde\gamma$, which is the direction of the descent; along it $ds=|d\avg{\mathcal E}|$.
+
+\paragraph{No path is shorter.} For any path, not only that of learning, adding the inequality over its steps gives
+\begin{equation}
+\int_{\rm any\ path}ds\;\ge\;\int|d\avg{\mathcal E}|\;\ge\;\Big|\int d\avg{\mathcal E}\Big|=\big|\avg{\mathcal E}(\text{start})-\avg{\mathcal E}(\text{end})\big| ,
+\end{equation}
+so that no path between two levels of the error is shorter than the difference of the levels, and the path of learning reaches that bound. The paths of learning are therefore the shortest
+paths between the level sets of the error, and shortest paths are geodesics: a second proof of the statement of Section~\ref{si:conformal}, through the property of least length instead of the parallel transport
+of the gradient.
+
+%--------------------------------------------------------------------------
+\section{Learning as geodesic motion}\label{si:conformal}
+
+This section derives the statement of Section~\ref{M-sec:learn-context} of the main text that the paths of the descent of Eq.~\eqref{M-eq:g-natural} are the geodesics of the metric $\gamma_{AB}=|\nabla\avg{\mathcal E}|^2\tilde\gamma_{AB}$ of
+Eq.~\eqref{M-eq:g-conformal}, and that their length is the error removed, and gives the numerical check.
+
+\paragraph{The gradient in the two metrics.} Write $\varphi=|\nabla\avg{\mathcal E}|^2=\tilde\gamma^{CD}\partial_C\avg{\mathcal E}\,\partial_D\avg{\mathcal E}$, so that $\gamma_{AB}=\varphi\,\tilde\gamma_{AB}$ and $\gamma^{AB}=\tilde\gamma^{AB}/\varphi$. The gradient of the error raised by the new metric is
+\begin{equation}
+\gamma^{AB}\,\partial_B\avg{\mathcal E}=\frac{\tilde\gamma^{AB}\,\partial_B\avg{\mathcal E}}{\varphi},
+\end{equation}
+parallel to the gradient raised by $\tilde\gamma$, which drives the descent: the two give the same lines, traversed at different speeds. Its length in the new metric is one,
+\begin{equation}\label{si:eq:eikonal}
+\gamma^{AB}\,\partial_A\avg{\mathcal E}\,\partial_B\avg{\mathcal E}=\frac{\tilde\gamma^{AB}\,\partial_A\avg{\mathcal E}\,\partial_B\avg{\mathcal E}}{\varphi}=1 ,
+\end{equation}
+an eikonal equation: in the metric $\gamma$ the error is a distance, which grows by one per unit length along its gradient.
+
+\paragraph{The lines of the gradient of a distance are geodesics.} Let $X^A=\gamma^{AB}\partial_B\avg{\mathcal E}$ be the gradient of the distance $\avg{\mathcal E}$, of unit length by Eq.~\eqref{si:eq:eikonal}, and $\nabla$ the covariant derivative of $\gamma$. Since
+$X_A=\partial_A\avg{\mathcal E}$ is a gradient, its covariant derivative is symmetric, $\nabla_BX_A=\nabla_AX_B$, and
+\begin{equation}
+X^B\,\nabla_BX_A=X^B\,\nabla_AX_B=\tfrac12\,\partial_A\big(X^BX_B\big)=\tfrac12\,\partial_A(1)=0 :
+\end{equation}
+the gradient is carried parallel to itself along its own lines, which are therefore geodesics of $\gamma$, with the length along them as affine parameter. Since $X^A\partial_A\avg{\mathcal E}=1$, that length is the
+change of the error itself, and the paths of the descent, the same lines, are geodesics of $\gamma$ parametrised by the error removed.
+
+\paragraph{The length and the minimum.} Along the paths, the length in $\gamma$ is the error removed (Section~\ref{si:length}). At a point where the gradient vanishes, the minimum or any other stationary
+point, $\varphi=0$ and the metric degenerates: lengths shrink to zero there, and the descent, whose speed $|\nabla\avg{\mathcal E}|$ vanishes with them, reaches the point after a finite length and an infinite time.
+
+\paragraph{The Christoffel symbols.} For a metric rescaled by a factor, $\gamma_{AB}=\varphi\,\tilde\gamma_{AB}$, the Christoffel symbols are
+\begin{equation}
+\Gamma^A{}_{BC}=\tilde\Gamma^A{}_{BC}+\tfrac12\big(\delta^A{}_B\,\partial_C\ln\varphi+\delta^A{}_C\,\partial_B\ln\varphi-\tilde\gamma_{BC}\,\tilde\gamma^{AD}\,\partial_D\ln\varphi\big),
+\end{equation}
+with $\tilde\Gamma^A{}_{BC}$ those of $\tilde\gamma_{AB}$, which for the metric of the predictions are $\tilde\gamma^{AD}\avg{\partial_D\hat F\,\partial_B\partial_C\hat F}$, the projection of the second derivatives of the predictor on its tangent vectors.
+
+\paragraph{A particle with inertia.} If the particle had inertia, moving with the kinetic energy of the metric $\tilde\gamma$ in the potential $\avg{\mathcal E}$, its paths at a fixed total energy $E_0$ would be the geodesics of
+another rescaled metric, $(E_0-\avg{\mathcal E})\,\tilde\gamma_{AB}$ (the principle of Maupertuis and Jacobi). That motion conserves its energy and oscillates around the minimum; the metric $|\nabla\avg{\mathcal E}|^2\tilde\gamma_{AB}$ is the one of a
+particle that settles at it.
+
+\paragraph{The numerical check.} The rational predictor $\hat F=\hat N/\hat P$, with $\hat N=a^\nu{\tilde x}^\nu$ ($\nu=0,\dots,3$) and $\hat P=1+b^1{\tilde x}+b^2{\tilde x}^2$, learns one channel, $F=\tanh(8{\tilde x})$, on a context uniform on $[-1,1]$, with averages
+on a dense grid. From three starting points the descent of Eq.~\eqref{M-eq:g-natural} is integrated, and along each path the geodesic curvature
+\begin{equation}
+\kappa_g=\frac{\|a_\perp\|}{\|\dot\beta\|^2},\qquad a^A=\ddot\beta^A+\Gamma^A{}_{BC}\,\dot\beta^B\dot\beta^C,\qquad a_\perp=a-\frac{\avg{a,\dot\beta}}{\avg{\dot\beta,\dot\beta}}\,\dot\beta ,
+\end{equation}
+with norms, scalar products and Christoffel symbols of the metric considered, is computed for $\tilde\gamma$ and for $\gamma$; it vanishes for a geodesic travelled at a varying speed. Medians over 40 points of each path:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+start & $\kappa_g$ in $\tilde\gamma$ & $\kappa_g$ in $\gamma$ & length in $\gamma$ & decrease of $\avg{\mathcal E}$\\
+\midrule
+A & 1.43 & $5.6\times10^{-6}$ & 0.032012 & 0.032012\\
+B & 0.918 & $3.1\times10^{-6}$ & 0.058511 & 0.058511\\
+C & 0.240 & $6.5\times10^{-7}$ & 0.146677 & 0.146677\\
+\bottomrule
+\end{tabular}
+\end{center}
+In $\gamma$ the geodesic curvature is at the level of the finite differences used to compute it, with maxima of $3.2\times10^{-4}$ at the end of the paths, where the speed vanishes; in $\tilde\gamma$ it is of order one.
+
+\paragraph{Code.} \texttt{theory\_figures/make\_conformal\_geodesic\_test.py} computes the paths, the curvatures and the lengths, and prints every number quoted here.
+
+%--------------------------------------------------------------------------
+\section{Learning a ratio of polynomials}\label{si:rational}
+
+This section gives the tests behind the last paragraph of Section~\ref{M-sec:learn-context} of the main text: how the prediction of Eq.~\eqref{M-eq:g-rational} is learned, and whether its error has more than one
+minimum.
+
+\paragraph{The setting.} One channel, one component of the context uniform on $[-1,1]$, a noise of standard deviation 0.02 on the response, $B$ samples. The error minimised is the mean of the error of one sample, $\mathcal E=\frac12(F-\hat F)^2$, estimated on the record by $\frac12\,(F-\hat F,F-\hat F)$. In the first test the denominator has degree 2, $\hat P=1+(u_0+u_1{\tilde x})^2+(v\,{\tilde x})^2$, the general form of one plus a sum of squares of degree 2, and the numerator has degree 3
+for $\tanh(8{\tilde x})$ and 2 for $1/(1+25{\tilde x}^2)$; in the second test the denominator has degree 4, $\hat P=1+\mathbf m^\top LL^\top\mathbf m$ with $\mathbf m=(1,{\tilde x},{\tilde x}^2)$ and $L$ lower triangular, and the numerator has degree 5,
+for $\tanh(20{\tilde x})$ and $|{\tilde x}|$, with $B=1000$.
+
+\paragraph{The methods.} (S) The convex fit: the mean square of $F\hat P-\hat N$, minimised over the numerator and over the positive semi-definite matrix of the denominator, a semi-definite programme solved to
+its global minimum. (S+3) The same, refitted three times with the weight $w=1/\hat P$ of the previous fit. (S$\to$D) The descent of the error itself over all the coefficients, by damped steps along the gradient raised by
+the metric (Levenberg--Marquardt), started at (S). (S$\to$V) The descent over the coefficients of the denominator alone, the numerator being solved exactly at every step, started at the denominator of (S):
+the method of the main text, Eqs.~\eqref{M-eq:g-numerator} and~\eqref{M-eq:g-start}. (D) The same descent over all the coefficients, from 40 random starts. (V) The descent over the coefficients of the denominator alone, the numerator being for every
+denominator the least-squares fit, from 40 random starts. An evaluation is one computation of the prediction on the record.
+
+\paragraph{The first test.} The gap of each method to the best error found by any of them, and, for (D) and (V), the number of starts that reach it:
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+response & $B$ & (S) & (S+3) & (S$\to$D), evaluations & (S$\to$V), evaluations & (D), (V)\\
+\midrule
+$\tanh(8{\tilde x})$ & 200 & $+420\%$ & $+4.5\%$ & 0, 35 & 0, 44 & 40/40, 40/40\\
+ & 1000 & $+396\%$ & $+4.1\%$ & 0, 37 & 0, 39 & 40/40, 40/40\\
+$1/(1+25{\tilde x}^2)$ & 200 & $+2120\%$ & $+4.2\%$ & 0, 39 & 0, 29 & 40/40, 40/40\\
+ & 1000 & $+1670\%$ & $+5.2\%$ & 0, 35 & 0, 30 & 40/40, 40/40\\
+\bottomrule
+\end{tabular}
+\end{center}
+The best errors are $4.05\times10^{-4}$, $3.84\times10^{-4}$, $1.76\times10^{-4}$ and $2.02\times10^{-4}$, near the floor set by the noise, $\frac12\sigma^2=2\times10^{-4}$. From random starts, (D) takes a median of 44 to 52 evaluations and (V) 42 to 44.
+
+\paragraph{The second test.} With a denominator of degree 4 and a numerator of degree 5, all 40 starts of (D) and all 40 of (V) reach the same error, $2.09\times10^{-4}$ for $\tanh(20{\tilde x})$ and $1.90\times10^{-4}$ for $|{\tilde x}|$,
+with one distinct end value in each case.
+
+\paragraph{The third test: the rectifier.} The rectifier of neural networks, $F=\max(0,{\tilde x})$, has a kink at zero, which a polynomial can follow only slowly. It is learned with a numerator of degree 5
+and a denominator of degree 4, $\hat P=1+\mathbf m^\top S\mathbf m$ with $\mathbf m=(1,{\tilde x},{\tilde x}^2)$, twelve coefficients, by the method of the main text: the convex problem of Eq.~\eqref{M-eq:g-start}, then the descent over the
+denominator alone. The mean squared error of the prediction on new contexts, without the noise:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$B$ & ratio, degrees 5/4 (12 coeff.) & polynomial, degree 11 (12 coeff.) & polynomial, degree 16\\
+\midrule
+200 & $2.06\times10^{-5}$ & $5.73\times10^{-5}$ & $2.91\times10^{-5}$\\
+1000 & $8.12\times10^{-6}$ & $4.43\times10^{-5}$ & $2.02\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The descent takes 184 and 84 evaluations, and its end coincides with the best record error found to $10^{-13}$; the descent over the denominator from 40 random starts reaches the same error every time. With
+as many coefficients the ratio is three to five times more accurate than the polynomial, and with fewer it is more accurate than the polynomial of degree 16.
+
+\paragraph{What the tests show.} The convex fit reaches its own global minimum, but that is the minimum of the error weighted by the denominator, which favours a small denominator; it stops far above
+the best error. The feedback removes most of the gap, and leaves a few per cent, the distance between the fixed point of the refits and the minimum. Started from the convex fit, the descent of the error
+itself completes the learning, over all the coefficients or over the denominator alone, and reaches the best error. Over all the starts and all the examples the descents end at a single value: the error of a ratio whose
+denominator is bounded below by one appears to have a single minimum. This is evidence from one component of the context, not a proof; with several components a sum of squares is a sufficient
+condition for positivity, not a necessary one, and the landscape may differ.
+
+\paragraph{Code.} \texttt{theory\_figures/make\_convexity\_tests.py} runs both tests and prints every number quoted here; it needs \texttt{numpy}, \texttt{scipy} and \texttt{cvxpy}.
+

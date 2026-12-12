@@ -1,0 +1,18 @@
+curved structure: exact lambda_0 = 0.80309
+  (1) exact psi_0: force (+0.0000, +0.0001); torque -0.0000; virial (11, 12, 21, 22) = (-0.0013, -0.0000, +0.0000, +0.0021)
+  (1) product in the axes of the frame: force (+0.0000, +0.0003); torque +0.0000; virial (11, 12, 21, 22) = (-0.0008, -0.0000, -0.0000, +0.0019)
+  (2) product of general profiles in turned axes: angle -0.0000, lambda 0.76877 (misses 4.27%; in the axes of the frame 0.76877, misses 4.27%); torque there +0.00000; virial 12, 21 = +0.0000, -0.0000
+  (3) turned and bent, u_2 -> u_2 - c u_1^2: angle -0.0000, c +0.1434, lambda 0.79151 (misses 1.44%); the same function on the grid of the frame 0.79152; overlap^2 with psi_0 0.9950; excess kurtosis of f^2, g^2: -0.005, +1.125 (0 for a Gaussian)
+  (4) Schmidt weights of psi_0 in the axes of the frame: 0.9834, 0.0152, 0.0012, 0.0001, 0.0000; entropy 0.0896; lambda of the sum of the first 1, 2, 3, 5 products: 0.76498, 0.79704, 0.80218, 0.80305
+ellipse turned by 0.6: exact lambda_0 = 1.14754
+  (1) exact psi_0: force (-0.0000, -0.0000); torque -0.0001; virial (11, 12, 21, 22) = (+0.0001, -0.0001, -0.0000, -0.0001)
+  (1) product in the axes of the frame: force (+0.0000, +0.0000); torque +0.0532; virial (11, 12, 21, 22) = (+0.0000, -0.1857, -0.2389, -0.0002)
+  (2) product of general profiles in turned axes: angle +0.6000, lambda 1.14688 (misses 0.06%; in the axes of the frame 1.10630, misses 3.59%); torque there -0.00000; virial 12, 21 = +0.0000, +0.0000
+  (3) turned and bent, u_2 -> u_2 - c u_1^2: angle +0.6000, c +0.0000, lambda 1.14688 (misses 0.06%); the same function on the grid of the frame 1.14673; overlap^2 with psi_0 0.9997; excess kurtosis of f^2, g^2: +0.508, +0.151 (0 for a Gaussian)
+  (4) Schmidt weights of psi_0 in the axes of the frame: 0.9686, 0.0286, 0.0026, 0.0002, 0.0000; entropy 0.1500; lambda of the sum of the first 1, 2, 3, 5 products: 1.10377, 1.14087, 1.14677, 1.14752
+curved and turned by 0.6: exact lambda_0 = 0.80312
+  (1) exact psi_0: force (-0.0018, +0.0013); torque +0.0004; virial (11, 12, 21, 22) = (+0.0003, -0.0001, -0.0005, +0.0016)
+  (1) product in the axes of the frame: force (-0.0015, +0.0015); torque +0.0452; virial (11, 12, 21, 22) = (-0.0002, +0.2317, +0.1865, +0.0014)
+  (2) product of general profiles in turned axes: angle +0.6000, lambda 0.76877 (misses 4.28%; in the axes of the frame 0.75414, misses 6.10%); torque there +0.00000; virial 12, 21 = +0.0000, +0.0000
+  (3) turned and bent, u_2 -> u_2 - c u_1^2: angle +0.6000, c +0.1434, lambda 0.79151 (misses 1.45%); the same function on the grid of the frame 0.79140; overlap^2 with psi_0 0.9950; excess kurtosis of f^2, g^2: -0.005, +1.125 (0 for a Gaussian)
+  (4) Schmidt weights of psi_0 in the axes of the frame: 0.9736, 0.0250, 0.0013, 0.0001, 0.0000; entropy 0.1285; lambda of the sum of the first 1, 2, 3, 5 products: 0.75070, 0.79807, 0.80237, 0.80304

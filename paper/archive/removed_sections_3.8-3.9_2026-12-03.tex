@@ -1,0 +1,93 @@
+\medskip
+\emph{The two subsections that follow are in the earlier notation, in which the record in the reference frame is linear in the context, $\bar z_j=\bar w_j{}^a{\tilde x}_a$, and the response is
+$F_o=(e^{s_kR^k})_o{}^{o'}c_{o'}{}^a{\tilde x}_a+\eta_o$. They will be rewritten once the setting above is settled.}
+
+\subsection{Practice, training, and the answer to a new record}\label{sec:G-stages}
+
+The game is played in the order of Section~\ref{sec:goal}: practice first, then training, then the answer to a record never seen. Each stage makes $\mathcal F$ stationary in some of the
+unknowns, and the stationarity is the posterior average of the derivative of the logarithm of Eq.~\eqref{eq:G-joint}. The unknowns enter through the background and the error that a sample would
+have at a hypothesised context and frame, $\mathbf e_t=\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}}$ and $\boldsymbol\eta_t=\mathbf F_t-e^{s_kR^k}c\,{\tilde{\mathbf x}}$, and the derivatives bring out the scores of the two densities,
+$\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$ and $\varsigma^o(\boldsymbol\eta)=-\partial\ln p_\eta/\partial\eta_o$.
+
+\emph{Practice.} The data are the stream, records without response. The generators on the records are known, and the unknowns are the footprints of the context on the records, $\bar w$:
+\begin{equation}\label{eq:G-practice}
+\frac{\partial L}{\partial\bar w_j{}^a}=\sum_t\Big\langle\big(e^{s_kQ^k}\big)_i{}^j\,\varsigma^i(\mathbf e_t)\,{\tilde x}_a\Big\rangle_t=0,
+\end{equation}
+the average over the posterior of each record, $p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t)$. With the generators known, Eq.~\eqref{eq:G-practice} is formally the transformed component analysis
+of~\cite{frey1999,jojic1999}; here it is used to practise the alignment that training then needs.
+This is the equation that is integrated, by alternating two steps until
+$\mathcal F$ stops growing~\cite{dempster1977}: the posterior of each record at the current footprints; the footprints at the current posteriors. It holds for any densities. For any densities the
+first step needs, for each frame, an integral over the context of the sample, which is done numerically; for a Gaussian context and background it is explicit, and we take that case from
+here on. With $h$ the metric of the background of Eq.~\eqref{eq:Gpull}, the inverse of its covariance, $\Sigma_0=\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}$ the covariance of the context, and $h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k}$,
+\begin{equation}\label{eq:G-loglik}
+\begin{aligned}
+\log p(\mathbf z\,|\,\mathbf s)&=-\tfrac12\,\mathbf z^\top h\,\mathbf z+\tfrac12\,\mathbf u(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u(\mathbf s)-\tfrac12\log\det\big(\Sigma_0J_{\mathbf s}\big)+\text{const},\\
+\mathbf u(\mathbf s)&=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z,\qquad J_{\mathbf s}=\Sigma_0^{-1}+\bar w^\top h_{\mathbf s}\,\bar w .
+\end{aligned}
+\end{equation}
+$\mathbf u(\mathbf s)$ is the \textbf{match} of the record with the footprints in the frame $\mathbf s$: the record projected on $e^{s_kQ^k}\bar w$ in the metric $h$, a cross-correlation when the frame is a shift. The
+posterior of a record over its frame is $p(\mathbf s\,|\,\mathbf z_t)\propto p(\mathbf s)\,p(\mathbf z_t\,|\,\mathbf s)$, computed on a grid of the frames, one match for each frame; the frames that align the record with the footprints
+are those that make the match large. The context of the record in a frame has mean $\hat{\mathbf x}(\mathbf s)=J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$ and covariance $J_{\mathbf s}^{-1}$. In the second step the footprints are in closed form,
+for a frame that keeps the metric of the background, $h_{\mathbf s}=h$,
+\begin{equation}\label{eq:G-profile}
+\bar w=\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\;e^{-s_kQ^k}\mathbf z_t\,\hat{\mathbf x}_t(\mathbf s)^\top\Big]\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\,\big(\hat{\mathbf x}_t(\mathbf s)\hat{\mathbf x}_t(\mathbf s)^\top+J^{-1}\big)\Big]^{-1},
+\end{equation}
+the records brought back to the reference by their posterior over the frame, weighted by the context they carry and normalised by its second moment. The iteration needs a start, and the stream gives one: with a flat posterior over the frames,
+Eq.~\eqref{eq:G-profile} is the leading eigenvectors of the covariance of the records, a linear problem, which gives the number of components, from its eigenvalues above those of the
+background alone~\cite{bao2019}, and the footprints blurred by the frames. One cost is not in the memory or in the samples: the grid of the frames has as many dimensions as a sample has frame parameters,
+and beyond a few of them the posterior has to be found by a search from its peaks, which is not tested here. What practice leaves is $\bar w$, and with it the alignment: for any
+record, its posterior over the frame and its context read in each frame.
+
+\emph{Training.} The data are a few samples with their response, and the unknowns are the footprints of the context on the response and the generators on the response, $c$ and the $R^k$:
+\begin{equation}\label{eq:G-training}
+\frac{\partial L}{\partial c_{o'}{}^a}=\sum_{t\,\in\,\text{training}}\Big\langle\big(e^{s_kR^k}\big)_o{}^{o'}\varsigma^o(\boldsymbol\eta_t)\,{\tilde x}_a\Big\rangle_t=0,\qquad
+\frac{\partial L}{\partial(R^k)_o{}^{o'}}=\sum_{t\,\in\,\text{training}}\Big\langle s_k\,\varsigma^o(\boldsymbol\eta_t)\,c_{o'}{}^a{\tilde x}_a\Big\rangle_t=0,
+\end{equation}
+the averages over the posterior of each sample of training, $p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t,\mathbf F_t)$, which is that of practice made sharper by the response. To learn the new generators we extend the approach developed in~\cite{rao1999,miao2007} to estimate the generators of
+transformations from pairs of images, to a pair made of an aligned input and a response whose reference is unknown and learned with the generators. No record without response enters these
+equations: no stream teaches the law of a response that it never shows. For a Gaussian error of variance $s_o^2$ the score is $\boldsymbol\eta_t/s_o^2$, the first equation gives $c$ as Eq.~\eqref{eq:G-profile} gives $\bar w$, with the
+responses in the place of the records, and the $R^k$ are moved along the second. The unknowns of training are few numbers, and the samples it needs are of their order. Training also fixes
+the gauge. The stream leaves free the reference frame and the scale of each frame parameter, since no record says where the origin of an orbit is; the law of the response is written in them,
+and the responses determine them. In this sense the responses name the points of the orbit that the stream has found.
+
+What is learned is kept, and what is new decides the stage. A new response of the frames already known, a new $c$ and new $R^k$ on the same $\mathbf s$, asks for training alone: its few samples are
+aligned with the concepts in hand, and nothing of the stream is practised again; so does a response of several frames already known, whose law is on their orbits together. A new
+generator enters through training, and once learned it is kept with the known ones.
+
+\emph{The answer to a new record.} Aligning a record gives its frame and its context, not its response; the response is read from the law at the frame found,
+\begin{equation}\label{eq:G-prediction-old}
+\hat F_o=\int d\mathbf s\;p(\mathbf s\,|\,\mathbf z)\,\big(e^{s_kR^k}\big)_o{}^{o'}c_{o'}{}^a\,\hat x_a(\mathbf s),
+\end{equation}
+with the posterior over the frame and the context read of Eq.~\eqref{eq:G-loglik}: one match for each frame of the grid, no iteration, no neighbour among the samples consulted. What is kept
+for it is $\theta$ alone, the footprints and the generators; nothing of the samples is kept. The error of the answer has a floor, the spread of the posterior over the frame carried to the
+response by the law; a record that holds little of a component says little of its frame, and its response cannot be read. A response outside the class of Eq.~\eqref{eq:G-setting} is not learned
+this way, and the evidence, compared with that of the predictor of Section~\ref{sec:predictor} on the context and the frame read, says which of the two a response calls for.
+
+\subsection{Numerics}\label{sec:G-numerics}
+
+The tests are on a ring of 200 pixels with one component, a Gaussian footprint of width 4, frames that are shifts of spread 4 pixels rounded to the grid, the generator known, and a white
+background of unit variance (\SIsec{si:game}); energies are in units of the variance of the background.
+
+\emph{Practice returns the footprint.} One step of Eq.~\eqref{eq:G-profile} applied at the true footprint, on 40000 records, returns it: at energies of 50, 20 and 10 its width is $4.01$, $4.00$
+and $4.01$, its energy right to one part in a thousand, and its agreement with the true footprint $0.99997$, $0.99997$ and $0.99994$. Started from the linear problem, the footprint blurred to width $5.1$ by
+the frames, the iteration reaches width $4.0$ in one to five steps at every energy from 10 to 500. Started from a random profile it converges at $E=50$ and locks into a wrong fixed point at
+$E=500$, with an evidence of $253$ against $260$ per sample: the evidence has other maxima, and the iteration needs its start.
+
+\emph{The law against the predictor.} A response that is the orbit of two commuting generators, two plane waves across $[-1,1]^N$ with $2N+4$ unknowns, learned from the same samples with
+response by the predictor of Section~\ref{sec:predictor} and by fitting the generators: to an error of $1\%$ of the variance the generators need 10, 15, 15 and 30 samples for $N=1$ to 4, and the
+predictor 20, 80, 640 and 1280; on a generic smooth response, which no small generator produces, the generators stop at an error of $0.68$ and the predictor reaches $1\%$ at 640 samples.
+
+\emph{Training after practice.} A footprint of energy 100, every record holding the component with a comparable energy; the response a rotation read on one axis,
+$F=c_1\cos\omega s+c_2\sin\omega s$, with a period of 16 pixels and an error of $0.05$. The footprint is learned from 6000 records of practice, to an agreement of $0.9996$ with the true one; the law, $\omega$
+and $c$, from $n$ samples of training; and 3000 new records are answered by Eq.~\eqref{eq:G-prediction-old}. The error, relative to the variance of the response, is $0.14$ with 4 samples, $0.10$ with 8
+and $0.07$ with 32, against a floor of $0.06$; the predictor, on the frame read from the same posteriors and the same samples, gives $0.41$, $0.14$ and $0.09$, and reaches $0.07$ at 128. With one frame
+parameter the two are close beyond a dozen samples; the difference is in the first few.
+
+\emph{Building on what has been learned.} Two components with footprints at two places of the ring, each with its own frame, and one practice of 6000 records, which gives the two footprints
+to an agreement of $0.9998$. Three responses are then learned one after the other, each from $n$ samples of training and with no further practice. The first is the rotation above, on the
+first frame. The second is a new response on the same frame, linear in it, the orbit of a generator whose square vanishes: its error is $0.08$ with 3 samples, $0.04$ with 4 and $0.03$ with 16,
+against a floor of $0.02$, where the predictor gives $0.32$, $0.75$ and $0.04$; and between the two classes of law, the rotation and the linear one, the fit with its penalty for the number of
+unknowns chooses the right one in every draw, for both responses. The third depends on the two frames at once, $F=\sin(\omega_1s_1+\omega_2s_2+\varphi)$, the orbit of two commuting rotations, four
+unknowns: its error is $0.23$ with 12 samples, $0.20$ with 16 and $0.17$ with 64, against a floor of $0.14$, where the predictor gives $0.77$, $0.69$ and $0.29$. With two frames the predictor
+has two components to cover and the law two numbers more to find. At the smallest sets the search of the frequencies sometimes fails, an error of $0.66$ at 8 samples between $0.32$ at 6 and
+$0.23$ at 12.

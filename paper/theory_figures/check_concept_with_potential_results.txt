@@ -1,0 +1,6 @@
+step 0.2, 31 values, error 0: theta_1/theta_0 = 4.91 +- 0.00 (true 5), theta_2/theta_0 = -0.00 +- 0.00 (true 0), theta_3/theta_0 = -0.98 +- 0.00 (true -1)
+step 0.2, 31 values, error 0.001: theta_1/theta_0 = 4.91 +- 0.00 (true 5), theta_2/theta_0 = -0.00 +- 0.00 (true 0), theta_3/theta_0 = -0.98 +- 0.00 (true -1)
+step 0.2, 31 values, error 0.01: theta_1/theta_0 = 4.98 +- 0.03 (true 5), theta_2/theta_0 = -0.00 +- 0.00 (true 0), theta_3/theta_0 = -1.00 +- 0.01 (true -1)
+step 0.1, 61 values, error 0: theta_1/theta_0 = 4.98 +- 0.00 (true 5), theta_2/theta_0 = -0.00 +- 0.00 (true 0), theta_3/theta_0 = -0.99 +- 0.00 (true -1)
+step 0.1, 61 values, error 0.001: theta_1/theta_0 = 4.99 +- 0.00 (true 5), theta_2/theta_0 = -0.00 +- 0.00 (true 0), theta_3/theta_0 = -1.00 +- 0.00 (true -1)
+step 0.1, 61 values, error 0.01: theta_1/theta_0 = 6.19 +- 0.32 (true 5), theta_2/theta_0 = -0.00 +- 0.01 (true 0), theta_3/theta_0 = -1.37 +- 0.10 (true -1)

@@ -1,0 +1,36 @@
+\medskip
+\emph{The three subsections that follow are in the earlier notation, in which the record in the reference frame is linear in the context, $\bar z_j=\bar w_j{}^a{\tilde x}_a$, and the response shares the
+frame of the record and has the context as its amplitude, $F_o=(e^{s_kR^k})_o{}^{o'}c_{o'}{}^a{\tilde x}_a+\eta_o$. They will be rewritten once the setting above is settled.}
+
+\subsection{The game}\label{sec:G-game}
+
+By Eq.~\eqref{eq:G-setting}, a record, its response, its context and its frame have the joint probability
+\begin{equation}\label{eq:G-joint}
+p(\mathbf z,\mathbf F,{\tilde{\mathbf x}},\mathbf s)=p_e\big(\mathbf z-e^{s_kQ^k}\bar w\,{\tilde{\mathbf x}}\big)\;p_\eta\big(\mathbf F-e^{s_kR^k}c\,{\tilde{\mathbf x}}\big)\;p_x({\tilde{\mathbf x}})\;p(\mathbf s),
+\end{equation}
+with $p_e$, $p_\eta$ and $p_x$ the densities of the background, of the error of the response and of the context, and $p(\mathbf s)$ the prior on the frame. The generators on the records, the $Q^k$, are known:
+they are the concepts already acquired, given at the start or learned before. The unknowns are the footprints and the generators on the response, $\theta=(\bar w,c,R^k)$. What each sample carries of its own, its context and its frame, is integrated out, not maximised over, and what is made largest is the probability of all
+the data, the \textbf{evidence}. A sample of practice has its record alone, a sample of training its record and its response:
+\begin{equation}\label{eq:G-evidence}
+L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in training}}\ln p(\mathbf z_t,\mathbf F_t),
+\end{equation}
+with $p(\mathbf z_t,\mathbf F_t)$ the integral of Eq.~\eqref{eq:G-joint} over ${\tilde{\mathbf x}}$ and $\mathbf s$, and $p(\mathbf z_t)$ its integral over $\mathbf F$ as well. There is one quantity: the error of the response is the logarithm of
+$p_\eta$ inside the evidence, for a Gaussian error the square of $\mathbf F-e^{s_kR^k}c\,{\tilde{\mathbf x}}$ weighted by $1/s_o^2$ and averaged over the posterior of the sample. The evidence has a self-consistent form. For
+any density $q$ of what a sample carries,
+\begin{equation}\label{eq:G-F}
+L\;\ge\;\mathcal F[\theta,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,\mathbf F_t,{\tilde{\mathbf x}},\mathbf s)\big\rangle_q+H(q)\Big),
+\end{equation}
+with $H$ the entropy and the response absent from the samples of practice; the bound is reached when $q$ is the posterior of each sample, $p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t)$ in practice and
+$p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t,\mathbf F_t)$ in training, whose averages we write $\avg{\cdot}_t$. $\mathcal F$ is the \textbf{self-consistent evidence}: a function of the concepts and of the knowledge that the data
+have of each sample, made largest over both together. The game is that maximisation, and we call it the \textbf{self-consistent game of concepts}.
+
+To see what the game determines, let the data come from true footprints and generators, $\theta^\ast$, and take the sums of Eq.~\eqref{eq:G-evidence} as averages over the density $p^\ast$ of the data. With $p_\theta$
+the density of the data in the model of Eq.~\eqref{eq:G-joint},
+\begin{equation}\label{eq:G-fixed}
+\frac1B\,L[\theta]\;\longrightarrow\;\big\langle\ln p_\theta\big\rangle_{p^\ast}=-H(p^\ast)-\mathrm{KL}\big(p^\ast\,\big\|\,p_\theta\big),\qquad \mathrm{KL}(p\,\|\,q)=\int p\,\ln\frac pq ,
+\end{equation}
+with $\mathrm{KL}$ the divergence of Kullback and Leibler of the data from the model. This is the quantity the game makes smallest. The divergence is positive, and it vanishes only where the two
+densities coincide: the evidence is largest at the true footprints and generators, and at those related to them by the \textbf{gauge}, the changes of the unknowns that leave the density of the
+data unchanged. The statement is exact, for any generator and any densities: the game returns the concepts of the data, with no bias left by the frames it has not been told. If the data are
+not of the class of the model, the game returns the member of the class closest to them in divergence, and the evidence, compared between classes, says which class the data are in.
+

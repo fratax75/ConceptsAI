@@ -1,0 +1,12 @@
+configuration: Config(coarse=4, record=(40, 56), max_shift=8, max_angle=12.0, angle_step=1.5, interpolation=3, D0=(2.0, 2.0, 4.0), anneal=(100.0, 30.0, 10.0, 3.0, 1.5), turns=40, tol=1e-06)
+records: 36, values of each record explained: 3372
+turns: 7, of which the first 5 with the potential divided ; ln p at the last: 304990.65 ; for each value: 2.5124
+background: variance 3.8397e-04 (standard deviation 0.0196)
+step: D = [1.2424e+00 8.1390e-01 1.0000e-03] ; drift = [-0.1714 -0.0286 -0.    ]  (s_y and s_x in pixels, the turn in degrees)
+path from the first record to the last: [-6. -1.  0.] ; widths of the posteriors, mean: [0. 0. 0.]
+--- the four measures, against the truth of the controlled stream ---
+1. path: rms error [0. 0. 0.] (pixels, pixels, degrees) ; worst [0. 0. 0.] ; common offset removed [0. 0. 0.]
+2. held record: rms error 0.0035 against a contrast of the scene of 0.2519 (ratio 0.014), on the 27% of the scene that is well seen
+3. evidence: ln p = 304990.65 ; smallest change in one turn of the plain loop 0.000e+00
+4. closure: background variance 3.8397e-04 against 4.0000e-04 true ; D [1.242e+00 8.140e-01 1.000e-03] against [1.242 0.814 0.   ] of the true path (generated with [1. 1. 0.]) ; drift [-0.171 -0.029 -0.   ] against [-0.171 -0.029  0.   ]
+evidence with the two shifts alone: ln p = 304993.48 ; with the turn added: 304990.65 ; the turn gains -2.83

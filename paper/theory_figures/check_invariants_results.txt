@@ -1,0 +1,30 @@
+(1) shift by 17 frames: largest difference of the first five lambda 2.0e-15; psi_0 of the shifted record against psi_0 shifted 4.5e-16
+(1) dilation by 1.5 (not an isometry of the step): lambda_0 0.77510 for the record, 0.84434 for the dilated record with the same D, 0.77510 with D dilated too
+(2) isotropic step: lambda_0 of a record 0.92630, of the record rotated by 30 degrees 0.92630
+(2) anisotropic step, D1 = 4 D2: lambda_0 of a record 0.80070, of the record rotated by 30 degrees 0.76764
+(3) speed 0.5: evidence per sample 0.63453; lambda_0 - v^2/4D = 0.63453
+(3) speed 1.0: evidence per sample 0.44703; lambda_0 - v^2/4D = 0.44703
+(3) speed 1.5: evidence per sample 0.13453; lambda_0 - v^2/4D = 0.13453
+(4) gamma = 0.02: lambda_0 of S 0.00203, of L 0.00206; weak-record formula (gamma Z)^2/4D = 0.00251; strong-record formula gamma - sqrt(D gamma/8) = -0.03000
+(4) gamma = 0.05: lambda_0 of S 0.01033, of L 0.01033; weak-record formula (gamma Z)^2/4D = 0.01571; strong-record formula gamma - sqrt(D gamma/8) = -0.02906
+(4) gamma = 0.1: lambda_0 of S 0.03156, of L 0.03153; weak-record formula (gamma Z)^2/4D = 0.06283; strong-record formula gamma - sqrt(D gamma/8) = -0.01180
+(4) gamma = 1.0: lambda_0 of S 0.69703, of L 0.69364; weak-record formula (gamma Z)^2/4D = 6.28319; strong-record formula gamma - sqrt(D gamma/8) = 0.64645
+(4) gamma = 2.0: lambda_0 of S 1.55859, of L 1.54723; weak-record formula (gamma Z)^2/4D = 25.13274; strong-record formula gamma - sqrt(D gamma/8) = 1.50000
+(4) gamma = 10.0: lambda_0 of S 9.05961, of L 8.92920; weak-record formula (gamma Z)^2/4D = 628.31853; strong-record formula gamma - sqrt(D gamma/8) = 8.88197
+(4) convex in gamma: smallest second difference 8.37e-04 (> 0); slope at gamma = 1: finite difference 0.829505, average of z over psi_0^2 0.829505
+(5) two frame parameters, gamma = 0.15: lambda_0 = 6.002e-03; ln lambda_0 = -5.116; 1/gamma = 6.67
+(5) two frame parameters, gamma = 0.2: lambda_0 = 1.555e-02; ln lambda_0 = -4.163; 1/gamma = 5.00
+(5) two frame parameters, gamma = 0.3: lambda_0 = 4.550e-02; ln lambda_0 = -3.090; 1/gamma = 3.33
+(5) two frame parameters, gamma = 0.5: lambda_0 = 1.327e-01; ln lambda_0 = -2.020; 1/gamma = 2.00
+(5) two frame parameters: slope of ln lambda_0 against 1/gamma -0.659 (weak-binding theory, -4 pi D / (gamma Z_2) with Z_2 = 8 pi: -0.5)
+(5) three frame parameters (radial), gamma = 0.2: lambda_0 = -6.02e-05  -> no bound state (edge of the continuum, ~0-)
+(5) three frame parameters (radial), gamma = 0.3: lambda_0 = -5.42e-05  -> no bound state (edge of the continuum, ~0-)
+(5) three frame parameters (radial), gamma = 0.35: lambda_0 = 1.82e-04  -> bound
+(5) three frame parameters (radial), gamma = 0.4: lambda_0 = 3.32e-03  -> bound
+(5) three frame parameters (radial), gamma = 0.6: lambda_0 = 4.35e-02  -> bound
+(5b) one frame parameter, gamma = 0.005: lambda_0 of L / ((gamma Z)^2/4D) = 0.947
+(5b) one frame parameter, gamma = 0.01: lambda_0 of L / ((gamma Z)^2/4D) = 0.900
+(5b) one frame parameter, gamma = 0.02: lambda_0 of L / ((gamma Z)^2/4D) = 0.821
+(5b) one frame parameter, gamma = 0.05: lambda_0 of L / ((gamma Z)^2/4D) = 0.657
+(5b) two frame parameters: local slopes of ln lambda_0 against 1/gamma, from gamma = 0.2 down to 0.1: -0.571, -0.538, -0.521 (theory -0.5)
+(6) lambda_0 = 0.697032, lambda_1 = 0.200598; t = 10: (1/t) ln p(z_1:t) = 0.52864, last increment 0.693591; t = 50: (1/t) ln p(z_1:t) = 0.66329, last increment 0.697032; t = 200: (1/t) ln p(z_1:t) = 0.68860, last increment 0.697032

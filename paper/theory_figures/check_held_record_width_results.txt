@@ -1,0 +1,6 @@
+(1) D = 0.01, kappa = 1.0: variance of psi_0^2 from L 0.0707, from the exact S 0.0705, formula sqrt(D/2kappa) = 0.0707
+    (2)-(3) T = 10: D = 0 gives 0.10000 (1/(T kappa) = 0.10000); the walk gives 0.1163; T = 100: D = 0 gives 0.01000 (1/(T kappa) = 0.01000); the walk gives 0.0705; T = 1000: D = 0 gives 0.00100 (1/(T kappa) = 0.00100); the walk gives 0.0705
+(1) D = 0.04, kappa = 1.0: variance of psi_0^2 from L 0.1414, from the exact S 0.1400, formula sqrt(D/2kappa) = 0.1414
+    (2)-(3) T = 10: D = 0 gives 0.10000 (1/(T kappa) = 0.10000); the walk gives 0.1585; T = 100: D = 0 gives 0.01000 (1/(T kappa) = 0.01000); the walk gives 0.1400; T = 1000: D = 0 gives 0.00100 (1/(T kappa) = 0.00100); the walk gives 0.1400
+(1) D = 0.01, kappa = 4.0: variance of psi_0^2 from L 0.0353, from the exact S 0.0350, formula sqrt(D/2kappa) = 0.0354
+    (2)-(3) T = 10: D = 0 gives 0.02500 (1/(T kappa) = 0.02500); the walk gives 0.0396; T = 100: D = 0 gives 0.00250 (1/(T kappa) = 0.00250); the walk gives 0.0350; T = 1000: D = 0 gives 0.00025 (1/(T kappa) = 0.00025); the walk gives 0.0350

@@ -1,0 +1,327 @@
+\begin{thebibliography}{10}
+
+\bibitem{brunton2022}
+Steven~L. Brunton, Marko Budi{\v{s}}i{\'c}, Eurika Kaiser, and J.~Nathan Kutz.
+\newblock Modern {Koopman} theory for dynamical systems.
+\newblock {\em SIAM Review}, 64(2):229--340, 2022.
+
+\bibitem{arvanitidis2018}
+Georgios Arvanitidis, Lars~Kai Hansen, and S{\o}ren Hauberg.
+\newblock Latent space oddity: on the curvature of deep generative models.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2018.
+
+\bibitem{dembo1991}
+Amir Dembo, Thomas~M. Cover, and Joy~A. Thomas.
+\newblock Information theoretic inequalities.
+\newblock {\em IEEE Transactions on Information Theory}, 37(6):1501--1518,
+  1991.
+
+\bibitem{cohen2019}
+Taco~S. Cohen, Maurice Weiler, Berkay Kicanaoglu, and Max Welling.
+\newblock Gauge equivariant convolutional networks and the icosahedral {CNN}.
+\newblock In {\em Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of {\em Proceedings of Machine Learning Research}, pages
+  1321--1330, 2019.
+
+\bibitem{bronstein2021}
+Michael~M. Bronstein, Joan Bruna, Taco Cohen, and Petar Veli{\v{c}}kovi{\'c}.
+\newblock Geometric deep learning: grids, groups, graphs, geodesics, and
+  gauges.
+\newblock arXiv:2104.13478, 2021.
+
+\bibitem{gill1995}
+Richard~D. Gill and Boris~Y. Levit.
+\newblock Applications of the van {Trees} inequality: a {Bayesian}
+  {Cram\'er}--{Rao} bound.
+\newblock {\em Bernoulli}, 1(1--2):59--79, 1995.
+
+\bibitem{chentsov1982}
+Nikolai~N. Chentsov.
+\newblock {\em Statistical Decision Rules and Optimal Inference}, volume~53 of
+  {\em Translations of Mathematical Monographs}.
+\newblock American Mathematical Society, Providence, 1982.
+\newblock Russian original 1972.
+
+\bibitem{campbell1986}
+L.~Lorne Campbell.
+\newblock An extended {\v{c}}encov characterization of the information metric.
+\newblock {\em Proceedings of the American Mathematical Society},
+  98(1):135--141, 1986.
+
+\bibitem{ay2015}
+Nihat Ay, J{\"u}rgen Jost, H{\^o}ng~V{\^a}n L{\^e}, and Lorenz
+  Schwachh{\"o}fer.
+\newblock Information geometry and sufficient statistics.
+\newblock {\em Probability Theory and Related Fields}, 162:327--364, 2015.
+
+\bibitem{zamir1998}
+Ram Zamir.
+\newblock A proof of the {Fisher} information inequality via a data processing
+  argument.
+\newblock {\em IEEE Transactions on Information Theory}, 44(3):1246--1250,
+  1998.
+
+\bibitem{bialek1996}
+William Bialek, Curtis~G. Callan, and Steven~P. Strong.
+\newblock Field theories for learning probability distributions.
+\newblock {\em Physical Review Letters}, 77(23):4693--4697, 1996.
+
+\bibitem{lemm1999}
+J{\"o}rg~C. Lemm.
+\newblock Bayesian field theory: nonparametric approaches to density
+  estimation, regression, classification, and inverse quantum problems.
+\newblock arXiv:physics/9912005, 1999.
+
+\bibitem{lemm2003}
+J{\"o}rg~C. Lemm.
+\newblock {\em Bayesian Field Theory}.
+\newblock Johns Hopkins University Press, Baltimore, 2003.
+
+\bibitem{nemenman2002}
+Ilya Nemenman and William Bialek.
+\newblock Occam factors and model-independent {Bayesian} learning of continuous
+  distributions.
+\newblock {\em Physical Review E}, 65(2):026137, 2002.
+
+\bibitem{periwal1997}
+Vipul Periwal.
+\newblock Reparametrization invariant statistical inference and gravity.
+\newblock {\em Physical Review Letters}, 78:4671, 1997.
+
+\bibitem{ensslin2009}
+Torsten~A. En{\ss}lin, Mona Frommert, and Francisco~S. Kitaura.
+\newblock Information field theory for cosmological perturbation reconstruction
+  and nonlinear signal analysis.
+\newblock {\em Physical Review D}, 80:105005, 2009.
+
+\bibitem{ensslin2011}
+Torsten~A. En{\ss}lin and Mona Frommert.
+\newblock Reconstruction of signals with unknown spectra in information field
+  theory with parameter uncertainty.
+\newblock {\em Physical Review D}, 83:105014, 2011.
+
+\bibitem{nadler2009}
+Boaz Nadler, Nathan Srebro, and Xueyuan Zhou.
+\newblock Statistical analysis of semi-supervised learning: the limit of
+  infinite unlabelled data.
+\newblock In {\em Advances in Neural Information Processing Systems 22}, pages
+  1330--1338, 2009.
+
+\bibitem{zhou2011}
+Xueyuan Zhou and Mikhail Belkin.
+\newblock Semi-supervised learning by higher order regularization.
+\newblock In {\em Proceedings of the Fourteenth International Conference on
+  Artificial Intelligence and Statistics}, volume~15 of {\em Proceedings of
+  Machine Learning Research}, pages 892--900, 2011.
+
+\bibitem{bishop1995}
+Christopher~M. Bishop.
+\newblock Training with noise is equivalent to {Tikhonov} regularization.
+\newblock {\em Neural Computation}, 7(1):108--116, 1995.
+
+\bibitem{chapelle2001}
+Olivier Chapelle, Jason Weston, L{\'e}on Bottou, and Vladimir Vapnik.
+\newblock Vicinal risk minimization.
+\newblock In {\em Advances in Neural Information Processing Systems 13 (NIPS
+  2000)}, pages 416--422. MIT Press, 2001.
+
+\bibitem{mackay1992}
+David J.~C. MacKay.
+\newblock Bayesian interpolation.
+\newblock {\em Neural Computation}, 4(3):415--447, 1992.
+
+\bibitem{lindgren2011}
+Finn Lindgren, H{\aa}vard Rue, and Johan Lindstr{\"o}m.
+\newblock An explicit link between {Gaussian} fields and {Gaussian Markov}
+  random fields: the stochastic partial differential equation approach.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  73(4):423--498, 2011.
+
+\bibitem{spigler2020}
+Stefano Spigler, Mario Geiger, and Matthieu Wyart.
+\newblock Asymptotic learning curves of kernel methods: empirical data versus
+  teacher--student paradigm.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment}, page
+  124001, 2020.
+
+\bibitem{wendland2005}
+Holger Wendland.
+\newblock {\em Scattered Data Approximation}, volume~17 of {\em Cambridge
+  Monographs on Applied and Computational Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2005.
+
+\bibitem{narcowich2005}
+Francis~J. Narcowich, Joseph~D. Ward, and Holger Wendland.
+\newblock Sobolev bounds on functions with scattered zeros, with applications
+  to radial basis function surface fitting.
+\newblock {\em Mathematics of Computation}, 74(250):743--763, 2005.
+
+\bibitem{biau2015}
+G\'erard Biau and Luc Devroye.
+\newblock {\em Lectures on the Nearest Neighbor Method}.
+\newblock Springer Series in the Data Sciences. Springer, Cham, 2015.
+
+\bibitem{stein1999}
+Michael~L. Stein.
+\newblock {\em Interpolation of Spatial Data: Some Theory for Kriging}.
+\newblock Springer Series in Statistics. Springer, New York, 1999.
+
+\bibitem{vecchia1988}
+Aldo~V. Vecchia.
+\newblock Estimation and model identification for continuous spatial processes.
+\newblock {\em Journal of the Royal Statistical Society, Series B},
+  50:297--312, 1988.
+
+\bibitem{katzfuss2021}
+Matthias Katzfuss and Joseph Guinness.
+\newblock A general framework for {Vecchia} approximations of {Gaussian}
+  processes.
+\newblock {\em Statistical Science}, 36(1):124--141, 2021.
+
+\bibitem{schafer2021kl}
+Florian Sch\"afer, Matthias Katzfuss, and Houman Owhadi.
+\newblock Sparse {Cholesky} factorization by {Kullback--Leibler} minimization.
+\newblock {\em SIAM Journal on Scientific Computing}, 43(3):A2019--A2046, 2021.
+
+\bibitem{schafer2021compression}
+Florian Sch\"afer, T.~J. Sullivan, and Houman Owhadi.
+\newblock Compression, inversion, and approximate {PCA} of dense kernel
+  matrices at near-linear computational complexity.
+\newblock {\em Multiscale Modeling \& Simulation}, 2021.
+
+\bibitem{owhadi2017}
+Houman Owhadi.
+\newblock Multigrid with rough coefficients and multiresolution operator
+  decomposition from hierarchical information games.
+\newblock {\em SIAM Review}, 2017.
+
+\bibitem{paciorek2006}
+Christopher~J. Paciorek and Mark~J. Schervish.
+\newblock Spatial modelling using a new class of nonstationary covariance
+  functions.
+\newblock {\em Environmetrics}, 17(5):483--506, 2006.
+
+\bibitem{hestness2017}
+Joel Hestness et~al.
+\newblock Deep learning scaling is predictable, empirically.
+\newblock arXiv:1712.00409, 2017.
+
+\bibitem{cherti2023}
+Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel
+  Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, and Jenia Jitsev.
+\newblock Reproducible scaling laws for contrastive language-image learning.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 2818--2829, 2023.
+
+\bibitem{sharma2022}
+Utkarsh Sharma and Jared Kaplan.
+\newblock Scaling laws from the data manifold dimension.
+\newblock {\em Journal of Machine Learning Research}, 23(9):1--34, 2022.
+
+\bibitem{bahri2024}
+Yasaman Bahri, Ethan Dyer, Jared Kaplan, Jaehoon Lee, and Utkarsh Sharma.
+\newblock Explaining neural scaling laws.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  121(27):e2311878121, 2024.
+
+\bibitem{pope2021}
+Phillip Pope, Chen Zhu, Ahmed Abdelkader, Micah Goldblum, and Tom Goldstein.
+\newblock The intrinsic dimension of images and its impact on learning.
+\newblock In {\em 9th International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem{kolmogorov1959}
+Andrei~N. Kolmogorov and Vladimir~M. Tikhomirov.
+\newblock $\varepsilon$-entropy and $\varepsilon$-capacity of sets in function
+  spaces.
+\newblock {\em Uspekhi Matematicheskikh Nauk}, 14(2):3--86, 1959.
+
+\bibitem{yangbarron1999}
+Yuhong Yang and Andrew Barron.
+\newblock Information-theoretic determination of minimax rates of convergence.
+\newblock {\em The Annals of Statistics}, 27(5):1564--1599, 1999.
+
+\bibitem{wiskott2002}
+Laurenz Wiskott and Terrence~J. Sejnowski.
+\newblock Slow feature analysis: unsupervised learning of invariances.
+\newblock {\em Neural Computation}, 14(4):715--770, 2002.
+
+\bibitem{mobahi2009}
+Hossein Mobahi, Ronan Collobert, and Jason Weston.
+\newblock Deep learning from temporal coherence in video.
+\newblock In {\em Proceedings of the 26th International Conference on Machine
+  Learning}, pages 737--744, 2009.
+
+\bibitem{bardes2024}
+Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann
+  LeCun, Mahmoud Assran, and Nicolas Ballas.
+\newblock Revisiting feature prediction for learning visual representations
+  from video.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2025.
+
+\bibitem{lecun2022}
+Yann LeCun.
+\newblock A path towards autonomous machine intelligence.
+\newblock Position paper, version 0.9.2, OpenReview, 2022.
+
+\bibitem{dayan1995}
+Peter Dayan, Geoffrey~E. Hinton, Radford~M. Neal, and Richard~S. Zemel.
+\newblock The {H}elmholtz machine.
+\newblock {\em Neural Computation}, 7(5):889--904, 1995.
+
+\bibitem{friston2010}
+Karl Friston.
+\newblock The free-energy principle: a unified brain theory?
+\newblock {\em Nature Reviews Neuroscience}, 11(2):127--138, 2010.
+
+\bibitem{raoballard1999}
+Rajesh P.~N. Rao and Dana~H. Ballard.
+\newblock Predictive coding in the visual cortex: a functional interpretation
+  of some extra-classical receptive-field effects.
+\newblock {\em Nature Neuroscience}, 2(1):79--87, 1999.
+
+\bibitem{foldiak1991}
+Peter F{\"o}ldi{\'a}k.
+\newblock Learning invariance from transformation sequences.
+\newblock {\em Neural Computation}, 3(2):194--200, 1991.
+
+\bibitem{orchard1972}
+Terence Orchard and Max~A. Woodbury.
+\newblock A missing information principle: theory and applications.
+\newblock In {\em Proceedings of the Sixth Berkeley Symposium on Mathematical
+  Statistics and Probability}, volume~1, pages 697--715. University of
+  California Press, 1972.
+
+\bibitem{louis1982}
+Thomas~A. Louis.
+\newblock Finding the observed information matrix when using the {EM}
+  algorithm.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  44(2):226--233, 1982.
+
+\bibitem{dempster1977}
+A.~P. Dempster, N.~M. Laird, and D.~B. Rubin.
+\newblock Maximum likelihood from incomplete data via the {EM} algorithm.
+\newblock {\em Journal of the Royal Statistical Society: Series B},
+  39(1):1--38, 1977.
+
+\bibitem{rowley2009}
+Clarence~W. Rowley, Igor Mezi\'c, Shervin Bagheri, Philipp Schlatter, and
+  Dan~S. Henningson.
+\newblock Spectral analysis of nonlinear flows.
+\newblock {\em Journal of Fluid Mechanics}, 641:115--127, 2009.
+
+\bibitem{schmid2010}
+Peter~J. Schmid.
+\newblock Dynamic mode decomposition of numerical and experimental data.
+\newblock {\em Journal of Fluid Mechanics}, 656:5--28, 2010.
+
+\bibitem{bao2019}
+Zhigang Bao, Jiang Hu, Guangming Pan, and Wang Zhou.
+\newblock Canonical correlation coefficients of high-dimensional {Gaussian}
+  vectors: finite rank case.
+\newblock {\em The Annals of Statistics}, 47(1):612--640, 2019.
+
+\end{thebibliography}

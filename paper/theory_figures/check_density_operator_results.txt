@@ -1,0 +1,9 @@
+(1) a stream of 14 records: |Tr rho - 1| 2.2e-16; |rho^2 - rho| 2.2e-15; |diag rho - posterior| 0.0e+00; |rho_(t+1) T - T rho_t| / |rho| 5.2e-14; d ln p / d gamma = 57.518661, sum_t Tr(rho_t d ell_t) = 57.518661
+(2) a record held, two structures: lambda_0, lambda_1, lambda_2 = 0.78657, 0.69845, 0.40560; psi_0^2 on the first structure 1.0000, psi_1^2 on the second 1.0000
+     T =   2: weight on the two structures from the diagonal of rho_T 0.3881, 0.3481; e^(lambda T)/sum: 0.1519, 0.1273; purity Tr rho^2 0.0623; entropy 3.2009
+     T =   5: weight on the two structures from the diagonal of rho_T 0.5700, 0.3820; e^(lambda T)/sum: 0.4627, 0.2978; purity Tr rho^2 0.3111; entropy 1.6490
+     T =  10: weight on the two structures from the diagonal of rho_T 0.7048, 0.2942; e^(lambda T)/sum: 0.6882, 0.2851; purity Tr rho^2 0.5552; entropy 0.7446
+     T =  20: weight on the two structures from the diagonal of rho_T 0.8535, 0.1465; e^(lambda T)/sum: 0.8530, 0.1464; purity Tr rho^2 0.7491; entropy 0.4213
+     T =  50: weight on the two structures from the diagonal of rho_T 0.9879, 0.0121; e^(lambda T)/sum: 0.9879, 0.0121; purity Tr rho^2 0.9762; entropy 0.0653
+     T = 200: weight on the two structures from the diagonal of rho_T 1.0000, 0.0000; e^(lambda T)/sum: 1.0000, 0.0000; purity Tr rho^2 1.0000; entropy 0.0000
+(3) 40 streams of 40 records, one kind along each: ln p of the kind that persists minus ln p of a kind for each sample: mean 12.07, least 0.66 (ln 2 x (T - 1) = 27.03 is the most it can be); weight of the true kind in the mixed state: mean 1.0000, least 1.0000

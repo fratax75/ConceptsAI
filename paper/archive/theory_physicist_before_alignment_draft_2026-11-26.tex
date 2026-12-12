@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{theory_figures/}{figs/}}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,filecolor=red]{hyperref}
+\externaldocument[SI-]{supplementary_information}
+\newcommand{\SIsec}[1]{SI, Section~\ref{SI-#1}, \emph{\nameref{SI-#1}}}
+
+\newtcolorbox{keyresult}{colback=yellow!6,colframe=Dandelion!80!black,
+  boxrule=0.6pt,arc=1mm,breakable}
+
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Foundation-model learning from first principles}
+\author{}
+\date{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{lineno}
+% keep the line numbers running through amsmath displays
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}{\linenomath\csname old#1\endcsname}{\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}\patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}\patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}\patchBothAmsMathEnvironmentsForLineno{multline}}
+
+\begin{document}
+\linenumbers
+\maketitle
+
+\begin{abstract}
+% draft of 2026-11-17, to be revised at the end
+We ask what a foundation model understands, in terms that can be derived, and from the derivation build the optimal model from the data alone, with no architecture chosen and no parameter
+trained. The setting is that of the foundation models: an unknown response of a context of few components, observed through records of many, as streams of images, sound and text, each sample
+seen in a frame of its own. The information that the records carry on the context is a metric on the context space, the Fisher metric of the
+observation pulled back by the footprints of the components, and a frame is a transformation of the records that the metric cannot see, a gauge. On a context known at each sample, we derive the
+prediction as a field, the solution of an equation whose operator the training set measures, each sample standing for the cloud of contexts it represents, with a smoothness term for what the
+training set does not resolve and its parameters fixed by the evidence; from the equation follows the law of the samples needed, with its prefactor, which shows that beyond about twenty components
+of the context no training set of labelled samples suffices, and that learning must then draw its targets from the data themselves. On a context to be found, we derive what a stream of records determines by its continuity in time alone, told nothing but the form of the observation: the self-consistent game, whose
+target is the evidence of the stream itself and which learns from it the footprints of the context, the generators of its frames, and for each sample its context and its frame, each determined
+by the others. The game returns the true footprints and generators, with no bias left by the frames, from a number of samples that is linear in the size of what is learned and inverse in
+its energy, the cost of not knowing the frames being a loss of information on the fine scales that we derive and measure. Every claim is tested on models where the truth is known.
+% NOTE (2026-11-26): the abstract predates the turn to learning by concepts (Sections 3-5); rewrite it at the end around: examples vs concepts, the exponential law of the examples vs the linear law of the concepts, the self-consistent game.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==========================================================================
+\section*{Notation}\addcontentsline{toc}{section}{Notation}
+
+Four kinds of index are used:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index & Range & Labels\\
+\midrule
+$t$ & $0\le t\le B$ (or $1,\dots,B$) & sample counter; never summed implicitly\\
+$i,j,k,l$ & $1,\dots,M$ & the records, and their dual readings\\
+$a,b,c,d$ & $1,\dots,N$ & the components of the context\\
+$o$ & $1,\dots,L$ & the channels of the response\\
+\bottomrule
+\end{tabular}
+\end{center}
+A repeated index, once up and once down, is summed (Einstein's convention). \textbf{Bold} symbols are whole vectors, without indices, and plain
+symbols with indices are their components: $\mathbf z$ has components $z_i$ and ${\tilde{\mathbf x}}$ has components ${\tilde x}_a$; products of vectors are written as contractions of their components, such as $a^iz_i$ for any coefficients $a^i$. Recorded quantities carry a lower index, ${\tilde x}_a$, $z_i$; their dual readings, the
+coefficients of the response and its derivatives an upper one; metrics and covariances have lower indices, their inverses upper ones. $B$ is the number of samples, or their duration when time is treated as continuous. The scalar product
+of two functions of the samples is the average of their product over the samples, $(f,h)=\frac1B\int_0^Bf(t)\,h(t)\dd t$ (a sum over the samples, divided by $B$, when they are counted one by one), and
+$\avg{\cdot}$ is the ensemble average over the distribution of the fields at one time, to which $(\cdot,\cdot)$ tends on a long record, by stationarity and ergodicity.
+
+%==========================================================================
+\section{The problem}\label{sec:problem}
+
+An unknown function $\mathbf F$ of $N$ fluctuating quantities, the \textbf{context} ${\tilde{\mathbf x}}(t)=({\tilde x}_1(t),\dots,{\tilde x}_N(t))$, is recorded as a \textbf{response} of $L$ channels, one value per channel and
+sample, all functions of the same context,
+\begin{equation}\label{eq:response}
+F_o(t)=F_o\big({\tilde{\mathbf x}}(t)\big),\qquad o=1,\dots,L,
+\end{equation}
+where $t$ is the \textbf{sample counter}: each value of $t$ is one sample, a realisation of the context and of the response, and when the samples are correlated, as along a
+recording, $t$ is also their time. The samples are stationary in $t$. The context is a vector in a space of its own, the \textbf{context space}, which is never observed directly. What is
+measured, together with the response, are the \textbf{records}: $M$ positive quantities $z_i(t)>0$ on a grid, such as the pixels of an image or the samples of a sound.
+
+The data are $B$ samples of the records and of the response; the context and the function $\mathbf F$ are unknown. The \textbf{problem} is to learn from the data a prediction $\hat F_o(\mathbf z)$ of
+every channel of the response, which predicts the response of new samples from their records alone. In the language of machine learning and statistics, the context is the set of latent variables, or
+generative factors, of the data; the records are the observations, the inputs of a model; the response is the target, or label; and the prediction is the function that a model learns.
+The embedding and the background of the next section are the map from the latent variables to the observations, the loadings of factor analysis when the map is linear, and the nuisance,
+or noise, of the observations.
+
+The problem is new in what it asks. The models of practice, the foundation models, are built by choosing an architecture and training its parameters on records at scale; we ask instead what
+such a model understands, in terms that can be derived, and from that derivation build the optimal one from the data alone, with no architecture chosen and no parameter trained. Three steps
+follow. The data spaces and their metrics fix what the records can tell about the context, and what a frame, the transformation through which each sample is seen, can hide; the generators
+of the frames are laws, which we call concepts. Learning by examples is then derived: the prediction defined by a differential equation on the context, whose operator the samples measure,
+and a law of the samples that bounds every learner of examples, exponential in the number of components. Learning by concepts follows: from a stream of records, by its continuity in time
+alone, a self-consistent game whose target is the evidence of the stream learns the concepts and reads each sample by aligning it with them, at a cost in samples that is linear in the
+size of what is learned rather than exponential in the number of components. The derivations, numbers and code
+behind the main text are collected in a separate Supplementary Information (SI).
+
+\section{The data spaces and their metrics}\label{sec:data-spaces}
+
+The records live in a space of their own, the \textbf{embedding space}. Observing the context carries it into this space and adds a \textbf{background} $e_i(t)$, a process on the records that
+does not depend on the context,
+\begin{equation}\label{eq:observation}
+z_i(t)=w_i{}^a(t)\,{\tilde x}_a(t)+e_i(t).
+\end{equation}
+The matrix $w_i{}^a$ embeds the $N$ components of the context into the $M$ records, with $M\gg N$. Its column $a$ is the \textbf{footprint} of component $a$: the pattern that one unit of that
+component draws on the records. A footprint can be any pattern, a blob, several separated blobs, an edge, a stroke of sound. The background may be other sources in the scene or the
+noise of the detector, with any distribution on the records, correlations included. Its one required property is its independence of the context, which makes the joint density a product,
+$p({\tilde{\mathbf x}},\mathbf e)=p_x({\tilde{\mathbf x}})\,p_e(\mathbf e)$. Physically, Eq.~\eqref{eq:observation} says that the context is what persists from sample to sample, carried by fixed patterns through a medium
+that carries nothing of it; the records are the two superposed, a structure that persists in a medium that does not. In this picture what persists is what can be learned, and the
+background is what cannot: learning is the separation of the one from the other.
+
+A linear embedding is the general case. The context is defined only up to a choice of coordinates on the context space, and Eq.~\eqref{eq:observation} chooses those in which the embedding is
+linear: a nonlinear embedding $z_i=\Phi_i({\tilde{\mathbf x}})+e_i$ takes the form \eqref{eq:observation} for a context made of the coordinates of $\Phi({\tilde{\mathbf x}})$ in a basis of its span, with the response
+written in those coordinates. A multiplicative background on positive records, $z_i=\Phi_i({\tilde{\mathbf x}})\,e_i$, takes the same form after a logarithm. The price is that the linear context may need
+more coordinates than there are physical degrees of freedom (\SIsec{si:linear}), the price paid in the lifting of nonlinear dynamics to linear coordinates in the theory of Koopman~\cite{brunton2022}.
+
+Each space carries a metric: the distance between two nearby points is how well they can be told apart, on average over the samples. Applied to the background, to the context seen
+through the records, and to the context alone, the construction gives three metrics (\SIsec{si:fisher}),
+\begin{equation}\label{eq:Gpull}
+\begin{aligned}
+ds^2&=h^{ij}\,dz_i\,dz_j=G^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\\
+G^{ab}&=h^{ij}\,w_i{}^a\,w_j{}^b,\qquad h^{ij}=\int p_e(\mathbf e)\;\varsigma^i(\mathbf e)\;\varsigma^j(\mathbf e)\dd\mathbf e ,\\
+ds_x^2&=K^{ab}\,d{\tilde x}_a\,d{\tilde x}_b,\qquad K^{ab}=\int p_x({\tilde{\mathbf x}})\;\varsigma^a({\tilde{\mathbf x}})\;\varsigma^b({\tilde{\mathbf x}})\dd{\tilde{\mathbf x}} ,
+\end{aligned}
+\end{equation}
+with $\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$ and $\varsigma^a({\tilde{\mathbf x}})=-\partial\ln p_x/\partial{\tilde x}_a$ the derivatives of the log-densities. The first line is the metric of the embedding space, $h^{ij}$: $ds^2$ is twice the
+Kullback--Leibler divergence between the distributions of the records at two nearby contexts, the information available to tell them apart, and it is the same everywhere, since a shift of the
+records does not change the background. The second line is the metric of the context space, $G^{ab}$, the metric of the embedding space pulled back by the footprints: the length of a displacement
+of the context is the length of the displacement of the records it causes. $G^{ab}$ is the Fisher information of the context given the records, and the overlap of the footprints measured in
+the metric of the embedding space: two components are hard to tell apart when their footprints overlap. The latent spaces of generative models carry a pulled-back metric of the same
+form~\cite{arvanitidis2018}, there of the distances between the records, here of the information that the background leaves in them. $G^{ab}$ is set by the observation alone, by the footprints
+and the background, without the distribution of the context. The third line is the metric of the context alone, $K^{ab}$, the same construction on the density of the context: $ds_x^2$ measures a
+displacement against the spread of the context, how unusual the displaced context is, and not against the background. $K^{ab}$ describes how the context fluctuates, $G^{ab}$ how well the records
+resolve it.
+
+For Gaussian distributions the metrics are inverse covariances (\SIsec{si:gauss}),
+\begin{equation}\label{eq:hmetric}
+h^{ik}\,C^{(e)}_{kj}=\delta^i{}_j ,\qquad K^{ac}\,C_{cb}=\delta^a{}_b ,
+\end{equation}
+with $C^{(e)}_{ij}=\avg{e_ie_j}$ the covariance of the background and $C_{ab}=\avg{{\tilde x}_a{\tilde x}_b}$ that of the context; for white noise of variance $\sigma^2$, $h^{ij}=\delta^{ij}/\sigma^2$. Among all distributions of a given
+covariance the Gaussian is the least informative, $h^{ij}\succeq(C^{(e)})^{ij}$ and $K^{ab}\succeq(C^{-1})^{ab}$~\cite{dembo1991}, so that Eq.~\eqref{eq:hmetric} gives the metrics to use when only the covariances are known.
+Where the background vanishes on some records, $h^{ij}$ is infinite: there the context is measured exactly (\SIsec{si:vanish}).
+
+The two metrics of the context space are set independently, and no identity ties them. Being two metrics on the same space, they have a ratio, the eigenvalues of $G^{ab}$ relative to $K^{ab}$
+(\SIsec{si:ratio}),
+\begin{equation}\label{eq:snr}
+\det\big(G^{ab}-\lambda\,K^{ab}\big)=0\quad\Longleftrightarrow\quad\lambda_k=\operatorname{eig}\big(K^{-1}G\big),
+\end{equation}
+the \textbf{signal-to-noise ratios} of the directions of the context space: along each direction, how much better the records resolve a displacement than the spread of the context does. For a
+Gaussian context the $\lambda_k$ are the eigenvalues of $C_{ab}\,G^{bc}$. The relative eigenvalues of two tensors do not depend on the coordinates, so that the signal-to-noise ratios are unchanged by any
+change of the coordinates of the context space. The information, in the sense of Shannon, that the records carry on the context is $\frac12\sum_k\ln(1+\lambda_k)$ for Gaussian distributions, each
+direction a Gaussian channel (\SIsec{si:mutual}).
+
+\section{The frame}\label{sec:frame}
+
+Each sample is seen through a transformation of its own. The transformation acts on the records, context and background together, $\mathbf z\to T(t)\,\mathbf z$, and it is the \textbf{frame}
+of sample $t$. The footprints of the sample are those of a reference, transformed,
+\begin{equation}\label{eq:Gmetric}
+w_i{}^a(t)=T_i{}^j(t)\,\bar w_j{}^a .
+\end{equation}
+In general the frame is a probability map, a Markov kernel: it sends a record $\mathbf z$ to a distribution of records. This covers the deterministic maps, invertible or not, and the random
+ones. The reference is arbitrary. Changing it changes every frame by the same map, and leaves the transitions between frames, $T(t')\,T(t)^{-1}$, as they are. The frame is thus a gauge, and
+only the transitions between frames are physical, as for the gauges of equivariant networks, where a frame is chosen at each point of the domain of the data~\cite{cohen2019,bronstein2021};
+here it is chosen for each sample.
+
+What a sample tells about its context is set by the Fisher information of context and records together, $J^{ab}=\avg{q^a q^b}$ with $q^a=-\partial^a\ln p({\tilde{\mathbf x}},\mathbf z)$. Context and background
+being independent, it splits into two parts (\SIsec{si:info}),
+\begin{equation}\label{eq:info-sum}
+J^{ab}=K^{ab}+G^{ab},
+\end{equation}
+the information in the distribution of the context, $K^{ab}$, and the information in the records, the metric $G^{ab}$ of Section~\ref{sec:data-spaces}. The inverse of $J^{ab}$ bounds the error of every
+reading of the context from the records, the van Trees inequality~\cite{gill1995}, and for Gaussian context and background it is the covariance of the context given the records. The frame
+is what this information cannot see. By the theorem of Chentsov~\cite{chentsov1982,campbell1986,ay2015}, the Fisher metric is, up to a constant, the only metric that is monotone under every
+Markov kernel, so that the definition does not depend on a choice of metric.
+
+A frame is of one of three types, according to what it does to $G^{ab}$ and to the background. We attach each type to the data of practice, which are streams: a stream of images or of video, a
+stream of sound, a stream of text.
+
+\emph{Symmetries.} An invertible frame changes the footprints and the metric of the embedding space in opposite ways, so that (\SIsec{si:reversible})
+\begin{equation}\label{eq:reversible}
+G'^{ab}=G^{ab}:
+\end{equation}
+the information of a sample is the same in every invertible frame. If the frame also leaves the statistics of the background as they were, it is a \emph{symmetry}: nothing in the records of
+one sample tells that it was applied. For a white background every permutation, shift and rotation of the grid is a symmetry; for a stationary background, the shifts. On an image stream
+the symmetries are the shifts by whole pixels, the quarter turns and the reflections. On sound, the shift in time. On text, where the records are the tokens at the positions of a sequence
+and the background is the surrounding text that does not depend on the context, the symmetries are the position at which the context appears and the exchange of words equally likely
+in the background.
+
+\emph{Invertible frames that change the background.} These keep $G^{ab}$, Eq.~\eqref{eq:reversible}, but the statistics of the background change from sample to sample (\SIsec{si:frame}; Fig.~\ref{fig:problem}). On an image stream these are the changes of scale,
+of viewpoint and of illumination, and the shifts and rotations that need an interpolation. On sound, the gain and the change of pitch, a dilation of the spectrum. On text, the substitution of
+words of unequal likelihood, and the inflection and the order of the words within a span.
+
+\emph{Frames that lose information.} A frame that is not invertible on the footprints maps several records to one. The processed records tell the average of what those records told, and an
+average fluctuates less than what it averages. Hence (\SIsec{si:processing})
+\begin{equation}\label{eq:dpi}
+G'^{ab}\preceq G^{ab},
+\end{equation}
+the data-processing inequality of the Fisher information~\cite{zamir1998}, which Chentsov's monotonicity extends to every Markov kernel. On an image stream these are occlusion, cropping and the
+projection of a scene onto an image. On sound, clipping and masking. On text, the deletion of words. In all three streams the frame hides where the background is symmetric under it, and
+nowhere else.
+
+The three types have one formulation. The frames of a stream form a family,
+\begin{equation}\label{eq:family}
+T_i{}^j(t)=\big(e^{s_k(t)\,Q^k}\big)_i{}^j ,
+\end{equation}
+with a sum over $k$, where the $Q^k$ are the \textbf{generators} of the family: matrices of size $M\times M$ on the records, one set for the whole stream, each the infinitesimal form of one
+transformation, so that $e^{sQ}$ is that transformation carried $s$ times further; and $\mathbf s(t)=(s_1(t),s_2(t),\dots)$ is the \textbf{frame parameter} of the sample, one number per generator. The sample
+enters through $\mathbf s$ alone, and the generators are the same for every sample. With one generator the family is a one-parameter group and the frame of a sample is a point on it. With
+several, the exponential of the sum reaches every frame close to the reference, whatever the order in which the transformations are thought to be applied: a product of one-parameter families in
+a fixed order, $e^{s_1Q^1}e^{s_2Q^2}\cdots$, is the same family in other coordinates, equal to Eq.~\eqref{eq:family} when the generators commute, as for a rotation and a shift about the same centre, and
+reaching the same frames with different values of the parameters when they do not, as for a gain that varies along the grid and a shift. The frame of a sample is the same in either form, its
+coordinates change with the convention, and a sample brought back to the reference is the same whatever the convention. Each generator carries its type. On a grid, the generators of the transformations listed above are differential operators of first and second order,
+\begin{equation}\label{eq:generator}
+Q=-\tfrac12\,(vD+Dv)+a+D\nu D ,
+\end{equation}
+with $D$ the derivative along the grid and three fields along it, diagonal in the records: a velocity $v$, a gain $a$ and a smoothing $\nu$. Two adjoints of a generator are used. The transpose $Q^\top$ is its adjoint in the
+Euclidean product of the records, for a differential operator the formal adjoint obtained by integration by parts, $D^\top=-D$ on a grid without ends. The adjoint in the metric of the background,
+\begin{equation}\label{eq:adjoint}
+Q^\dagger=h^{-1}Q^\top h ,
+\end{equation}
+is the one that says what a frame does to the background, and the two coincide for a white background. Every generator splits into its antisymmetric and
+symmetric parts in that metric, $Q=A+S$ with $A^\dagger=-A$ and $S^\dagger=S$, which for a white background are the first term of Eq.~\eqref{eq:generator} and the other two, and the split is the
+classification of the frames. $e^{sA}$ keeps the metric of the background: the symmetries, $v$ constant a shift, $v$
+growing along the grid a dilation, any $v$ a flow along the grid. $e^{sS}$ with a gain is invertible and changes the background. $e^{sS}$ with a smoothing, $\nu>0$, contracts for $s>0$, since
+$D\nu D$ is negative, and loses information, the frame parameter then living on a half-line; a mask, which sets records to zero, is the limit of a gain that goes to $-\infty$ on them. Every transport is a shift in its own coordinate: with $\xi=\int dp/v$ and the
+record written as the half-density $g=v^{1/2}f$, $A=-v^{-1/2}\partial_\xi v^{1/2}$, the derivative along $\xi$, and the change of variable keeps the white metric; a dilation, $v=p-p_0$, is a shift in
+$\ln(p-p_0)$. On a vocabulary, $Q$ is a rate matrix, a substitution of tokens, together with the shift on the positions; the paraphrases of a text, which do
+not compose as a group, are a random kernel, a path on a graph of edits. The generators need not commute: a rotation of an image is three shears, each a
+shift of the rows by an amount that grows along the columns, and its generator the sum of two shear generators; in the continuum it is a symmetry, on a grid any angle but a quarter turn needs
+an interpolation, a frame of the second type close to the first. A frame on a stream is a point, or a path, in the family that the $Q^k$ generate.
+
+A generator is more than a transformation. It is a law: a differential rule that produces, from one footprint, every footprint of its orbit, and that composes with others, $e^{sQ}e^{s'Q'}$, into
+laws of more parameters; the operators of higher order, the smoothing beyond the transport, are laws of more elaborate functionalities. We call a generator a \textbf{concept}. A concept is
+learned once and read in every sample, through the value of its parameter that aligns the sample with it; learning the frames of a stream is learning its concepts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_problem}
+\caption{The problem, on a $32\times32$ grid of records with a context of three components and noise of the detector on every record. (a)~The context in the context space: a single
+vector, drawn as its three components. (b)~The footprints, the columns of the embedding: components 1 and 3 draw one blob each, component 2 draws two separated blobs. (c)~The context
+embedded: the footprints weighted by the components and summed. (d)~The background, noise of the detector. (e)~The records, the embedded context together with the background. (f)~The
+metric of the context space, the overlap of the footprints: component 2 is coupled to both others through its two blobs, while components 1 and 3, whose footprints do not overlap, are
+not coupled. (g)--(j)~A reversible frame that is not an isometry: (g)~the frame, the grid rotated by $90^\circ$, shifted, and multiplied by a gain $g_i$ that varies from 0.43 to 1.57 over the records;
+(h)~the records in the new frame, context and background transformed together; (i)~the metric of the embedding space in the new frame, $h'^{ii}=1/(g_i^2\sigma^2)$, relative to its value before: the
+background is no longer uniform, and so reveals the frame; (j)~the metric of the context space recomputed in the new frame, the same as in (f).}\label{fig:problem}
+\end{figure}
+
+\section{Learning by examples, and its exponential limit}\label{sec:learn-context}\label{sec:field}
+
+The prediction of channel $o$ of the response, $\hat F_o({\tilde{\mathbf x}})$, is a function of the context; there is one field per channel, and the samples are counted as in Section~\ref{sec:problem}. We do not give it a form with coefficients to adjust, which would fix in
+advance how it behaves between the samples. We define it by an equation: the prediction is the \textbf{prediction field}, the solution of an equation on the context space whose sources are the samples,
+and the prediction at a new context is the value of the solution there. The operator of the equation is measured on the samples, and the four constants it leaves are fixed by the evidence of the
+same samples. No model is chosen and no parameter is trained.
+
+The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its derivatives, the scale of the prior fixed by the evidence, and the
+Gaussian fields of the Mat\'ern family as priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
+
+The samples reach the field as clouds. A training set of $B$ samples, $({\tilde{\mathbf x}}(t),F_o(t))$ with $F_o(t)$ the response of sample $t$, gives the contexts only at the samples. A new context is a sample and
+a displacement from it, ${\tilde{\mathbf x}}={\tilde{\mathbf x}}(t)+\boldsymbol\xi$, and the distribution of the displacements, $p_\xi$, is the \textbf{cloud} of new contexts for which the sample stands, measured from the Voronoi cell of
+the sample among its neighbours (\SIsec{si:clouds}). The samples smoothed by their clouds, $\bar p$, are the training set's estimate of the distribution of the contexts. The
+mean error of the field over them, with the field expanded in the displacement to the second order, $\hat F_o({\tilde{\mathbf x}}(t)+\boldsymbol\xi)\simeq\hat F_o+\xi_a\partial^a\hat F_o+\frac12\xi_a\xi_b\partial^a\partial^b\hat F_o$ at ${\tilde{\mathbf x}}(t)$ with
+$\partial^a=\partial/\partial{\tilde x}_a$, is (\SIsec{si:functional})
+\begin{equation}\label{eq:L-cloud}
+\tfrac12\int\bar p\,\big(F_o-\hat F_o\big)^2d{\tilde{\mathbf x}}\simeq\frac1B\sum_t\Big(\tfrac12\,r_o(t)^2+\tfrac12\,\Sigma_{ab}\,\partial^a\hat F_o\,\partial^b\hat F_o-\tfrac12\,r_o(t)\,\Sigma_{ab}\,\partial^a\partial^b\hat F_o\Big),
+\end{equation}
+with $r_o(t)=F_o(t)-\hat F_o({\tilde{\mathbf x}}(t))$ the residual at the sample and $\Sigma_{ab}({\tilde{\mathbf x}}(t))=\avg{\xi_a\xi_b}$ the second moment of its cloud, the one property of the cloud that enters. The first term stays a sum over
+the samples; the second is written as an integral over the distribution of the contexts; the third, a residual times a curvature, is neglected as the field fits the samples. The expansion cannot
+be carried beyond the second order, whereas a point source has a finite field only if the energy holds derivatives of a \textbf{degree} $m>N/2$, which the second order gives for one component
+and not for more. The orders beyond are supplied, as in Bayesian field theory, by a term of degree $m$, the energy of the Gaussian fields of the polyharmonic and Mat\'ern families. The
+field minimises
+\begin{equation}\label{eq:L-potential}
+U[\hat F_o]=\int\Big(\tfrac12\,p_t\,\big(F_o-\hat F_o\big)^2+\tfrac12\,\bar p\,\Sigma_{ab}\,\partial^a\hat F_o\,\partial^b\hat F_o\Big)\,d{\tilde{\mathbf x}}+\frac\lambda2\int\big|\nabla^m\hat F_o\big|^2\,d{\tilde{\mathbf x}} :
+\end{equation}
+the error on the training set, with $p_t$ the distribution of the samples; the \textbf{field term}, the energy of the gradient of the field measured by the clouds, which couples each context to its
+neighbours and varies with the density of the samples; and the \textbf{smoothness term}, the energy of the $m$-th derivatives, of strength $\lambda$, which couples contexts further apart and
+describes the response, whose smoothness does not depend on where the samples fall.
+
+The responses carry an error, $F_o(t)=F_o(\tilde{\mathbf x}(t))+\eta_o(t)$, Gaussian of variance $s_o^2$, which may differ from channel to channel, so that the probability of the responses $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ given the field is
+$p(\mathsf F_o\,|\,\hat F_o)\propto\exp\big(-\sum_t r_o(t)^2/2s_o^2\big)$. Before the responses are seen the field is a random function, with the \textbf{prior} of Boltzmann, $p(\hat F_o)\propto\exp(-\beta E[\hat F_o])$, $E$ the field and
+smoothness terms of $U$ and $\beta$ an inverse temperature. By the rule of Bayes the most probable field minimises
+\begin{equation}\label{eq:L-posterior}
+Q[\hat F_o]=\sum_t\frac{r_o(t)^2}{2s_o^2}+\beta E[\hat F_o],\qquad Q[\hat F_o]\big|_{\beta=B/s_o^2}=\frac{B}{s_o^2}\,U[\hat F_o] :
+\end{equation}
+at large $\beta$ the field is smooth and need not pass through the samples; at small $\beta$ it follows them closely. Four quantities are left open by the derivation: the degree $m$ and the strength $\lambda$ of the
+smoothness term, the inverse temperature $\beta$, and the variance $s_o^2$ of the error; all four belong to the channel, each channel having its field. For given $\theta=(m,\lambda,\beta,s_o^2)$, $Q$ gives the most probable field. The \textbf{evidence} is the probability of the
+responses given $\theta$, with the field integrated out, and the four quantities are those that make it largest (\SIsec{si:evidence}):
+\begin{equation}\label{eq:L-theta}
+\hat\theta=\arg\max_\theta\,\ln p(\mathsf F_o\,|\,\theta).
+\end{equation}
+These four numbers are all that the construction leaves open, and the data fix them.
+
+The field is the stationary state of the descent of $Q$ (\SIsec{si:descent}), where the functional derivative vanishes: the \textbf{field equation}. With the unknown part of its source, the field at the
+samples, moved into the operator, it reads
+\begin{equation}\label{eq:L-field}
+\Big[\beta\Big(-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda\,(-\nabla^2)^m\Big)+\frac1{s_o^2}\sum_t\delta(\tilde{\mathbf x}-\tilde{\mathbf x}(t))\Big]\hat F_o=\frac1{s_o^2}\sum_t F_o(t)\,\delta(\tilde{\mathbf x}-\tilde{\mathbf x}(t)) .
+\end{equation}
+The equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients, the clouds weighted by the density of the samples, are measured on the training set, plus the
+smoothness term and a term concentrated at the samples, which pins the field to the responses there. It has a single solution, which oscillates no more than the training set and the prior require
+(\SIsec{si:oscillation}).
+
+The field equation sets how many samples the field needs, for a response of a given smoothness, whatever method solves it. For a mean error $\varepsilon\equiv\avg{\mathcal E}_{\rm new}$ on new contexts,
+\begin{equation}\label{eq:L-samples}
+B\simeq\Big(\frac L\ell\Big)^N\Big(\frac{\sigma_F^2}{\varepsilon}\Big)^{N/2\nu}=2^{\Sigma(\varepsilon)\,N},\qquad \Sigma(\varepsilon)=\log_2\frac L\ell+\frac1{2\nu}\log_2\frac{\sigma_F^2}\varepsilon ,
+\end{equation}
+with $N$ the number of components of the context and $L$ its size, $\sigma_F^2$ the variance of the response, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the
+order of its derivatives (derivation in \SIsec{si:rate}, which generalises the learning curves of kernel methods~\cite{spigler2020} to the prefactor of the law, with~\cite{wendland2005,narcowich2005,biau2015,stein1999}).
+Equivalently, the error falls as $\varepsilon\simeq\sigma_F^2(L/\ell)^{2\nu}B^{-2\nu/N}$. The first factor counts the cells of the context of the size of the correlation length; the second, the samples each cell
+needs for the accuracy $\varepsilon$. $\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component of the context at the accuracy $\varepsilon$, as the complexity of the states of a spin glass: the samples grow exponentially with
+the number of components, and every parameter of the problem, the size of the context, the correlation length, the smoothness, the variance and the accuracy chosen, enters through this
+one number per component. The law is built only from the smoothness of the response and the distances between the samples, so it concerns any learner that predicts new contexts from
+the samples, not the field alone.
+
+Fig.~\ref{fig:scaling} tests the law and the complexity on numerical simulations of the field equation: responses of known smoothness, Gaussian fields of Mat\'ern spectrum with $\nu=3/2$ and $5/2$,
+on one to four components, learned by the field with the same prior from 30 to 6000 samples (the field equation solved by a multilevel iteration on the scales of the training set,
+generalising the multilevel methods for large Gaussian fields~\cite{vecchia1988,katzfuss2021,schafer2021kl,schafer2021compression,owhadi2017,paciorek2006}, at a cost nearly proportional to the number
+of samples, \SIsec{si:numerics}; the error falls with the exponent $-2\nu/N$ of the law within a few percent up to three components, \SIsec{si:rate}). From each learning curve the samples at which
+the error reaches an accuracy, from $50\%$ to $0.1\%$ of the variance, are read, and in Fig.~\ref{fig:scaling}a they collapse on $\Sigma(\varepsilon)N$ family by family, 52 points on two lines of slope $0.78$ and
+$0.77$, the families differing by the constant $C_\nu$, of $2.4$ and $3.2$, that a scaling law leaves open. The constant cancels in the ratio of the samples at two dimensions at the same accuracy,
+for which the law predicts $\log_2B(N)/B(N_0)=\Sigma(\varepsilon)(N-N_0)$ with no constant at all, and Fig.~\ref{fig:scaling}b shows the 30 ratios the curves allow, of both families, on one line through the
+origin, of slope $0.80$ with a scatter of a factor $1.4$ in $B$: the \textbf{universal line} of the complexity, on which a problem is placed by its bits per component alone, and the samples it needs
+read on the axis. The slope below one is the weak dependence on $N$ that the constant keeps beyond $\Sigma$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_scaling.pdf}
+\caption{The complexity, Eq.~\eqref{eq:L-samples}, on numerical simulations of the field equation: responses of Mat\'ern smoothness $\nu=3/2$ and $5/2$ on $[-1,1]^N$, correlation length $0.5$,
+unit variance, learned by the field with the same prior from 30 to 6000 samples, $N=1$ to 4, medians of two draws (script \texttt{make\_complexity\_curves.py}). (a) The collapse: $\log_2$ of the
+samples at which each learning curve reaches an accuracy $\varepsilon$ of $50\%$ to $0.1\%$ of the variance, against $\Sigma(\varepsilon)N$ with $L/\ell=4$; a line fitted per family, its intercept the
+family's constant $C_\nu$; open markers, $B<(L/\ell)^N$. (b) The universal line: the measured ratios $\log_2B(N)/B(N_0)$ at the same accuracy and smoothness against $\Sigma(\varepsilon)(N-N_0)$, both families,
+and the line of slope $0.80$ through the origin; the ceiling of $5\times10^9$ labelled samples with the anchor $B_0=30$, one component at $1\%$ error; three rulers for the accuracy chosen,
+$\varepsilon=10\%$, $5\%$, $1\%$, with $L/\ell=2$ and $\nu=2$, at $N=6$, 12, 20 and 30, open above the ceiling (scripts \texttt{make\_complexity\_collapse.py}, \texttt{make\_fig\_scaling.py}).}
+\label{fig:scaling}
+\end{figure}
+
+The universal line gives the published scaling of neural networks and kernel methods its place. Their error falls as a power $B^{-\alpha}$ of the number of samples with an exponent set by the
+data~\cite{hestness2017,cherti2023,sharma2022,bahri2024,spigler2020,pope2021}, and the law reads the exponent as a dimension: a learner whose error falls as $B^{-\alpha}$ resolves a context of $N\simeq2\nu/\alpha$
+components, between about 6 and 57 from the published exponents, $0.07$ to $0.35$~\cite{hestness2017}, with a smoothness between 1 and 2, in line with the intrinsic dimensions measured on natural
+images, tens at most~\cite{pope2021}. On the line a task is placed by its complexity, $\Sigma(\varepsilon)(N-1)$ bits above one component, and its samples read from the anchor, the $30$ samples that one
+component needs at $1\%$ error: with a correlation length of half the context and $\nu=2$, a component costs $1.83$ bits at $10\%$ error, $2.08$ at $5\%$ and $2.66$ at $1\%$. The ceiling is the largest
+public training set, $5\times10^9$ images with text~\cite{cherti2023}, the ceiling of what can be labelled today, which meets the line at about 34 bits of complexity. The reading of
+Fig.~\ref{fig:scaling}b is then this: to gain complexity one needs samples, exponentially; the samples that exist reach, with labels, about 20 components at $90\%$ accuracy, 17 at $95\%$ and 14 at
+$99\%$, the lower end of the dimensions that the published exponents imply, and these are upper bounds, since an exponent measured on a training set not yet large enough is smaller than the
+law's. The accuracies that the models of practice reach, $90$ to $95\%$, are thus within what labels can buy for the simplest of their tasks; the larger dimensions, and the accuracy of $99\%$ at
+any task beyond a dozen components, lie above the ceiling. There learning by examples meets its limit, and the way beyond is a different object of learning, not a larger training set.
+The samples that a learner needs are of the order of the entropy of the class of responses it must tell apart~\cite{kolmogorov1959,yangbarron1999}: the class of smooth functions of $N$
+components has the entropy $2^{\Sigma N}$ of Eq.~\eqref{eq:L-samples}, while a response produced by a law, a concept of Section~\ref{sec:frame}, is told apart by the few parameters of the law, and
+its entropy grows with them and not with the volume of the context. Learning concepts asks for data that carry them, and a stream continuous in time does: each frame is the target of those
+before it, every frame is a sample, and the concepts are the laws that carry one frame into the next, the principle by which representations are learned from
+video~\cite{wiskott2002,mobahi2009,bardes2024} and the basis of the programme of learning models of the world by prediction~\cite{lecun2022}. Learning the concepts from the flux, without fitting
+examples, is what the rest of the paper is about.
+
+\section{Learning by concepts: the self-consistent game}\label{sec:outlook}
+
+Fig.~\ref{fig:scaling}b sets the way of learning for complex tasks: the targets must come from the data, and the data arrive as a flux. What is needed is \textbf{temporal continuity}: a stream
+whose records change from one time to the next while carrying the same context through them, so that the records of one time predict those of the next, and the prediction has the context
+as its invariant. A stream of video with objects that move is of this kind, its intensities flowing from one frame to the next; so is sound, and so is text. Nothing else is given: no target,
+no rule, no structure on the flow, only the records in the order in which they arrive.
+
+That a mind learns its world from such a stream is a scientific position of long standing. The brain is held to carry a generative model of its sensations and to learn it by
+maximising its evidence through a variational free energy, a recognition of the hidden causes alternating with a learning of the model~\cite{dayan1995,friston2010}; predictions descend the
+cortical hierarchy and the errors of the prediction ascend it~\cite{raoballard1999}; and the invariances of perception are learned from the transformations that the stream carries in time,
+what varies slowly being what is kept~\cite{foldiak1991,wiskott2002}. The quantity maximised below is that variational free energy. What these accounts leave open is what the learning
+finds, from which streams, and at what cost, and this section derives it: told nothing but the form of the observation, Eq.~\eqref{eq:observation}, with its frames, and with the evidence of
+the stream as its only target, the learning finds the footprints, the generators of the frames and, for each sample, its context and its frame, each determined by the others, at a cost in
+samples that the derivation gives. We call it the \textbf{self-consistent game}, the game with no rule; what it learns are concepts, the generators of the frames, and what it does with each
+sample is to align it with them. The linear problem that finds the
+context when the frames are fixed serves it as a start.
+
+\subsection{The stream}\label{sec:G-rule}
+
+The stream is Eq.~\eqref{eq:observation} with the frames of Section~\ref{sec:frame}, in time:
+\begin{equation}\label{eq:G-stream}
+z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar w_j{}^a\,{\tilde x}_a(t)+e_i(t),
+\end{equation}
+the context, the frame parameter $\mathbf s$ and the background each changing from one time to the next, the background independent of the context and of the frame, as in Section~\ref{sec:frame},
+and independent from one time to the next, $\avg{\mathbf e(t+1)\mathbf e(t)^\top}=0$. The records are centred on their mean over the stream, which removes the mean of the
+background and the footprint of the mean context at once, so that every term has zero mean.
+
+
+\subsection{The self-consistent game}\label{sec:G-nonlinear}
+
+The game is derived step by step from the field theory of Section~\ref{sec:learn-context}, in the notation of Section~\ref{sec:frame}: $\bar w$ the reference footprints, $M\times N$;
+$e^{s_kQ^k}$ the frame of parameter $\mathbf s$, Eq.~\eqref{eq:family}; $e^{s_kQ^k}\bar w$ the footprints seen in that frame; ${\tilde{\mathbf x}}$ the context and $\mathbf e$ the background, with the densities $p_x$ and $p_e$
+of Section~\ref{sec:data-spaces}, general until Step 4.
+
+\emph{Step 1, the principle.} In Section~\ref{sec:learn-context} the field was not given a form; it was defined by the evidence, Eq.~\eqref{eq:L-theta}, the probability of the responses with the field integrated
+out, and the constants of the prior were those that made the evidence largest. The footprints of a stream are defined the same way. By Eq.~\eqref{eq:G-stream}, a record, its context and its
+frame have the joint probability
+\begin{equation}\label{eq:G-joint}
+p(\mathbf z,{\tilde{\mathbf x}},\mathbf s)=p_e\big(\mathbf z-e^{s_kQ^k}\bar w\,{\tilde{\mathbf x}}\big)\,p_x({\tilde{\mathbf x}})\,p(\mathbf s),
+\end{equation}
+the background that the record leaves once the footprinted context in its frame is removed, times the probabilities of the context and of the frame, $p(\mathbf s)$ the prior on the frame.
+The unknowns of the stream are the reference footprints $\bar w$ and the generators $Q^k$, and what is maximised over them is the probability of the stream: the product over the samples,
+independent given the unknowns, of the probability of each record, $p(\mathbf z_t)$, in which what the sample carries of its own, its context and its frame, is integrated out, not maximised
+over. The logarithm turns the product into a sum, and the \textbf{evidence of the stream} is
+\begin{equation}\label{eq:G-evidence-def}
+L[\bar w,Q]=\log\prod_tp(\mathbf z_t)=\sum_t\ell_t,\qquad \ell_t=\log p(\mathbf z_t)=\log\int d\mathbf s\int d{\tilde{\mathbf x}}\;p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s).
+\end{equation}
+The footprints and the generators are those that make $L$ largest; nothing is chosen, the data define the unknowns through what makes them most probable. The posterior over what a sample
+carries, its context and its frame given its record, is $p({\tilde{\mathbf x}},\mathbf s\,|\,\mathbf z_t)=p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)/p(\mathbf z_t)$, and the average of a quantity over it is written $\avg{\cdot}_t$. The evidence
+has a self-consistent form. For any density $q({\tilde{\mathbf x}},\mathbf s)$ of what a sample carries,
+\begin{equation}\label{eq:G-F}
+L\;\ge\;F[\bar w,Q,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)\big\rangle_q+H(q)\Big),
+\end{equation}
+with $H$ the entropy, and the bound is reached when $q$ is the posterior: $F$ is the \textbf{self-consistent evidence}, a function of the unknowns of the stream and of the knowledge the stream has
+of each sample, maximised over both together, and at its maximum it is the evidence itself. Its stationarity in $q$ gives the posterior; its stationarity in $\bar w$ and the $Q^k$, with $q$ the
+posterior, gives the equations of the next step in one line, the posterior average of the derivative of the log-density.
+
+\emph{Step 2, the stationarity.} The footprints and the generators enter the joint probability only through the background that the sample would have at a hypothesised context and
+frame,
+\begin{equation}\label{eq:G-residual}
+\mathbf e_t({\tilde{\mathbf x}},\mathbf s)=\mathbf z_t-e^{s_kQ^k}\bar w\,{\tilde{\mathbf x}},
+\end{equation}
+which at the true values is the sample's own background. The stationarity of $F$ in $\bar w$ and in the $Q^k$, with $q$ the posterior, is the posterior average of the derivative of $\ln p_e$ at that
+background, which brings out the \textbf{score} of the background, $\varsigma^i(\mathbf e)=-\partial\ln p_e/\partial e_i$, the derivative of its log-density of Eq.~\eqref{eq:Gpull}:
+\begin{equation}\label{eq:G-score}
+\frac{\partial L}{\partial\bar w_j{}^a}=\sum_t\Big\langle\big(e^{s_kQ^k}\big)_i{}^j\,\varsigma^i(\mathbf e_t)\,{\tilde x}_a\Big\rangle_t=0,\qquad
+\frac{\partial L}{\partial(Q^k)_i{}^j}=\sum_t\Big\langle s_k\;\varsigma^i(\mathbf e_t)\,\bar w_j{}^a{\tilde x}_a\Big\rangle_t=0 ,
+\end{equation}
+to the first order in $\mathbf s$ for the generators, with $\mathbf e_t=\mathbf e_t({\tilde{\mathbf x}},\mathbf s)$ inside the averages (\SIsec{si:profile}). These hold for any densities of context and background, and
+Eq.~\eqref{eq:G-F} is what says whether their iteration has converged.
+
+\emph{Step 3, the fixed point.} To see what Eq.~\eqref{eq:G-score} determines, let the stream come from true footprints $\bar w^\ast$ and true generators $Q^{\ast k}$, and take the sum over the samples
+as an average over the density $p^\ast(\mathbf z)$ of the records of the stream. With $p_{\bar w,Q}(\mathbf z)$ the density of a record in the model of Eq.~\eqref{eq:G-joint}, its context and its frame integrated
+out, the evidence per sample is
+\begin{equation}\label{eq:G-fixed}
+\frac1B\,L[\bar w,Q]\;\longrightarrow\;\big\langle\ln p_{\bar w,Q}(\mathbf z)\big\rangle_{p^\ast}=-H(p^\ast)-\mathrm{KL}\big(p^\ast\,\big\|\,p_{\bar w,Q}\big),\qquad \mathrm{KL}(p\,\|\,q)=\int p\,\ln\frac pq ,
+\end{equation}
+with $H$ the entropy of the records and $\mathrm{KL}$ the divergence of Kullback and Leibler of the stream from the model. This is the quantity the game makes smallest. The divergence is positive, and
+it vanishes only where the two densities coincide: the evidence is largest at the true footprints and the true generators, and at those related to them by the gauge of
+Section~\ref{sec:frame}, the transformations of the context and of the reference frame that leave the density of the records unchanged. The statement is exact. It holds at every order in the
+frames, for the three types of frame, and for any density of the background: the game returns the concepts of the stream, with no bias left by the frames it has not been told. If the
+stream is not of the class of the model, a background of another density, the game returns the member of the class closest to the stream in divergence, and the evidence, compared
+between classes, says which class the stream is in.
+
+\subsection{The solution}\label{sec:G-solution}
+
+\emph{The Gaussian background.} For a Gaussian context and background the integrals of Eq.~\eqref{eq:G-evidence-def} are explicit. With $h$ the metric of the background, Eq.~\eqref{eq:hmetric}, $\Sigma_0=\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}$
+the covariance of the context, and $h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k}$ the metric of the background seen in the frame $\mathbf s$, the record given its frame is Gaussian, and by the identity of Woodbury,
+\begin{equation}\label{eq:G-loglik}
+\begin{aligned}
+\log p(\mathbf z\,|\,\mathbf s)&=-\tfrac12\,\mathbf z^\top h\,\mathbf z+\tfrac12\,\mathbf u(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u(\mathbf s)-\tfrac12\log\det\big(\Sigma_0J_{\mathbf s}\big)+\text{const},\\
+\mathbf u(\mathbf s)&=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z,\qquad J_{\mathbf s}=\Sigma_0^{-1}+\bar w^\top h_{\mathbf s}\,\bar w .
+\end{aligned}
+\end{equation}
+$\mathbf u(\mathbf s)$ is the \textbf{match} of the record with the footprints in the frame $\mathbf s$: the record projected on $e^{s_kQ^k}\bar w$ in the metric $h$, the matched filter, a cross-correlation for a shift.
+$J_{\mathbf s}$ is the information of the sample on its context in that frame, $K+G$ of Eq.~\eqref{eq:info-sum}, constant for a symmetry of the background. Three things follow. The posterior over the
+frame of a sample is $p(\mathbf s\,|\,\mathbf z_t)\propto p(\mathbf s)\,e^{\frac12\mathbf u_t(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u_t(\mathbf s)-\frac12\log\det\Sigma_0J_{\mathbf s}}$: the frames that align the record with the footprints are those that
+make the match large. The context given the frame has mean $\hat{\mathbf x}(\mathbf s)=J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$ and covariance $J_{\mathbf s}^{-1}$, the cloud of the van Trees bound of Section~\ref{sec:frame}. And the
+stationarity of Eq.~\eqref{eq:G-score} in the footprints is, for a symmetry,
+\begin{equation}\label{eq:G-profile}
+\bar w=\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\;e^{-s_kQ^k}\mathbf z_t\,\hat{\mathbf x}_t(\mathbf s)^\top\Big]\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\,\big(\hat{\mathbf x}_t(\mathbf s)\hat{\mathbf x}_t(\mathbf s)^\top+J^{-1}\big)\Big]^{-1},
+\end{equation}
+the records brought back to the reference by their posterior over the frame, weighted by the context they carry and normalised by its second moment. For a frame that is not a symmetry of the
+background, $e^{s_kQ^{k\top}}h$ replaces $h\,e^{-s_kQ^k}$ and the determinant of $J_{\mathbf s}$ enters the posterior; the equation keeps its form.
+
+\emph{How the frames are removed.} By Eq.~\eqref{eq:G-fixed} the true footprints solve Eq.~\eqref{eq:G-profile}, and it is worth seeing how. Take one component, the frame of a sample as its own less an error
+$\boldsymbol\epsilon$, $\mathbf s=\mathbf s_t-\boldsymbol\epsilon$, and the record brought back, $e^{-s_kQ^k}\mathbf z_t=e^{\epsilon_kQ^k}(\bar w^\ast{\tilde x}_t+\tilde{\mathbf e}_t)$, with $\tilde{\mathbf e}_t$ the background brought to the frame of the sample. The numerator of
+Eq.~\eqref{eq:G-profile} has two parts. The part from the signal, averaged over the posterior of the error, is $\avg{e^{\epsilon_kQ^k}}\bar w^\ast$, the true footprint diffused along its orbit by the error of
+the frame: for a shift, a blur. The part from the background does not average to zero, because the posterior over the frame of a sample is displaced by that sample's own background, toward
+the frame in which the background resembles the footprint; brought back with that frame, the background adds what the diffusion took. To the second order in the error, for one shift, the
+two are $+\Delta\,\partial_p^2\bar w^\ast$ and $-\Delta\,\partial_p^2\bar w^\ast$, with $\Delta$ the variance of the posterior over the error, and they cancel. An alignment that estimates the frame of each record and averages the records as if
+the error were independent of them keeps the first part alone, and returns the footprints blurred; the game carries the dependence in its posterior, and returns them as they are.
+
+\emph{The samples.} With $B$ samples the footprints and the generators that the game returns scatter about the true ones, with a covariance that is the inverse of $B$ times the information
+$\mathcal I$ that one sample carries on them. A sample whose context and frame are not known carries what it would if they were, less what their uncertainty removes~\cite{orchard1972,louis1982}:
+\begin{equation}\label{eq:G-information}
+\mathcal I=\Big\langle\big\langle-\partial\partial\ln p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)\big\rangle_t\Big\rangle-\Big\langle\mathrm{Cov}_t\big(\partial\ln p(\mathbf z_t,{\tilde{\mathbf x}},\mathbf s)\big)\Big\rangle ,
+\end{equation}
+the derivatives taken in the footprints and the generators, the inner average and the covariance over the posterior of sample $t$, the outer average over the stream: the complete information
+less the missing one. For the footprint of one component, a shift along a ring of coordinate $p$ and a white background of variance $\sigma^2$, the derivative of the log-density of the complete
+record is ${\tilde x}(e^{-sQ}\mathbf z_t-\bar w{\tilde x})/\sigma^2$, and the complete information is $\avg{{\tilde x}^2}/\sigma^2$ on every direction of the records. On a Fourier mode $e^{ikp}$ on which the footprint has no signal,
+the record enters through its background alone, the covariance of Eq.~\eqref{eq:G-information} is that of ${\tilde x}\,e^{-iks}$ over the posterior, and
+\begin{equation}\label{eq:G-transfer}
+\mathcal I_k=\frac1{\sigma^2}\Big\langle\Big|\big\langle\hat x(s)\,e^{-iks}\big\rangle_t\Big|^2\Big\rangle ,\qquad \rho_k=\frac{\sigma^2\,\mathcal I_k}{\avg{{\tilde x}^2}} :
+\end{equation}
+the posterior average, over the frame of the sample, of the context read times the phase that the frame gives to the mode, squared, and averaged over the stream; $\rho_k$ is the fraction of the
+complete information that is retained. A sample whose frame is known keeps all of it; a sample whose frame is spread over more than $1/k$ keeps none on that mode. To the leading order in
+the variance $\Delta=1/I$ of the error of the frame, with $I=\avg{{\tilde x}^2}|\partial_p\bar w|^2/\sigma^2$ the information of a sample on its frame and $E=\avg{{\tilde x}^2}|\bar w|^2/\sigma^2$ the energy of the footprint,
+\begin{equation}\label{eq:G-rho}
+\rho_k\simeq1-\frac1E-\frac{k^2}{I} ,
+\end{equation}
+the first loss from the context not being known, the second from the frame. The error of the frame is thus the resolution of the footprints: a mode finer than $\Delta^{1/2}$ is learned slowly or not
+at all, and the modes of the footprint itself, $k^2\lesssim I/E$, are learned at nearly the rate of a known frame when its energy is large. For a footprint with $M_w$ modes of its own, learned to a
+relative error $\varepsilon_w$,
+\begin{equation}\label{eq:G-law}
+B\simeq\frac{M_w}{\varepsilon_w\,E\,\rho(E)} ,
+\end{equation}
+with $\rho(E)$ the fraction retained on those modes: linear in the size of the footprint, inverse in its energy, and without the number of components, since the same samples serve every
+component of the context. This is the law of the samples for a concept whose generator is known, against Eq.~\eqref{eq:L-samples} for examples; the loss $\rho$ is a crossover in the energy and
+not a threshold, and the numerics below measure it. The same identity gives the rate of the iteration, which contracts the error on a mode by $1-\rho_k$ at each step: the modes of the
+footprint converge in a few iterations and the finest ones slowly. On a finite stream the modes that carry no information fit the background, and the footprints need there what the field
+of Section~\ref{sec:learn-context} has, a prior on their smoothness with its constants fixed by the evidence. For a dilation the same holds in the coordinate in which it is a shift,
+Section~\ref{sec:frame}; for a frame that changes the background Eq.~\eqref{eq:G-information} holds as it stands, and its closed form, with the information on the generators themselves, is the next
+step of this work.
+
+\subsection{The scheme, and a new sample}\label{sec:G-scheme}
+
+\emph{The scheme.} On the data the game is the iteration of expectation and maximisation~\cite{dempster1977} on the self-consistent evidence $F$, Eq.~\eqref{eq:G-F}: the posterior of each sample at the
+current footprints and generators; then the footprints, by Eq.~\eqref{eq:G-profile}, and the generators, by the stationarity of $F$ in the $Q^k$, at the current posteriors. The posterior over the
+frame is computed on a grid of the frames, the match being one product per frame; where it has several peaks all are kept. The iteration needs a start, and the stream gives one: with a flat
+posterior over the frames, Eq.~\eqref{eq:G-profile} is the leading eigenvectors of the covariance of the records, the problem with the frames fixed, which is linear, the iteration of Arnoldi of
+the dynamic mode decomposition and of the Koopman operator~\cite{rowley2009,schmid2010,brunton2022} with the samples in place of a flow, and gives the number of components, from its
+eigenvalues above the noise of random matrices~\cite{bao2019}, the footprints blurred by the frames, and the directions of their orbit for the generators (\SIsec{si:games}).
+
+\emph{A new sample.} Once the stream is learned, $\bar w$ and the $Q^k$ are known and a new record $\mathbf z$ needs no iteration. Its posterior over the frame is one match per frame of the grid,
+$\mathbf u(\mathbf s)=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z$, computed at once by a Fourier transform for a shift; its context is read as the posterior mean averaged over the frames,
+$\hat{\mathbf x}=\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z)\,J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$, with the cloud $J^{-1}$ about it, the error that no reading of one sample can pass. The frame of the sample is the mode of its posterior,
+and the height of the evidence at that frame, above its value for the background alone, says how well the record is aligned with the concepts. A record is read through the concepts
+the stream has given so far: a record presented again after the stream has grown is read with the components it has gained. In the flux, the new sample also updates the solution: the sums of
+Eq.~\eqref{eq:G-profile} are running averages, to which the sample adds its own term, so that the footprints and the generators are learned as the stream arrives, with nothing stored but those
+averages.
+
+\emph{What is learned.} The stream has no target, and what it determines is not the context of a task but its own: every structure that persists above the background is learned, at the rate
+that its energy allows, Eq.~\eqref{eq:G-law}; a structure present in few records contributes little to the evidence and is background, until the stream carries it often enough. A stream of video with
+houses, people and cars carries all of them, with their motions and interactions.
+
+\subsection{Numerics}\label{sec:G-numerics}
+
+The tests are on a ring of 200 pixels with one component, a Gaussian footprint of width 4, shifts of spread 4 pixels rounded to the grid, and a white background of unit variance
+(\SIsec{si:profile}); energies are in units of the variance of the background.
+
+\emph{The fixed point.} One step of Eq.~\eqref{eq:G-profile} applied at the true footprint, on 40000 samples, with its numerator split in the two parts: the part from the signal alone is the
+footprint blurred to width $4.11$, $4.24$ and $4.40$ and reduced to $0.93$, $0.84$ and $0.72$ of its energy at $E=50$, 20 and 10; the full step returns the footprint at width $4.01$, $4.00$ and $4.01$,
+with its energy to one part in a thousand and an agreement with the true footprint of $0.99997$, $0.99997$ and $0.99994$; the part from the background overlaps the difference of the two at
+$0.98$ to $0.998$. Started from the linear problem, the footprint blurred to width $5.1$ by the frames, the iteration reaches width $4.0$ in one to five steps at every energy from 10 to 500.
+Started from a random profile it converges at $E=50$ and locks into a wrong fixed point at $E=500$, with an evidence of $253$ against $260$ per sample: the evidence has other maxima, more
+of them the sharper it is, and the iteration needs its start.
+
+\emph{The samples.} The game iterated from the true footprint on 12000 samples, four streams. On the modes of the footprint itself, 39 modes, the relative error is $8.5\times10^{-5}$, $1.8\times10^{-4}$,
+$3.8\times10^{-4}$, $1.1\times10^{-3}$ and $5.2\times10^{-3}$ at $E=50$, 20, 10, 5 and 2, against $7.0\times10^{-5}$, $2.0\times10^{-4}$, $4.5\times10^{-4}$, $1.2\times10^{-3}$ and $5.3\times10^{-3}$ from
+Eq.~\eqref{eq:G-transfer}; it falls as $1/B$, from $2.6\times10^{-3}$ at 750 samples to $4.4\times10^{-5}$ at 48000 for $E=20$; and it exceeds the value for known frames and contexts by factors of
+$1.3$, $1.1$, $1.2$, $1.7$ and $3.2$: not knowing the frames costs little above an energy of about 10, and a factor three at 2, with no threshold. The fraction retained falls with the fineness
+of the mode: at $k=0.25$, $0.5$, 1 and 2 radians per pixel it is $0.95$, $0.87$, $0.68$, $0.36$ at $E=50$, $0.79$, $0.60$, $0.27$, $0.04$ at $E=10$, and $0.44$, $0.20$, $0.03$, $0.00$ at $E=2$. On the modes
+without signal the measured variance is $1.02$, $1.13$ and $1.00$ times that of Eq.~\eqref{eq:G-transfer} at $E=50$, 20 and 10.
+
+\emph{The concept against the examples.} A response that is the orbit of two commuting generators, two plane waves across $[-1,1]^N$ with $2N+4$ parameters, learned from the same labelled
+samples by the field of Section~\ref{sec:learn-context} and by fitting the generators (\SIsec{si:profile}): to an error of $1\%$ of the variance the generators need 10, 15, 15 and 30 samples
+for $N=1$ to 4, and the field 20, 80, 640 and 1280; on a generic smooth response, which no small generator produces, the generators stop at an error of $0.68$ and the field reaches $1\%$ at
+640 samples. The gain is that of the class, and the evidence says which class a response is in.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\section{The scripts behind the figures and the tests}\label{sec:testdata}
+
+Each figure and test is produced by a script in \texttt{theory\_figures}:
+\begingroup\raggedright
+\begin{itemize}[nosep]
+\item \texttt{make\_fig\_problem.py}: Fig.~\ref{fig:problem};
+\item \texttt{make\_fig\_field.py}: the figure of the field, the clouds and the scales of the training set, in the \SIsec{si:numerics};
+\item \texttt{make\_fig\_scaling.py}: Fig.~\ref{fig:scaling}, from the results of \texttt{make\_learning\_curve\_test.py}, and \texttt{make\_complexity\_collapse.py} for its panel (d);
+\item \texttt{make\_field\_combined\_test.py}, \texttt{make\_field\_local\_test.py} and \texttt{make\_field\_local2d\_test.py}: the field and prior terms together, and the measured clouds;
+\item \texttt{make\_ladder\_test.py}, \texttt{make\_meshless\_test.py}, \texttt{make\_meshless\_ladder.py} and \texttt{ichol\_ordered.py}: the computation on the record;
+\item \texttt{make\_prior\_projection\_test.py} and \texttt{make\_prior\_nonstationary\_test.py}: learning the prior across the record.
+\end{itemize}
+\endgroup
+
+\end{document}

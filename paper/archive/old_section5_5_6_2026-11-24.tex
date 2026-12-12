@@ -1,0 +1,107 @@
+\subsection{Frames: the open problem}\label{sec:G-frames}
+
+With a frame for each sample, $w(t)=T(t)\,w$, the games average over the transformations, and what they find depends on how large and how fast the transformations are against the features of the
+footprints. The tests that follow take for the frames cyclic shifts of the records by whole numbers of pixels, permutations of the records and so isometries, symmetries of a white
+background: the background stays white and independent between the records whatever the frame, a frame acting on the footprints alone is the same as one acting on the whole record, and the
+likelihood of a frame has no determinant to depend on it. Real frames are more general: shifts by fractions of a pixel and rotations need interpolation, changes of scale and of gain are invertible
+but not isometries, occlusion, cropping and the projection of a scene to an image are not invertible and leave a sample only part of its context, the background is in part transformed with the
+scene and in part added after it, $\mathbf z=T(t)(w\tilde{\mathbf x}+\mathbf e_{\rm scene})+\mathbf e_{\rm sensor}$, and the frames have many parameters at once, or, in language, no structure of a group. On a ring of 200 records with
+three components imprinting bumps of width 4, shifted by a frame (\SIsec{si:games}): shifts well below the width, of $\pm2$, are not seen, and the three components are found;
+shifts of $\pm6$, independent from sample to sample, weaken the components and add, in the masked game, two weak directions that lie mostly in the tangent of the orbit of the shifts, the derivatives of
+the footprints along the ring, while the next-step game, for which shifts independent in time have no gain, finds the three components alone; a frame that drifts slowly is persistent, and the
+next-step game finds it with the context, seven components; shifts over the whole ring leave no trace in the covariances, and the linear games find nothing. The games give the context together with
+its frames, $w(t)\tilde{\mathbf x}(t)$, not the context alone. The response is a function of the context, $F(\tilde{\mathbf x})$, but what is found is the context transformed by its frame, and the field learns on it a function that
+changes with the frame: with the slow frame, the field on the coordinates found learns where the field on the records learns nothing, but stays three orders of magnitude behind the field on the
+context, with errors from $0.36$ to $0.11$ between 50 and 400 samples, and a correlation length for each coordinate, which drops a direction, does not undo a transformation that acts on the others.
+
+The problem of the frames is to find $F(w(t)\tilde{\mathbf x}(t))$ as a function of $\tilde{\mathbf x}$ alone, with $w(t)$ and $\tilde{\mathbf x}(t)$ both random. Three routes are open. Augmenting the data with transformations, $Y\mathbf z=Yw\tilde{\mathbf x}+Y\mathbf e$,
+and learning on the transformed context as a new context enlarges the context by the parameters of the transformations, against the law of Eq.~\eqref{eq:L-samples}, whose resource is the smallness of
+the context; augmentation is useful instead as a game, in which transformed copies of a sample are made to agree~\cite{haochen2021}. Equivariance maps a transformation of the input to a shift of the
+output, and a common point in the output, a maximum, brings the samples to one frame, as the first layers of a convolutional network do; the games build a graph of the samples, in which the orbits
+of the frames are walks, and bringing the samples to one frame is choosing a point on each orbit. Invariance looks for features that change with the context and not with the frame: an invariant
+$f$ satisfies $\xi_k\cdot\nabla f=0$ for each generator $\xi_k$ of the transformations, an equation of motion whose characteristics are the orbits, and invariance on average, the least change under the frame at a
+fixed variance, is an eigenvalue problem, that of the slowest features of the samples in time~\cite{wiskott2002}, linear in its parameters on features quadratic in the records. The count of the invariants
+is the dimension of the space of the orbits: for transformations of $g$ parameters acting on the context and its frames, of dimension $N+g$, with orbits of dimension $g$, $N$ invariants, as many as the
+components of the context, where the action has no fixed points; that the invariants of a group acting algebraically separate its general orbits, their number the codimension of the orbits,
+is the theorem of Rosenlicht~\cite{rosenlicht1956}.
+
+Invariance on average works on the toy model, where the frame changes faster than the context. With the context of persistence $0.99$ and the shift drifting with persistence $0.8$, about 4 pixels
+(\SIsec{si:games}), the next-step game finds the context with the frame, 10 to 13 coordinates; on their linear and quadratic features, the generalised eigenvalue problem of the least change from one step to
+the next at a fixed variance gives a gap in its spectrum after exactly nine features, $0.05$ to $0.21$ against $0.45$ and above for footprints of energy 50, $0.018$ to $0.085$ against $0.36$ and above for energy 500,
+the slowness of the frame being $0.4$. Nine is the number of polynomials of degree at most two in three variables: the slow features are the functions of the context alone, which its three components
+generate, as the count of the invariants requires. A linear map of the nine slowest features explains $93$ to $95\%$ of the variance of each component of the context at energy 50, and $99\%$ at energy 500. The
+field learns the response on them down to a floor that the part of the context not explained leaves, $0.095$ and $0.019$ at 400 samples for the two energies, against $0.126$ and $0.024$ on the coordinates of the
+game and $7.5\times10^{-5}$ on the context itself: the floor is the noise of the records carried through the products of the features, and falls with the energy as $s^{-0.7}$, to $0.0038$ at energy 5000, with no part that the
+energy does not remove; features of degree three, whose slowest are again the functions of the context, nineteen of them, the polynomials of degree at most three in three variables, and the
+filtering of the slow features in time do not lower it. Where the frame is as slow as the context, or slower, the slowest features are those of the frame, and invariance by slowness fails; where the frame
+covers the whole space, as shifts over the whole ring, the invariants of degree two do not separate the orbits, and those of degree three are needed, as in the problem of aligning many copies of a
+signal under random shifts.
+
+Alignment and invariance describe the same thing, the space of the orbits: choosing a point on each orbit, a section of the orbits, gives coordinates that do not change with the frame and that
+separate the orbits, invariants built in two steps. They differ in their noise. Aligned, a sample is again $w\tilde{\mathbf x}+\mathbf e$, linear in its context, and is read as in Section~\ref{sec:G-noise}; the invariants form products of
+the noisy records and carry their noise further; but alignment needs the frame of each sample, which a sample whose records are weak against the background does not give. The probability of the records
+given the context, with the frame integrated out, $p(\mathbf z\,|\,\tilde{\mathbf x})=\int p(\mathbf z\,|\,\tilde{\mathbf x},g)\,p(g)\,dg$, contains both: where one frame dominates its posterior it is alignment, and where many share it, it averages over
+them. On the toy model with the faster frame (\SIsec{si:games}), with the footprints and the shifts estimated together from the samples with no response, by the likelihood of each sample under the
+footprints with the context integrated out, the error of the response at 400 samples is $0.61$, $0.080$ and $0.014$ aligned, at energies 5, 50 and 500, $0.55$, $0.079$ and $0.014$ averaged over the frames, and
+$0.61$, $0.16$ and $0.022$ on the invariants, against $0.42$, $0.050$ and $0.005$ for the floor of Eq.~\eqref{eq:G-floor} with no frame: the average over the frames is never worse than alignment, equal to it where the
+energy is high, better where it is low, where the estimated shifts spread to $5.3$ pixels against $4$, and both are better than the invariants above the lowest energy, where the three come together. The
+frame costs a factor between $1.3$ and $2.8$ over the floor of the records. Below energy 5, alignment fails: at energies 2 and 1 the estimated shifts spread to $6.6$ and $7.5$ pixels, and the share of the variance of the context that the
+reading explains falls to $0.54$ and $0.27$ aligned and $0.60$ and $0.36$ averaged, against $0.61$ and $0.44$ on the invariants, which there win, as in the alignment of signals under shifts, the average over the
+frames, built on footprints estimated from samples badly aligned, keeping part of the failure of alignment; at these energies no reading leaves enough of the context to learn the response.
+
+What the average still assumes is the family of the frames, here the shifts. The family can be learned. A family of frames with one parameter $s$ is a one-parameter group, $T_s=\exp(sG)$, with a generator $G$, a
+matrix on the records; learning $G$ from images and their transformed copies, by the matrix exponential, with a prior on $G$ and the parameter of each copy integrated out, is the Lie-group approach to visual
+invariance~\cite{rao1998,miao2007,culpepper2009,sohldickstein2010}, and the Lie algebra learned from the invariance of the distribution of the data is its present form, symmetry
+discovery~\cite{dehmamy2021,yang2023}. We generalise it in three ways: the generator is one more parameter fixed by the evidence, as those of Eq.~\eqref{eq:L-theta}; the games supply what it is learned
+from, the tangent of the orbits; and the result is measured where the learner pays, in the error of the response. The generator is that of Section~\ref{sec:frame}, $G=-\tfrac12(vD+Dv)+a$ on the ring, with $D$ the derivative along the ring, $v(p)$ the velocity field and $a(p)$ the gain, and
+$a=0$ on this rung, $G$ antisymmetric and $T_s$ an isometry. On the ring, $v$ is expanded in the Fourier modes up to the third, seven parameters, and the scale of $s$ is fixed by the velocity averaged over the
+footprints, one pixel per unit (\SIsec{si:games}). What the games can learn of a generator is decided by
+its two parts, $G=A+S$, antisymmetric and symmetric, and by its orbit on the footprints (\SIsec{si:games}): the games of second order, which read the covariance of the records from one step to the next, see
+the generator only through that orbit, $\mathrm{span}\{w_a,Gw_a,G^2w_a,\dots\}$, and nothing of its action on the background, so that a generator whose orbit stays in the span of the footprints is invisible to them;
+the antisymmetric part leaves every moment of the background unchanged, while the symmetric part alone changes its covariance, without sign, its fourth moments, with sign, and the determinant of the likelihood
+of a frame. A shift is all $A$ and its orbit leaves the span, so the games find it in their span; a gain is all $S$ and its orbit on a narrow bump stays in the span, so the games find it in the energies
+of the background and nowhere else. The two cases below are the two halves of this statement, and a frame with both parts is its prediction: the span gives $v$, the energies give $a$. From the games alone: the next-step game gives a subspace $U$ that contains
+the footprints and their derivatives, at energy 50 eleven directions with $99$, $89$ and $77\%$ of the footprints, of their first and of their second derivatives; the directions of the footprints, $\hat w_a$, are the three leading
+directions of the covariance of the samples, $96\%$ in their span, where the slowest linear features, the footprints blurred by the frame, have $75\%$; and $G$ must keep the footprints inside the subspace, $G\hat w_a\in U$,
+the quotient $\sum_a\|P_\perp G\hat w_a\|^2/\sum_a\|G\hat w_a\|^2$, $P_\perp$ the projection off $U$, minimised over $v$, an eigenvalue problem of size seven. Its spectrum shows what the games cannot fix: three equal small eigenvalues,
+$0.039$, $0.041$, $0.048$, then $0.23$ at energy 50, $0.0039$ to $0.0044$ then $0.036$ at energy 500, one velocity for each bump. The spans fix that each footprint moves along its orbit, not that the footprints move
+together, and the minimiser moves the three bumps at velocities $-0.02$, $2.02$ and $0.89$. The samples fix the rest: the evidence of the unlabelled samples with the frame integrated out, $\sum_t\log\sum_s p(s)\,p(\mathbf z_t\,|\,s)$,
+maximised over $v$ together with the footprints and the prior on $s$, brings the velocities to $1.006$, $1.005$, $1.010$ at energy 50 and $1.002$, $1.000$, $1.003$ at 500, and the average over the learned frames reads the context
+and learns the response as the known shifts do: the share of the context explained $0.9835$ and $0.9983$ for both, the error at 400 samples $0.079$ and $0.0140$ against $0.079$ and $0.0141$, where the family from the spans alone
+leaves $0.144$ and $0.31$. At energy 5 the samples carry the frame weakly, the velocities come to $1.12$, $0.98$, $0.98$, and the learned family costs, $0.55$ against $0.53$ at 400 samples and $0.88$ against $0.77$ at 100. The
+discretisation of the exponential costs nothing: with the true velocity, the family is within $0.003$ of the shifts and gives the same errors.
+
+The first rung above the isometries is a frame that is invertible and changes the background: a gain, $T_s=\exp(sG)$ with $G=a$, $v=0$, the illumination of the ring varying from sample to sample, with
+the background split into a part transformed with the scene and a part added after it, $\mathbf z=T_s(w\tilde{\mathbf x}+\mathbf e_{\rm sc})+\mathbf e_{\rm se}$, as Section~\ref{sec:frame} asks: the covariance of the records in a frame,
+$T_s(ww^\top+\sigma_{\rm sc}^2)T_s^\top+\sigma_{\rm se}^2$, now depends on the frame, and the likelihood of a frame carries its determinant. On the ring with the profile $a(p)=\cos(2\pi p/200)$, gains between $0.16$ and $6$,
+and the two parts of the background of equal variance (\SIsec{si:games}), the games see nothing of this frame in their span, three directions at energy 50 against eleven for the shifts: the orbit of
+a gain is tangent to the footprints themselves, $a(p)w_a(p)\simeq a(c_a)w_a(p)$ on a narrow bump, and the first stage, from the spans, has nothing to fit. The bound of the statement is the width of the bumps against
+the profile: with bumps of width 20, $23\%$ of the orbit leaves the span, the game finds five directions, and the evidence reaches the true profile from the span as well as from the energies. The frame shows elsewhere, in the energies of the
+records, whose covariance between two records is $a(p)a(q)$ to first order in $s$ and which the transformed part of the background carries to every record, not to the footprints alone; the leading
+direction of that covariance on the background records, fitted by the modes of the ring, gives the profile to an agreement of $0.983$ at the three energies, and the evidence of the samples brings it to
+$0.999$ to $1.000$, with the gains at the bumps $0.27$ to $0.29$ against $0.31$. The average over the learned frames then learns the response as the true profile does, $0.58$, $0.114$ and $0.035$ at 400 samples
+against $0.58$, $0.109$ and $0.033$ at energies 5, 50 and 500, and $0.68$, $0.121$ and $0.103$ against $0.71$, $0.117$ and $0.076$ at 100. The likelihood of the isometries, which takes the background as white and
+drops the determinant, fails with the true profile in hand, reading the context to $0.18$ to $0.25$ of its variance and leaving errors of $1.5$ to $1.7$: on this rung the frame is found as much in the
+background as in the footprints, and a learner that ignores the background cannot align. A gain of this spread also costs more than a shift, $0.109$ against $0.079$ at energy 50 and 400 samples, since
+the samples whose bumps are dimmed carry less of their context. The two halves meet in one frame that moves the records and lights them at once, $G=A+S$ with $v=1$ and $a(p)=0.15\cos(2\pi p/200)$, so that a sample shifted by $s$ pixels is also lit by $e^{s\,a(p)}$,
+gains between $0.25$ and $4$, the two parts not commuting (\SIsec{si:games}). At energy 50 the statement predicts what each statistic returns, and it does: the span of the next-step game gives $v$ with
+the same degenerate triplet as for the shift, $0.038$, $0.045$, $0.053$ then $0.30$, and nothing of $a$; the covariance of the energies of the background gives $a$ to an agreement of $0.90$; and the evidence
+joins them, $a$ at the bumps $0.040$, $-0.172$, $0.039$ against $0.046$, $-0.15$, $0.046$, agreement $0.995$, and $v$ at $0.92$, $1.11$, $0.95$ after four rounds, still drawing together. The learned generator reads $0.959$
+of the context against $0.963$ for the true one and learns the response to $0.130$ at 400 samples against $0.102$; at energy 5 it is within the noise of the fits of the true generator ($0.735$ against $0.740$
+explained, $0.59$ against $0.58$). Ignoring the gain costs the same with either likelihood: with the true $v$ and $a=0$, the likelihood of the isometries and the correct one both read $0.836$ and
+leave $0.222$ at energy 50, $0.592$ and $0.74$ at energy 5. A scene background that persists from step to step, with persistence $0.9$, tests the assumption of the statement that the lagged covariance holds no
+background: the frame, moving the records faster than their width, destroys most of that persistence in the records, what survives inflates the span of the linear game from 10 to 38 directions
+without putting $a$ into it ($0.23$ from the span, $0.91$ from the energies), and the evidence reaches the true generator as before ($0.962$ against $0.964$); the persistent background costs the linear game its
+dimension and the nonlinear one nothing. On this rung the family matters and the determinant does not, the frame being mostly movement and the gain mild; on the previous one it
+was the reverse, and the statement, that $S$ alone enters the determinant, says which it will be. What remains of the ladder is several frames at once and frames that are not invertible.
+
+\subsection{The storage that an accuracy needs}\label{sec:G-storage}
+
+The question is which compression of the field reaches the least description, $B(\varepsilon)$,
+at a chosen accuracy, as in the theory of rate and distortion, and how a learner should choose the accuracy that is good enough for its task, as a person who learns from examples
+does, accepting errors rather than storing every case.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix

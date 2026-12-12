@@ -1,0 +1,297 @@
+\emph{Step 3, the average over the stream, and the self-consistent equation.} To see what Eq.~\eqref{eq:G-score} determines, let the stream come from true footprints $\bar w^\ast$ and true frames $\mathbf s_t$, $\mathbf z_t=T_{\mathbf s_t}\bar w^\ast{\tilde{\mathbf x}}_t+\mathbf e_t$, and take the sum over the samples as an average. The
+derivation goes in five steps: the background in the error of the frame, the posterior over the frame, the score, the averages, the reduction to a symmetry.
+
+(i) The background in the error of the frame. The true frames of the stream are $e^{s_{t,k}Q^{\ast k}}$, with the true generators $Q^{\ast k}$; the hypothesised ones are $e^{s_kQ^k}$, with the
+estimated generators. Write the hypothesised frame as the sample's own less an error $\boldsymbol\epsilon$ of the frame parameter, $\mathbf s=\mathbf s_t-\boldsymbol\epsilon$, and define the operator $E$ that carries the hypothesised frame into the true one,
+\begin{equation}\label{eq:G-E}
+e^{s_{t,k}Q^{\ast k}}=e^{s_kQ^k}\,E,\qquad E=e^{-s_kQ^k}\,e^{s_{t,k}Q^{\ast k}},
+\end{equation}
+an exact product of two exponentials, whose logarithm is given by the series of Baker, Campbell and Hausdorff: to the first order, $E\simeq1+\epsilon_kQ^k+s_{t,k}(Q^{\ast k}-Q^k)$, the error $\boldsymbol\epsilon$
+along the estimated generators and the mismatch of the generators along the frame of the sample, two terms; from the second order the commutators of $Q^k$ with $Q^{\ast l}$ enter. Replace in
+Eq.~\eqref{eq:G-residual} the record by the stream of Eq.~\eqref{eq:G-stream} generated with the true footprints and frames, $\mathbf z_t=e^{s_{t,k}Q^{\ast k}}\bar w^\ast{\tilde{\mathbf x}}_t+\mathbf e_t$, and use Eq.~\eqref{eq:G-E}:
+\begin{equation}\label{eq:G-residual-exp}
+\mathbf e_t({\tilde{\mathbf x}},\mathbf s)=\mathbf e_t+e^{s_kQ^k}\,\mathbf m,\qquad \mathbf m=E\,\bar w^\ast{\tilde{\mathbf x}}_t-\bar w{\tilde{\mathbf x}} :
+\end{equation}
+the background at the hypothesised context and frame is the sample's own plus a mismatch $\mathbf m$, the true footprints brought by the operator $E$ against the estimated ones, carried by the hypothesised
+frame.
+
+(ii) The score, averaged over the background. For two densities $p$ and $q$ of the records, $\mathrm{KL}(p\,\|\,q)=\int p\,\ln(p/q)$ is their divergence of Kullback and Leibler. The score at a
+displacement $\mathbf d$ from the sample's own background, averaged over that background, is a gradient:
+\begin{equation}\label{eq:G-kl}
+\big\langle\boldsymbol\varsigma(\mathbf e_t+\mathbf d)\big\rangle_{\mathbf e_t}=\nabla_{\mathbf d}\,\mathrm{KL}\big(p_e(\mathbf e_t)\,\big\|\,p_e(\mathbf e_t+\mathbf d)\big),
+\end{equation}
+since $\int p_e(\mathbf e)\,\varsigma^i(\mathbf e+\mathbf d)\,d\mathbf e=-\partial_{d_i}\int p_e(\mathbf e)\ln p_e(\mathbf e+\mathbf d)\,d\mathbf e$ and the entropy of $p_e$ does not depend on $\mathbf d$: the divergence of the background from its own copy
+displaced by $\mathbf d$. Its expansion in $\mathbf d$ begins at the second order, $\frac12\mathbf d^\top h\,\mathbf d$, with the Fisher metric $h^{ij}$ of Eq.~\eqref{eq:Gpull} as its Hessian, and continues with the next
+cumulants of the background. The displacement at the hypothesised context and frame is $\mathbf d=e^{s_kQ^k}\mathbf m$, by Eq.~\eqref{eq:G-residual-exp}.
+
+(iii) The self-consistent system. In the two equations of Eq.~\eqref{eq:G-score} the average over the background is the first to be taken, and by Eq.~\eqref{eq:G-kl} the score becomes the
+gradient of the divergence, so that both equations are the stationarity, in $\bar w$ and in the $Q^k$, of one quantity, the \textbf{expected divergence of the mismatch},
+\begin{equation}\label{eq:G-closure}
+\mathcal D[\bar w,Q]=\sum_t\Big\langle\mathrm{KL}\big(p_e(\mathbf e_t)\,\big\|\,p_e(\mathbf e_t+e^{s_kQ^k}\mathbf m)\big)\Big\rangle_t,\qquad \mathbf m=E\,\bar w^\ast{\tilde{\mathbf x}}_t-\bar w{\tilde{\mathbf x}},
+\end{equation}
+the average over the posterior of each sample, its context and its error of the frame, and the sum over the samples the average over the frames of the stream. This is the system the
+nonlinear game solves, to all orders in the cumulants of the background and for the three types of frame at once: the footprints and the generators are those at which the background
+of the stream, displaced by the mismatch they leave, diverges least from itself. It is self-consistent twice over: the posterior over which the average is taken is that of Eq.~\eqref{eq:G-score} with
+the estimated footprints and generators in it, and the generators inside $E$ are the unknowns themselves. Nothing in it is expanded in the error of the frame; the average is over whatever
+the posterior of the error is, computed on the data as it stands.
+
+\emph{The closure.} Where to stop is the one decision of the scheme: the expansion of the divergence in the displacement, stopped at some order. The order needed is decided by the evidence of
+Eq.~\eqref{eq:G-evidence-def}, computed with the score of that order, which carries its own penalty for the terms added, so that the scheme closes on the data alone, with no test set. 
+
+\subsection{The solution}\label{sec:G-solution}
+
+% NOTE (2026-11-26, OPEN): the check make_fixed_point_check.py shows that the true footprint is a fixed point of the exact iteration; the reduction that drops the term in the score of the sample's
+% own background (Step 3 and Eq. G-first) gives the footprint blurred by the error of the frame, which is the signal part of one step and NOT the fixed point. Everything from Eq. G-first to the
+% thresholds of this subsection rests on that reduction and is under revision (see the handover).
+\emph{The expansion of the divergence.} For the background at a displacement $\mathbf d$ from the sample's own, with $h_{ij\dots}=-\avg{\partial_i\partial_j\cdots\ln p_e}$ the derivatives of the log-density averaged
+over the background, the first of which is the Fisher metric $h_{ij}$ of Eq.~\eqref{eq:Gpull},
+\begin{equation}\label{eq:G-kl-exp}
+\mathrm{KL}\big(p_e(\mathbf e_t)\,\big\|\,p_e(\mathbf e_t+\mathbf d)\big)=\tfrac12\,h_{ij}\,d^id^j+\tfrac1{3!}\,h_{ijk}\,d^id^jd^k+\tfrac1{4!}\,h_{ijkl}\,d^id^jd^kd^l+\dots ,
+\end{equation}
+the first order vanishing because the score has zero mean, and every tensor beyond the second vanishing for a Gaussian background. The displacement is $\mathbf d=e^{s_kQ^k}\mathbf m$, Eq.~\eqref{eq:G-residual-exp}.
+
+\subsubsection{The equations at the metric order}\label{sec:G-metric-order}
+
+At the metric order, exact for a Gaussian background and the first step of the closure for any other,
+\begin{equation}\label{eq:G-D2}
+\mathcal D=\sum_t\Big\langle\tfrac12\,\mathbf m^\top h_{\mathbf s}\,\mathbf m\Big\rangle_t=B\,\Big\langle\tfrac12\,\mathbf m^\top h_{\mathbf s}\,\mathbf m\Big\rangle ,\qquad h_{\mathbf s}=e^{s_kQ^{k\top}}h\,e^{s_kQ^k},
+\end{equation}
+with $\avg{\cdot}_t$ the average over the posterior of sample $t$, its context and its frame, the sum over the samples, and, the stream being stationary, $\avg{\cdot}$ one average over the law of a
+sample, its frame $\mathbf s_t$, its background and its context, together with its posterior. Nothing is expanded in the error $\boldsymbol\epsilon$ of the frame, and nothing is assumed of the generators: the
+three types of frame of Section~\ref{sec:frame} are in, through $h_{\mathbf s}$. One thing is fixed, and it is a choice, not an assumption: the reference frame is a gauge, Section~\ref{sec:frame}, and it is
+taken at the mean of the frames of the stream, $\avg{\mathbf s_t}=0$. At the same order the posterior over the frame of a sample is the matched filter: the log-density of the background at the
+hypothesised context and frame is $-\frac12(\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}})^\top h(\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}})$, and integrated over the context,
+\begin{equation}\label{eq:G-match}
+p(\mathbf s\,|\,\mathbf z_t)\propto p(\mathbf s)\int d{\tilde{\mathbf x}}\;p_x({\tilde{\mathbf x}})\;e^{\mathbf u_t(\mathbf s)^\top{\tilde{\mathbf x}}-\frac12{\tilde{\mathbf x}}^\top G_{\mathbf s}{\tilde{\mathbf x}}},\qquad \mathbf u_t(\mathbf s)=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z_t,\qquad G_{\mathbf s}=\bar w^\top h_{\mathbf s}\bar w ,
+\end{equation}
+with $\mathbf u_t(\mathbf s)$ the \textbf{match} of the record with the footprints in the frame $\mathbf s$, the record projected on $e^{s_kQ^k}\bar w$ in the metric $h$, a cross-correlation for a shift, and $G_{\mathbf s}$ the
+metric of Eq.~\eqref{eq:Gpull} pulled back by the footprints in that frame. The posterior is set by the footprints through the match: the frame that aligns the record with them is the one that
+makes it largest.
+
+\emph{The normal equations.} $\mathcal D$ is a function of the entries of $\bar w$ and of the $Q^k$, and its derivatives are ordinary. In $\bar w$ it acts on $\mathbf m$ alone, $\partial\mathbf m=-\partial\bar w\,{\tilde{\mathbf x}}$; in a
+generator it acts on the operator $E$, $\partial E=-s_k\,\partial Q^kE$ to the first order in $\mathbf s$, and on the metric, $\partial h_{\mathbf s}=s_k(\partial Q^{k\top}h+h\,\partial Q^k)$ to the same order. Setting both to zero,
+\begin{equation}\label{eq:G-normal}
+\Big\langle h_{\mathbf s}\,\mathbf m\,{\tilde{\mathbf x}}^\top\Big\rangle=0,\qquad
+\Big\langle s_k\Big[h_{\mathbf s}\,\mathbf m\,\big(E\bar w^\ast{\tilde{\mathbf x}}_t\big)^\top-h\,\mathbf m\,\mathbf m^\top\Big]\Big\rangle=0 ,
+\end{equation}
+one equation of size $M\times N$ for the footprints and one of size $M\times M$ for each generator.
+
+\emph{The equation of the footprints.} Write out $\mathbf m$ in the first of Eq.~\eqref{eq:G-normal}, $\langle h_{\mathbf s}E\bar w^\ast{\tilde{\mathbf x}}_t{\tilde{\mathbf x}}^\top\rangle=\langle h_{\mathbf s}\bar w{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top\rangle$, and take the averages
+over the frames and over the context apart, Two second moments of the context appear. $\Sigma_0=\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}$ is
+its covariance. $\avg{{\tilde{\mathbf x}}_t{\tilde{\mathbf x}}^\top}$ is the context of the sample against its reading, and the reading, for a Gaussian background, is $\hat{\mathbf x}=J^{-1}\mathbf u$ with $\mathbf u=G{\tilde{\mathbf x}}_t+\bar w^\top h\mathbf e$ and
+$J=\Sigma_0^{-1}+G$, $G=\bar w^\top h\bar w$ (Eq.~\eqref{eq:G-match} at the reference frame), so that
+\begin{equation}\label{eq:G-cloud}
+\avg{{\tilde{\mathbf x}}_t\hat{\mathbf x}^\top}=\Sigma_0\,G\,J^{-1}=\Sigma_0\big(J-\Sigma_0^{-1}\big)J^{-1}=\Sigma_0-J^{-1}:
+\end{equation}
+the covariance of the context less the cloud $J^{-1}$ of its reading, the bound of van Trees of Section~\ref{sec:frame}, which the energies above threshold make negligible against $\Sigma_0$. Hence
+\begin{equation}\label{eq:G-first}
+\big\langle h_{\mathbf s}E\big\rangle\,\bar w^\ast\,\big(\Sigma_0-J^{-1}\big)=\big\langle h_{\mathbf s}\big\rangle\,\bar w\,\Sigma_0
+\quad\Longrightarrow\quad
+\big\langle h_{\mathbf s}\big\rangle\,\bar w=\big\langle h_{\mathbf s}E\big\rangle\,\bar w^\ast ,
+\end{equation}
+the estimated footprints as the true ones carried by the operator $E$, in the metric of the background seen in the frame, averaged. the estimated footprints as the true ones carried by the operator $E$, in the metric of the background seen in the frame, averaged over the posterior of the error and over the stream. Eq.~\eqref{eq:G-first}
+is exact in the error $\boldsymbol\epsilon$: the posterior over the error is that of Eq.~\eqref{eq:G-match}, whatever its shape.
+
+\subsubsection{The solution at all orders in the error}\label{sec:G-all-orders}
+
+For a frame that is a symmetry of the background, $h_{\mathbf s}=h$, and with the generators at their fixed point, $Q^\ast=Q$, the operator $E$ is $e^{\epsilon_kQ^k}$ and Eq.~\eqref{eq:G-first} is
+\begin{equation}\label{eq:G-allorders}
+\bar w=\Big\langle e^{\epsilon_kQ^k}\Big\rangle\,\bar w^\ast=\exp\Big(\sum_{n\ge2}\frac1{n!}\,\kappa^{(n)}_{k_1\dots k_n}\,Q^{k_1}\cdots Q^{k_n}\Big)\,\bar w^\ast ,
+\end{equation}
+with $\kappa^{(n)}$ the cumulants of the error $\boldsymbol\epsilon$ of the frame over the stream, its distribution $P(\boldsymbol\epsilon)$ the posterior of Eq.~\eqref{eq:G-match} about the frame of each sample, averaged over
+the samples, of zero mean: the average of the exponential is the generating function of the cumulants. For one shift along a ring of coordinate $p$, $Q=-\partial_p$, on the Fourier mode $e^{ikp}$ of the
+footprint the operator is the characteristic function of the error,
+\begin{equation}\label{eq:G-convolution}
+\hat{\bar w}(k)=\varphi(k)\,\hat{\bar w}^\ast(k),\qquad \varphi(k)=\int d\epsilon\,P(\epsilon)\,e^{-ik\epsilon},\qquad\text{that is}\qquad \bar w=P\ast\bar w^\ast :
+\end{equation}
+the estimated footprint is the true one convolved with the distribution of the error of the frame. The distribution is set by the estimated footprint, through the match: the self-consistency
+of the solution is a closure on a function, $P=P[\bar w]$, a nonlinear fixed point of the type of a deconvolution, which the iteration on the data solves as it stands. At any finite order in the
+cumulants it is linear in the footprints at fixed cumulants, and the cumulants are set by a finite number of integrals of the footprints, the overlaps of their tangents of higher order along the
+orbit, $Q^n\bar w$, so that the solution at each order is exactly solvable. For a frame that changes the background the same holds with the metric seen in the frame inside the averages of
+Eq.~\eqref{eq:G-first}. The cumulants of the background beyond the metric, the next steps of the closure, behave otherwise: they bring powers of the mismatch $\mathbf m$, nonlinear in the footprints
+themselves.
+
+\subsubsection{The solution at second order}\label{sec:G-second-order}
+
+\emph{The order of the solution.} We truncate the distribution of the error $\boldsymbol\epsilon$ at its second cumulant, the Gaussian of zero mean and covariance $\Delta^{kl}$, the density of greatest entropy for
+the first two moments, and keep terms up to the second order in $\boldsymbol\epsilon$ and in $\mathbf s$, which the operator $E$ of Eq.~\eqref{eq:G-E} ties to each other, so that
+\begin{equation}\label{eq:G-E-exp}
+E=1+\epsilon_kQ^k+\tfrac12\,\epsilon_k\epsilon_lQ^kQ^l+s_{t,k}\big(Q^{\ast k}-Q^k\big)+\dots ,
+\end{equation}
+to the first order in the mismatch of the generators, a variable of the iteration, zero at its fixed point. The order is that of the error of the frame against the width of the footprint along
+its orbit, $\delta^2/a^2$ for one shift; it is small above the threshold, $0.04$ at $E=50$ in units of the variance of the background, and of order one at it, where the truncation fails and the
+distribution of the error grows second peaks, which the numerics below show. At this order the divergence of Eq.~\eqref{eq:G-D2}, with $\mathbf m$ of Eq.~\eqref{eq:G-residual-exp} and $E$ of
+Eq.~\eqref{eq:G-E-exp}, ordered in $\boldsymbol\epsilon$, is
+\begin{equation}\label{eq:G-D2-eps}
+\mathcal D=B\,\Big\langle\tfrac12\,\epsilon_k\,I_{kl}\,\epsilon_l+b_k\epsilon_k+c\Big\rangle,\qquad I_{kl}=\big(Q^k\bar w{\tilde{\mathbf x}}\big)^\top h_{\mathbf s}\big(Q^l\bar w^\ast{\tilde{\mathbf x}}_t\big),
+\end{equation}
+with $b_k$ and $c$ the terms of first and zeroth order in the error and $I_{kl}$ the coefficient of the second, the quadratic form of the metric on the tangents of the orbit, the estimated
+footprints against the true.
+
+\emph{The equation of the footprints.} The covariance $\Delta^{kl}$ is fixed by the third equation below. With Eq.~\eqref{eq:G-E-exp} and
+$h_{\mathbf s}=h_{\mathbf s_t}-\epsilon_k\partial_kh_{\mathbf s_t}+\frac12\epsilon_k\epsilon_l\partial_k\partial_lh_{\mathbf s_t}$, where $\partial_kh_{\mathbf s}=Q^{k\top}h_{\mathbf s}+h_{\mathbf s}Q^k$ is the variation of the metric along the orbit, the two averages of
+Eq.~\eqref{eq:G-first} over $\boldsymbol\epsilon$ are, the terms linear in it averaging to zero and the mismatch of the generators dropping with $\avg{\mathbf s_t}=0$,
+\begin{equation}\label{eq:G-two-averages}
+\big\langle h_{\mathbf s}\big\rangle=\Big\langle h_{\mathbf s_t}+\tfrac12\Delta^{kl}\partial_k\partial_lh_{\mathbf s_t}\Big\rangle,\qquad
+\big\langle h_{\mathbf s}E\big\rangle=\Big\langle h_{\mathbf s_t}+\tfrac12\Delta^{kl}\big(h_{\mathbf s_t}Q^kQ^l-2\,\partial_kh_{\mathbf s_t}Q^l+\partial_k\partial_lh_{\mathbf s_t}\big)\Big\rangle ,
+\end{equation}
+the remaining averages over the frames $\mathbf s_t$ of the stream. The second derivative of the metric is the same on both sides and cancels, $\bar w-\bar w^\ast$ is of the order of $\Delta$, and what remains is
+the \textbf{general equation of the footprints},
+\begin{equation}\label{eq:G-general}
+\big\langle h_{\mathbf s_t}\big\rangle\big(\bar w-\bar w^\ast\big)=-\tfrac12\Big\langle\Delta^{kl}\big(h_{\mathbf s_t}Q^kQ^l+2\,Q^{k\top}h_{\mathbf s_t}Q^l\big)\Big\rangle\,\bar w^\ast ,
+\end{equation}
+exact in the frames of the stream and of the second order in the error $\boldsymbol\epsilon$, for any generator and any law of the frames (\SIsec{si:profile}): the true footprints diffused along their orbit by
+the error of the frame, in the metric of the background seen in the frame. Near the reference frame, $h_{\mathbf s_t}\simeq h$ at this order, and it reads
+\begin{equation}\label{eq:G-general-ref}
+\bar w=\Big(1-\tfrac12\,\Delta^{kl}\big(Q^kQ^l+2\,Q^{k\dagger}Q^l\big)\Big)\bar w^\ast ,
+\end{equation}
+with $Q^\dagger$ the adjoint of the generator in the metric of the background, Eq.~\eqref{eq:adjoint}. It gives $\bar w$ once $\Delta^{kl}$ and the $Q^k$ are known.
+
+\emph{The equation of the generators.} The second of Eq.~\eqref{eq:G-normal} is taken to the first order in the three quantities that are small at the solution, the error $\boldsymbol\epsilon$, the mismatch
+$Q^\ast-Q$ and $\bar w-\bar w^\ast$, with $h_{\mathbf s}$ kept exact inside the average. With Eq.~\eqref{eq:G-E-exp}, $\mathbf m=\epsilon_lQ^l\bar w^\ast{\tilde{\mathbf x}}_t+s_{t,l}(Q^{\ast l}-Q^l)\bar w^\ast{\tilde{\mathbf x}}_t-(\bar w-\bar w^\ast){\tilde{\mathbf x}}+\dots$; multiplied by $s_k$ and
+averaged, the term in $\boldsymbol\epsilon$ vanishes with its mean, the term in $\bar w-\bar w^\ast$ vanishes with $\avg{\mathbf s_t}=0$, the term $\mathbf m\mathbf m^\top$ is of second order, and only the mismatch survives, through
+$s_ks_{t,l}$:
+\begin{equation}\label{eq:G-second}
+\Big\langle s_ks_{t,l}\,h_{\mathbf s}\Big\rangle\,\big(Q^{\ast l}-Q^l\big)\,\bar w^\ast\,\Sigma_0\,\bar w^{\ast\top}=0\quad\Longrightarrow\quad\big(Q^{\ast l}-Q^l\big)\,\bar w^\ast=0 ,
+\end{equation}
+the covariance of the frame parameters not being degenerate: the generators are determined by their action on the footprints, the true footprints lying in the null space of the mismatch,
+and by nothing else. It gives the $Q^k$ on the footprints once $\bar w$ is known, and leaves them free off them.
+
+\emph{The equation of the error.} The covariance $\Delta^{kl}$ is that of the posterior over the error $\boldsymbol\epsilon$, which at the second order of Eq.~\eqref{eq:G-D2-eps} is Gaussian with precision $I_{kl}$:
+\begin{equation}\label{eq:G-info}
+\Delta^{kl}=\big(I^{-1}\big)^{kl},\qquad I_{kl}=\mathrm{tr}\big(\Sigma_0\,\bar w^\top Q^{k\top}h_{\mathbf s}\,Q^l\bar w^\ast\big),
+\end{equation}
+the information that a sample carries on its frame, averaged over the context. It gives $\Delta^{kl}$ once $\bar w$ and the $Q^k$ are known.
+
+\emph{The system.} Three unknowns, the footprints $\bar w$, the generators $Q^k$ and the covariance $\Delta^{kl}$ of the error, and three equations, \eqref{eq:G-general}, \eqref{eq:G-second} and
+\eqref{eq:G-info}, each giving one unknown from the other two: this is the self-consistency, the error of the frame set by the footprints and the footprints by the error, the generators holding
+the two together on the span of the footprints. The system is solved by iteration, and the next subsection gives the scheme on the data; here we solve it in closed form where it can be.
+
+\emph{The solution for any generator.} At a fixed $\Delta$, Eq.~\eqref{eq:G-general-ref} is linear in the footprints: the estimated ones are the true ones acted on by an operator, which
+resummed as it is exact for a symmetry is
+\begin{equation}\label{eq:G-resolvent}
+\bar w=e^{-\frac12\,\Delta^{kl}\mathcal L_{kl}}\,\bar w^\ast,\qquad \mathcal L_{kl}=Q^kQ^l+2\,Q^{k\dagger}Q^l ,
+\end{equation}
+and the nonlinearity is in $\Delta$ alone, through Eq.~\eqref{eq:G-info}. Take one generator, the energy of the footprint in the metric of the background, $E=\avg{\tilde x^2}\,\bar w^{\ast\top}h\,\bar w^\ast$, and the information
+on the frame per unit energy of the blurred footprint,
+\begin{equation}\label{eq:G-kappa}
+\kappa^2(\Delta)=\frac{\big\|Q\,e^{-\frac12\Delta\mathcal L}\,\bar w^\ast\big\|_h^2}{\big\|\bar w^\ast\big\|_h^2},
+\end{equation}
+with the information of Eq.~\eqref{eq:G-info} written on the estimated footprints, as at the order of the solution it may be. Then $\Delta=1/I$ is
+\begin{equation}\label{eq:G-selfcons}
+E\,\Delta\,\kappa^2(\Delta)=1 ,
+\end{equation}
+one scalar equation for any footprint and any generator. Its left-hand side vanishes at $\Delta=0$ and as $\Delta\to\infty$, where the blur erases the tangent of the footprint, so a solution exists only above
+\begin{equation}\label{eq:G-Ec}
+E_c=\Big[\max_\Delta\,\Delta\,\kappa^2(\Delta)\Big]^{-1},
+\end{equation}
+a number set by the shape of the footprint and the type of the generator, independent of the scale along the orbit, $\Delta$ and $\kappa^{-2}$ having the same units, and the energy measured in units of the
+variance of the background. For a normal generator, whose symmetric and antisymmetric parts commute, the eigenfunctions of $Q$ diagonalise $\mathcal L$: on one of eigenvalue $\sigma+i\beta$, $Q^\dagger$ has
+$\sigma-i\beta$, $\mathcal L$ has $3\sigma^2+\beta^2+2i\sigma\beta$, and its contribution to $\Delta\kappa^2$ is $\Delta(\sigma^2+\beta^2)\,e^{-\Delta(3\sigma^2+\beta^2)}$, at most $1/e$. Hence, for any footprint,
+\begin{equation}\label{eq:G-bounds}
+E_c\ \ge\ e,\qquad E_c\ \ge\ 3e\ \text{ for a purely symmetric generator,}
+\end{equation}
+the first reached by a footprint narrow in the eigenfunctions of the generator, a wave packet along the orbit. Below $E_c$ the error of the frame widens the estimate, its information on the
+frame falls, the error grows, and no localised footprint is self-consistent: the frame cannot be removed by this solution. At $E_c$, $\Delta$ is of the order of the inverse curvature of the
+footprint along the orbit, so the order of the solution has failed there and the value of $E_c$ is that of this closure; what it establishes is the threshold, its order, a few variances of the
+background per record, and how the shape of the footprint and the type of the frame set it. The threshold is per record, and more samples do not lower it within this solution, since each
+record brings its own frame; below it the frames are removed by invariants, which the tests of the linear limit find better than alignment below an energy of about 5 (\SIsec{si:games}).
+
+\emph{The shift.} $v=1$, $Q=-\partial_p$, $Q^\dagger=\partial_p$, $\mathcal L=-\partial_p^2$, and $e^{-\frac12\Delta\mathcal L}=e^{\frac12\delta^2\partial_p^2}$ is the kernel of the heat equation, with $\Delta=\delta^2$: a Gaussian blur of width $\delta$ along the ring, a
+factor $e^{-\frac12\delta^2k^2}$ on the Fourier mode $e^{ikp}$ of the footprint, so that $\kappa^2(\delta^2)=\int k^2|\hat{\bar w}^\ast(k)|^2e^{-\delta^2k^2}dk\big/\int|\hat{\bar w}^\ast(k)|^2dk$. To the first order in $\delta^2$, with
+the information on the estimated footprint, the equation is
+\begin{equation}\label{eq:G-nls}
+\tfrac12\,\delta^2[\bar w]\,\partial_p^2\bar w-\bar w+\bar w^\ast=0,\qquad \delta^2[\bar w]=\frac{\sigma^2}{\avg{\tilde x^2}\int(\partial_p\bar w)^2dp} ,
+\end{equation}
+for a white background of variance $\sigma^2$: a stationary Schr\"odinger equation along the ring, forced by the data through $\bar w^\ast$, whose coefficient is a functional of its own solution through one
+integral, the gradient energy of the footprint. This is the structure of the strongly nonlocal nonlinear Schr\"odinger equation of Snyder and Mitchell~\cite{snyder1997}, in which the response of
+the medium depends on the power of the beam, an integral of the field, so that the equation is linear at a given power and closes through a scalar self-consistency: not integrable by the
+inverse scattering transform but exactly solvable, with solitary waves for solutions, robust and interacting, the Hermite--Gauss family of a harmonic oscillator for a Gaussian beam. Here the
+gradient energy plays the power and the posterior over the frame the medium. For a Gaussian footprint of width $a$, the blurred footprint is a Gaussian of width $\sqrt{a^2+\delta^2}$,
+$\Delta\kappa^2=y/2(1+y)^{3/2}$ with $y=\delta^2/a^2$, and Eq.~\eqref{eq:G-selfcons} reads $y=(2/E)(1+y)^{3/2}$: its maximum at $y=2$ gives $E_c=3\sqrt3\simeq5.2$ at every width, and above it the fixed point is
+wider than the footprint by $\sqrt{1+y}$, $1.02$ at $E=50$. Other footprints give other values above $e$, between $3.2$ and $8.6$ for random ones, the broader their spectrum the higher
+(\SIsec{si:profile}).
+
+\emph{The dilation.} $v=p-p_0$: in its own coordinate $\xi=\ln(p-p_0)$, on half-densities, it is the shift, and everything above holds with the Fourier modes in $\xi$, the Mellin modes in $p$: the
+footprint is blurred in scale, and its threshold is set by its spectrum in the logarithm of the coordinate.
+
+\emph{The gain.} $v=1$ and a gain $a(p)$: $-\mathcal L=\partial_p^2+2a\partial_p-a'-3a^2$, and the gauge $u=e^{\int a}\bar w$ turns it into $\partial_p^2-2a'-4a^2$. The weighted footprint obeys the equation of the shift in an
+external potential,
+\begin{equation}\label{eq:G-gain}
+\tfrac12\,\delta^2\big(\partial_p^2+V\big)u-u+u^\ast=0,\qquad V=-2a'-4a^2 ,
+\end{equation}
+set by the gain and its gradient: the solitary wave of the footprint sits in a potential that the type of the frame provides. A constant gain makes the generator normal and raises the threshold,
+from $5.2$ for a Gaussian of width 4 on a shift to $5.6$, $6.7$ and $7.6$ with gains of $0.1$, $0.25$ and $0.5$, toward the bound $3e\simeq8.2$ of a pure gain.
+
+\emph{The smoothing.} $v=1$ and a smoothing $\nu$, the frame that loses information, its parameter on a half-line and the reference taken at the least smoothed frame of the stream, with
+Eq.~\eqref{eq:G-general} holding beyond the frames near it. For a constant $\nu$, $-\mathcal L=\partial_p^2+2\nu\partial_p^3-3\nu^2\partial_p^4$, and on a Fourier mode the operator of Eq.~\eqref{eq:G-resolvent} is
+\begin{equation}\label{eq:G-smoothing}
+e^{\frac12\delta^2\left(-k^2-2i\nu k^3-3\nu^2k^4\right)} :
+\end{equation}
+its modulus damps the fine scales more than the shift does, the information lost, and its phase, of third order in $k$, skews the footprint, a dispersion of the third order, the term of the
+Korteweg--de Vries equation, which appears with the loss of information. The threshold rises with the smoothing, from $5.2$ to $5.8$, $6.9$ and $9.8$ for $\nu=1$, $2$ and $4$ with a Gaussian of width
+4. For a gain and a smoothing that vary along the grid, at the first order in both, the gauge $u=e^G\bar w$ with $G'=a-\nu''/2$ gives
+\begin{equation}\label{eq:G-general-1d}
+\tfrac12\,\delta^2\big[u''+2\nu\,u'''+\nu'u''+V\,u\big]-u+u^\ast=0,\qquad V=-2a'+\tfrac12\nu''' ,
+\end{equation}
+the solitary wave of the footprint with a third-order dispersion, a varying second-order one and a potential, each set by a field of the generator (\SIsec{si:profile}).
+
+\subsection{The scheme, and a new sample}\label{sec:G-scheme}
+
+\emph{The scheme.} On the data the system is solved by the iteration of expectation and maximisation on the self-consistent evidence $F$, Eq.~\eqref{eq:G-F}: the posterior of each sample at the
+current footprints and generators; the footprints and the generators at the current posteriors. For a Gaussian background the posteriors are explicit. Given $\mathbf s$ the record is
+$\mathbf z\sim\mathcal N(0,\Sigma_{\mathbf s})$ with $\Sigma_{\mathbf s}=e^{s_kQ^k}\bar w\,\Sigma_0\,\bar w^\top e^{s_kQ^{k\top}}+C^{(e)}$, and by the identity of Woodbury,
+\begin{equation}\label{eq:G-loglik}
+\begin{aligned}
+\log p(\mathbf z\,|\,\mathbf s)&=-\tfrac12\,\mathbf z^\top h\,\mathbf z+\tfrac12\,\mathbf u(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u(\mathbf s)-\tfrac12\log\det\big(\Sigma_0J_{\mathbf s}\big)+\text{const},\\
+\mathbf u(\mathbf s)&=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z,\qquad J_{\mathbf s}=\Sigma_0^{-1}+\bar w^\top h_{\mathbf s}\,\bar w ,
+\end{aligned}
+\end{equation}
+with $\mathbf u(\mathbf s)$ the match of Eq.~\eqref{eq:G-match}, and $J_{\mathbf s}$ the
+information of the sample on its context in that frame, $K+G$ of Eq.~\eqref{eq:info-sum}. The posterior over the frame is $p(\mathbf s\,|\,\mathbf z_t)\propto p(\mathbf s)\,e^{\frac12\mathbf u_t(\mathbf s)^\top J_{\mathbf s}^{-1}\mathbf u_t(\mathbf s)-\frac12\log\det\Sigma_0J_{\mathbf s}}$,
+and the context given the frame has mean $\hat{\mathbf x}(\mathbf s)=J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$ and covariance $J_{\mathbf s}^{-1}$, the cloud of the van Trees bound of Section~\ref{sec:frame}. The footprints at fixed posteriors
+are, for a symmetry,
+\begin{equation}\label{eq:G-profile}
+\bar w=\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\;e^{-s_kQ^k}\mathbf z_t\,\hat{\mathbf x}_t(\mathbf s)^\top\Big]\Big[\sum_t\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z_t)\,\big(\hat{\mathbf x}_t(\mathbf s)\hat{\mathbf x}_t(\mathbf s)^\top+J^{-1}\big)\Big]^{-1},
+\end{equation}
+the records brought back to the reference by their posterior over the frame, weighted by the context they carry and normalised by its second moment, and the generators are the stationary
+point of $F$ in the $Q^k$ at the same posteriors, the second of Eq.~\eqref{eq:G-normal} on the data. The posterior over the frame is computed on a grid of the frames, the match being one
+product per frame, and where it has several peaks it is kept as their sum, each peak with its second-order form, the evidence deciding how many. The iteration converges to
+Eq.~\eqref{eq:G-first}. It needs a start, and the stream gives one: with a flat posterior over the frames, Eq.~\eqref{eq:G-profile} is the leading eigenvectors of the covariance of the records,
+the problem with the frames fixed, which is linear, the iteration of Arnoldi of the dynamic mode decomposition and of the Koopman operator~\cite{rowley2009,schmid2010,brunton2022} with the
+samples in place of a flow, and gives the number of components, from its eigenvalues above the noise of random matrices~\cite{bao2019}, the footprints blurred by the frames, and the
+directions of their orbit for the generators (\SIsec{si:games}).
+
+\emph{A new sample.} Once the stream is learned, $\bar w$ and the $Q^k$ are known and a new record $\mathbf z$ needs no iteration. Its posterior over the frame is one match per frame of the grid,
+$\mathbf u(\mathbf s)=\bar w^\top e^{s_kQ^{k\top}}h\,\mathbf z$, computed at once by a Fourier transform for a shift; its context is read as the posterior mean averaged over the frames,
+$\hat{\mathbf x}=\int d\mathbf s\,p(\mathbf s\,|\,\mathbf z)\,J_{\mathbf s}^{-1}\mathbf u(\mathbf s)$, with the cloud $J^{-1}$ about it, the error that no reading of one sample can pass; and the response is the field of
+Section~\ref{sec:learn-context} evaluated at $\hat{\mathbf x}$. The frame of the sample, if wanted, is the mode of its posterior. A record is read through the footprints the stream has given so far: a record
+presented again after the stream has grown is read with the components it has gained. In the flux, the new sample also updates the solution: the sums of Eq.~\eqref{eq:G-profile} are running
+averages, to which the sample adds its own term, so that the footprints and the generators are learned as the stream arrives, with nothing stored but those averages.
+
+\emph{What is learned.} The stream has no target, and what it determines is not the context of a task but its own: every structure whose footprint has an energy above $E_c$ becomes a
+component, each solving Eq.~\eqref{eq:G-resolvent} with its own energy, and what lies below stays radiation and is removed; a structure present in few records contributes little to the evidence and is
+background, until the stream carries it often enough. A stream of video with houses, people and cars carries all of them, and their motions and interactions, and the solution keeps
+whatever persists above the background, which is what can be learned. A task uses a subspace of that context, often a small one, and the field of Section~\ref{sec:learn-context} selects it: its
+prior, with one correlation length per direction, compacts the context from $N$ to the $N'$ directions on which the response depends, learned from a labelled set that can be small because the
+context is already found (\SIsec{si:numerics}). The two steps are those that practice arrived at by trial, a model trained on unlabelled data at scale and adapted to a task with few labels; here
+they are one theory, the self-consistent game on the stream for the context and the field on the context for the task, and the threshold of the first and the law of the second say what each
+can learn. In the language of nonlinear waves the linear limit returns the radiation, the footprint dispersed over its orbit, and the solution the solitary wave, the footprint in its own
+frame, which forms above a threshold of energy and not below.
+
+\subsection{Numerics}\label{sec:G-numerics}
+
+The tests are on a ring of 200 pixels with one component, a Gaussian footprint of width 4, shifts of persistence $0.8$ and spread 4 pixels, a white background of unit variance and 6000 samples
+(\SIsec{si:profile}); energies are in units of the variance of the background.
+
+Started from the linear limit, the footprint blurred to width $5.1$ by the frames, the iteration of Eq.~\eqref{eq:G-profile} collapses to width $4.0$ in one to five iterations at every energy above
+the threshold, with an agreement with the true footprint of $0.9991$ at $E=50$ against $0.9995$ predicted by Eq.~\eqref{eq:G-resolvent}, and $1.0000$ at $E=500$; at $E=5$ the agreement decays with the
+iterations instead, and the threshold lies between $E=5$ and $10$. Started from a random profile the iteration converges at $E=50$, to agreement $0.99$ after sixty iterations, and at $E=500$ it
+locks into a wrong fixed point, agreement $0.23$ with an evidence of $253$ against $260$ per sample: the theory does not need the linear limit, and the evidence, sharp at high energy, does.
+
+The Gaussian error of the closest model is an analytic step, and on the ring its cost is measured against the exact posterior on the grid: the Gaussian form loses $0.24$ nats per sample of
+$27.5$ at $E=50$, $8.7\%$ at $E=10$ and $16.5\%$ at $E=5$, where a second peak above a tenth of the main one appears in $47\%$ and $73\%$ of the samples against $4\%$ at $E=50$; kept as a sum over its
+peaks, each with its second-order form, the posterior recovers the evidence to $2.9\%$ with two peaks and $1.6\%$ with three at $E=10$, and to $5.7\%$ and $2.3\%$ at $E=5$. The second-order form of
+each peak suffices; what the single Gaussian misses near the threshold is the number of peaks, and the threshold is where that number grows.
+
+\bibliographystyle{unsrt}

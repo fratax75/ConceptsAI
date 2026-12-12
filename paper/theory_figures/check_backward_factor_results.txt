@@ -1,0 +1,4 @@
+symmetric step: beta_t by the recursion with the adjoint K^T against the sum over all paths 9.3e-16; with K not transposed 9.3e-16; posterior given all the records, pi_t beta_t against the sum over all paths 5.7e-15
+asymmetric step (drift 0.8): beta_t by the recursion with the adjoint K^T against the sum over all paths 4.8e-16; with K not transposed 7.2e-01; posterior given all the records, pi_t beta_t against the sum over all paths 1.5e-15
+held record, ring of 40, 60 samples, middle sample: beta_t against e^(-ell/2) psi_0, largest difference after normalising 1.8e-08; posterior against psi_0^2 1.3e-08
+the evidence cut at each of the samples 0..5: integral of pi_t beta_t / p(z_1:T) = 1.000000000000000, 1.000000000000000, 1.000000000000000, 1.000000000000000, 1.000000000000000, 1.000000000000000

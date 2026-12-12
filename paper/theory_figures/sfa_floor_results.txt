@@ -1,0 +1,17 @@
+degree 2: 104 features; slowness of the 12 slowest [0.018 0.025 0.027 0.039 0.049 0.05  0.06  0.071 0.085 0.362 0.396 0.408]
+degree 3: 559 features; slowness of the 12 slowest [0.014 0.02  0.021 0.025 0.036 0.038 0.039 0.051 0.058 0.062 0.065 0.072]
+   degree 2             context explained [0.989  0.992  0.9911]
+   degree 2, filtered   context explained [0.9904 0.9927 0.992 ]
+   degree 3             context explained [0.9773 0.9159 0.9693]
+   degree 3, filtered   context explained [0.9775 0.9162 0.9695]
+B=50: truth 1.29e-03 | degree 2 1.30e-01 | degree 2, filtered 9.89e-02 | degree 3 2.60e-01 | degree 3, filtered 2.57e-01
+B=100: truth 5.19e-04 | degree 2 4.29e-02 | degree 2, filtered 3.32e-02 | degree 3 6.20e-02 | degree 3, filtered 6.12e-02
+B=200: truth 1.78e-04 | degree 2 3.02e-02 | degree 2, filtered 1.69e-02 | degree 3 6.19e-02 | degree 3, filtered 6.21e-02
+B=400: truth 7.46e-05 | degree 2 1.86e-02 | degree 2, filtered 1.64e-02 | degree 3 3.63e-02 | degree 3, filtered 3.64e-02
+# degree 3 keeping the 19 slowest (the polynomials of degree at most 3 in 3 variables)
+degree 3: slowness of the 24 slowest [0.014 0.02  0.021 0.025 0.036 0.038 0.039 0.051 0.058 0.062 0.065 0.072
+ 0.081 0.089 0.101 0.105 0.113 0.129 0.15  0.233 0.264 0.276 0.291 0.304]
+   19 slowest: context explained [0.9864 0.9799 0.9902]
+   B=100: degree 3, 19 slowest 4.72e-02
+   B=200: degree 3, 19 slowest 3.91e-02
+   B=400: degree 3, 19 slowest 2.89e-02

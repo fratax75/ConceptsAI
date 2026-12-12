@@ -1,0 +1,5 @@
+N=1 noise 0.02 ridge B=  100: field |r|^a 1.18e-04 (alpha 2) | field r^2 1.38e-04 (alpha 2) | kNN 5.48e-04 | GP Matern 4.27e-05
+N=2 noise 0.02 cone  B=  100: field |r|^a 3.69e-03 (alpha 4) | field r^2 3.50e-03 (alpha 4) | kNN 6.41e-03 | GP Matern 2.51e-04
+N=4 noise 0.02 ridge B=  400: field |r|^a 4.91e-02 (alpha 2) | field r^2 4.91e-02 (alpha 2) | kNN 3.17e-02 | GP Matern 1.85e-03
+N=4 ridge B=400 noise 0.02, alpha restricted to {5,6} (chosen 5): field 6.60e-02 | kNN 2.62e-02 | GP 2.02e-03
+N=4 cone  B=400 noise 0.02, alpha restricted to {5,6} (chosen 6): field 1.90e-02 | kNN 1.73e-02 | GP 1.88e-04

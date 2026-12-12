@@ -1,0 +1,8 @@
+realshort.mp4, 36 records: mean square change between consecutive records (smoothed) 3.815e-04
+  the two shifts: left 14.97% of the change
+  and the turn: left 4.96% of the change; turn summed along the video -18.7 deg
+  and the dilation: left 4.73% of the change; turn summed along the video -18.8 deg; dilation summed +0.52%
+  and the two shears: left 3.73% of the change; turn summed along the video -19.0 deg; dilation summed -0.33%
+  and a gain and an offset of the values: left 2.90% of the change; turn summed along the video -19.1 deg; dilation summed -0.93%
+  the turn against the loop of the first step (which found 0 to 19.5 deg on a grid of 1.5 deg): correlation along the video 0.9963; at the last record 18.7 deg against 19.5; root mean square difference 0.58 deg
+  what the shifts leave of each change, against the generator of the turn acting on the record: cosine 0.662 on average (largest 0.821); its amount along the video against the step of the turn above: correlation 0.9568

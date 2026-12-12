@@ -1,0 +1,24 @@
+M=200, lags K=1: predicted eigenvalues [0.49 0.45 0.35 0.15]; emergence at T > M/(K eig^2) = [ 833  988 1633 8889]
+   T=   300: bulk measured 0.837 (no context; sqrt(M/T)/sqrt(K) = 0.816); leading |eig| [0.853 0.838 0.836 0.834], found 0 of 4; overlap of the leading N (worst) 0.16, of those found 0.00
+   T=   600: bulk measured 0.617 (no context; sqrt(M/T)/sqrt(K) = 0.577); leading |eig| [0.612 0.612 0.596 0.596], found 0 of 4; overlap of the leading N (worst) 0.12, of those found 0.00
+   T=  1200: bulk measured 0.419 (no context; sqrt(M/T)/sqrt(K) = 0.408); leading |eig| [0.623 0.506 0.415 0.414], found 2 of 4; overlap of the leading N (worst) 0.11, of those found 0.47
+   T=  2400: bulk measured 0.308 (no context; sqrt(M/T)/sqrt(K) = 0.289); leading |eig| [0.525 0.495 0.364 0.309], found 3 of 4; overlap of the leading N (worst) 0.16, of those found 0.47
+   T=  5000: bulk measured 0.205 (no context; sqrt(M/T)/sqrt(K) = 0.200); leading |eig| [0.484 0.454 0.355 0.212], found 3 of 4; overlap of the leading N (worst) 0.44, of those found 0.50
+M=200, lags K=2: predicted eigenvalues [0.485 0.428 0.298 0.098]; emergence at T > M/(K eig^2) = [  425   547  1130 10519]
+   T=   300: bulk measured 0.779 (no context; sqrt(M/T)/sqrt(K) = 0.577); leading |eig| [0.812 0.791 0.788 0.759], found 0 of 4; overlap of the leading N (worst) 0.20, of those found 0.00
+   T=   600: bulk measured 0.525 (no context; sqrt(M/T)/sqrt(K) = 0.408); leading |eig| [0.621 0.508 0.504 0.503], found 1 of 4; overlap of the leading N (worst) 0.16, of those found 0.47
+   T=  1200: bulk measured 0.330 (no context; sqrt(M/T)/sqrt(K) = 0.289); leading |eig| [0.625 0.47  0.338 0.338], found 2 of 4; overlap of the leading N (worst) 0.18, of those found 0.49
+   T=  2400: bulk measured 0.228 (no context; sqrt(M/T)/sqrt(K) = 0.204); leading |eig| [0.525 0.436 0.308 0.236], found 3 of 4; overlap of the leading N (worst) 0.22, of those found 0.47
+   T=  5000: bulk measured 0.154 (no context; sqrt(M/T)/sqrt(K) = 0.141); leading |eig| [0.478 0.457 0.289 0.157], found 3 of 4; overlap of the leading N (worst) 0.29, of those found 0.50
+M=200, lags K=4: predicted eigenvalues [0.475 0.387 0.222 0.053]; emergence at T > M/(K eig^2) = [  221   334  1018 17708]
+   T=   300: bulk measured 0.710 (no context; sqrt(M/T)/sqrt(K) = 0.408); leading |eig| [0.733 0.725 0.723 0.689], found 0 of 4; overlap of the leading N (worst) 0.13, of those found 0.00
+   T=   600: bulk measured 0.446 (no context; sqrt(M/T)/sqrt(K) = 0.289); leading |eig| [0.608 0.465 0.44  0.422], found 1 of 4; overlap of the leading N (worst) 0.09, of those found 0.50
+   T=  1200: bulk measured 0.271 (no context; sqrt(M/T)/sqrt(K) = 0.204); leading |eig| [0.622 0.412 0.278 0.26 ], found 2 of 4; overlap of the leading N (worst) 0.23, of those found 0.49
+   T=  2400: bulk measured 0.176 (no context; sqrt(M/T)/sqrt(K) = 0.144); leading |eig| [0.507 0.385 0.241 0.174], found 3 of 4; overlap of the leading N (worst) 0.24, of those found 0.47
+   T=  5000: bulk measured 0.118 (no context; sqrt(M/T)/sqrt(K) = 0.100); leading |eig| [0.478 0.411 0.238 0.117], found 3 of 4; overlap of the leading N (worst) 0.21, of those found 0.51
+M=200, lags K=8: predicted eigenvalues [0.457 0.32  0.137 0.027]; emergence at T > M/(K eig^2) = [  120   244  1324 34849]
+   T=   300: bulk measured 0.699 (no context; sqrt(M/T)/sqrt(K) = 0.289); leading |eig| [0.713 0.7   0.677 0.677], found 0 of 4; overlap of the leading N (worst) 0.12, of those found 0.00
+   T=   600: bulk measured 0.404 (no context; sqrt(M/T)/sqrt(K) = 0.204); leading |eig| [0.571 0.402 0.38  0.38 ], found 1 of 4; overlap of the leading N (worst) 0.15, of those found 0.48
+   T=  1200: bulk measured 0.222 (no context; sqrt(M/T)/sqrt(K) = 0.144); leading |eig| [0.601 0.29  0.264 0.228], found 3 of 4; overlap of the leading N (worst) 0.13, of those found 0.44
+   T=  2400: bulk measured 0.141 (no context; sqrt(M/T)/sqrt(K) = 0.102); leading |eig| [0.488 0.317 0.155 0.14 ], found 3 of 4; overlap of the leading N (worst) 0.17, of those found 0.45
+   T=  5000: bulk measured 0.090 (no context; sqrt(M/T)/sqrt(K) = 0.071); leading |eig| [0.449 0.341 0.139 0.092], found 3 of 4; overlap of the leading N (worst) 0.27, of those found 0.48

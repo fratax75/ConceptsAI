@@ -1,0 +1,4 @@
+two channels observed, n = 16 pairs: eigenvalues of the K found, |real part| 0.23 (true 0.2), |imaginary part| 1.16 (true 1.2); frame read against the true one, correlation 0.996 (lowest of five draws 0.981)
+two channels observed, n = 64 pairs: eigenvalues of the K found, |real part| 0.19 (true 0.2), |imaginary part| 1.22 (true 1.2); frame read against the true one, correlation 0.999 (lowest of five draws 0.667)
+one channel observed, n = 16 pairs: eigenvalues of the K found, |real part| 0.16 (true 0.2), |imaginary part| 1.10 (true 1.2); frame read against the true one, correlation 0.893 (lowest of five draws 0.747)
+one channel observed, n = 64 pairs: eigenvalues of the K found, |real part| 0.16 (true 0.2), |imaginary part| 0.88 (true 1.2); frame read against the true one, correlation 0.666 (lowest of five draws 0.232)

@@ -1,0 +1,763 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Supplementary Information\\[4pt]\large to: Learning from first principles via self-consistent games of concepts}
+\author{}
+\date{}
+
+\externaldocument[M-]{games_of_concepts}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{lineno}
+% keep the line numbers running through amsmath displays
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}{\linenomath\csname old#1\endcsname}{\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}\patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}\patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}\patchBothAmsMathEnvironmentsForLineno{multline}}
+
+\usepackage{etoolbox}
+\makeatletter\patchcmd{\l@section}{1.5em}{2.3em}{}{}\patchcmd{\l@subsection}{2.3em}{3.4em}{}{}\makeatother % room for section numbers S10 and above, and subsections S15.1, in the contentss
+\begin{document}
+\linenumbers
+\maketitle
+\tableofcontents
+\newpage
+
+\section{The predictor as a field}\label{si:predictor}
+
+This section derives the field equation and the evidence of Eqs.~\eqref{M-eq:L-field} and~\eqref{M-eq:L-theta} of the main text, in the order of the construction: the error of a predictor over the
+inputs, the samples and their clouds, the energy that the predictor minimises, its prior, the equation, the evidence, and the measure of the clouds. The predictor of channel $o$ is
+$P_o(\mathbf y)$, the samples are $(\mathbf y(t),F_o(t))$, $t=1,\dots,B$, and $\partial^a=\partial/\partial y_a$.
+
+\paragraph{The error and its force.} The mean error of a predictor over the distribution $p(\mathbf y)$ of the inputs, and its functional derivative, the force on the predictor at each input, are
+\begin{equation}\label{si:eq:L-error}
+\avg{\mathcal E}[P_o]=\tfrac12\int p(\mathbf y)\,\big(F_o(\mathbf y)-P_o(\mathbf y)\big)^2d\mathbf y,\qquad \frac{\delta\avg{\mathcal E}}{\delta P_o(\mathbf y)}=-p(\mathbf y)\,\big(F_o(\mathbf y)-P_o(\mathbf y)\big) :
+\end{equation}
+the force vanishes only where the predictor equals the target, and nothing couples one input to another. With the true distribution and the true target the problem would be solved point by point.
+
+\paragraph{The samples and their clouds.} A set of samples gives the distribution of the inputs only at the samples. A new input is a sample and a displacement from it, $\mathbf y=\mathbf y(t)+\boldsymbol\xi$, and the distribution of the
+displacements, $p_\xi(\boldsymbol\xi\,|\,\mathbf y(t))$, is the \textbf{cloud} of new inputs for which the sample stands. The distribution of the inputs that the samples give is the convolution
+\begin{equation}\label{si:eq:L-record}
+p_t(\mathbf y)=\frac1B\sum_{t}\delta(\mathbf y-\mathbf y(t)),\qquad \bar p(\mathbf y)=\frac1B\sum_tp_\xi(\mathbf y-\mathbf y(t)\,|\,\mathbf y(t)) ,
+\end{equation}
+each sample with the same weight, the distribution of greatest entropy on the points observed; $\bar p$ tends to $p$ as the samples fill the space and the clouds shrink.
+
+\paragraph{The error to the second order in the displacement.} In the cloud of sample $t$ the target is the one of the sample, $F_o(t)$, and the predictor is expanded about the sample,
+$P_o(\mathbf y(t)+\boldsymbol\xi)=P_o+\xi_a\partial^aP_o+\frac12\xi_a\xi_b\partial^a\partial^bP_o+\dots$, all at $\mathbf y(t)$. With $r_o(t)=F_o(t)-P_o(\mathbf y(t))$ the residual at the sample,
+\begin{equation}
+\big(F_o(t)-P_o(\mathbf y(t)+\boldsymbol\xi)\big)^2=r_o(t)^2-2\,r_o(t)\,\xi_a\partial^aP_o+\xi_a\xi_b\,\partial^aP_o\,\partial^bP_o-r_o(t)\,\xi_a\xi_b\,\partial^a\partial^bP_o+O(\xi^3),
+\end{equation}
+and averaged over a cloud of zero mean and second moment $\Sigma_{ab}(\mathbf y(t))=\avg{\xi_a\xi_b}$, and over the samples,
+\begin{equation}\label{si:eq:L-cloud}
+\tfrac12\int\bar p\,\big(F_o-P_o\big)^2d\mathbf y\simeq\frac1B\sum_t\Big(\tfrac12\,r_o(t)^2+\tfrac12\,\Sigma_{ab}\,\partial^aP_o\,\partial^bP_o-\tfrac12\,r_o(t)\,\Sigma_{ab}\,\partial^a\partial^bP_o\Big).
+\end{equation}
+The first term is the error at the samples. The second is the energy of the gradient of the predictor measured by the clouds, and couples each input to its neighbours; written over the inputs it is
+$\frac12\int\bar p\,\Sigma_{ab}\,\partial^aP_o\,\partial^bP_o\,d\mathbf y$, with $\bar p\,\Sigma_{ab}(\mathbf y)=\frac1B\sum_tp_\xi(\mathbf y-\mathbf y(t)\,|\,\mathbf y(t))\,\Sigma_{ab}(\mathbf y(t))$. The third, a residual times a curvature, is neglected as the predictor fits the samples. The
+second moment of the cloud is the one property of it that enters.
+
+\paragraph{The energy.} The expansion cannot be carried beyond the second order, since the terms beyond do not give an energy bounded below. A point source, on the other hand, has a finite field only
+if the energy holds derivatives of a \textbf{degree} $m>N/2$, which the second order gives for one component and not for more. The orders beyond are supplied, as in Bayesian field theory, by a term of
+degree $m$ and strength $\lambda$, the energy of the Gaussian fields of the polyharmonic and Mat\'ern families. The predictor minimises
+\begin{equation}\label{si:eq:L-potential}
+U[P_o]=\int\Big(\tfrac12\,p_t\,\big(F_o-P_o\big)^2+\tfrac12\,\bar p\,\Sigma_{ab}\,\partial^aP_o\,\partial^bP_o\Big)\,d\mathbf y+\frac\lambda2\int\big|\nabla^mP_o\big|^2\,d\mathbf y :
+\end{equation}
+the error at the samples; the \textbf{field term}, which varies with the density of the samples; and the \textbf{smoothness term}, which describes the target, whose smoothness does not depend on where
+the samples fall.
+
+\paragraph{The prior and the most probable predictor.} The targets carry an error, Gaussian of variance $s_o^2$, so that the probability of the targets $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ given the
+predictor is $p(\mathsf F_o\,|\,P_o)\propto\exp\big(-\sum_tr_o(t)^2/2s_o^2\big)$. Before the targets are seen the predictor is a random function, with the prior of Boltzmann, $p(P_o)\propto\exp(-\beta E[P_o])$, with $E$ the
+field and smoothness terms of $U$ and $\beta$ an inverse temperature. By the rule of Bayes the most probable predictor minimises
+\begin{equation}\label{si:eq:L-posterior}
+Q[P_o]=\sum_t\frac{r_o(t)^2}{2s_o^2}+\beta E[P_o],\qquad Q[P_o]\big|_{\beta=B/s_o^2}=\frac{B}{s_o^2}\,U[P_o] :
+\end{equation}
+at large $\beta$ the predictor is smooth and need not pass through the samples, at small $\beta$ it follows them closely. Four quantities are left open: the degree $m$ and the strength $\lambda$ of the smoothness
+term, the inverse temperature $\beta$, and the variance $s_o^2$ of the error, $\theta=(m,\lambda,\beta,s_o^2)$.
+
+\paragraph{The field equation.} The functional derivative of $Q$, with the gradient terms integrated by parts, is
+\begin{equation}\label{si:eq:L-motion}
+\frac{\delta Q}{\delta P_o}=-\frac1{s_o^2}\sum_tr_o(t)\,\delta(\mathbf y-\mathbf y(t))+\beta\Big[-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^bP_o\big)+\lambda\,(-\nabla^2)^mP_o\Big],
+\end{equation}
+and the most probable predictor is where it vanishes. With $r_o(t)=F_o(t)-P_o(\mathbf y(t))$ written out and the predictor at the samples moved to the left, this is Eq.~\eqref{M-eq:L-field} of the main text: a
+diffusion whose coefficients are measured on the samples, the smoothness term, and a term concentrated at the samples, with the targets as sources. The descent of $Q$,
+$\partial_\vartheta P_o=-\delta Q/\delta P_o$, is a diffusion with sources at the samples, of which the field equation is the stationary state.
+
+\paragraph{The evidence.} The energy of the prior is quadratic in the field,
+\begin{equation}
+E[P_o]=\frac12\int P_o\,\mathcal A\,P_o\,d\mathbf y,\qquad \mathcal A=-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda(-\nabla^2)^m ,
+\end{equation}
+after integration by parts, with $\mathcal A$ the operator of the field and smoothness terms, symmetric and positive. The prior $p(P_o)\propto\exp(-\beta E[P_o])$ is then a Gaussian measure on the fields, of
+zero mean and covariance $(\beta\mathcal A)^{-1}$: its value between two inputs is the Green's function of $\beta\mathcal A$,
+\begin{equation}
+\big\langle P_o(\mathbf y)\,P_o(\mathbf y')\big\rangle_\theta=\frac1\beta\,G_{\mathcal A}(\mathbf y,\mathbf y'),\qquad \mathcal A\,G_{\mathcal A}(\cdot,\mathbf y')=\delta(\cdot-\mathbf y'),
+\end{equation}
+and at the samples the vector of the values of the field, $P_o(t)=P_o(\mathbf y(t))$, is Gaussian of covariance $\mathcal K_{tt'}=G_{\mathcal A}(\mathbf y(t),\mathbf y(t'))/\beta$. The targets are these values plus the errors,
+$\mathsf F_o=\mathsf P_o+\boldsymbol\eta$, with $\boldsymbol\eta$ Gaussian of covariance $s_o^2\mathbf 1$ and independent of the field; the sum of two independent Gaussian vectors is Gaussian, of the summed covariance, so that
+the targets, with the field integrated out, are Gaussian of zero mean and covariance $\mathcal C=s_o^2\mathbf 1+\mathcal K$,
+\begin{equation}
+p(\mathsf F_o\,|\,\theta)=\int p(\mathsf F_o\,|\,P_o)\,p(P_o\,|\,\theta)\,\mathcal DP_o=\frac{1}{(2\pi)^{B/2}(\det\mathcal C)^{1/2}}\exp\Big(-\frac12\mathsf F_o^\top\mathcal C^{-1}\mathsf F_o\Big),
+\end{equation}
+whose logarithm is the evidence,
+\begin{equation}\label{si:eq:evidence}
+\ln p(\mathsf F_o\,|\,\theta)=-\tfrac12\,\mathsf F_o^\top\mathcal C^{-1}\mathsf F_o-\tfrac12\ln\det\mathcal C-\tfrac B2\ln2\pi,\quad \mathcal C=s_o^2\,\mathbf 1+\mathcal K,\quad \mathcal K_{tt'}=\big\langle P_o(\mathbf y(t))\,P_o(\mathbf y(t'))\big\rangle_\theta ,
+\end{equation}
+with $\mathcal K$ the covariance of the field at the samples under the prior and $\mathcal C$ that of the targets. Its maximum over the continuous quantities $\theta_k=\lambda,\beta,s_o^2$, Eq.~\eqref{M-eq:L-theta} of the main text, is where its derivatives vanish,
+\begin{equation}
+\frac{\partial\ln p(\mathsf F_o\,|\,\theta)}{\partial\theta_k}=\frac12\,\mathsf F_o^\top\mathcal C^{-1}\frac{\partial\mathcal C}{\partial\theta_k}\,\mathcal C^{-1}\mathsf F_o-\frac12\operatorname{tr}\Big(\mathcal C^{-1}\frac{\partial\mathcal C}{\partial\theta_k}\Big)=0,
+\end{equation}
+with $\partial\mathcal C/\partial s_o^2=\mathbf 1$, $\partial\mathcal C/\partial\beta=-\mathcal K/\beta$, and $\partial\mathcal C/\partial\lambda$ from the derivative of the Green's function of $\mathcal A$; the degree, an integer, is searched over its values. Since $\mathcal C$ scales with an
+overall factor when $s_o^2$ and $1/\beta$ scale together, the maximum over that factor is in closed form, the mean of $\mathsf F_o^\top\mathcal M^{-1}\mathsf F_o$ over the samples for the covariance $\mathcal M$ of unit scale. 
+
+The first term of the logarithm measures the fit of the targets; the second, $-\frac12\ln\det\mathcal C$, penalises the volume of the targets that the prior allows, an Occam factor~\cite{mackay1992}: a prior too stiff cannot produce the
+targets, a prior too loose spreads its probability over too many sets of targets.
+
+\paragraph{Measuring the clouds.} A single sample cannot measure its own cloud: the cloud is the neighbourhood that the sample stands for, and its moments belong to the set of samples around the sample. The most direct reading is the
+set of inputs closer to it than to any other sample, its Voronoi cell $V_t$, which the set of samples assigns to it with no free parameter, and whose moments about the sample are
+\begin{equation}\label{si:eq:voronoi}
+\Sigma_{ab}(\mathbf y(t))=\frac{\int_{V_t}\xi_a\xi_b\,d\boldsymbol\xi}{\int_{V_t}d\boldsymbol\xi},\qquad \avg{\xi_a}_t=\frac{\int_{V_t}\xi_a\,d\boldsymbol\xi}{\int_{V_t}d\boldsymbol\xi} .
+\end{equation}
+At the edges of the data the cell is open on one side, and is closed by the support of the inputs.
+
+The cloud is fixed by the same unbiased guess as the equal weights of the samples, made at each sample: the distribution of greatest entropy among those with the moments that
+the expansion keeps, their values those of the cell. At the second order these are the mean and the second moment, and the cloud is the Gaussian with that moment, $p_\xi(\boldsymbol\xi\,|\,\mathbf y(t))\propto\exp\big(-\frac12\big(\Sigma^{-1}(\mathbf y(t))\big)^{ab}\xi_a\xi_b\big)$,
+which assumes nothing beyond it, and whose width changes from sample to sample as the measured moment does. Carried to higher orders, the cloud of greatest entropy with given moments is a Gibbs distribution,
+$p_\xi(\boldsymbol\xi\,|\,\mathbf y(t))\propto\exp\big(-\sum_k\theta_k(\mathbf y(t))\,m_k(\boldsymbol\xi)\big)$, with $m_k$ the moments kept and $\theta_k(\mathbf y(t))$ the multipliers that fix their values at the sample, so that the procedure is unbiased at every order;
+here it stops at the second, the higher orders being supplied by the smoothness term.
+
+The second moment of the field term at an input $\mathbf y$ is that of the clouds near it, each weighted by how much it contributes there to the distribution of the input,
+$\bar p\,\Sigma_{ab}(\mathbf y)=\frac1B\sum_tp_\xi(\mathbf y-\mathbf y(t)\,|\,\mathbf y(t))\,\Sigma_{ab}(\mathbf y(t))$. It is of the order of the square of the distance between neighbouring samples, and so varies over the input as $(B\,p)^{-2/N}$, and may differ
+between directions; the field term vanishes as the set of samples grows, and is weighted by $\bar p\,\Sigma\propto p^{\,1-2/N}B^{-2/N}$: for one component the field is held more rigidly where the samples are sparse, for two the
+weight is the same everywhere, and for more the dense regions dominate.
+
+\section{The law of the samples}\label{si:law}
+
+This section derives Eq.~\eqref{M-eq:L-samples} of the main text, gives the simulations, Fig.~\ref{fig:law}, and the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
+
+\paragraph{The derivation.} A predictor that keeps $B$ samples resolves the Fourier modes of the target up to a wavenumber $k_c$. The modes of wavenumber below $k_c$ in an input of size $L$ in $N$
+dimensions are $V_N(Lk_c/2\pi)^N$ in number, with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball, and the samples kept are in proportion to them,
+\begin{equation}\label{si:eq:modes}
+B\propto V_N\Big(\frac{Lk_c}{2\pi}\Big)^N .
+\end{equation}
+The error is the variance of the target in the modes beyond $k_c$. A target of the Mat\'ern family, of variance $\sigma_F^2$, correlation length $\ell$ and smoothness $\nu$, has the spectral density
+\begin{equation}
+S(k)=\sigma_F^2\;\frac{2^N\pi^{N/2}\,\Gamma(\nu+N/2)\,(2\nu)^\nu}{\Gamma(\nu)\,\ell^{2\nu}}\;\Big(\frac{2\nu}{\ell^2}+k^2\Big)^{-(\nu+N/2)},\qquad \int S(k)\,\frac{d^Nk}{(2\pi)^N}=\sigma_F^2 ,
+\end{equation}
+and for $k_c\ell\gg1$, with the surface of the unit sphere $2\pi^{N/2}/\Gamma(N/2)$,
+\begin{equation}\label{si:eq:tail}
+\varepsilon=\int_{k>k_c}S(k)\,\frac{d^Nk}{(2\pi)^N}=\sigma_F^2\,A\,(k_c\ell)^{-2\nu},\qquad A=\frac{\Gamma(\nu+N/2)\,(2\nu)^\nu}{\nu\,\Gamma(\nu)\,\Gamma(N/2)} .
+\end{equation}
+Eliminating $k_c$ between Eqs.~\eqref{si:eq:modes} and~\eqref{si:eq:tail},
+\begin{equation}
+B\propto V_N\Big(\frac{L}{2\pi\ell}\Big)^N\Big(\frac{A\,\sigma_F^2}{\varepsilon}\Big)^{N/2\nu}=2^{\Sigma(\varepsilon)N},\qquad \Sigma(\varepsilon)=\log_2\frac L{2\pi\ell}+\frac1{2\nu}\log_2\frac{A\,\sigma_F^2}\varepsilon+\frac1N\log_2V_N ,
+\end{equation}
+which is Eq.~\eqref{M-eq:L-samples}. The error falls with the samples as $B^{-2\nu/N}$, the exponent of the learning curves of kernel methods~\cite{spigler2020}, and halving the distance between the
+samples takes $2^N$ times more of them.
+
+\paragraph{The exponent on simulations.} Targets: Gaussian fields of Mat\'ern spectrum of index $\nu=1/2$, $3/2$ and $5/2$, length $0.5$ and unit variance, drawn exactly at the samples and at the new
+inputs together through the Cholesky factor of their covariance, with a jitter of $10^{-10}$. Inputs uniform on $[-1,1]^N$, $N=1$ to 4 and 6; $B=125$, 250, 500, 1000, 2000 and 4000, nested; 2000 new inputs;
+three sets of samples, medians. The predictor is the solution of the field equation for the prior of the same family, the posterior mean, solved exactly; the error on new inputs is relative to the
+variance of the target. The dimension is read from the samples as minus the inverse of the slope of the logarithm of the mean distance of a sample to its nearest neighbour against $\log B$ (script
+\texttt{make\_learning\_curve\_test.py}). The predicted slope, $-2\nu/N$, the slope over the last three sets and over all six, the errors at 125 and 4000 samples, and the dimension read from the samples:
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrccr}
+\hline
+$N$ & $\nu$ & predicted & last three & all & error, 125 & error, 4000 & $N$ from the training set \\
+\hline
+1 & $1/2$ & -1.00 & -1.03 & -1.11 & $5.5\times10^{-2}$ & $1.2\times10^{-3}$ & 0.99 \\
+1 & $3/2$ & -3.00 & -2.82 & -2.90 & $4.6\times10^{-5}$ & $2.3\times10^{-9}$ & 0.99 \\
+1 & $5/2$ & -5.00 & -0.29 & -2.52 & $2.8\times10^{-6}$ & $5.7\times10^{-10}$ & 0.99 \\
+2 & $1/2$ & -0.50 & -0.50 & -0.50 & $2.3\times10^{-1}$ & $4.1\times10^{-2}$ & 1.95 \\
+2 & $3/2$ & -1.50 & -1.57 & -1.49 & $2.8\times10^{-2}$ & $1.4\times10^{-4}$ & 1.95 \\
+2 & $5/2$ & -2.50 & -2.79 & -2.58 & $1.2\times10^{-2}$ & $1.6\times10^{-6}$ & 1.95 \\
+3 & $1/2$ & -0.33 & -0.34 & -0.33 & $4.6\times10^{-1}$ & $1.4\times10^{-1}$ & 2.78 \\
+3 & $3/2$ & -1.00 & -1.14 & -1.02 & $2.4\times10^{-1}$ & $6.6\times10^{-3}$ & 2.78 \\
+3 & $5/2$ & -1.67 & -1.57 & -1.46 & $1.8\times10^{-1}$ & $1.2\times10^{-3}$ & 2.78 \\
+4 & $1/2$ & -0.25 & -0.26 & -0.24 & $7.9\times10^{-1}$ & $3.4\times10^{-1}$ & 3.60 \\
+4 & $3/2$ & -0.75 & -0.68 & -0.59 & $4.9\times10^{-1}$ & $6.7\times10^{-2}$ & 3.60 \\
+4 & $5/2$ & -1.25 & -1.11 & -0.93 & $4.8\times10^{-1}$ & $1.9\times10^{-2}$ & 3.60 \\
+6 & $1/2$ & -0.17 & -0.14 & -0.12 & $9.1\times10^{-1}$ & $6.1\times10^{-1}$ & 5.47 \\
+6 & $3/2$ & -0.50 & -0.30 & -0.26 & $8.6\times10^{-1}$ & $3.6\times10^{-1}$ & 5.47 \\
+6 & $5/2$ & -0.83 & -0.39 & -0.32 & $8.4\times10^{-1}$ & $2.7\times10^{-1}$ & 5.47 \\
+\hline
+\end{tabular}
+\end{center}
+
+Up to three components the slope is the predicted one within a few percent. On one component with $\nu=5/2$ the error reaches the floor set by the jitter, about $6\times10^{-10}$, from 1000 samples; before
+it, the slope is close to $-5$. On four components the slope approaches the prediction as the samples grow, and on six it is about half of it: with 4000 samples in six components the mean distance to
+the nearest sample is comparable to the correlation length of the target, and the error is still 30 to $60\%$ of the variance.
+
+\paragraph{The law on simulations.} Learning curves on 30 to 6000 samples: the configuration above with $B=30$, 60, 125, 250, 500, 1000, 2000, 4000 and 6000, $N=1$ to 4, $\nu=3/2$ and $5/2$, 1000 new
+inputs, medians of two draws (script \texttt{make\_complexity\_curves.py}). By interpolation of the logarithm of the error against $\log B$ they give the samples at which each curve crosses an accuracy of
+50, 30, 20, 10, 5, 3, 2, 1, $0.5$, $0.2$ or $0.1\%$ of the variance, where the curve covers it: 52 points (script \texttt{make\_complexity\_collapse.py}). Against $\Sigma(\varepsilon)N$ a free
+fit of $\log_2B$ has a slope of $0.955$, $0.99$ for $\nu=3/2$ and $0.93$ for $\nu=5/2$; with the slope fixed at one, $\log_2B=\Sigma N+1.56$ on average, with a scatter of $0.51$ bits, a factor $1.4$ in $B$. The
+offset, the factor of proportionality of Eq.~\eqref{si:eq:modes}, is $2.9$ samples for each mode resolved; it is $2.3$ bits at $N=1$ and $1.4$, $1.6$ and $1.2$ bits at $N=2$, 3 and 4. Without the volume
+of the ball and the amplitude of the tail, that is with $\Sigma=\log_2(L/\ell)+(1/2\nu)\log_2(\sigma_F^2/\varepsilon)$, the same points have slopes of $0.78$ and $0.77$: the two factors carry the number of components and
+belong in the complexity (script \texttt{make\_fig\_memory.py}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{fig_law_simulations.pdf}
+\caption{The law of the samples of a predictor, Eq.~\eqref{M-eq:L-samples} of the main text, on numerical simulations of the field equation: targets of Mat\'ern smoothness $\nu=3/2$ and $5/2$ on
+$N=1$ to 4 components, correlation length $0.5$ on $[-1,1]^N$, learned from 30 to 6000 samples. For each learning curve and each accuracy $\varepsilon$ from $50\%$ to $0.1\%$ of the variance, the
+samples $B$ at which the error reaches $\varepsilon$, against the complexity $\Sigma(\varepsilon)N$; line, $B\propto2^{\Sigma N}$ (scripts \texttt{make\_complexity\_curves.py}, \texttt{make\_complexity\_collapse.py},
+\texttt{make\_fig\_memory.py}).}
+\label{fig:law}
+\end{figure}
+
+\paragraph{The published exponents.} The exponents of the learning curves of deep networks, error $\propto B^{-\alpha}$, in Table~1 of~\cite{hestness2017}: translation $0.128$; language models of words $0.066$
+and of characters $0.094$; classification of images, error of the first choice, $0.309$; recognition of speech $0.299$. To halve the error the samples must grow by $2^{1/\alpha}$: 225, 36000, 1600, 9 and 10.
+At one doubling of the memory every two years that takes $2/\alpha$ years: 16, 30, 21, $6.5$ and $6.7$. Neither number uses a constant of the law, nor an assumption on the task.
+
+\section{The predictor as the interpolation of least oscillation}\label{si:oscillation}
+
+This section shows the statement that opens Section~\ref{M-sec:game} of the main text: the predictor is, among the functions that take the targets at the fixed points, the one that oscillates
+the least.
+
+\paragraph{The statement.} By Eq.~\eqref{si:eq:L-posterior} the predictor minimises $Q[P_o]=\sum_tr_o(t)^2/2s_o^2+\beta E[P_o]$, with $E$ the energy of its derivatives, the field and the smoothness terms of
+Eq.~\eqref{si:eq:L-potential}. As the error of the targets goes to zero, $s_o^2\to0$, the first term forces the residuals to vanish, $P_o(\mathbf y(t))=F_o(t)$, and what is left to minimise is $E$: the predictor is the
+function of least energy of its derivatives among those that pass through the targets. For a finite error it is the function of least energy among those that pass within the error. The
+operator of the field equation is the derivative of $E$, and it holds nothing of the task: the task is in the fixed points alone.
+
+\paragraph{Between the fixed points.} With the field term alone, $\lambda=0$, the field equation between the samples has no source, $\partial^a\big(\bar p\,\Sigma_{ab}\partial^bP_o\big)=0$, whose solutions have no
+maximum and no minimum inside a region free of sources, the principle of the maximum: every extremum of the field lies at a sample, and for one component the field runs monotonically from one sample to the next,
+along the broken line through them for uniform clouds. On the ensemble, for a uniform distribution of the inputs and the same cloud for every sample, $\Sigma_{ab}=\sigma^2\delta_{ab}$, and $\beta=B/s_o^2$, a component of wavevector $\mathbf k$
+of the field is $P_o(\mathbf k)=F(\mathbf k)/\big(1+\sigma^2k^2+\lambda'k^{2m}\big)$, with $\lambda'=\lambda/p_0$, $p_0$ the uniform density of the inputs: the wavelengths longer than the cloud pass, and the shorter ones are suppressed, as $1/(\sigma k)^2$ by the field term and
+faster by the smoothness term, so that the field does not oscillate on the scales that the set of samples does not resolve. With the smoothness term the principle of the maximum no longer holds, and the field may overshoot the samples
+slightly between them, as the cubic spline, the function of least energy of its second derivatives, does; the field is then, among all the functions that take given values at the samples, the one of least energy of
+the field and smoothness terms together.
+
+\section{The self-consistent game of concepts}\label{si:game}
+
+This section gives the steps behind the equations of Section~\ref{M-sec:game} of the main text, the start of the iteration, and the tests. It is in the earlier notation of the last two subsections of that section: the record in the reference frame is
+linear in the context, $\bar z_j=\bar w_j{}^a{\tilde x}_a$, and the response shares the frame of the record.
+
+\paragraph{The self-consistent evidence.} For one sample, with $\mathbf d$ its data, the record alone or the record and the response, and $\mathbf c=({\tilde{\mathbf x}},\mathbf s)$ what it carries, and for any density $q(\mathbf c)$,
+\begin{equation}
+\ln p(\mathbf d)=\ln\int q(\mathbf c)\,\frac{p(\mathbf d,\mathbf c)}{q(\mathbf c)}\,d\mathbf c\;\ge\;\int q(\mathbf c)\,\ln\frac{p(\mathbf d,\mathbf c)}{q(\mathbf c)}\,d\mathbf c=\big\langle\ln p(\mathbf d,\mathbf c)\big\rangle_q+H(q),
+\end{equation}
+by the concavity of the logarithm, and the difference of the two sides is the divergence of $q$ from the posterior $p(\mathbf c\,|\,\mathbf d)$, which vanishes when the two coincide. Summed over the samples this is
+Eq.~\eqref{M-eq:G-F}.
+
+\paragraph{The stationarity.} With $\theta$ any of the unknowns,
+\begin{equation}
+\frac{\partial}{\partial\theta}\ln p(\mathbf d)=\frac{1}{p(\mathbf d)}\int\frac{\partial p(\mathbf d,\mathbf c)}{\partial\theta}\,d\mathbf c=\int\frac{p(\mathbf d,\mathbf c)}{p(\mathbf d)}\,\frac{\partial\ln p(\mathbf d,\mathbf c)}{\partial\theta}\,d\mathbf c=\Big\langle\frac{\partial\ln p(\mathbf d,\mathbf c)}{\partial\theta}\Big\rangle_{p(\mathbf c|\mathbf d)} :
+\end{equation}
+the derivative of the evidence is the posterior average of the derivative of the logarithm of the joint probability, Eq.~\eqref{M-eq:G-joint}. The footprints enter through $\mathbf e_t=\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}}$, with
+$\partial e_i/\partial\bar w_j{}^a=-(e^{s_kQ^k})_i{}^j{\tilde x}_a$, which with $\partial\ln p_e/\partial e_i=-\varsigma^i$ gives the equation of practice, in the earlier version of the main text. The footprints on the response enter in the same way through $\boldsymbol\eta_t=\mathbf F_t-e^{s_kR^k}c\,{\tilde{\mathbf x}}$, which gives the first
+of the equation of training, in the earlier version of the main text. For a generator, the derivative of the frame is that of an exponential,
+\begin{equation}
+\partial\,e^{s_kR^k}[\delta R]=\int_0^1e^{\tau s_kR^k}\,\big(s_l\,\delta R^l\big)\,e^{(1-\tau)s_kR^k}\,d\tau=s_l\,\delta R^l+O(\mathbf s^2),
+\end{equation}
+and the first order gives the second of the equation of training, in the earlier version of the main text.
+
+\paragraph{The Gaussian case.} Given its frame, a record is $\mathbf z=W{\tilde{\mathbf x}}+\mathbf e$ with $W=e^{s_kQ^k}\bar w$, Gaussian of zero mean and covariance $h^{-1}+W\Sigma_0W^\top$. By the identity of Woodbury its inverse is
+$h-hWJ_{\mathbf s}^{-1}W^\top h$ with $J_{\mathbf s}=\Sigma_0^{-1}+W^\top hW$, and its determinant is $\det h^{-1}\det(\Sigma_0J_{\mathbf s})$, which give the equation of the logarithm of the probability of a record, in the earlier version of the main text with the match $\mathbf u(\mathbf s)=W^\top h\,\mathbf z$. Given the record and the frame the
+context is Gaussian of mean $J_{\mathbf s}^{-1}\mathbf u$ and covariance $J_{\mathbf s}^{-1}$, so that $\avg{{\tilde{\mathbf x}}{\tilde{\mathbf x}}^\top}=\hat{\mathbf x}\hat{\mathbf x}^\top+J_{\mathbf s}^{-1}$. With the score of a Gaussian background, $\varsigma^i=h^{ij}e_j$, the first of
+the equation of practice, in the earlier version of the main text is $\sum_t\avg{e^{s_kQ^{k\top}}h\,(\mathbf z_t-e^{s_kQ^k}\bar w{\tilde{\mathbf x}})\,{\tilde{\mathbf x}}^\top}_t=0$; for a frame that keeps the metric of the background, $e^{s_kQ^{k\top}}h=h\,e^{-s_kQ^k}$, and solving for $\bar w$ gives
+the equation of the footprints, in the earlier version of the main text.
+
+\paragraph{One component on a ring.} A ring of $M$ records, the stream $\mathbf z(t)=T_{s(t)}\,w\,x(t)+\mathbf e(t)$ with $T_s$ a shift by $s$, $x\sim\mathcal N(0,1)$, $\mathbf e$ white of variance $\sigma^2$, and the frame parameter $s$ with a
+prior $p(s)$; the unknown is the footprint $w(p)$, a vector of the records. Given $s$, $\mathbf z$ is Gaussian of covariance $T_sww^\top T_s^\top+\sigma^2$, and with the identity of Sherman and Morrison its log-likelihood is
+$u(s)^2/2\sigma^2(\sigma^2+|w|^2)-\frac12\log(1+|w|^2/\sigma^2)$ up to a constant, with $u_t(s)=\langle T_sw,\mathbf z_t\rangle=\sum_pw(p-s)\,z_t(p)$ the match of the footprint with the record at the shift $s$, its cross-correlation. The
+evidence of the stream in the footprint is
+\begin{equation}\label{si:eq:evidence-w}
+L[w]=\sum_t\ell_t[w],\qquad \ell_t[w]=\log\sum_sp(s)\exp\Big(\frac{u_t(s)^2}{2\sigma^2(\sigma^2+|w|^2)}\Big)-\tfrac12\log\Big(1+\frac{|w|^2}{\sigma^2}\Big).
+\end{equation}
+Its stationarity, $\partial L/\partial w(p)=0$, with $\partial u_t(s)/\partial w(p)=z_t(p+s)$, reads
+\begin{equation}\label{si:eq:profile}
+\begin{aligned}
+w(p)&=\frac{\sum_t\sum_s{\rm post}_t(s)\,\hat x_{ts}\,z_t(p+s)}{\sum_t\sum_s{\rm post}_t(s)\,(\hat x_{ts}^2+c)},\\
+{\rm post}_t(s)&\propto p(s)\,e^{u_t(s)^2/2\sigma^2(\sigma^2+|w|^2)},\qquad \hat x_{ts}=\frac{u_t(s)}{\sigma^2+|w|^2},\qquad c=\frac{\sigma^2}{\sigma^2+|w|^2},
+\end{aligned}
+\end{equation}
+with ${\rm post}_t(s)$ the posterior over the frame of sample $t$, $\hat x_{ts}$ and $c$ the posterior mean and variance of its context given $(\mathbf z_t,s)$, and $z_t(p+s)=(T_s^{-1}\mathbf z_t)(p)$ the record brought back to
+the reference. It is the fixed point of the step M of the iteration of expectation and maximisation, nonlinear in $w$ through the posterior.
+
+\paragraph{The true footprint is the fixed point.} By Eq.~\eqref{M-eq:G-fixed}, averaged over a stream of true footprint $w^\ast$ the evidence per sample is $-H(p^\ast)-\mathrm{KL}(p^\ast\|p_w)$, largest at $w=w^\ast$, so that $w^\ast$ solves
+Eq.~\eqref{si:eq:profile}. To see it in the equation, take the numerator at $w=w^\ast$, with $s=s_t-\epsilon$ and $\tilde{\mathbf e}_t=T_{s_t}^{-1}\mathbf e_t$: the record brought back is
+$T_\epsilon(w^\ast x_t+\tilde{\mathbf e}_t)$, with $T_\epsilon=1+\epsilon Q+\frac12\epsilon^2Q^2$ and $Q=-\partial_p$. To the second order in $\epsilon$ the match is
+$x_tu=(x_t^2/\sigma^2)(|w^\ast|^2-\frac12\epsilon^2|Qw^\ast|^2)+(x_t/\sigma^2)(\langle w^\ast,\tilde{\mathbf e}_t\rangle-\epsilon\langle Qw^\ast,\tilde{\mathbf e}_t\rangle)$, so the posterior over $\epsilon$ is Gaussian, of variance
+$\Delta=\sigma^2/x_t^2|Qw^\ast|^2$ and of centre $\mu_t=-\langle Qw^\ast,\tilde{\mathbf e}_t\rangle/x_t|Qw^\ast|^2$: the centre is displaced by the background of the sample, and over the backgrounds its variance is again
+$\Delta$. The part of the numerator from the signal is $x_t^2\avg{T_\epsilon}w^\ast=x_t^2(1+\frac12(\Delta+\Delta)Q^2)w^\ast$, the footprint blurred by an error of variance $2\Delta$. The part from the background is
+$x_t\avg{\epsilon\,Q\tilde{\mathbf e}_t}=x_t\avg{\mu_t\,Q\tilde{\mathbf e}_t}=-Q\avg{\tilde{\mathbf e}_t\tilde{\mathbf e}_t^\top}Qw^\ast/|Qw^\ast|^2=-x_t^2\,\Delta\,Q^2w^\ast$. The two cancel, and the numerator is $x_t^2w^\ast$.
+
+\paragraph{The start.} With the frames left out of the model, a flat posterior over them, the records are a context on fixed footprints plus a background, and the evidence is stationary at the
+leading eigenvectors of the covariance of the records, $C_0=\avg{\mathbf z\mathbf z^\top}$, taken in the metric $h$. For a component whose footprint moves with the frames,
+$C_0=\avg{{\tilde x}^2}\,\avg{e^{s_kQ^k}\bar w\,\bar w^\top e^{s_kQ^{k\top}}}_{\mathbf s}+h^{-1}$, and for frames of small spread, $e^{s_kQ^k}\bar w\simeq\bar w+s_kQ^k\bar w$, its eigenvectors above the background are the footprint, averaged over the
+frames and so blurred by them, and the directions $Q^k\bar w$ of its orbit, with eigenvalues in proportion to the variances of the $s_k$. The number of eigenvalues that stand above those of the background alone,
+whose largest on $B$ records of $M$ entries and unit variance is $(1+\sqrt{M/B})^2$~\cite{bao2019}, gives the number of components and of directions.
+
+\paragraph{The operator of the evidence.} Eq.~\eqref{M-eq:G-recursion} is the product rule,
+\begin{equation}
+p(A,B,C)=p(A\,|\,B,C)\;p(B\,|\,C)\;p(C),\qquad A=\mathbf z_{t+1},\quad B=\mathbf s_{t+1},\quad C=(\mathbf s_t,\mathbf z_{1:t}),
+\end{equation}
+summed over $\mathbf s_t$. A record depends on its own frame alone, so that the first factor is $p(\mathbf z_{t+1}\,|\,\mathbf s_{t+1})$; and by Eq.~\eqref{M-eq:G-walk} the second is the density of the step,
+$p_\xi(\mathbf s_{t+1}-\mathbf s_t)$. In Eq.~\eqref{M-eq:G-step}, $\pi_t(\mathbf s-\boldsymbol\xi)=e^{-\xi_kp_k}\pi_t(\mathbf s)=\pi_t-\xi_kp_k\pi_t+\frac12\xi_k\xi_lp_kp_l\pi_t-\dots$, and the average over a step of zero mean leaves
+$1+D^{kl}p_kp_l+\dots$; for a Gaussian step every moment is given by the second and the series is $e^{D^{kl}p_kp_l}$; in general $\avg{e^{-\xi_kp_k}}$ is the exponential of the generating function of the cumulants of the
+step. For a sample that does not follow the one before, the frame before it is
+forgotten: the integral over $\mathbf s_t$ of Eq.~\eqref{M-eq:G-recursion} is $p(\mathbf s_{t+1})\,p(\mathbf z_{1:t})$, with $p(\mathbf s)$ the probability of the frame before any record, and the logarithm of the evidence gains the
+term $\ln\int d\mathbf s\,p(\mathbf s)\,e^{\ell}$ of that sample, as in Eq.~\eqref{M-eq:G-evidence}.
+
+\paragraph{A record that is held.} With $\ell(\mathbf z_t,\mathbf s)=\ell(\mathbf s)$ at every sample from $1$ to $T$, let $\varphi_t=e^{-\ell/2}\pi_t$. Then $\varphi_{t+1}=e^{-\ell/2}e^{\ell}e^{D^{kl}p_kp_l}e^{\ell/2}\varphi_t=\mathcal S\varphi_t$, with
+$\mathcal S=e^{\ell/2}e^{D^{kl}p_kp_l}e^{\ell/2}$, which is its own adjoint and positive, the step being so. With $\mathcal S\psi_n=e^{\lambda_n}\psi_n$, $\varphi_t=\sum_ne^{\lambda_nt}\psi_n\avg{\psi_n|\varphi_0}$, which for many samples is its first term:
+$\pi_t\to e^{\lambda_0t}e^{\ell/2}\psi_0$, the first two statements of Eq.~\eqref{M-eq:G-ground}. The records that come after sample $t$, up to the last, $T$, multiply the probability of its frame by $\beta_t(\mathbf s_t)=p(\mathbf z_{t+1:T}\,|\,\mathbf s_t)$, with $\beta_T=1$. Bringing in the next
+frame and summing over it, with the product rule,
+\begin{equation}
+\begin{aligned}
+\beta_t(\mathbf s_t)&=\int d\mathbf s_{t+1}\;p(\mathbf z_{t+2:T}\,|\,\mathbf z_{t+1},\mathbf s_{t+1},\mathbf s_t)\;p(\mathbf z_{t+1}\,|\,\mathbf s_{t+1},\mathbf s_t)\;p(\mathbf s_{t+1}\,|\,\mathbf s_t)\\
+&=\int d\mathbf s_{t+1}\;p_\xi(\mathbf s_{t+1}-\mathbf s_t)\;e^{\ell(\mathbf z_{t+1},\mathbf s_{t+1})}\;\beta_{t+1}(\mathbf s_{t+1}),
+\end{aligned}
+\end{equation}
+the second line by the two statements of the model: given $\mathbf s_{t+1}$ the later records depend on nothing earlier, and a record depends on its own frame alone. The integral kernel is that of
+Eq.~\eqref{M-eq:G-recursion}, $\mathcal T_{t+1}(\mathbf s',\mathbf s)=e^{\ell(\mathbf z_{t+1},\mathbf s')}\,p_\xi(\mathbf s'-\mathbf s)$, integrated over its first frame instead of its second. An operator whose integral kernel is that of another
+with its two arguments exchanged is its adjoint, $\int\!\!\int d\mathbf s'\,d\mathbf s\,f(\mathbf s')\,\mathcal T(\mathbf s',\mathbf s)\,g(\mathbf s)=\avg{f|\mathcal Tg}=\avg{\mathcal T^\dagger f|g}$, so that $\beta_t=\mathcal T^\dagger_{t+1}\beta_{t+1}$. The adjoint is what
+the evidence asks for: $\avg{\beta_t|\pi_t}=\avg{\mathcal T^\dagger_{t+1}\beta_{t+1}|\pi_t}=\avg{\beta_{t+1}|\mathcal T_{t+1}\pi_t}=\avg{\beta_{t+1}|\pi_{t+1}}$, so that $\int\pi_t\beta_t\,d\mathbf s=p(\mathbf z_{1:T})$ at every sample: the same
+evidence whichever sample the stream is cut at. In operators, going back the record of sample $t+1$ is met before the step, so that $e^{\ell}$ acts first; and with $\boldsymbol\xi=\mathbf s_{t+1}-\mathbf s_t$ the
+step reads the function ahead, $\int d\boldsymbol\xi\,p_\xi(\boldsymbol\xi)\,h(\mathbf s+\boldsymbol\xi)=\avg{e^{+\xi_kp_k}}h(\mathbf s)$, with the sign opposite to that of Eq.~\eqref{M-eq:G-step}. For a symmetric step the two signs give the same
+operator, $e^{D^{kl}p_kp_l}$, and $\beta_t=e^{D^{kl}p_kp_l}e^{\ell}\beta_{t+1}$; for a step with a drift or odd cumulants, the step back is the adjoint of the step forward and differs from it. With a held
+record, $\beta_t=e^{-\ell/2}\tilde\beta_t$ gives $e^{-\ell/2}\tilde\beta_t=e^{D^{kl}p_kp_l}e^{\ell/2}\tilde\beta_{t+1}$, that is $\tilde\beta_t=\mathcal S\tilde\beta_{t+1}$, the same $\mathcal S$ as forwards; from $\tilde\beta_T=e^{\ell/2}$, and $T-t$ large against the
+inverse of the gap $\lambda_0-\lambda_1$,
+$\beta_t\to e^{-\ell/2}\psi_0$. The posterior given all the records, $p(\mathbf s_t\,|\,\mathbf z_{1:T})$, is the product $\pi_t\beta_t\propto\psi_0^2$, the third statement, for $t$ far from both ends of the stretch. For an unknown $\theta$ of $\ell$, not of the step, $\partial_\theta e^{\ell/2}=\frac12\ell_\theta e^{\ell/2}$ with $\ell_\theta=\partial\ell/\partial\theta$, a function of the frame, so that
+\begin{equation}
+\frac{\partial\mathcal S}{\partial\theta}=\tfrac12\,\ell_\theta\,e^{\ell/2}e^{D^{kl}p_kp_l}e^{\ell/2}+e^{\ell/2}e^{D^{kl}p_kp_l}e^{\ell/2}\,\tfrac12\,\ell_\theta=\tfrac12\big(\ell_\theta\,\mathcal S+\mathcal S\,\ell_\theta\big).
+\end{equation}
+Differentiating $\mathcal S\psi_0=e^{\lambda_0}\psi_0$, with $\avg{\psi_0|\psi_0}=1$, gives $(\partial_\theta\mathcal S)\psi_0+\mathcal S\,\partial_\theta\psi_0=(\partial_\theta e^{\lambda_0})\psi_0+e^{\lambda_0}\partial_\theta\psi_0$. Projected on $\psi_0$, and with $\mathcal S$ its own
+adjoint, $\avg{\psi_0|\mathcal S|\partial_\theta\psi_0}=\avg{\mathcal S\psi_0|\partial_\theta\psi_0}=e^{\lambda_0}\avg{\psi_0|\partial_\theta\psi_0}$ cancels the change of the eigenfunction on the right, and
+\begin{equation}
+\partial_\theta e^{\lambda_0}=\avg{\psi_0|\partial_\theta\mathcal S|\psi_0}=\tfrac12\Big(\avg{\psi_0|\ell_\theta\,\mathcal S\psi_0}+\avg{\mathcal S\psi_0|\ell_\theta\,\psi_0}\Big)=e^{\lambda_0}\avg{\psi_0|\ell_\theta|\psi_0},
+\end{equation}
+the theorem of Hellmann and Feynman, which needs $\mathcal S$ its own adjoint and $\lambda_0$ simple. Dividing by $e^{\lambda_0}$ gives Eq.~\eqref{M-eq:G-hf}. An unknown of the step would add the
+term $\avg{\psi_0|e^{\ell/2}(\partial_\theta e^{D^{kl}p_kp_l})e^{\ell/2}|\psi_0}$. The two exponentials of $\mathcal S$ join as
+$e^{\ell/2}e^{B}e^{\ell/2}=e^{B+\ell+\dots}$ with $B=D^{kl}p_kp_l$, the terms left out being commutators of commutators of $\ell$ and $B$; the first commutator is
+$[\ell,B]f=-D^{kl}(\partial_k\partial_l\ell)f-2D^{kl}(\partial_k\ell)\,\partial_lf$.
+
+Script \texttt{check\_exact\_operator.py}: a ring of 200 pixels, $\ell=\gamma z$ with $z$ a structure of width 4 and energy 50 plus a fixed background of unit variance, the same at each of 400 samples.
+The rule of Bayes run sample by sample, forwards and backwards, against $\psi_0^2$ and $\lambda_0$ of $\mathcal S$, and against the leading eigenfunction and eigenvalue of $\mathcal L=D\,p^2+\ell$. For
+$(D,\gamma)=(0.5,0.05)$, $(2,0.2)$ and $(8,1)$: the posterior given all the records from $\mathcal S$ differs from the rule of Bayes by $3\times10^{-6}$, $10^{-15}$ and $10^{-15}$ in total variation, and the
+evidence per sample agrees to five digits ($0.08457$, $0.34655$, $2.14684$); from $\mathcal L$ the posterior differs by $0.004$, $0.045$ and $0.31$, and the evidence is $0.08436$, $0.33746$ and $1.78033$.
+
+\paragraph{The walk of the frame given the records.} An operator $\mathcal A$ has the integral kernel $\mathcal A(\mathbf s',\mathbf s)$ if $(\mathcal Af)(\mathbf s')=\int d\mathbf s\,\mathcal A(\mathbf s',\mathbf s)f(\mathbf s)$, and the integral kernel of a
+product is the integral of the product of the integral kernels over the frame in between. A function of the frame, $e^{\ell/2}$, has the diagonal integral kernel $e^{\ell(\mathbf s')/2}\delta(\mathbf s'-\mathbf s)$. The step has the
+integral kernel $p_\xi(\mathbf s'-\mathbf s)$, by Eq.~\eqref{M-eq:G-step} read backwards, or from the generator: on a plane wave $e^{D^{kl}p_kp_l}e^{i\mathbf q\cdot\mathbf s}=e^{-D^{kl}q_kq_l}e^{i\mathbf q\cdot\mathbf s}$, so that
+\begin{equation}
+p_\xi(\mathbf s'-\mathbf s)=\int\frac{d^N\mathbf q}{(2\pi)^N}\,e^{-D^{kl}q_kq_l+i\mathbf q\cdot(\mathbf s'-\mathbf s)}=\frac{1}{(4\pi)^{N/2}\sqrt{\det D}}\,\exp\!\Big(-\tfrac14(s'-s)_k(D^{-1})^{kl}(s'-s)_l\Big),
+\end{equation}
+the Gaussian of covariance $2D^{kl}$: the Green function of the diffusion equation $\partial_\tau u=D^{kl}\partial_k\partial_lu$ over one sample, $\tau$ from $0$ to $1$. Hence the integral
+kernel of $\mathcal S$,
+\begin{equation}
+\mathcal S(\mathbf s',\mathbf s)=\iint d\mathbf u\,d\mathbf v\;e^{\ell(\mathbf s')/2}\delta(\mathbf s'-\mathbf u)\,p_\xi(\mathbf u-\mathbf v)\,e^{\ell(\mathbf v)/2}\delta(\mathbf v-\mathbf s)=e^{\ell(\mathbf s')/2}\,p_\xi(\mathbf s'-\mathbf s)\,e^{\ell(\mathbf s)/2},
+\end{equation}
+the step between two halves of the record. It is symmetric, $p_\xi$ being so, and every entry is positive: by the theorem of Perron and Frobenius $\lambda_0$ is simple and $\psi_0$ can be taken
+positive, so that Eq.~\eqref{M-eq:G-driven} is defined. By the symmetry, $\int d\mathbf s'\,\mathcal S(\mathbf s',\mathbf s)\,\psi_0(\mathbf s')=(\mathcal S\psi_0)(\mathbf s)=e^{\lambda_0}\psi_0(\mathbf s)$, so that the right-hand side of
+Eq.~\eqref{M-eq:G-driven} is a probability in $\mathbf s_{t+1}$. It carries $\psi_0^2$ into itself, $\int d\mathbf s\,\psi_0(\mathbf s)^2\,e^{-\lambda_0}\psi_0(\mathbf s')\mathcal S(\mathbf s',\mathbf s)/\psi_0(\mathbf s)=\psi_0(\mathbf s')^2$. It is the joint posterior of two
+successive frames, the forward factor of the first, the integral kernel, and the backward factor of the second, divided by the posterior of the first. For a Gaussian step of any size its mean step is
+$2D^{kl}\partial_l\ln\beta_t$, with $\beta_t$ the factor of the records still to come: by the identity of Stein, $\xi_kp_\xi(\boldsymbol\xi)=-2D^{kl}\partial_{\xi_l}p_\xi(\boldsymbol\xi)$, and an integration by parts,
+$\int d\boldsymbol\xi\,p_\xi(\boldsymbol\xi)\,\xi_k\,f(\mathbf s+\boldsymbol\xi)=2D^{kl}\partial_l\!\int d\boldsymbol\xi\,p_\xi(\boldsymbol\xi)\,f(\mathbf s+\boldsymbol\xi)$, and with $f=e^{\ell}\beta_{t+1}$ the integral is $\beta_t$. The frame drifts up the factor of the
+records still to come. For a held record $\beta_t\propto e^{-\ell/2}\psi_0$, and the drift is $2D^{kl}\partial_l\ln(e^{-\ell/2}\psi_0)$, which is $2D^{kl}\partial_l\ln\psi_0$ when one sample changes the probability
+by little. For a stretch of any length, and records that change, the same holds exactly with the factor of the records that come after,
+$\beta_t(\mathbf s)=p(\mathbf z_{t+1:T}\,|\,\mathbf s_t=\mathbf s)$, in the place of $\psi_0$: $p(\mathbf s_{t+1}\,|\,\mathbf s_t,\mathbf z_{1:T})=\beta_{t+1}(\mathbf s_{t+1})\,p(\mathbf z_{t+1}\,|\,\mathbf s_{t+1})\,p_\xi(\mathbf s_{t+1}-\mathbf s_t)/\beta_t(\mathbf s_t)$, the transform of
+Doob with the factor that the future brings~\cite{chetrite2015}. At the end of a stretch there is no future, and the posterior is that of Eq.~\eqref{M-eq:G-ground} given the records up to the
+sample, not $\psi_0^2$.
+
+\paragraph{A potential found from the evidence.} For a change $\delta\ell(\mathbf s)$ of the potential, $\delta\mathcal S=\frac12(\delta\ell\,\mathcal S+\mathcal S\,\delta\ell)$ and
+$\delta e^{\lambda_0}=\avg{\psi_0|\delta\mathcal S|\psi_0}=e^{\lambda_0}\int\psi_0^2\,\delta\ell\,d\mathbf s$, so that $\delta\lambda_0/\delta\ell(\mathbf s)=\psi_0(\mathbf s)^2$, with no approximation. The stationarity of $\lambda_0[\ell]-\frac1{2g}\int\ell^2$ is then
+$\ell=g\psi_0^2$. With $\mathcal S$ at its leading order, $e^{D p^2+\ell}$, the eigenfunction obeys $D\psi_0''+g\psi_0^3=\lambda_0\psi_0$; with $\psi_0=a/\cosh\kappa(s-s_0)$, $\psi_0''=\kappa^2\psi_0-2\kappa^2\psi_0^3/a^2$, so that
+$\lambda_0=D\kappa^2$ and $g=2D\kappa^2/a^2$, and the norm $\int\psi_0^2=2a^2/\kappa=1$ gives $a^2=\kappa/2$ and $\kappa=g/4D$: the record of Eq.~\eqref{M-eq:G-reflectionless} with one structure, for which Eq.~\eqref{M-eq:G-trace} is $\ell=4D\kappa\psi_0^2$. Script \texttt{check\_selfconsistent\_potential.py}: the iteration
+$\ell\leftarrow g\,\psi_0[\ell]^2$ from a random start, on a grid of step $0.05$, converges to the soliton, with $\lambda_0=1.0005$, $0.5001$ and $4.008$ against $g^2/16D=1$, $0.5$ and $4$ for $(D,g)=(1,4)$, $(2,4)$ and
+$(1,8)$, and $\psi_0$ within $2\times10^{-4}$, $7\times10^{-5}$ and $10^{-3}$ of it.
+
+\paragraph{The limit of small samples, the hierarchy, the solitons and the mean field.} Scripts \texttt{check\_isospectral\_flows.py} and \texttt{check\_separable\_frames.py}.
+\emph{The limit.} For two operators, $\ln(e^{X/2}e^{Y}e^{X/2})=X+Y-\frac1{24}[X,[X,Y]]+\frac1{12}[Y,[Y,X]]+\dots$, the next terms of the fifth order. With $X=\gamma z$, $Y=Dp^2$ and $[p,z]=z'$,
+$[z,p^2]=-z''-2z'p$, $[z,[z,p^2]]=2z'^2$ and $[p^2,[p^2,z]]=z''''+4z'''p+4z''p^2$: the corrections are $-\gamma^2Dz'^2/12$ and $\gamma D^2(z''''+4z'''p+4z''p^2)/12$, of the third order in $\gamma$ and $D$
+together. Scaling both by $\varepsilon$, the leading eigenvalues of $\mathcal S_\varepsilon=e^{\varepsilon\ell/2}e^{\varepsilon Dp^2}e^{\varepsilon\ell/2}$, divided by $\varepsilon$, differ from those of $\mathcal L$ by
+relative amounts of order $\varepsilon^2$ (below).
+\emph{The hierarchy.} With $q=\ell/D$ and $M=4p^3+3(qp+pq)=4p^3+6qp+3q'$: $[4p^3,q]=4(q'''+3q''p+3q'p^2)$, $[6qp,p^2]=-6q''p-12q'p^2$, $[6qp,q]=6qq'$, $[3q',p^2]=-3q'''-6q''p$, and
+$[4p^3,p^2]=[3q',q]=0$. The terms in $p^2$ and in $p$ cancel, and $[M,D(p^2+q)]=D(q'''+6qq')$, Eq.~\eqref{M-eq:G-kdv}. A generator of the first order $v(s)p$ has $[vp,p^2]=-v''p-2v'p^2$, a function only when
+$v$ is constant: in one frame parameter the shift is the only one; a dilation and an operator of the third order with constant coefficients, $p^3$, give $[M,\mathcal L]$ that are not functions of the
+frame, checked by applying them to two functions $f_1,f_2$ and comparing $([M,\mathcal L]f)/f$: relative difference $0.45$ and $0.78$, against $7\times10^{-10}$ for the shift and $3\times10^{-5}$ for the
+$M$ above, whose $[M,\mathcal L]$ equals $D(q'''+6qq')$ to $4\times10^{-6}$.
+\emph{Records without reflection.} Two structures, $\kappa=(1,0.6)$, $D=1$, places $\mp\,d/2$: the eigenvalues of $\mathcal L$ are $1.000000$ and $0.360000$ at $d=12,4,1,0$, the structures
+overlapping included, with the derivative of each in a place, by Eq.~\eqref{M-eq:G-hf}, below $6\times10^{-10}$; two Gaussian structures instead have $\lambda_0=1.188$, $1.206$, $1.943$, $2.124$ at
+the same distances. The centre of $\psi_0^2$ moves meanwhile from $-7.39$ to $-0.51$: the posterior moves and the evidence does not. Eq.~\eqref{M-eq:G-trace} holds to $2\times10^{-13}$, the eigenfunctions
+of Eq.~\eqref{M-eq:G-reflectionless} match the numerical ones to an overlap of $1-10^{-8}$, and $\int\ell=4D\sum\kappa_n$, $\int\ell^2=\frac{16}3D^2\sum\kappa_n^3$ at every distance. The flow of
+Eq.~\eqref{M-eq:G-kdv}, written as a motion of the places, is $-4.00000\,\partial_{s_1}-1.44000\,\partial_{s_2}$ (residual $5\times10^{-9}$), speeds $4\kappa_n^2$. With the exact $\mathcal S_\varepsilon$ the
+spread of $\ln\lambda_0/\varepsilon$ over the four distances is $6.2\times10^{-2}$, $7.4\times10^{-3}$, $8.7\times10^{-4}$ at $\varepsilon=1,0.3,0.1$.
+\emph{The trace representation and the well of Pöschl and Teller.} For two overlapping Gaussian structures, $\ell$ against $4D\sum_n\kappa_n\psi_n^2$ over the levels above the edge has a relative error of
+$0.17$, $0.034$, $0.012$, $0.002$ at $D=2,0.5,0.1,0.02$, with $2$, $3$, $7$, $15$ levels. A Gaussian structure of height $A=2$ and width $w=1$, fitted by $D\nu(\nu+1)\kappa^2/\cosh^2\kappa s$ with the
+same height and curvature, $\kappa^2=1/2w^2$: at $D=0.1,0.5,2$, $\lambda_0=1.7026$, $1.3873$, $0.9548$ against $1.7078$, $1.4069$, $1.0000$ ($\nu=5.84$, $2.37$, $1.00$), overlap of $\cosh^{-\nu}$ with
+$\psi_0$ $0.99993$, $0.99981$, $0.99987$; the parabola gives $1.684$, $1.293$, $0.586$.
+\emph{Several frame parameters.} For a record that is a sum, the exact $\mathcal S$ in two frame parameters has the products of the eigenvalues of each coordinate, to $10^{-14}$. For a
+structure that is not a sum, $D=0.5$, Eq.~\eqref{M-eq:G-hartree} solved by turns: a Gaussian structure of widths $1$ and $2.5$ with axes at $35^\circ$, $\lambda_0=1.14754$; the mean field in its
+axes $1.14688$ (overlap with $\psi_0$ $0.9998$), in the axes of the frame $1.10573$ ($0.983$), the parabola in the normal modes $1.010$. A curved structure, $\lambda_0=0.80313$, mean field $0.76877$ in
+its axes and $0.75365$ in the others. The mean field is below $\lambda_0$ in every case. Two structures of width $1$ in the plane, on a line that is not an axis: the derivative of $\lambda_0$ in a
+sideways move of one is $3\times10^{-7}$, $1.2\times10^{-3}$, $0.11$, $0.29$ at distances $8$, $5$, $3$, $1.5$.
+
+\paragraph{The first step in closed form, as the start.} Script \texttt{check\_first\_way\_chain.py}. A ring of 240, three Gaussian structures of (height, width, place) $(1,3,50)$, $(0.8,3.5,64)$
+and $(1.2,4,150)$, the first two overlapping, a white Gaussian background of $\sigma=0.25$, $\gamma=0.1$, $b^2=14$. The chain of step 5 of the first step (maxima of the record smoothed at the
+scale $b$, a well of Pöschl and Teller fitted to each structure on the raw record, $\nu$ from the height and the scale) gives, for the structure on its own, the evidence per sample $0.0611$
+against $0.0614$, the place $149.74$ against $149.72$ and an overlap of $0.9999$ with $\psi_0$; for the overlapping pair $0.0448$, $0.0258$ against $0.0468$, $0.0196$, overlaps $0.976$, $0.791$,
+and after one application of $\mathcal S$ to each guess and a projection on their span $0.0465$, $0.0187$, overlaps $0.9987$, $0.9938$. From the guesses the iteration of LOBPCG to the
+three leading eigenvectors takes 38 steps, from random vectors 71. Over 200 records the places of the fit have a bias of $+0.53$, $-0.86$ and $+0.02$ and an error of $1.53$, $1.74$ and $0.69$
+pixels for the three structures; the centres of the exact eigenfunctions on them have a bias of $+4.39$, $-3.75$ and $+0.01$ and an error of $4.66$, $4.12$ and $0.43$: for the structures that
+overlap the eigenfunctions mix and their centres move towards each other. In two frame parameters ($64\times64$, a tilted ellipse and a curved structure, $\sigma=0.15$, $b^2=6$) the
+product of the fits of the two axes gives the evidence from below, $0.0324$ and $0.0183$ against $0.0342$ and $0.0231$, overlaps $0.987$ and $0.957$, and LOBPCG takes 34 steps from it
+against 61 from random vectors.
+
+\paragraph{The loop of the first step.} Script \texttt{check\_closure\_loop.py}. A stream on a ring of 128, one Gaussian structure of height 1 and width 2 whose place walks with
+$D^\ast=1$, a white Gaussian background of $\sigma^\ast=0.5$, 400 records; nothing of the structure, of $\sigma$ or of $D$ given. Start: $\sigma$ from the median absolute deviation of all the
+values of all the records, $0.520$; $D=5$; the record in the reference frame a point of height $3\sigma$. Each turn is the pass forwards and backwards on the grid of shifts, the step by the
+transform of Fourier, then the closure in closed form (the average record carried back, the mean square residual, the step matched to the posterior mean square of consecutive frames).
+The loop ends at $D=1.021$, $\sigma=0.497$, the structure recovered to an error of $0.049$ in each pixel (height $0.952$), the frames to $0.77$ pixel, the evidence rising at every turn; the
+profile of $\ln p(\mathbf z_{1:T})$ in $D$ at the end is largest at $D=1$ among $0.25,\dots,3$. Turns to a change of the evidence below $10^{-6}$: 113 for the plain loop, 42 with the
+extrapolation of~\cite{varadhan2008}, 69 with the mixing of Anderson and Pulay over five turns, 204 with an annealing from a temperature of 4, which this single structure does not need. For one
+record that is held, of height 2 and width 2, the evidence for each sample is $1.890$, $1.743$, $1.559$, $1.313$, $0.976$ at $D=0.1$, $0.3$, $1$, $3$, $10$: it falls as the step grows, and a
+held record does not fix the step.
+
+\paragraph{The loop on harder cases.} Scripts \texttt{loop\_lib.py}, \texttt{check\_loop\_hard.py}, \texttt{check\_loop\_q.py}, \texttt{check\_loop\_misc.py}. Everything starts from the data alone.
+\emph{Several structures.} A ring of 128, a record in the reference frame with three structures of heights 1 and 0.6, overlapping 4 apart, and 0.8 thirty away, width 2; the frame walks with
+$D^\ast=1$, rendered on the grid of pixels (the step of the rounded walk is 1.119); $\sigma^\ast=0.5$; $T=400$. From a point with $D=5$, from a random record with $D=5$ and from a point with
+$D=0.05$, the plain loop, the extrapolation of~\cite{varadhan2008} and an annealing from a temperature of 6 all reach the same maximum: $D=1.064$ or $1.141$ (the two ends of a flat ridge, $0.1$ apart
+in $\ln p$), $\sigma=0.497$, the record in the reference frame to $0.05$--$0.06$ in each pixel, the frames to $0.8$--$0.9$ pixel; in 184, 102 and 166 turns for the plain loop, 150, 39 and 84 with the
+extrapolation, 249, 404 and 306 with the annealing. The maximum lies $36.5$ above the loop started at the truth: the record in the reference frame takes up some of the noise of the records.
+\emph{Two frame parameters.} Images of $32\times32$ with a round and an elongated structure, the frame walking in the plane with $D^\ast=(1,1)$ (step of the rounded walk $(1.169,1.172)$),
+$\sigma^\ast=0.5$, $T=300$; from a point with $D=(4,4)$: $D=(1.261,1.224)$, the two components found separately, $\sigma=0.4985$, the record to $0.038$ in each pixel, in 58 turns (51 with the extrapolation).
+\emph{A background that is not Gaussian.} The three structures, a background Gaussian of $\sigma=0.3$ with $5\%$ of the pixels uniform on $[-3,3]$. With $q$ Gaussian the loop ends at $\sigma=0.482$, the record
+to $0.043$ in each pixel, the frames to $0.70$ pixel, $\ln p=-35797.9$; with $q$ the histogram of the values of all the records at the start and of the residuals weighted by the posteriors (the five most
+probable frames of each record) at each turn, the record to $0.021$, the frames to $0.46$ pixel, $\ln p=-21883.8$, and $q$ holding $3.4\%$ of its mass beyond $|r|>1$, as the true one does. $D=1.021$ in both
+(that of the rounded walk $1.045$).
+\emph{Records that do not follow each other.} The same three structures, the frames drawn independently, $T=400$: the record in the reference frame to $0.048$ in each pixel, $\sigma=0.4972$, the frames
+that are found to $0.84$ pixel, but $0.8\%$ of the records aligned on the wrong structure, none along the stream; in 317 to 514 turns, 189 to 303 with the extrapolation.
+\emph{The invariants along a stream.} For the held operator of each record of the stream, $\gamma=0.1$, $D=1$, the leading eigenpair is reached, $\lambda_0$ to $10^{-6}$ and an overlap of $0.9999$, in a median of
+190 and 160 applications from a flat vector, and of 62 and 40 from the eigenvector of the record before carried by the step; the slowest tenth are records on which two structures compete,
+where a block of vectors is needed.
+
+\paragraph{The record in the reference frame as solitons.} Script \texttt{check\_soliton\_template.py}. A stream on a ring of 128, $D^\ast=1$ (rounded walk 1.095), $\sigma^\ast=0.5$, $T=400$, the noise floor
+of the record $\sigma/\sqrt T=0.025$; three structures that are not Gaussian: skewed, $(u/2)^2e^{-u/2}$; a flat top of 0.8 between smooth edges 10 apart; two peaks of 1 and 0.7, 5 apart. The loop
+with the record free (128 numbers) learns them to $0.048$, $0.049$ and $0.046$ in each pixel; with the record written as Eq.~\eqref{M-eq:G-reflectionless}, $c_0+2\beta^2\partial_x^2\ln\det(1+A)$, its
+$\beta$, $\kappa_n$, places and base fitted at each turn to the free closure (for a Gaussian background the evidence at the posteriors depends on the record only through its distance to it), to
+$0.022$ ($N=4$), $0.026$ ($N=2$) and $0.030$ ($N=2$), the values of $N$ chosen by $\ln p-\frac k2\ln(Tn)$ with $k$ the count of fitted numbers, which prefers them to the free record by 546 to 572. The
+$\kappa_n$ beyond those needed come out near zero. For the skewed structure the invariants $\beta^2\kappa_n^2$ are $0.76$, $0.36$, $0.10$, $0.006$; for the flat top $0.65$, $0.30$; for the two peaks $0.60$,
+$0.31$. Script \texttt{check\_hartree\_solitons.py}: across two frame parameters ($D=0.5$), with the averaged records of Eq.~\eqref{M-eq:G-hartree} written as
+Eq.~\eqref{M-eq:G-reflectionless} at the same $D$ (the $\kappa_n$ started from the eigenvalues above the base, the places from the centres, then fitted) and each factor the leading eigenfunction
+in closed form: for a structure that is a flat top in one coordinate and skewed in the other, $\lambda_0=1.44376$ with four solitons against $1.44475$ for the mean field with numerical factors and
+$1.44495$ exact (overlap $0.9999$), where a single well of Pöschl and Teller gives $1.34536$; for the curved structure, two solitons reach the mean field, $0.76972$ against $0.77042$ ($0.80480$
+exact), the rest being what the mean field misses.
+
+\paragraph{Turns, annealing, and real images.} {\sloppy Scripts \texttt{check\_loop\_rotation.py}, \texttt{check\_loop\_anneal.py}, \texttt{check\_loop\_image.py}, \texttt{check\_loop\_video.py}, \texttt{check\_loop\_video\_rot.py}.
+\emph{Three frame parameters.} An object of three blobs, turned on 24 angles and shifted, the frame walking with $D^\ast=(1,1,0.5)$, $\sigma^\ast=0.4$, $T=200$, from a point: with the turns done by linear
+interpolation ($32\times32$) the loop finds $D=(1.103,1.103,0.557)$ against $(1.103,1.068,0.616)$ for the rounded walk, the object up to a common turn and shift, its peak blurred to $0.81$, and the
+evidence falls by up to $0.23$ at some turns, the turn by interpolation not being exactly reversible; with the turns done by three shears in Fourier space on $33\times33$, exactly unitary, the
+evidence rises at every turn, the loop takes 30 maps instead of 156, and the object keeps its peak ($1.06$).
+\emph{Annealing.} Records that do not follow each other, two equal structures and a weaker one, signal to noise of the strongest pixel 1 and 0.71, ten random starts: the plain loop ends on
+maxima spread by 11 and 20 in $\ln p$; the annealing narrows the spread at 1 (all ten within 1.1 of the best) and reaches the best at 0.71, at twice the cost, provided the record in the
+reference frame is pushed at each temperature (without the push it stays flat, 320 below).
+\emph{A photograph.} A $48\times48$ patch of the photograph \emph{camera} of scikit-image, moved by a walk with $D^\ast=(1.5,1.5)$: at $\sigma^\ast=0.15$ the loop converges in 4 to 5 maps from any start,
+the record in the reference frame at the floor $\sigma/\sqrt T$; at $\sigma^\ast=0.6$ in about 25, the record 15--25\% above the floor, the first record as a start ending 130 lower in $\ln p$ than the point.
+\emph{A video.} The 36 frames of \emph{realshort.mp4} of the test images of imageio, a hand-held camera looking at a still scene; the records the central $160\times224$ windows, the scene larger
+than a record, a mean step and $D$ learned. With a scene padded with zeros at the start the loop locks every record at the frame of the first; with the edges extended it follows the
+path of the camera, 21 by 12 pixels against 28 by 15 for the accumulated phase correlation, but with $\sigma=0.086$, ten times the noise of the pixels, and a scene smeared in circles: the hand
+turns the camera. With the turn among the frame parameters (17 angles from $-12^\circ$ to $+12^\circ$) the scene is sharp, $\sigma$ falls to $0.037$ and $\ln p$ rises by $9.4\times10^5$: the
+evidence finds that the hand turns the camera, by about half a degree for each frame and $16.5^\circ$ over the clip.\par}
+
+\paragraph{Two steps, or one maximisation.} {\sloppy Scripts \texttt{check\_joint\_vs\_steps.py} and \texttt{check\_second\_step\_image.py}.
+\emph{On a ring} of 127, the known concept the shift and the new concept a shift at another rate, $R=a\,p$ with $a^\ast=-2$; the record weak ($\sigma_z=1.5$, one structure of height 1), the
+response strong ($\sigma_F=0.5$, two structures); the frame walking with $D^\ast=1$ (rounded walk 1.105), $T=300$. The two steps in order, the first frozen: $a=-2.035$, $D=1.394$, the
+record in the reference frame to $0.221$ in each pixel and that of the response to $0.133$, the frames to $1.92$ pixel, $\ln p(\mathbf z,\mathbf F)=-98573.0$. The loop over everything started from
+them: $a=-2.005$, $D=1.081$, $0.104$ and $0.034$, the frames to $0.41$ pixel, $\ln p=-97610.8$, in 62 turns, the evidence rising at each. The same loop started from nothing: $a=+1.000$,
+$D=4.406$, which is four times the step, the frame being that of the response, $97\%$ of the frames lost, $\ln p=-97912.4$.
+\emph{On real content}, two patches of $33\times33$ of the photograph \emph{camera}, the record patch A carried by $\mathbf s_t$ with $\sigma_z=1.2$, the response patch B carried by $M\mathbf s_t$ with
+$\sigma_F=0.15$, $M$ twice a turn by $90^\circ$, $D^\ast=1.5$ (rounded walk 1.755), $T=200$. The two steps find $M$ exactly, with $D=1.975$, $\sigma_F=0.204$, patch A to $0.108$ and patch B to
+$0.059$, $\ln p=-271376$; the loop over everything started from them, in 5 turns, $D=1.755$, $\sigma_F=0.150$, patch A to $0.083$, patch B to $0.011$, $\ln p=-244275$; started from nothing,
+$M$ the identity, $D=7.0$, $97\%$ of the frames lost, $\ln p=-253040$. On a periodic grid of frames the new concept has to respect the period, $\mathbf s$ and $\mathbf s$ moved by the size of the
+grid giving the same response: a first run with a rate of 1.5 did not, and the rate was not found.\par}
+
+\paragraph{Records that change, and several frame parameters.} Script \texttt{check\_kp\_stream.py}. With $f=\sum_na_ne^{\kappa_ns+D\kappa_n^2\tau}$, so that $\partial_\tau f=Df''$, and
+$\ell=2D\,\partial_s^2\ln f$: for $\beta=1/f$, $\beta''=-f''/f^2+2f'^2/f^3$ and $\ell\beta=2D(f''/f^2-f'^2/f^3)$, so that $D\beta''+\ell\beta=Df''/f^2=-\partial_\tau\beta$, the equation that runs backwards,
+exactly. On a grid, $D=0.7$: the residual of that equation is $4\times10^{-13}$ of $\beta$, and that of the forward one for $\pi=(g'f-gf')/f$ is $10^{-13}$ for a general $g$ (up to $10^{-3}$ with $g$ the
+term of largest $\kappa$, where the two terms of $\pi$ nearly cancel on the grid). With $\kappa=(-0.6,0.9)$: one structure of height $0.787=D(\kappa_1-\kappa_2)^2/2$, at $s=1.29$, $0$, $-1.29$ at
+$\tau=-6$, $0$, $6$, the velocity $-D(\kappa_1+\kappa_2)=-0.21$, the centre of the posterior $\pi\beta$ with it ($1.26$, $0$, $-1.26$). With $\kappa=(-0.9,0.1,0.8)$: at $\tau=-6$ two structures, of heights
+$0.356$ and $0.172$ at $s=-3.34$ and $3.75$; at $\tau=6$ one, of height $0.986$, the three heights being $D(\kappa_m-\kappa_n)^2/2=0.350$, $0.171$ and $1.011$ for the three pairs. For two frame parameters,
+on what is kept by an operator that moves $\mathcal L$, we rely on~\cite{taimanov2022,croke2013} and have checked nothing ourselves.
+
+\paragraph{One packet, and a sum of packets.} {\sloppy Script \texttt{check\_packets.py}; the leading term $\mathcal L=D\,p^2+\ell$, a record that is held.
+\emph{The packet.} For $\Psi^2$ a Gaussian of centre $\mathbf m$ and covariance $C$, $\int|\partial_k\Psi|^2=\frac14(C^{-1})_{kk}$, so that
+$\avg{\Psi|\mathcal L|\Psi}=\avg{\ell}-\frac14D^{kl}(C^{-1})_{kl}$. The derivative of the average of a function over a Gaussian in its centre is the average of its slope, and in its covariance
+half the average of its curvature: the maximum is at $\avg{\partial_k\ell}=0$ and $C^{-1}DC^{-1}=-2\avg{\partial\partial\ell}$. For a parabola of curvature $-k$, $C=\sqrt{D/2k}$ and the value
+is $\ell_{\max}-\sqrt{kD/2}$, the exact ones. Along a stream the same Gaussian for $\pi_t$ gains $2D$ of covariance at a step and $-\avg{\partial\partial\ell}$ of inverse covariance at a
+record; for a record that is held and small samples its covariance settles at $\sqrt{2D/k}$, twice that of the packet, the posterior given the records before and after being the
+product of the two. Two frame parameters, $D=0.5$, a grid of $161^2$ (the cases of \texttt{check\_mean\_fields.py}; exact, product in the axes of the frame, packet, product in the axes
+of the packet): an ellipse turned by $0.6$ radians, $1.14754$, $1.10630$, $1.14274$, $1.14688$ (against $1.14762$ on the turned grid); a parabola in the same turned axes, $1.33246$, $1.28214$,
+$1.33246$, $1.33252$; a curved structure, $0.80309$, $0.76877$, $0.75599$, $0.76877$. The covariance of the posterior of the ellipse, $(0.714,-0.279,0.931)$, is $(0.691,-0.282,0.910)$ for the
+packet and $(0.622,0,0.785)$ for the product.
+\emph{A general profile.} For any operator $M$, $\avg{\psi_0|[M,\mathcal L]|\psi_0}=\lambda_0\avg{\psi_0|M-M|\psi_0}=0$. For a trial function $\Psi_a=e^{aM}\Phi$ with $M=v_k(\mathbf s)p_k$ (for a
+real $\Psi$ the factor of the change of volume adds nothing), $\partial_a\avg{\Psi_a|\mathcal L|\Psi_a}=-\avg{\Psi_a|[M,\mathcal L]|\Psi_a}$, which is zero at the best $a$. With
+$[p_k,\ell]=\partial_k\ell$, $[s_kp_l,D\,p^2]=-2D\,p_kp_l$ and $\avg{\Psi|p_kp_l|\Psi}=-\int\partial_k\Psi\,\partial_l\Psi$, the shifts and the linear maps give Eq.~\eqref{M-eq:G-packet}; for a Gaussian,
+$\int\partial_k\Psi\partial_l\Psi=\frac14(C^{-1})_{kl}$ and $\avg{(s-m)_k\partial_l\ell}=C_{km}\avg{\partial_m\partial_l\ell}$, which is the equation for $C$ above. Script
+\texttt{check\_general\_packet.py}, the same grid. On the exact $\psi_0$ of the turned ellipse the force, the torque and the four components of the virial are below $2\times10^{-4}$;
+on the product in the axes of the frame the torque is $0.053$ and the two mixed components $-0.19$ and $-0.24$. The product of the two leading functions in axes turned by an angle,
+the angle by the largest evidence: $0.6000$ (the ellipse is at $0.6$), the torque $10^{-6}$, the evidence $1.14688$ against the exact $1.14754$; the profiles are not Gaussian (excess kurtosis
+of their squares $0.51$ and $0.15$). With a bend, the coordinates $u_1$, $u_2-c\,u_1^2$: for a product $f(u_1)g(u_2)$ there, $\int|\partial\Psi|^2=\int f'^2+(1+4c^2\avg{u_1^2})\int g'^2$, so
+that $g$ is the leading function with the step $D(1+4c^2\avg{u_1^2})$ and $f$ that with the record less $4c^2D\,u_1^2\int g'^2$. The curved structure, $\exp$ of minus half of
+$(s_2-0.35s_1^2)^2/0.36+s_1^2/6.25$, times two: exact $0.80309$, product $0.76877$ at the best angle, with the bend $0.79151$ at $c=0.143$ (the same function evaluated on the grid of the
+frame, $0.79152$), overlap with $\psi_0$ squared $0.995$. The same structure turned by $0.6$: $0.75414$ in the axes of the frame, $0.76877$ turned ($0.6000$), $0.79151$ turned and bent.
+For comparison, the best sums of products that there are, those of the functions of Schmidt of the exact $\psi_0$: for the curved structure the weights are $0.9834$, $0.0152$,
+$0.0012$, and the sums of the first one, two, three and five products give $0.76498$, $0.79704$, $0.80218$, $0.80305$.
+\emph{Many frame parameters.} $\ell=N\exp(-|\mathbf s|^2/2N)$, $D=0.5$, the exact value by the radial equation: for each frame parameter the evidence is $0.59386$, $0.54565$, $0.53599$,
+$0.53340$ for $N=1,5,20,100$, towards the limit $0.53275$, the largest of $e^{-c/2}-D/4c$ over the variance $c$ of a coordinate; the packet misses in all $0.0046$, $0.0032$, $0.0026$,
+$0.0025$, and the product $0$, $0.0018$, $0.0020$, $0.0010$.
+\emph{Two structures.} Gaussian structures of width $1.2$ at $(-4,-2)$ and $(4,2)$. Heights $2$ and $1.8$: the exact eigenvalues are $1.002366$ and $0.863071$, one product on each gives
+$1.000514$ and $0.861111$, with an overlap of $3\times10^{-5}$; from a flat prior, the weight of the first structure in the probability of the frame after $T=5$, $20$, $50$, $100$ samples
+is $0.6485$, $0.9371$, $0.9985$, $0.9995$, and from the packets, with $W_\alpha\propto e^{\lambda_\alpha T}(\int\Psi_\alpha)^2$, $0.6503$, $0.9377$, $0.9990$, $1.0000$. Equal heights: the exact
+eigenvalues differ by $5.0\times10^{-5}$ and $\psi_0^2$ is half on each; one product started broad is all on one; the problem of the eigenvalues in the span of the two products gives half
+on each and a difference of $3.4\times10^{-5}$.
+\emph{A background alone.} One frame parameter, $\ell$ white of strength $W=1$, $D=1$, 400 backgrounds over a length of 400 at a spacing of $0.1$. The number of eigenvalues above
+$\lambda=1.25$, $1.5$, $1.75$, $2$ for each unit of length is $7.7\times10^{-3}$, $2.7\times10^{-3}$, $9.3\times10^{-4}$, $2.3\times10^{-4}$; the exact number for the white
+potential, $N(\lambda)=[2^{1/3}\pi^2(\mathrm{Ai}^2+\mathrm{Bi}^2)]^{-1}$ at $2^{2/3}\lambda$, gives $7.7\times10^{-3}$, $2.7\times10^{-3}$, $8.3\times10^{-4}$, $2.3\times10^{-4}$, and its tail
+$(\sqrt\lambda/\pi)\,e^{-8\lambda^{3/2}/3}$~\cite{halperin1966,zittartz1966} is within a tenth of it. The largest eigenvalue over the length $L$ has the median $1.62$, against $1.60$ from
+$L\,N(\lambda)=\ln2$. With the structure
+$2D\kappa^2/\cosh^2\kappa s$ added, $\lambda_s=D\kappa^2=1$, $1.5$, $2$, $2.5$, $3$, the leading eigenfunction sits on the structure in $0.31$, $0.61$, $0.84$, $0.94$, $0.98$ of the
+backgrounds: the crossing is where $\lambda_s$ meets the largest eigenvalue of chance, and it is wide, the background moving the invariant of the structure as well, by
+$\gamma\int\psi_0^2\,e\,ds$ to the first order.}
+
+\paragraph{What the known concepts leave.} {\sloppy Script \texttt{check\_context\_as\_frames.py}; the video of the paragraph on real images, 36 records, the central $160\times224$, smoothed
+over 3 pixels so that a step of a pixel is small, a border of 24 pixels left out. If $\mathbf z_{t+1}=e^{a_\mu R^\mu}\mathbf z_t$ with small amounts, then to the first order
+$\mathbf z_{t+1}-\mathbf z_t=\sum_\mu a_\mu\,R^\mu\mathbf z_t$: the change of the record is a sum of generators acting on the record. For an image a generator that acts on the plane is a field of
+velocities, $R\,z=-\mathbf v(x)\cdot\nabla z$: $\mathbf v$ constant for the shifts, $(-y,x)$ for the rotation about the centre, $(x,y)$ for the dilation, $(x,-y)$ and $(y,x)$ for the shears;
+a gain and an offset act on the values. The amounts are fitted by least squares for each pair of consecutive records, three passes with the record carried by the amounts found so far. The
+mean square of what is left, as a part of the mean square of the change: the two shifts, $15.0\%$; with the rotation, $5.0\%$; with the dilation, $4.7\%$; with the two shears, $3.7\%$;
+with the gain and the offset, $2.9\%$. What the shifts leave has with the generator of the rotation acting on the record a cosine of $0.66$ on average over the pairs and $0.82$ at most. The
+rotation summed along the records is $18.7$ degrees, against $19.5$ found by the loop with the rotation among its frame parameters on a grid of $1.5$ degrees; along the records the two
+agree with a correlation of $0.996$ and a root mean square difference of $0.6$ degrees. The dilation summed along the records is $0.5\%$.}
+
+\paragraph{The density operator.} {\sloppy Script \texttt{check\_density\_operator.py}, one frame parameter on a ring of 96 frames. A stream of 14 records: with $\rho_t$ of
+Eq.~\eqref{M-eq:G-rho}, $\mathrm{Tr}\,\rho_t=1$, $\rho_t^2=\rho_t$, the diagonal equal to the posterior of the frame and $\rho_{t+1}\mathcal T_{t+1}=\mathcal T_{t+1}\rho_t$, all to $10^{-14}$;
+the derivative of the logarithm of the evidence in $\gamma$ is $57.518661$ by differences and $\sum_t\mathrm{Tr}\,(\rho_t\,\partial_\gamma\ell_t)=57.518661$. A record held, two
+structures of heights $1$ and $0.9$: the weights on the two from the diagonal of $\rho_T$ of Eq.~\eqref{M-eq:G-gibbs} against $e^{\lambda_\alpha T}/\sum$ are $0.8535$, $0.1465$ against
+$0.8530$, $0.1464$ at $T=20$; the purity is $0.31$, $0.75$, $0.98$, $1.00$ at $T=5$, $20$, $50$, $200$. Kinds: 40 streams of 40 records, each made with one of two records in the
+reference frame; the logarithm of the evidence with the kind held along the stream exceeds that of Eq.~\eqref{M-eq:G-kinds}, a kind drawn at each sample, by $12$ on average and by $0.7$ at
+least, of the $27$ that $(T-1)\ln2$ allows, and the weight of the true kind is $1.0000$ in every stream.}
+
+\paragraph{The wave function of the frame.} {\sloppy The scripts are \texttt{check\_two\_pieces.py} and\\ \texttt{check\_packet\_stream.py}.
+\emph{The pair.} With Eqs.~\eqref{M-eq:G-pair} and $\mathcal L$ its own adjoint, $\frac{d}{d\tau}\langle\beta|M|\pi\rangle=-\langle\mathcal L\beta|M|\pi\rangle+\langle\beta|M\mathcal L|\pi\rangle
+=\langle\beta|[M,\mathcal L]|\pi\rangle$; with $M=1$ the evidence $\langle\beta|\pi\rangle$ is constant, and Eq.~\eqref{M-eq:G-heisenberg} follows. With Eqs.~\eqref{M-eq:G-phase},
+$\partial_\tau(\pi\beta)=\beta\mathcal L\pi-\pi\mathcal L\beta=D^{kl}\partial_k(\beta\,\partial_l\pi-\pi\,\partial_l\beta)=\partial_k(2D^{kl}\pi\beta\,\partial_l\sigma)$, the record
+cancelling, and half the difference of $\partial_\tau\ln\pi=D^{kl}(\partial_k\partial_l\ln\pi+\partial_k\ln\pi\,\partial_l\ln\pi)+\ell$ and of the same for $\beta$ with the sign of
+$\partial_\tau$ reversed is the second of Eqs.~\eqref{M-eq:G-flow}. For a record that is held and samples of any size the operator $\mathcal T=e^{\ell}e^{D^{kl}p_kp_l}$ is its own adjoint in
+the metric $e^{-\ell}$, $\mathcal T^{\dagger}e^{-\ell}=e^{-\ell}\mathcal T$; its eigenfunctions on the right and on the left are $e^{\ell/2}\psi_n$ and $e^{-\ell/2}\psi_n$, with
+$\psi_n$ those of $\mathcal S$, and $\pi\to e^{g}\pi$, $\beta\to e^{-g}\beta$ changes no probability.
+\emph{The bound.} For any law $Q$ of the path of the frame, Eq.~\eqref{M-eq:G-F} is $\ln p(\mathbf z_{1:T})\ge\avg{\int\ell\,d\tau}_Q-\mathrm{KL}(Q\|P)$, with $P$ the walk of
+Eq.~\eqref{M-eq:G-walk} started from $\pi_0$. For a walk with the same step and a drift $\mathbf b$ the divergence is that of the start plus
+$\frac14\int d\tau\avg{b_k(D^{-1})_{kl}b_l}$. A walk with density $\psi^2$ and velocity $\mathbf v$ has the drift $b_k=v_k+2D^{kl}\partial_l\ln\psi$, so that
+$\frac14\avg{bD^{-1}b}=\frac14\avg{vD^{-1}v}+D^{kl}\int\partial_k\psi\,\partial_l\psi\,d\mathbf s+\frac12\int v_k\,\partial_k\psi^2\,d\mathbf s$, and by the conservation of the
+probability the last term is $\frac12\frac{d}{d\tau}\int\psi^2\ln\psi^2\,d\mathbf s$: Eq.~\eqref{M-eq:G-stream-bound}.
+\emph{The packet.} Under $\pi\to(1+\epsilon M)\pi$ the action changes by $\int\epsilon\,[\langle\beta|(\partial_\tau-\mathcal L)M|\pi\rangle-\frac{d}{d\tau}\langle\beta|M|\pi\rangle]\,d\tau$,
+and under $\beta\to\beta\,(1-\epsilon M)$ by $-\int\epsilon\,\langle\beta|M(\partial_\tau-\mathcal L)|\pi\rangle\,d\tau$; both vanish for every $\epsilon(\tau)$, and their sum is
+Eq.~\eqref{M-eq:G-ehrenfest}, the norms being free. With $\langle\beta|p_k|\pi\rangle/Z=\avg{\partial_k\sigma}$, $[s_k,\mathcal L]=-2D^{kl}p_l$ and $[p_k,\mathcal L]=\partial_k\ell$ it is
+Eqs.~\eqref{M-eq:G-newton}. For a record that is quadratic, $\ell=-\frac12\mathbf s^{\!\top}A\,\mathbf s+\mathbf g\cdot\mathbf s$, the pair is Gaussian,
+$\ln\pi=-\frac12\mathbf s^{\!\top}\Lambda_f\mathbf s+\mathbf h_f\cdot\mathbf s$ and $\ln\beta=-\frac12\mathbf s^{\!\top}\Lambda_b\mathbf s+\mathbf h_b\cdot\mathbf s$ up to constants, and
+Eqs.~\eqref{M-eq:G-pair} are $\dot\Lambda_f=A-2\Lambda_fD\Lambda_f$ and $\dot\Lambda_b=2\Lambda_bD\Lambda_b-A$; with $C^{-1}=\Lambda_f+\Lambda_b$ and $B=\frac12(\Lambda_b-\Lambda_f)$ these
+are the last two of Eqs.~\eqref{M-eq:G-gauss-stream} with $\avg{\partial\partial\ell}=-A$, and for any record the averages over the packet stand in the place of $A$ and $\mathbf g$. With
+one frame parameter the bound of the Gaussian packet is
+$\int d\tau\,[\avg{\ell}-D/4C-\dot m^2/4D-\dot C^2/16DC]+\frac14\ln(C_T/C_0)-\mathrm{KL}_0$, a functional of $m(\tau)$ and $C(\tau)$.
+\emph{Checks.} One frame parameter, $D=0.5$. A record held, two structures: $|\mathcal T^{\dagger}e^{-\ell}-e^{-\ell}\mathcal T|$ is $2\times10^{-16}$ of $|\mathcal T|$, the two sets of
+eigenfunctions are biorthogonal to $10^{-15}$, and $\pi\beta=\psi_0^2$ to $10^{-17}$. A record that moves and changes, small samples: the two of Eqs.~\eqref{M-eq:G-flow} hold to
+$4\times10^{-6}$ of $0.2$ and to $5\times10^{-6}$ of $1.8$. A record $1.5\,e^{-(s-c(\tau))^2/2w^2}$ with $w=1.3$ and $c(\tau)=2\sin0.9\tau+0.5\tau$, for $0\le\tau\le6$, the frame
+before the stream Gaussian of variance $9$: $\ln p(\mathbf z_{1:T})=5.1018$, and the right side of Eq.~\eqref{M-eq:G-stream-bound} with the exact pair is $5.1027$. At $\tau=1.5$, $3$ and
+$4.5$, $d\avg{s}/d\tau$ and $-2D\avg{\sigma'}$ are $0.20240$ and $0.20237$, $-0.28122$ and $-0.28116$, $-0.22407$ and $-0.22404$; $d\avg{\sigma'}/d\tau$ and $\avg{\ell'}$ are $0.29754$ and
+$0.29748$, $0.22527$ and $0.22521$, $-0.24173$ and $-0.24170$. The Gaussian packet, its bound made largest over $m(\tau)$ and $C(\tau)$ on 121 samples: $5.033$, that is $1.35\%$
+missed; its mean within $0.042$ of that of the posterior, while the record moves over $2.95$; its variance between $1.54$ and $1.69$ where that of the posterior is between $1.72$ and
+$2.06$; at the largest value the third of Eqs.~\eqref{M-eq:G-newton} holds to less than $10^{-3}$ of $0.37$ and the last of Eqs.~\eqref{M-eq:G-gauss-stream} to $10^{-3}$ of $0.48$.}
+
+\paragraph{The record as the potential, to the first order.} Script \texttt{check\_operator\_first\_order.py}. Let $\mathcal S_{\bar z}=e^{\gamma\bar z/2}e^{Dp^2}e^{\gamma\bar z/2}$ have the eigenfunctions $\psi_m$ and the
+eigenvalues $e^{\lambda_m}$, and let the record be $\bar z+e$. To the first order in $e$, $\delta\mathcal S=\frac\gamma2(e\,\mathcal S+\mathcal S\,e)$, so that $\avg{\psi_m|\delta\mathcal S|\psi_0}=\frac\gamma2(e^{\lambda_m}+e^{\lambda_0})\avg{\psi_m|e|\psi_0}$; then
+$\delta\lambda_0=\gamma\avg{\psi_0|e|\psi_0}$ and
+\begin{equation}
+\delta\psi_0=\sum_{m>0}\psi_m\,\frac{\avg{\psi_m|\delta\mathcal S|\psi_0}}{e^{\lambda_0}-e^{\lambda_m}}=\frac\gamma2\sum_{m>0}\coth\!\Big(\frac{\lambda_0-\lambda_m}2\Big)\,\avg{\psi_m|e|\psi_0}\,\psi_m ,
+\end{equation}
+and the centre $\avg s=\avg{\psi_0|s|\psi_0}$ moves by $2\avg{\psi_0|s|\delta\psi_0}=\int\chi\,e\,ds$ with $\chi$ of Eq.~\eqref{M-eq:G-chi}. A displacement $a$ of the structure is $e=-a\,\partial_s\bar z$ and moves the centre by
+$a$ exactly, which gives $\int\chi(-\partial_s\bar z)ds=1$; then $1=\big(\int\chi\,\partial_s\bar z\big)^2\le\int\chi^2\int(\partial_s\bar z)^2$, which is Eq.~\eqref{M-eq:G-chi-var}. When the differences of the $\lambda$ are small the hyperbolic
+cotangent is twice the inverse of its argument, and $\chi$ is that of $b^2p^2+\bar z$. On the ring of 200 pixels, $\bar z$ a Gaussian of width 4 and energy 50, unit background, 1000 records with the
+structure at a random position:
+
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\hline
+$D$ & $\gamma$ & identity & first order & simulated & bound & overlap & spread of $\lambda_0$ \\
+\hline
+2 & $0.1$ & $0.98$ & $0.81$ & $0.86$ & $0.81$ & $0.99$ & $0.029$, $0.029$ \\
+5 & $0.1$ & $0.99$ & $0.86$ & $0.90$ & $0.81$ & $0.93$ & $0.024$, $0.023$ \\
+10 & $0.1$ & $0.99$ & $1.13$ & $1.27$ & $0.81$ & $0.71$ & $0.020$, $0.019$ \\
+20 & $1$ & $0.98$ & $0.87$ & $3.32$ & $0.81$ & $0.91$ & $0.33$, $0.38$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The fourth to sixth columns are the rms error of the position, in pixels; the overlap is that of $\chi$ with $\partial_s\bar z$; the last column is the spread of $\lambda_0$ to the first order and
+simulated. The identity departs from one because the derivative is a difference. In the third line 4 records of 1000 are off by more than 5 pixels, and without them the rms is
+$1.20$; in the last, with $\gamma=1$, one record is, read on a spike of the background, and without it the rms is $1.05$.
+
+\paragraph{The record as the potential, simulated.} Script \texttt{check\_record\_as\_potential.py}. The same ring and records. One structure of energy 50, $(D,\gamma)=(2,0.1)$: the centre of $\psi_0^2$
+gives its position with an rms error of $0.85$ pixels; a filter matched to the true structure, on whole pixels, gives $0.90$; the centre of $z^2$ gives 13. Two structures, of energy 100 and 50, at
+independent positions on the two halves of the ring, $(D,\gamma)=(5,0.1)$: in $98\%$ of the records the leading eigenfunction is on the stronger and the second on the weaker, their centres give the two
+positions to $0.60$ and $0.90$ pixels, and the two values of $\lambda$ are $0.198$ and $0.128$ with spreads of $0.026$ and $0.023$. The structures are positive; a negative one holds no leading
+eigenfunction.
+
+\paragraph{The potential as a law: the least direction.} Script \texttt{check\_concept\_as\_annihilator.py}. The data are $n$ consecutive values of $F(y)=a\cos\omega y+b\sin\omega y$ on a step $h=1$, with $\omega=0.7$,
+$a=0.64$, $b=0.77$ and an error of standard deviation $0.05$ on each value. The known concept is the shift by one step, $SF(y)=F(y+h)$, and the new one is sought as
+$\theta_0F(y-h)+\theta_1F(y)+\theta_2F(y+h)=0$ on every triple of consecutive values: $\boldsymbol\theta$ is the singular vector of least singular value of the matrix whose rows are the triples. For the sine it is
+proportional to $(1,-2\cos\omega h,1)$, the operator $S^2-2\cos(\omega h)S+1$, which is $p^2+\omega^2$ written with the shift. Median of 200 draws: with $n=5$, 8, 16 and 64 values the frequency found is $0.703$, $0.701$,
+$0.701$ and $0.701$, with a spread over the draws of $0.063$, $0.020$, $0.008$ and $0.002$, and the ratio $\theta_0/\theta_2$, which is one for the true concept and is not imposed, is $0.984$, $0.996$, $1.001$ and
+$1.000$. With an error of $0.005$ the spreads are ten times smaller.
+
+\paragraph{The potential as a law: a parabola.} Script \texttt{check\_concept\_with\_potential.py}. The data are the values on a grid of step $h$, on $-3\le q\le3$, of $F(q)=(4q^2-2)e^{-q^2/2}$, which obeys
+$(p^2+V(q))F=0$ with $V=5-q^2$, with an error on each value. The known concepts are $p$, whose square is the second difference of three consecutive values, and $q$. The new concept is sought as
+$\theta_0\,p^2F+\theta_1F+\theta_2\,qF+\theta_3\,q^2F=0$ at every interior point, $\boldsymbol\theta$ the singular vector of least singular value of the four columns, each scaled to unit norm. Median of 200 draws,
+$(\theta_1,\theta_2,\theta_3)/\theta_0$ against the true $(5,0,-1)$: for $h=0.2$, 31 values, $(4.91,0.00,-0.98)$ with no error and with an error of $10^{-3}$, and $(4.98,0.00,-1.00)$ with $10^{-2}$; for $h=0.1$, 61
+values, $(4.98,0.00,-0.99)$ with no error, $(4.99,0.00,-1.00)$ with $10^{-3}$, and $(6.19,0.00,-1.37)$ with $10^{-2}$, where the error of the second difference, $10^{-2}/h^2$, is of the order of the function.
+The departure from 5 at no error is that of the second difference on a coarse grid.
+
+\paragraph{Test of the fixed point.} The ring of 200 pixels (script \texttt{make\_fixed\_point\_check.py}), footprint of width $a=4$ at pixel 100, $x\sim\mathcal N(0,1)$,
+shifts of spread 4 rounded to the grid, unit background, 40000 samples, the posterior over 41 shifts. One step of Eq.~\eqref{si:eq:profile} at $w=w^\ast$, its numerator split into the part from the
+signal of each record and the part from its background; the width is that of the Gaussian that fits $w^2$ on its core.
+
+\begin{center}
+\small
+\begin{tabular}{rcccccc}
+\hline
+$E$ & signal part: width & energy$/E$ & full step: width & energy$/E$ & agreement & overlap \\
+\hline
+50 & $4.114$ & $0.929$ & $4.006$ & $1.000$ & $0.99997$ & $0.983$ \\
+20 & $4.238$ & $0.837$ & $3.999$ & $1.001$ & $0.99997$ & $0.996$ \\
+10 & $4.399$ & $0.719$ & $4.006$ & $1.001$ & $0.99994$ & $0.998$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The last column is the overlap of the part from the background with the difference between the true footprint and the part from the signal.
+
+\paragraph{The iteration from the linear problem and from a random profile.} The same ring (script \texttt{make\_profile\_equation\_test.py}, one results file for each energy),
+context of persistence $0.99$, shifts $s(t+1)=0.8s(t)+2.4n(t)$ rounded to the grid (spread $3.95$), 6000 samples, the posterior over 31 shifts. The iteration is started from the leading eigenvector
+of $C_0$, the footprint blurred by the whole spread of the frame; each entry is the width and the agreement with $w^\ast$, the modulus of the cosine.
+
+\begin{center}
+\small
+\begin{tabular}{rcccc}
+\hline
+$E$ & start & iteration 1 & iteration 5 & iteration 60 \\
+\hline
+500 & $5.13$, $0.982$ & $4.01$, $0.9999$ & $4.00$, $1.0000$ & $4.00$, $1.0000$ \\
+50 & $5.14$, $0.981$ & $4.09$, $0.9993$ & $4.00$, $0.9992$ & $4.00$, $0.9991$ \\
+20 & $5.15$, $0.981$ & $4.20$, $0.9983$ & $4.01$, $0.9981$ & $4.02$, $0.9948$ \\
+10 & $5.17$, $0.979$ & $4.33$, $0.9962$ & $4.01$, $0.9963$ & $4.06$, $0.9866$ \\
+5 & $5.19$, $0.975$ & $4.52$, $0.9914$ & $4.03$, $0.9934$ & $4.06$, $0.9663$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The width reaches that of the footprint in one to five iterations. The agreement over all 200 records then falls slowly at the lower energies, as the finest modes of the footprint, on which the records say little, drift to values set by the background of the finite stream. Started from a random profile (second argument \texttt{random}) the
+iteration reaches an agreement of $0.95$ at five iterations and $0.99$ at sixty at $E=50$, and at $E=500$ it stops at an agreement of $0.23$ with an evidence of $253$ against $260$ per sample. At the
+fixed point the posterior over the shift has a second peak, above a tenth of the main one and more than two pixels away, in $4\%$ of the samples at $E=50$, $47\%$ at $E=10$ and $73\%$ at $E=5$.
+
+\paragraph{The law against the predictor.} Script \texttt{make\_concept\_test.py}. A response $F(\mathbf x)=a_1\cos\boldsymbol\omega_1\!\cdot\!\mathbf x+b_1\sin\boldsymbol\omega_1\!\cdot\!\mathbf x+a_2\cos\boldsymbol\omega_2\!\cdot\!\mathbf x+b_2\sin\boldsymbol\omega_2\!\cdot\!\mathbf x$
+on $[-1,1]^N$, the orbit of two commuting generators on a representation of dimension four, the frequencies of norm 6 in random directions, the amplitudes normal, the variance normalised to one,
+the labels with an error of variance $10^{-4}$; and for contrast a Gaussian field of Mat\'ern smoothness $5/2$ and length $0.25$. Two learners on the same samples: the predictor of Section~\ref{si:predictor}, with a
+Mat\'ern $5/2$ prior whose lengths, variance and noise are fixed by the evidence; and the generators, their frequencies found by the matched filter $|\sum_tF_te^{-i\boldsymbol\omega\cdot\mathbf x_t}|^2$ over 20000 random
+candidates, one wave after the other, then refined jointly by least squares with the amplitudes solved linearly, five starts. Error on 2000 new contexts relative to the variance, median of two
+draws; the number of samples at which each first reaches $10^{-2}$:
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\hline
+ & $N=1$ & $N=2$ & $N=3$ & $N=4$ \\
+\hline
+the generators ($2N+4$ unknowns) & 10 & 15 & 15 & 30 \\
+the predictor & 20 & 80 & 640 & 1280 \\
+\hline
+\end{tabular}
+\end{center}
+
+To $10^{-3}$ the generators need the same samples and the predictor 20, 160, 1280 and more than 1280. On the Mat\'ern response with $N=2$ the generators stop at an error of $0.68$ and the predictor reaches
+$10^{-2}$ at 640 samples. At the smallest sets the search of the frequencies sometimes fails (an error of $0.9$ at 20 samples for $N=3$ between two successes).
+
+\paragraph{Training after practice.} Script \texttt{make\_alignment\_pipeline\_test.py}. The ring of 200 pixels, a footprint of width 4 and energy 100, a context of random sign and modulus $1+0.2n$, so that every
+record carries the component with a comparable energy, shifts of spread 4 rounded to the grid, unit background. The response is $F=c_1\cos\omega s+c_2\sin\omega s+\eta$ with $\omega=2\pi/16$,
+$(c_1,c_2)=(\sin0.7,\cos0.7)$ and $\eta$ of standard deviation $0.05$. Stage 1: the game on 6000 records of practice, ten iterations from the leading eigenvector of their covariance, the generator
+(the shift) known; the footprint agrees with the true one at $0.9996$. Stage 2: $n$ samples of training; the posterior over the frame of each record is computed with the footprint of stage
+1 on a grid of 49 shifts. The law is fitted by the evidence of the responses, $\sum_t\ln\sum_sp(s|\mathbf z_t)\,\mathcal N(F_t;\,c_1\cos\omega s+c_2\sin\omega s,\,s_o^2)$, over a grid of 580 values of $\omega$ with $c$ by weighted
+least squares at each; the predictor is a regression with a Mat\'ern $5/2$ prior, its constants by the evidence, of $F$ on the mean of the posterior over the frame. Error on 3000 new
+records relative to the variance of the response, median of five draws of the $n$ samples; the floor, the true law read through the same posteriors, is $0.061$.
+
+\begin{center}
+\small
+\begin{tabular}{lcccccccccc}
+\hline
+$n$ & 3 & 4 & 6 & 8 & 12 & 16 & 24 & 32 & 64 & 128 \\
+\hline
+the law & $1.73$ & $0.135$ & $0.106$ & $0.100$ & $0.089$ & $0.096$ & $0.072$ & $0.066$ & $0.063$ & $0.065$ \\
+the predictor & $0.73$ & $0.41$ & $0.55$ & $0.14$ & $0.19$ & $0.11$ & $0.094$ & $0.085$ & $0.078$ & $0.070$ \\
+\hline
+\end{tabular}
+\end{center}
+
+With a context drawn from a Gaussian of zero mean and a footprint of energy 50 (argument \texttt{gaussian}), a third of the records have a posterior over the frame wider than two pixels and the
+floor is $0.39$; the law is at $0.49$ with a dozen samples and the predictor at $0.51$ with 64: a record that carries little of the component says little of its frame, and its response cannot be read.
+
+\paragraph{Building on what has been learned.} Script \texttt{make\_accumulation\_test.py}. The ring of 200 pixels, two components with footprints of width 4 at pixels 50 and 150, each of energy 100, contexts of
+random sign and modulus $1+0.2n$, two independent shifts of spread 4, unit background. Practice, once: 6000 records without response; the footprints do not overlap, the posterior factorises over
+the two frames, and each footprint is learned by the game on its half of the ring; agreement $0.9998$ and $0.9998$. Training, with no further practice, on $n$ new records with response (error
+$0.05$): A, $F=\sin(2\pi s_1/16+0.7)$; B, $F=0.5+0.12s_1$; C, $F=\sin(2\pi s_1/16+2\pi s_2/12+0.3)$. A law is fitted by the least expected squared error over the posteriors of the records,
+$J=\min_c\sum_t\avg{(F_t-c\cdot f(\mathbf s))^2}_t$, which for a rotation needs the characteristic functions of the posteriors at $\omega$ and $2\omega$ (400 frequencies, or $80\times80$ for C); for A and B the class of
+the law, rotation or linear, is the one of least $n\ln(J/n)+k\ln n$ with $k$ the number of its unknowns, a stand-in for the penalty of the evidence. The predictor is a regression with a
+Mat\'ern $5/2$ prior on the means of the posteriors. Error on 3000 new records relative to the variance, median of five draws; floors (the true law through the same posteriors): A $0.057$, B $0.021$,
+C $0.140$. For A with 32 samples: the law $0.067$, the predictor $0.088$.
+
+\begin{center}
+\small
+\begin{tabular}{lcccccc}
+\hline
+B, $n$ & 3 & 4 & 6 & 8 & 16 & 32 \\
+\hline
+the law & $0.082$ & $0.043$ & $0.036$ & $0.034$ & $0.026$ & $0.027$ \\
+the predictor & $0.319$ & $0.753$ & $0.087$ & $0.048$ & $0.044$ & $0.032$ \\
+\hline
+\end{tabular}
+\qquad
+\begin{tabular}{lccccccc}
+\hline
+C, $n$ & 4 & 6 & 8 & 12 & 16 & 32 & 64 \\
+\hline
+the law & $0.48$ & $0.32$ & $0.66$ & $0.23$ & $0.20$ & $0.19$ & $0.17$ \\
+the predictor & $1.04$ & $1.13$ & $2.06$ & $0.77$ & $0.69$ & $0.57$ & $0.29$ \\
+\hline
+\end{tabular}
+\end{center}
+
+The right class is chosen in five draws of five at every $n$, for A and for B.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

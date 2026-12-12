@@ -1,0 +1,4 @@
+(1) A^2 f - v^(-1/2) d_xi^2 (v^(1/2) f) = 0
+(2) -L - [d^2 + eta(2 nu d^3 + nu' d^2 + (2a - nu'') d - a')] at v = 1, first order: 0
+(3) gauged operator - [d^2 + 2 nu d^3 + nu' d^2 + V], V = -2a' + nu'''/2, first order: 0
+(4) second order in eta, coefficient of d^4: -3*nu(p)**2

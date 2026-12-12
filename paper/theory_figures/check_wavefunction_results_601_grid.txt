@@ -1,0 +1,8 @@
+(1) dt = 0.02: (p_t+1 - p_t)/dt against -dJ/ds, largest difference 1.13e-03 (largest |dp/dt| 1.11e-01); J against p v - D dp/ds with v = 2D dln(beta)/ds: 1.6e-04; total probability 1.000000 -> 1.000000
+(1) dt = 0.005: (p_t+1 - p_t)/dt against -dJ/ds, largest difference 3.99e-04 (largest |dp/dt| 1.11e-01); J against p v - D dp/ds with v = 2D dln(beta)/ds: 1.6e-04; total probability 1.000000 -> 1.000000
+(2)(3) harmonic record, ell = -s^2/2, D = 0.1: lambda_0 -0.22353; <ell> - D int psi'^2 = -0.22329; int psi'^2 = 1.11569, I_F/4 = 1.11881; Var * int psi'^2 = 0.2493 (>= 0.25)
+(2)(3) harmonic record, ell = -s^2/2, D = 1.0: lambda_0 -0.70703; <ell> - D int psi'^2 = -0.70679; int psi'^2 = 0.35332, I_F/4 = 0.35363; Var * int psi'^2 = 0.2498 (>= 0.25)
+(2)(3) non-quadratic record, a Gaussian bump, D = 0.1: lambda_0 1.70275; <ell> - D int psi'^2 = 1.70313; int psi'^2 = 1.38860, I_F/4 = 1.39287; Var * int psi'^2 = 0.2499 (>= 0.25)
+(2)(3) non-quadratic record, a Gaussian bump, D = 1.0: lambda_0 1.18780; <ell> - D int psi'^2 = 1.18803; int psi'^2 = 0.31470, I_F/4 = 0.31487; Var * int psi'^2 = 0.2621 (>= 0.25)
+(4) one structure: second eigenfunction, share of its weight where it is negative 5.00e-01; centre of its square -0.00; lambda_0 - lambda_1 = 0.7642
+(4) two structures apart: second eigenfunction, share of its weight where it is negative 2.37e-12; centre of its square 6.00; lambda_0 - lambda_1 = 0.3502

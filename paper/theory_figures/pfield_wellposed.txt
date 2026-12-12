@@ -1,0 +1,7 @@
+N=2 alpha=2.0: best error on new contexts for M = 500, 2000, 8000: 0.041, 0.049, 0.055 | spread of the field: 0.620, 0.600, 0.583 | spread of the response 0.780
+N=2 alpha=3.0: best error on new contexts for M = 500, 2000, 8000: 0.039, 0.040, 0.039 | spread of the field: 0.620, 0.623, 0.625 | spread of the response 0.780
+N=3 alpha=2.0: best error on new contexts for M = 500, 2000, 8000: 0.211, 0.251, 0.316 | spread of the field: 0.394, 0.333, 0.259 | spread of the response 0.778
+N=3 alpha=3.0: best error on new contexts for M = 500, 2000, 8000: 0.171, 0.179, 0.196 | spread of the field: 0.439, 0.427, 0.399 | spread of the response 0.778
+N=3 alpha=4.0: best error on new contexts for M = 500, 2000, 8000: 0.162, 0.164, 0.172 | spread of the field: 0.449, 0.451, 0.434 | spread of the response 0.778
+N=4 alpha=3.0: best error on new contexts for M = 500, 2000, 8000: 0.230, 0.272, 0.306 | spread of the field: 0.331, 0.310, 0.263 | spread of the response 0.775
+N=4 alpha=5.0: best error on new contexts for M = 500, 2000, 8000: 0.211, 0.234, 0.242 | spread of the field: 0.359, 0.360, 0.336 | spread of the response 0.775

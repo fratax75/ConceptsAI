@@ -1,0 +1,3 @@
+background: Gaussian sigma 0.3 + 5% impulsive pixels on [-3, 3]; T = 400, D* = 1.0; MAD of all values 0.362
+  (G) Gaussian q (126 turns, sigma 0.482): D 1.021 (empirical 1.045); reference record rms error 0.043, heights 1.05, 0.72, 0.81 (true 1.08, 0.74, 0.80 at those pixels); frames: rms 0.70 px, lost (> 3 px) 0.0%; ln p -35797.9
+  (H) q from the histogram (60 turns): D 1.021 (empirical 1.045); reference record rms error 0.021, heights 1.09, 0.73, 0.83 (true 1.08, 0.74, 0.80 at those pixels); frames: rms 0.46 px, lost (> 3 px) 0.0%; ln p -21883.8; the learned q holds 3.4% of its mass beyond |r| > 1 (true: 3.4%)

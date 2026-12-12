@@ -1,0 +1,18 @@
+(i) flat top x skewed, height 2, D = 0.5: exact lambda_0 1.44495
+   Hartree, numerical factors: 1.44475, overlap 0.9999
+   Hartree, Poschl-Teller factors (one level): 1.34536, overlap 0.9507
+   Hartree, soliton factors N = 1: 1.28678, overlap 0.9401; fit of the averaged records, rms 0.5367 (u), 0.3849 (v); kappa (u) [1.215]
+   Hartree, soliton factors N = 2: 1.41158, overlap 0.9944; fit of the averaged records, rms 0.3611 (u), 0.2044 (v); kappa (u) [1.441, 1.136]
+   Hartree, soliton factors N = 3: 1.43913, overlap 0.9994; fit of the averaged records, rms 0.1747 (u), 0.0772 (v); kappa (u) [1.654, 1.394, 0.982]
+   Hartree, soliton factors N = 4: 1.44376, overlap 0.9999; fit of the averaged records, rms 0.0212 (u), 0.0772 (v); kappa (u) [1.792, 1.561, 1.214, 0.729]
+   Hartree, soliton factors N = 5: 1.44379, overlap 0.9999; fit of the averaged records, rms 0.0200 (u), 0.0772 (v); kappa (u) [1.805, 1.576, 1.234, 0.762, 0.177]
+   Hartree, soliton factors N = 6: 1.44436, overlap 0.9999; fit of the averaged records, rms 0.0198 (u), 0.0432 (v); kappa (u) [1.807, 1.578, 1.237, 0.768, 0.343, 0.191]
+(ii) curved, D = 0.5: exact lambda_0 0.80480
+   Hartree, numerical factors: 0.77042, overlap 0.9897
+   Hartree, Poschl-Teller factors (one level): 0.51397, overlap 0.8876
+   Hartree, soliton factors N = 1: 0.73645, overlap 0.9780; fit of the averaged records, rms 0.2246 (u), 0.0297 (v); kappa (u) [1.173]
+   Hartree, soliton factors N = 2: 0.76972, overlap 0.9896; fit of the averaged records, rms 0.0303 (u), 0.0274 (v); kappa (u) [1.456, 0.926]
+   Hartree, soliton factors N = 3: 0.76972, overlap 0.9896; fit of the averaged records, rms 0.0303 (u), 0.0274 (v); kappa (u) [1.456, 0.926, 0.004]
+   Hartree, soliton factors N = 4: 0.76973, overlap 0.9896; fit of the averaged records, rms 0.0303 (u), 0.0271 (v); kappa (u) [1.456, 0.926, 0.003, 0.001]
+   Hartree, soliton factors N = 5: 0.76973, overlap 0.9896; fit of the averaged records, rms 0.0303 (u), 0.0271 (v); kappa (u) [1.456, 0.926, 0.006, 0.004, 0.002]
+   Hartree, soliton factors N = 6: -24.34309, overlap 0.0000; fit of the averaged records, rms 0.0303 (u), 0.0271 (v); kappa (u) [16.369, 1.456, 0.926, 0.003, 0.0, 0.0]

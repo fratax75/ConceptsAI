@@ -1,0 +1,35 @@
+N=2 nu=1.5 prior=matern: slope of the compressed error against k -1.36, predicted -1.50
+   k             32       64      128      256      512     1024
+   err(k)   2.0e-01  8.0e-02  3.4e-02  1.2e-02  4.9e-03  2.2e-03
+   full field (matched prior) with B samples:  3.8e-01  2.1e-01  1.1e-01  4.3e-02  1.7e-02  6.5e-03
+   modes needed for the same error: B=128: k=49 (0.38 B); B=256: k=105 (0.41 B); B=512: k=205 (0.40 B); B=1024: k=414 (0.40 B)
+N=2 nu=0.5 prior=matern: slope of the compressed error against k -0.45, predicted -0.50
+   k             32       64      128      256      512     1024
+   err(k)   3.5e-01  2.8e-01  2.0e-01  1.4e-01  1.1e-01  8.8e-02
+   full field (matched prior) with B samples:  6.1e-01  5.0e-01  3.6e-01  2.7e-01  1.8e-01  1.3e-01
+   modes needed for the same error: B=128: k=32 (0.25 B); B=256: k=71 (0.28 B); B=512: k=148 (0.29 B); B=1024: k=324 (0.32 B)
+N=2 nu=2.5 prior=matern: slope of the compressed error against k -2.18, predicted -2.50
+   k             32       64      128      256      512     1024
+   err(k)   1.1e-01  3.3e-02  7.6e-03  1.6e-03  3.6e-04  8.5e-05
+   full field (matched prior) with B samples:  4.0e-01  2.2e-01  4.9e-02  8.6e-03  1.8e-03  4.3e-04
+   modes needed for the same error: B=128: k=51 (0.40 B); B=256: k=121 (0.47 B); B=512: k=241 (0.47 B); B=1024: k=473 (0.46 B)
+N=1 nu=1.5 prior=sec4: slope of the compressed error against k -3.22, predicted -3.00; evidence chose (m, lambda/sigma^2 ratio, beta) [(2, np.float64(0.1), np.float64(1000000.0)), (2, np.float64(0.01), np.float64(1000000.0))]
+   k             16       32       64      128      256      512
+   err(k)   1.2e-02  2.3e-03  2.1e-04  2.3e-05  2.8e-06  5.4e-07
+   full field (matched prior) with B samples:  9.9e-02  1.8e-02  1.4e-03  3.8e-04  5.6e-05  7.1e-06
+   modes needed for the same error: B=64: k=36 (0.57 B); B=128: k=54 (0.42 B); B=256: k=97 (0.38 B); B=512: k=188 (0.37 B)
+N=1 nu=2.5 prior=sec4: slope of the compressed error against k -4.75, predicted -5.00; evidence chose (m, lambda/sigma^2 ratio, beta) [(3, np.float64(0.0001), np.float64(1000000.0)), (3, np.float64(0.0001), np.float64(1000000.0))]
+   k             16       32       64      128      256      512
+   err(k)   1.8e-03  8.1e-05  3.1e-06  1.1e-07  4.3e-09  1.3e-09
+   full field (matched prior) with B samples:  2.3e-02  9.9e-04  2.2e-04  1.5e-05  3.4e-07  1.3e-08
+   modes needed for the same error: B=64: k=26 (0.40 B); B=128: k=46 (0.36 B); B=256: k=101 (0.40 B); B=512: k=203 (0.40 B)
+N=2 nu=1.5 prior=sec4: slope of the compressed error against k -1.36, predicted -1.50; evidence chose (m, lambda/sigma^2 ratio, beta) [(3, np.float64(9.999999999999999e-06), np.float64(10000.0)), (3, np.float64(9.999999999999999e-06), np.float64(10000.0))]
+   k             32       64      128      256      512     1024
+   err(k)   2.0e-01  8.0e-02  3.4e-02  1.2e-02  4.9e-03  2.2e-03
+   full field (matched prior) with B samples:  3.8e-01  2.1e-01  1.1e-01  4.3e-02  1.7e-02  6.5e-03
+   modes needed for the same error: B=128: k=49 (0.38 B); B=256: k=105 (0.41 B); B=512: k=205 (0.40 B); B=1024: k=414 (0.40 B)
+N=2 nu=2.5 prior=sec4: slope of the compressed error against k -2.18, predicted -2.50; evidence chose (m, lambda/sigma^2 ratio, beta) [(3, np.float64(0.001), np.float64(1000.0)), (3, np.float64(0.0001), np.float64(10000.0))]
+   k             32       64      128      256      512     1024
+   err(k)   1.1e-01  3.3e-02  7.6e-03  1.6e-03  3.6e-04  8.5e-05
+   full field (matched prior) with B samples:  4.0e-01  2.2e-01  4.9e-02  8.6e-03  1.8e-03  4.3e-04
+   modes needed for the same error: B=128: k=51 (0.40 B); B=256: k=121 (0.47 B); B=512: k=241 (0.47 B); B=1024: k=473 (0.46 B)

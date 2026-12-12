@@ -1,0 +1,906 @@
+% Archived: Section 4.3 (learning with noise), Sections 5-7 (understanding the context, alignment ideas, aims and scope) and Part I (the embedding space).
+\subsection{Learning with noise}\label{sec:noise}
+
+The field of Section~\ref{sec:field} takes the samples as they are, and two noises remain in them: the context of a sample is read from its records with an error, and its response is observed with an error. Two frameworks
+treat them. Noise on the inputs makes the field smooth: proposed as the origin of the priors of smoothness in Bayesian field theory~\cite{lemm1999}, and derived to first order for training with noise~\cite{bishop1995,an1996} and for
+vicinal risk~\cite{chapelle2001}. Noise on the response sets the strength of the field term: through the unbiased estimates of the error on new samples~\cite{stein1981,mallows1973,craven1979}, or through the evidence of the field and the
+learning of its spectrum~\cite{nemenman2002,ensslin2011}. We extend the first to inputs read from records, where the noise of the inputs is the error of reading, fixed by the information of the observation of
+Section~\ref{sec:data-spaces}, and apply the second to the field of Section~\ref{sec:field}. With the context read exactly the error of reading vanishes, the clouds are those of Section~\ref{sec:field}, and the construction reduces to
+Bayesian field theory with a prior on the gradient and noise on the response.
+
+The context of a sample is not observed but read from its records, ${\tilde{\mathbf x}}^{\rm read}_t={\tilde{\mathbf x}}_t+\boldsymbol\eta_t$, and however well the context is located and aligned, the reading keeps an error, whose covariance is at best the inverse of
+the information on the context of one sample, $K^{ab}+G^{ab}$ of Section~\ref{sec:data-spaces}. The true context of the sample is uncertain about its reading, which is a cloud, the same object as in Section~\ref{sec:field}: the displacement from
+the reading to a new context is $\boldsymbol\eta+\boldsymbol\xi$, the error of the reading and the displacement within the cell, independent of each other, and the derivation of Eq.~\eqref{eq:L-cloud} goes through with the second moments added,
+\begin{equation}\label{eq:N-context}
+\Sigma_{ab}=\Sigma^{\rm cell}_{ab}+\big[(K+G)^{-1}\big]_{ab} .
+\end{equation}
+The first term, the cell of the sample, shrinks as the record grows; the second, the error of reading, does not, and the field term tends to it rather than to zero: the field does not resolve the context more finely
+than the records do, and a new context, read with the same error, is predicted by a field that has already averaged over it. The noise of the context needs no new structure, only a larger cloud.
+
+The response is observed with an error, $F_t=F({\tilde{\mathbf x}}_t)+\varepsilon_t$, of variance $s^2$. Averaging the error over a cloud of responses, $F_t+\varepsilon$, adds only a constant, $\frac12s^2$, and leaves the field unchanged, as noise added to the outputs in training does~\cite{an1996}: the noise of the response
+cannot enter as a cloud. It enters through the field itself, which follows the samples and so carries part of their noise. The field at the samples is linear in the responses, $\hat F({\tilde{\mathbf x}}_t)=S_{tt'}F_{t'}$, with $S$ the map that
+the linear system of Eq.~\eqref{eq:L-field} gives, and the error on new samples exceeds the error on the record by the noise that the field has absorbed, in proportion to the number of degrees of freedom that it uses, the
+trace of $S$. The unbiased estimate of the error on new samples, of Stein and of Mallows~\cite{stein1981,mallows1973}, of which generalised cross-validation is a form that does not need the noise~\cite{craven1979}, is
+\begin{equation}\label{eq:N-response}
+\avg{\mathcal E}_{\rm new}\simeq\frac1{2B}\sum_t\big(F_t-\hat F({\tilde{\mathbf x}}_t)\big)^2+\frac{s^2}B\,\mathrm{tr}\,S ,
+\end{equation}
+computed on the record, with $s^2$ measured on it from the differences of the responses of neighbouring samples, the local trend of the response removed (\SIsec{si:noise}). The noise acts as a temperature: the field fluctuates
+with it, and the strength of the field term is the one that minimises Eq.~\eqref{eq:N-response}, the field term of Eq.~\eqref{eq:L-potential} multiplied by a factor $\omega$ chosen in this way. At zero temperature the strength is that of the clouds, $\omega=1$; with
+noise the field must be stiffer, the more so the more samples there are, since the clouds shrink while the noise does not.
+
+The two regimes are seen on one component of the context, uniform on $[-1,1]$, with a noise of $0.02$ on the response (\SIsec{si:noise}). With 20 and 50 samples the clouds alone give an error on new contexts close to the best
+that any strength gives, the interpolation between the samples dominating. With 200 samples they leave the noise in the field, an error of $1.9$ to $2.1\times10^{-4}$ for $\tanh(8{\tilde x})$, $\max(0,{\tilde x})$ and $|{\tilde x}|$, while the strength
+chosen by Eq.~\eqref{eq:N-response} gives $8.5\times10^{-5}$, $4.8\times10^{-5}$ and $6.2\times10^{-5}$, within $5\%$ of the best strength, found with a factor $\omega$ from 30 to 100. Over all the responses and numbers of samples tested, the strength chosen in
+this way gives an error within a factor of about $2.3$ of the best. With the field and prior terms together, the evidence of Eq.~\eqref{eq:L-evidence} chooses the noise variance with the degree and the strength, and the unbiased estimate of Eq.~\eqref{eq:N-response} can refine the
+strength where the noise dominates and the samples are many. With noise $0.02$ the evidence gives an error within a median factor of $1.5$ of the best on one component and of $1.01$ on two (\SIsec{si:combined}).
+
+\section{Understanding the context}\label{sec:understand}
+
+\subsection{Aligned records}\label{sec:u-aligned}
+
+In this section all the samples are seen through the same frame: the embedding is the same for every sample, $w_i{}^a(t)=w_i{}^a$, and Eq.~\eqref{eq:observation} reads
+\begin{equation}\label{eq:u-aligned}
+z_i(t)=w_i{}^a\,{\tilde x}_a(t)+e_i(t).
+\end{equation}
+The samples can then be pooled. From $B$ samples of the records and of the response, the task is to find where the context lives in the embedding space, how many
+components it has, and on which of them the response depends, without knowing the embedding, the distributions or the response. The records are centred, and so is the response, $\avg F=0$, which loses nothing, since a constant in the response carries no information about the context. The covariance of the
+records follows from the independence of context and background,
+\begin{equation}\label{eq:u-Cz}
+C^{(z)}_{ij}=\avg{z_iz_j}=w_i{}^a\,w_j{}^b\,C_{ab}+C^{(e)}_{ij},
+\end{equation}
+where $C_{ab}=\avg{{\tilde x}_a{\tilde x}_b}$ is the covariance of the context. Nothing below uses more than this independence: no particular distribution is assumed.
+
+\subsection{Locating the context}\label{sec:u-locate}
+
+To locate the context is to find the records on which the response depends. A record carries information on the response when a footprint of a component on which the response depends reaches
+it, or of a component correlated with one: elsewhere the record holds only the background and components that tell nothing about the response, and is independent of it. The measure of this
+dependence that sees every form of it is the mutual information between the record and the response,
+\begin{equation}\label{eq:u-mi}
+I_i=\int p(z_i,\mathbf F)\,\ln\frac{p(z_i,\mathbf F)}{p(z_i)\,p(\mathbf F)}\,dz_i\,d\mathbf F\;\ge\;0 ,
+\end{equation}
+with $p(z_i,\mathbf F)$ the joint density of the record and of the response, of all its channels, and $p(z_i)$, $p(\mathbf F)$ their marginals. It vanishes only when the record and the response are independent, and it
+is unchanged by any invertible transformation of the record or of the response, so that neither the units nor the scale of the record matter.
+
+The mutual information collects the dependence at every order at once. This follows from the Lancaster expansion~\cite{lancaster1958}: the ratio of the joint density of the record and of the response to the product
+of their marginals expands in products of functions of each, orthonormal for its marginal, with the correlations between those functions as coefficients. For a weak dependence the mutual
+information is then half the sum of the squares of all these correlations (\SIsec{si:locate}),
+\begin{equation}\label{eq:u-lancaster}
+I_i\simeq\tfrac12\sum_{k,l\ge1}\rho_{i,kl}^2,\qquad \rho_{i,kl}=\avg{\psi_k(z_i)\,\chi_l(\mathbf F)},
+\end{equation}
+with $\psi_k$ the polynomials of degree $k$ orthonormal for the distribution of the record, those of the Wiener--Askey scheme, and $\chi_l$ functions orthonormal for the distribution of the response. The terms
+with $l=1$ are the covariant integrals of the record at order $k$, $\rho_{i,k1}=\avg{\psi_k(z_i)F}$ for a response of one channel and unit variance: the covariant integral at the first order is one term of this sum, and a
+component on which the response depends only at a higher order is invisible to it, but not to the mutual information.
+
+The mutual information of Eq.~\eqref{eq:u-mi} is a property of the distributions, and the data give only an estimate of it, $\hat I_i$, computed from the $B$ samples of the record and of the response. The
+estimate alone cannot decide whether a record depends on the response, for two reasons. First, it is biased: the fluctuations of a finite number of samples always look like some dependence, so
+that $\hat I_i$ is positive even when the record and the response are independent, by an amount that depends on the number of samples and on the way the estimate is computed. Second, its fluctuations differ
+from record to record, so that the same value of $\hat I_i$ can be a clear dependence on one record and chance on another. What is needed is the value the estimate takes without any dependence, and
+its spread, on each record. The data give both. Permuting the response across the samples pairs the record of each sample with the response of another: the dependence is destroyed, while the
+distributions of the record and of the response are kept exactly; the estimate on the permuted data, repeated over several permutations, has the mean and the spread that it has without dependence. The
+\textbf{significance} of record $i$ is the excess of the estimate over that mean, in units of that spread, and the record belongs to the \textbf{mask} of the context when it exceeds a threshold,
+\begin{equation}\label{eq:u-mask}
+s_i=\frac{\hat I_i-\avg{\hat I_i}_{\rm perm}}{\big(\mathrm{Var}_{\rm perm}\,\hat I_i\big)^{1/2}}>k_M ,
+\end{equation}
+with $\avg{\cdot}_{\rm perm}$ and $\mathrm{Var}_{\rm perm}$ the mean and the variance over the permutations. The threshold allows for the number of records tested at once: among $M$ records independent of the response, the
+largest significance grows with their number, as $\sqrt{2\ln M}$ for a Gaussian spread, and $k_M$ is set above it, as the largest significance found on permuted data, so that no record without a footprint enters the
+mask. A significance near zero means that the record and the response are independent, and a large one that they depend on each other. The estimate, the permutations and the threshold are computed as described in the \SIsec{si:significance}.
+
+Fig.~\ref{fig:understanding} shows the procedure on a $16\times16$ grid of records, with three independent Gaussian components, a white background of standard deviation 0.3 and $10\,000$ samples, and the
+response $He_3({\tilde x}_1)/\sqrt6+{\tilde x}_2$, which depends on component 1 through the third Hermite polynomial, on component 2 linearly, and not on component 3. The significance of the mutual information reaches
+138 on the footprint of component 1 and 579 on that of component 2, while it stays at 1.2 on the footprint of component 3 and at most 2.1 on the records away from all footprints. The largest significance over
+the records of a permuted record set is 3.5 in the median, and 5.4 at most, which is the threshold: the mask holds 72 records, all on the footprints of components 1 and 2, and none elsewhere. Learning
+the response on component 2, read from its records with a correlation of 0.990, and testing the error that remains, removes component 2 from the mask, its significance falling to 4.1 under a threshold of
+5.7, and leaves component 1, which the residual shows more sharply still, with a significance of 899, since the part of the response that depends on component 2 no longer hides it.
+
+A footprint that is wide and faint escapes this test. Each record it reaches carries little of its component, and the dependence of a single record on the response stays under the threshold, although
+the records together carry much. How much they carry depends on the background through its Fisher information, $J_e^{ij}$, the covariance of its score $\psi^i=-\partial\ln p_e/\partial e_i$: for a weak component of variance $C$
+the records displace the background by $w_i{\tilde x}$, and the signal-to-noise ratio of the best reading of the component is $C\,w_iJ_e^{ij}w_j$. Among all backgrounds of a given covariance the Gaussian is the least
+informative, $J_e^{ij}\succeq h^{ij}$, with equality only for the Gaussian (\SIsec{si:gauss}), so that
+\begin{equation}\label{eq:u-worst}
+C\,w_iJ_e^{ij}w_j\;\ge\;C\,w_ih^{ij}w_j=C\,G=\lambda ,
+\end{equation}
+the signal-to-noise ratio of the component over all the records, Eq.~\eqref{eq:snr}. The Gaussian background is the worst case, and we analyse it: what works for it works at least as well for any background of the
+same covariance. The data are brought to it by replacing each record with its normal scores, the Gaussian quantiles of its ranks over the samples, which assumes no distribution and gives every record
+Gaussian marginals, and the test of dependence, through its permutations, holds whatever the distribution.
+
+For a Gaussian background, with $\lambda_i$ the signal-to-noise ratio of the component on record $i$ alone, the correlation of one record with the component, and that of the best combination of the records,
+are (derivation in the \SIsec{si:pool})
+\begin{equation}\label{eq:u-pool}
+\rho_i^2=\frac{\lambda_i}{1+\lambda_i},\quad \lambda_i=\frac{C\,(w_i)^2}{C^{(e)}_{ii}};\qquad\rho^2=\frac{\lambda}{1+\lambda},\quad \lambda=C\,G ,
+\end{equation}
+with $w_i$ the footprint on record $i$; for a white background $\lambda=\sum_i\lambda_i$, and pooling the records along the footprint raises the correlation from that of one record to that of all of them. These correlations are of the
+second order and hold for any background of finite variance: the linear reading reaches the worst case everywhere, and a reading through the score, $w_i\psi^i(\mathbf z)$, reaches the larger ratio of Eq.~\eqref{eq:u-worst}. The
+footprint is not known, but the covariance of the records reveals it: its eigenvectors, the records whitened by the background, whose eigenvalues stand above the edge of the band of the background~\cite{marchenko1967},
+are the directions of the components, and the projection of the records on each is tested as a record is, by its mutual information with the response, its loadings giving the footprint. The covariance
+of the whitened records weighted by the response gives the same directions from the response itself~\cite{li1992}. A direction can emerge from the noise of the covariance only when $\lambda>\sqrt{M/B}$~\cite{baik2005}, the limit of what
+can be located from $B$ samples of $M$ records. In panels (e)--(h) of Fig.~\ref{fig:understanding}, a component with a footprint of width 4 and amplitude 0.2 on a $16\times16$ grid with a white background of unit variance and
+$5000$ samples, on which the response depends evenly, never enters the mask record by record, its largest significance being 3.9 against a threshold of 5.4, while the direction of the covariance that matches
+it correlates with it at 0.79 and recovers its footprint; varying the amplitude, both ways of pooling find the component from $\lambda=0.72$ and miss it at $0.32$, with the limit at $0.23$.
+
+The same footprint with Laplace and Student backgrounds of unit variance, the last with three degrees of freedom and an infinite fourth moment, confirms the worst case (\SIsec{si:pool}). The linear reading
+along the footprint correlates with the component as for the Gaussian, with a squared correlation of 0.664 to 0.672 against 0.666 at $\lambda=1.99$, and the reading through the score does better, 0.758 for the Laplace and
+0.797 for the Student background, against 0.799 predicted from their Fisher information, twice that of the Gaussian. On the raw records the Student background puts 7 to 10 eigenvalues above the edge of the band,
+its extreme samples dominating the covariance; on the normal scores it puts 1 or 2, and the component is found from $\lambda=0.32$, earlier than for the Gaussian background.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=0.6\textheight]{fig_understanding}
+\caption{Locating the context. Panels (a)--(d): compact footprints, on a $16\times16$ grid of records with three independent Gaussian components, a white background and $10\,000$ samples, for the response $He_3({\tilde x}_1)/\sqrt6+{\tilde x}_2$, which does not
+depend on component 3. (a)~The footprints of the three components. (b)~The significance of the mutual information of every record with the response, Eq.~\eqref{eq:u-mask}: 138 on footprint 1, 579 on footprint 2, 1.2
+on footprint 3; the contour is the mask, with the threshold 5.4. (c)~The threshold: the largest significance over the records of each permuted record set (grey), against the significances of the records
+(blue), the threshold being the largest of the former. (d)~The mutual information with the error that remains after learning the response on component 2: component 2 leaves the mask, with at most 4.1
+against a threshold of 5.7, and component 1 remains, with 899. Panels (e)--(h): a wide and faint footprint, on a $16\times16$ grid with a white background of unit variance and $5000$ samples, for the response
+${\tilde x}_A^2-1+{\tilde x}_B$. (e)~The footprints, A of width 4 and amplitude 0.2, B compact. (f)~Record by record, footprint A does not appear: its largest significance is 3.9, against a threshold of 5.4. (g)~Pooled: the
+eigenvector of the covariance of the records above the edge of the band of the background that matches A, which recovers its footprint and correlates with A at 0.79. (h)~The correlation with A of the
+pooled direction, by the covariance and by the response, against the signal-to-noise ratio of A over all the records: A is found (filled markers) from $\lambda_A=0.72$, and missed at $0.32$, the limit being
+$\sqrt{M/B}=0.23$.}\label{fig:understanding}
+\end{figure}
+
+\subsection{Open points (working note)}\label{sec:u-open}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Dependence on combinations of components.} The test of dependence is applied to one record, or to one pooled direction, at a time. A response that depends on several components only together,
+  such as $\operatorname{sign}({\tilde x}_1{\tilde x}_2)$, is independent of each of them alone, and each is missed, although the response depends on both. The same holds for records whose footprints carry such
+  components. The pooled directions are few, so that testing them in pairs or in small groups is affordable: the mutual information of the response with two or more projections together, estimated on
+  their normal scores, or the terms of the Lancaster sum built on products of the functions of several projections, with the same permutations and a threshold that allows for the number of groups
+  tested. To be done: the theory of the joint test, its cost against the number of directions and the size of the groups, and a test with a response of this kind.
+\item \emph{What is found when the context is found.} Components whose footprints overlap, or whose signal-to-noise ratios are close, are found together, as a subspace of the records and as a mask, not as
+  components each with its own coordinates: any invertible mixing of them fits the data as well, the freedom of a reversible change of coordinates of Section~\ref{sec:frame}, which neither helps nor harms the
+  prediction. To be specified: what is determined by the data, the subspace, the mask and the number of components, and what is not, the coordinates within the subspace, with the conditions under which
+  the components can be separated, distinct signal-to-noise ratios, footprints that do not overlap, or a response that depends on the components differently, and how this freedom enters the alignment
+  of the context across samples, the subject of the part that follows.
+\item \emph{The theory of pooling.} The last part of Section~\ref{sec:u-locate}, from the worst case of the Gaussian background to the two ways of pooling and their limit, is to be streamlined.
+\end{itemize}
+
+\section{Alignment ideas (working note)}\label{sec:n-ideas}
+
+The note below refers to four results of an earlier analysis of aligned records, kept here for it: the drift of the covariant integral of the first order, the walk of velocity $u_i=z_iF$, when the frame
+of the samples is $U_i{}^j$ and the embedding in a reference frame $\bar w_j{}^a$; the covariant integral of the second order and its drift; the spectrum of the covariance of the records whitened by the background,
+with $\lambda_k$ the signal-to-noise ratios of Eq.~\eqref{eq:snr}; and the limit of a walk of velocity $u$ on a long record, with $W(B)$ a Wiener process and $C_u(\tau)$ the correlation in time of the velocity:
+\begin{equation}\label{eq:n-covframe}
+\lim_{B\to\infty}\frac{\beta_i(B)}{B}=U_i{}^j\,\bar w_j{}^a\,\avg{{\tilde x}_aF},
+\end{equation}
+\begin{equation}\label{eq:n-cov2}
+\beta_{ii}(B)=\int_0^BF(t)\,z_i(t)^2\dd t,\qquad \lim_{B\to\infty}\frac{\beta_{ii}(B)}{B}=w_i{}^a\,w_i{}^b\,\avg{F\,{\tilde x}_a{\tilde x}_b},
+\end{equation}
+\begin{equation}\label{eq:n-spec}
+\operatorname{eig}\big(h^{1/2}\,C^{(z)}\,h^{1/2}\big)=\{1+\lambda_1,\dots,1+\lambda_N,\,1,\dots,1\},
+\end{equation}
+\begin{equation}\label{eq:n-wiener}
+\beta(B)\simeq B\,\avg u+\sqrt{2\mathcal D}\;W(B),\qquad \mathcal D=\int_0^\infty C_u(\tau)\dd\tau ,
+\end{equation}
+
+This note groups what the aligned records have shown that could serve to align the context across samples seen through different frames, and the approaches it suggests, for later use.
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Covariant objects}, displaced by the frame: the drifts of the first and second order, Eqs.~\eqref{eq:n-covframe} and~\eqref{eq:n-cov2}; the eigenvectors of the metric of the records, and the
+  subspace of the context they span; the footprints recovered from them. Estimated on a group of samples that share a frame, each is a template of that group.
+\item \emph{Invariants}, unchanged by the frame and by the coordinates of the context space: the signal-to-noise spectrum $\lambda_k$, Eq.~\eqref{eq:n-spec}; the contraction of the two integrals, $\beta_i\beta^i$; the number of
+  components; the mean slopes, up to the gauge of the context space. Groups that disagree on them do not differ by a frame alone.
+\item \emph{Diagnostics of misalignment}: samples from different frames, pooled, give drifts that are smeared and less significant; the two halves of aligned data agree within
+  the spread; a mixture of frames spreads the context over more directions of the records, with more, and smaller, eigenvalues above the edge of the background.
+\item \emph{Approaches}: estimating the transition map between two groups by matching their covariant objects, by cross-correlation over shifts and rotations computed with fast
+  Fourier transforms, by Procrustes alignment of their subspaces, and by synchronisation of many pairwise estimates; breaking the symmetries that the covariance of the records
+  leaves open with the drifts, weighted by the response; grouping samples by their invariants before aligning them; iterating alignment and pooling, with the templates
+  recomputed from the pooled data.
+\item \emph{Open questions}: the number of samples a group needs for its template, from the growth of the significance as $\sqrt B$; frames that change from sample to sample; a
+  background that is not invariant under the frame, and so carries information about it.
+\item \emph{Learned transformations}: the frames to consider are the transformations that leave the distribution of the background unchanged (Section~\ref{sec:problem}). Learning fully arbitrary
+  transformations, with neural networks for instance, gains flexibility but loses three things the restricted class keeps: the protection of the separation between context and
+  background, since a transformation outside the group changes the statistics of the background and can move background into directions that look like context; identifiability,
+  since the freedom outside the group is not a gauge, can fit the fluctuations of the background and must be paid for in samples before a drift emerges, the drift growing as $B$ and
+  the spread as $\sqrt B$ (Eq.~\eqref{eq:n-wiener}); and, when not invertible, information about the context, which an isometry keeps and a transformation that mixes and discards can only
+  lose. Learned flexibility is still needed where frames are not exact isometries (perspective, articulation, non-rigid deformation, illumination, which change the shape of the
+  footprints), or where the group is unknown and must be learned. A class of transformations is admissible when it preserves the distribution of the background, which can be
+  tested; when it preserves the invariants, the spectrum of Eq.~\eqref{eq:n-spec} and the contraction $\beta_i\beta^i$; and when it is invertible: the physically motivated group, complemented where needed
+  by a small learned deformation constrained by these tests.
+\item \emph{Aligning the context of new samples}: the statistics align the context across the samples of the training data, through groups that share a frame; new samples come one at a time, and need a map from
+  each into the common frame. That map can be learned by a network equivariant under the group of symmetries of the background, steered by what the aligned data provide: the
+  group itself, from the statistics of the background; the templates of the aligned groups, as targets; and the invariants, the distribution of the background and invertibility, as
+  constraints.
+\item \emph{Scope}: these statements hold for the observation of Eq.~\eqref{eq:observation}, a linear embedding of a context independent of the background, including the multiplicative background on
+  each record through the logarithm; for a nonlinear mixing of context and background, or a background that multiplies the scene before the projection, the group of symmetries
+  of the background would have to be derived again.
+
+\end{itemize}
+
+\section{Aims and scope (working note)}\label{sec:aims}
+
+This note records the aim of the document and the points that the introduction and the conclusion will state once the alignment of the context across samples is understood.
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{The question.} Large networks find deep compositions of functions, and their size grows with every new architecture. Are these compositions needed? The document asks whether, when the
+  response depends on a sparse context, a context of a few components behind many records, a procedure built from the principles of statistical learning reaches the same accuracy with far fewer
+  parameters, each of them accounted for: locate the context, align it across the samples, and learn a convex rational predictor along the geodesic of its error.
+\item \emph{What each step contributes, against a model fixed in advance.} The size of the model is set by the data, through the number of components found by locating and the degree of the predictor,
+  not chosen beforehand. The invariances are derived, as the isometries of the background (Section~\ref{sec:frame}), not built into an architecture by choice. The inputs that matter are stated, as the mask of
+  the context, with the records entered by chance controlled by permutations (Section~\ref{sec:u-locate}). Learning follows a geodesic of a known metric, whose length is the error removed, in steps that are convex,
+  with a single minimum on every example tested (Section~\ref{sec:learn-context}). The procedure stops when the error that remains is independent of every record, not when a validation error stops falling.
+\item \emph{The assumptions.} The context is sparse, so that the records hold more than the prediction needs; it is present in every sample, so that its dependence on the response shows record by record,
+  or in small blocks of records; and the context of the samples can be brought to a common frame, the subject of the part that follows.
+\item \emph{The loop that limits the propagation of errors.} Locating and fitting in sequence carries the errors of the first step into the second: a record missed by the mask cannot be recovered by the
+  fit. The loop of locating, fitting and testing the error that remains corrects this, each pass calibrated by its own permutations, and ends when the remaining error is independent of every record.
+  To be tested: whether a record missed in a first pass is found in a second, and whether components hidden by others appear once these are learned, as component 1 does in Fig.~\ref{fig:understanding}, its
+  significance rising from 138 to 899 once component 2 is learned.
+\item \emph{What is aligned.} Architectures such as CLIP align embedding spaces: two learned representations are pulled together by a contrastive objective, and what ends up aligned is
+  whatever the networks found useful, with no stated meaning for the coordinates. Here the target is stated before any learning: the same component of the context must have the same coordinates in
+  every sample. The frames are the gauge of Section~\ref{sec:frame}, and aligning the context means estimating, for each sample, the transformation that undoes its frame. Three consequences follow. The data
+  set a ceiling that can be computed: once the context is aligned, the information $J^{ab}=K^{ab}+G^{ab}$ bounds the error of every reading of it, and the mutual information what any predictor can extract, so
+  that an error that remains can be split into what the method missed and what the data do not contain. What cannot be aligned is known beforehand: frames that are isometries of the background cannot be
+  told apart in the records of one sample, and only the response, a function of the aligned context, can break that ambiguity. And the non-convexity moves where it is affordable: estimating a frame is a
+  search over a few parameters of a group, not over the weights of a network, and can be made exhaustive or certified. The step of alignment may itself be a network, but with a defined target, the frame,
+  and a defined test, the agreement of the masks and of the drifts of groups of samples whose context has been aligned. The claim is tested hardest where the group is large, deformations rather than rigid motions, or where
+  the context changes shape from sample to sample.
+\item \emph{What must be shown.} Performance is shown, not argued: on a task where the context is sparse, the same problem solved by a small equivariant network and by the procedure of the document,
+  comparing the number of samples needed, the number of parameters and the error on new samples. The tests so far are synthetic.
+\item \emph{The scope.} The claim holds in the regime of a sparse context, and the document intends to find out how much of practice falls in it: whether the compositions of a large network are needed
+  by the problem, or only by the absence of a principled alternative. Where the context lies on a curved manifold of the records, its linear coordinates may multiply, and the metric of the context space
+  that depends on the position, $G^{ab}({\tilde{\mathbf x}})$, will have to do real work.
+\end{itemize}
+
+%==========================================================================
+\part{The embedding space}
+%==========================================================================
+
+So far a channel kept its meaning from sample to sample. In real training data the grid itself moves: every sample is seen through a grid
+that is relabelled, shifted or rotated with respect to the others, and no aligned reference is available. This Part develops how to align such
+data: first the foundations (Sections~\ref{sec:al-problem}--\ref{sec:al-response}), then a pipeline that combines them, step by step
+(Sections~\ref{sec:al-pipeline}--\ref{sec:al-results}).
+
+%--------------------------------------------------------------------------
+\section{Aligning training data}\label{sec:global}\label{sec:per-sample}
+
+\subsection{The problem: one transformation per sample}\label{sec:al-problem}\label{sec:gl-problem}\label{sec:gl-outlook}
+
+Every channel of a transformed grid is a fixed linear combination of the channels of the
+original grid, so the transformation of sample $b$ acts on the channel space as an $M\times M$ operator,
+\begin{equation}
+\underbrace{v'_b}_{M\times1}=\underbrace{W_b}_{M\times M}\,\underbrace{v_b}_{M\times1},
+\end{equation}
+where $v_b$ is the sample (a column of $M$ channel readings). The statistics of the aligned records transform covariantly, as a vector and as rank-2 tensors: for one
+transformation $W$ shared by a whole set,
+\begin{equation}\label{eq:gl-equiv}
+c'=W\,c,\qquad G'=W\,G\,W^\top,\qquad Q'=W\,Q\,W^\top,\qquad b'=W\,b,\qquad Z'=Z\,W^\top,
+\end{equation}
+with $c=\frac1BV^\top F$, $G=\frac1BV^\top V$, $Q=B\,V^\top\operatorname{diag}(F_c)V$, $b=V^+F$ and the fields $Z=V^{+\top}$; the least-squares residual $\|F-V\,b\|$ is invariant, so the fit alone
+carries no information about the frame. When every sample has its own $W_b$, however, the averages mix all the transformations,
+$G'=\frac1B\sum_bW_b\,v_bv_b^\top W_b^\top$, and no single operator relates them to anything: each transformation must be found from its own sample.
+
+If a whole batch shares one transformation, its statistics are those of an aligned batch moved
+by $W$, and matching them to a reference recovers it (the intertwining problem $\hat W=\arg\min_W\|G'W-WG\|^2+\mu\|c'-Wc\|^2+\nu\|Q'W-WQ\|^2$, with denoised Gram matrices; Section~\ref{sec:al-response}).
+With thousands of samples sharing one motion the precision is high: integer shifts and relabellings exactly (for relabellings, every informative
+channel; all channels when the noise is the dual of background fields with a generic covariance, which lifts the degeneracy of white noise), and rigid
+motions to about 0.01 pixels with the reversible operators of Section~\ref{sec:al-ops}. Training data do not share their frames; but batches of
+repeated measurements, once aligned internally, will play the role of such shared-frame sets.
+
+Given the covariance of an aligned sample, $\Sigma=U_N(\Lambda_N-\sigma^2I_N)U_N^\top+\sigma^2I_M$ (its top $N$ eigencomponents plus an isotropic noise level
+$\sigma^2$), a sample seen through a reversible $W_b$ has covariance $W_b\Sigma W_b^\top$, with a determinant independent of $W_b$, so for Gaussian readings
+\begin{equation}\label{eq:ps-lik}
+\log p(v_b\mid W_b)=-\tfrac12\,\big(W_b^\top v_b\big)^\top\Sigma^{-1}\big(W_b^\top v_b\big)+\text{const}:
+\end{equation}
+the likelihood of a transformed sample is the reference likelihood of the sample moved back.
+
+In one sample the fields have random amplitudes, so the signal present in that sample is itself random. Its strength is
+the \textbf{per-sample signal energy}, $\varepsilon_b=\sigma^{-2}\sum_j\big(\sum_kw_{jk}{\tilde x}_k(b)\big)^2$, with the footprint weights $w_{jk}$ of Section~\ref{sec:al-gauge}. For integer shifts,
+where every candidate can be evaluated, choosing the right one among $L^2$ is an extreme-value problem: success depends on the energy of the sample
+alone, more fields need more energy because every amplitude is a nuisance parameter (50\% success near $\varepsilon\approx15$, 25 and 40 for 1, 3 and 6 fields), and below
+threshold a sample lands far from its shift (Fig.~\ref{fig:per-sample}). For continuous motions the limit is the Cramér--Rao bound, from the Fisher
+information of a Gaussian, $I_{ij}=\frac12\operatorname{tr}\big(\Sigma^{-1}\partial_i\Sigma\,\Sigma^{-1}\partial_j\Sigma\big)$. For rigid motions on a $17\times17$ grid at noise 0.3, the maximum-likelihood estimate
+reaches it: 0.220 pixels against a bound of 0.212 with six fields, 0.342 against 0.275 with three, and it beats the true motion by Wilks' $k/2$ ($\approx1.25$ nats
+for $k=3$ parameters).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_per_sample}
+\caption{One shift per sample ($16\times16$ torus). (a)~Fraction of shifts found exactly by the per-sample likelihood against the energy of the sample, for 1, 3 and
+6 fields; the dotted line is $2\ln L^2$. (b)~Per-sample accuracy for 3 fields at two noise levels: the likelihood alone, with the response coupling, with the
+population prior recovered from the growth rates of the batch, after EM, and with the true distribution as prior.}\label{fig:per-sample}
+\end{figure}
+
+\begin{keyresult}
+\textbf{Per sample, the precision is set by the information in one sample, and the estimates already reach it.} No better optimiser or model can do
+better; only more information per estimate can. In training data that information comes from \emph{repetition}: batches of samples that share their
+state. The pipeline of Section~\ref{sec:al-pipeline} is built to exploit repetition without being fooled by it.
+\end{keyresult}
+
+%--------------------------------------------------------------------------
+\subsection{The frame as a gauge}\label{sec:al-gauge}\label{sec:gl-frame}
+
+On a grid, field $k$ sits at a physical position $\xi_k$ ($2\times1$) and is seen by the channels around it through its
+\textbf{footprint}, a spatial profile $w(\cdot)$ of width $\ell$. At sample $b$, channel $j$ reads
+\begin{equation}\label{eq:footprint}
+v_j(b)=\sum_{k=1}^N w_{jk}\,x_k(b)+\eta_j(b),\qquad w_{jk}=w\big(\varphi_b^{-1}(\boldsymbol\chi_j)-\xi_k\big),
+\end{equation}
+with $x_k$ the component of the context carried by field $k$ (Eq.~\eqref{eq:observation}), $\eta_j$ the noise, $\boldsymbol\chi_j$ ($2\times1$) the grid coordinate of channel $j$, and $\varphi_b$ the chart that maps physical
+positions to the grid coordinates of sample $b$: its \textbf{frame}. The first-order map is then a map of the slopes placed at the field positions, a
+footprint-shaped peak at each $\varphi(\xi_k)$, and the spike eigenvectors of $G$ carry the same footprints. Seen through another chart $\varphi'$, field $k$ appears at
+$\varphi'(\xi_k)=h(\varphi(\xi_k))$, with $h=\varphi'\circ\varphi^{-1}$ the transition map, whose operator on the channels is $W$ (Fig.~\ref{fig:frame}).
+
+Nothing requires a frame to be ``upright'': any frame works, as long as the samples that are compared share it.
+Field positions are gauge-dependent; what is physical is the transition map between frames. Transition maps obey the group law: if a set A is related
+to a frame by $h_A$ and a set B by $h_B$, then A and B are related by $h_B^{-1}\circ h_A$, and their errors add. In the pipeline this is used twice: every batch is
+aligned in a frame of its own, an arbitrary gauge, and the batches are then brought to one common frame, itself defined only up to one global
+transformation. A sample's transformation into the common frame is the composition of its transformation within its batch and its batch's
+transformation into the common frame.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_frame}
+\caption{What a frame is. Left: the fields (black) at fixed physical positions $\xi_k$, seen through the grid of one frame (blue) and through a rotated and
+shifted grid (red). Middle and right: the first-order map $c$ in each frame, a footprint-shaped peak at the grid position of each field, $\varphi(\xi_k)$ and
+$\varphi'(\xi_k)=h(\varphi(\xi_k))$; the two maps are related by the operator $W$ of the transition map $h$.}\label{fig:frame}
+\end{figure}
+
+%--------------------------------------------------------------------------
+\subsection{General covariance}\label{sec:al-covariance}
+
+The frame being a gauge is one instance of a more general structure, the one that general relativity calls \textbf{general covariance}. Here it is
+developed in full, because it sorts the statements of the theory into physical and conventional ones, explains the form of the likelihood, and
+predicts which transformations can never be recovered.
+
+The \emph{ideal space} is where the context lives: field $k$ sits at a position $\xi_k$ and takes the value ${\tilde x}_k$; nothing in it refers to
+channels. A \emph{frame} is a chart $\varphi_b$ from the ideal space to the grid; a channel is a coordinate label, the grid point $\boldsymbol\chi_j$. What is observed is the
+coordinate representation of the context in a chart, Eq.~\eqref{eq:footprint}: $v_j=\sum_kw_{jk}{\tilde x}_k+\eta_j$. The response, a function of the context ${\tilde{\mathbf x}}$, makes no reference to any
+chart. That is the principle: \emph{laws involve the context only; charts are bookkeeping.} The footprint weights $w_{jk}$ carry one index of each kind, a field
+index $k$ and a channel index $j$, and convert between them, as a frame field (tetrad) does between an ideal frame and coordinates; the channel
+covariance $G=A\,C\,A^\top+\sigma^2I_M$ is built from the covariance $C$ of the context as a metric is built from a tetrad.
+
+Allow for a moment any invertible mixing of the channels, $v'=Wv$, so that $V'=VW^\top$. The two kinds of reading, covariant and dual, then transform differently,
+\begin{equation}\label{eq:cov-laws}
+c'=\tfrac1BV'^\top F=W\,c\ \ \text{(covariant)},\qquad b'=V'^+F=W^{-\top}b\ \ \text{(contravariant)},\qquad G'=WGW^\top ,
+\end{equation}
+and their pairing is a scalar, $b'^\top c'=b^\top W^{-1}Wc=b^\top c$, as $p_\mu\,dx^\mu$ is. The fields and the channels are a basis and its reciprocal: the
+covariant and contravariant components of the same objects. For the orthogonal operators of Section~\ref{sec:al-ops}, $W^{-\top}=W$, the two kinds transform alike and the
+position of indices is invisible, as for Cartesian tensors in orthonormal frames. It would reappear for non-orthogonal mixing.
+
+With $\Sigma'=W\Sigma W^\top$, the per-sample log-likelihood of Gaussian readings is
+\begin{equation}
+-\tfrac12\,v'^\top\Sigma'^{-1}v'-\tfrac12\log\det\Sigma'=-\tfrac12\,v^\top\Sigma^{-1}v-\tfrac12\log\det\Sigma-\log|\det W| .
+\end{equation}
+The quadratic form is invariant for any invertible $W$: that is the reason for Eq.~\eqref{eq:ps-lik}, the likelihood of a transformed sample being the reference
+likelihood of the sample moved back. The determinant changes by $\log|\det W|$, a Jacobian, the analogue of $\sqrt{-g}$ in an action: it vanishes for orthogonal
+operators, and it is the precise form of the statement that deformations change the information a grid holds. On an oversampled grid, small
+deformations could be treated covariantly, with this Jacobian in the likelihood; on a fixed grid they are not even invertible.
+
+The covariance laws sort the quantities of the theory:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{invariant} (physical): the predictions $\hat F$, the residual, the pairing $b^\top c$, the spectra of $G$ and $Q$ relative to the noise metric (the eigenvalues of $\Sigma_\eta^{-1}G$),
+  the dimension of the signal subspace, and the signal subspace itself as a geometric object;
+\item \textbf{gauge-dependent} (statements in a chart): which channel carries signal, the value $c_j$ of a given channel, the positions of the fields on the grid.
+\end{itemize}
+So ``channel $j$ is a noise channel'' is a coordinate statement: its frame-independent content is the signal subspace, read in a chart. This is why
+transformations that change the chart from sample to sample are harmful, and why per-sample arbitrary permutations, which leave only invariants of
+each sample, leave channel-level identification nothing to refer to.
+
+In relativity, the Killing symmetries of a metric are the
+transformations that leave it unchanged, and no observation can distinguish a configuration from its transform under them. Here, a transformation
+that leaves the observed statistics unchanged,
+\begin{equation}\label{eq:stabiliser}
+W\,G\,W^\top=G,\qquad W\,c=c,\qquad W\,Q\,W^\top=Q ,
+\end{equation}
+belongs to the \textbf{stabiliser} of the configuration and can never be recovered from these statistics. The failures met so far are instances: the
+reflection-symmetric chain, whose mirror symmetry the Gram matrix cannot see; white noise, whose covariance is invariant under every permutation of
+the noise channels, so that noise channels are interchangeable until structured noise lifts the degeneracy; and a template dominated by one field,
+whose stabiliser is approximately much larger than that of a generic template (Section~\ref{sec:al-step4}). The response breaks a symmetry only if $c$ is not itself
+invariant under it, which is the condition for the symmetry breaker of Section~\ref{sec:al-response} to work.
+
+Each sample has its own chart. Two charts can only be compared where they overlap, and here an
+overlap is shared content: a repeated state. On each overlap a \emph{transition map} is computed, the motion of a sample relative to its batch, or of one batch
+relative to another. An atlas is consistent when the transition maps satisfy the \textbf{cocycle condition},
+\begin{equation}
+h_{ab}\circ h_{bc}=h_{ac}\qquad\text{wherever three charts overlap},
+\end{equation}
+the condition that the product of transition maps around every closed loop is the identity (in the language of gauge theories, that the holonomy of
+the connection vanishes). The common frame is a global section, a consistent choice of all the charts, defined up to one global transformation, the
+gauge. In this picture the pipeline builds an atlas from overlapping charts: Steps 2--3 find and validate the overlaps, Step~4 computes the transition maps
+between batches and makes them consistent, Step~5 refines every chart against the global section. Its early failures with continuous motions were failures of this construction: a global
+section built around a reference with too few fields, and overlaps that were not single states (two states merged in one batch), which distort every
+transition map computed against them (Section~\ref{sec:al-step4}). Closed loops of measured transition maps test the cocycle condition directly, but only when the
+maps are mostly right: with pairwise registrations of continuous motions only 45\% of the loops closed, too few to locate a wrong chart.
+
+There are no field equations: the context does not evolve over the ideal space. The ideal space is flat and the
+frames are related by its isometries, so there is no curvature of the ideal space itself, only possible inconsistency of the measured transition
+maps. The transformation group is finite-dimensional (rigid motions or permutations), not all diffeomorphisms, unless deformations are admitted. And
+signature and causality play no role. The precise statement is: \emph{the theory is generally covariant under the isometries of a flat ideal space, with frames
+as charts, footprints as the frame field, and alignment as the construction of a consistent atlas from overlapping charts.}
+
+%--------------------------------------------------------------------------
+\subsection{Reversible operators}\label{sec:al-ops}\label{sec:gl-ops}
+
+A transformation can only be undone if no information is lost. Resampling by interpolation smooths the readings and discards what
+leaves the field of view: its operator is not invertible, the laws \eqref{eq:gl-equiv} and the likelihood \eqref{eq:ps-lik} become approximate, and the error grows with the motion.
+The transformations are therefore restricted to \textbf{orthogonal} operators, $W^\top W=I_M$, which form a group: relabellings of the channels, translations by any
+amount on a periodic grid, and rotations by any angle. Scale changes and shears change areas, and so the information a fixed grid can hold; no operator on
+the grid makes them reversible.
+
+On a periodic grid of side $L$, a translation by $d$ pixels multiplies the Fourier mode of integer frequency $k$ by $e^{-2\pi ikd/L}$, for any
+real $d$. The operator is real and orthogonal when every mode has a partner $-k$, which holds for $L$ odd.
+
+A rotation is a product of three shears,
+\begin{equation}
+\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}
+=\begin{pmatrix}1&a\\0&1\end{pmatrix}\begin{pmatrix}1&0\\b&1\end{pmatrix}\begin{pmatrix}1&a\\0&1\end{pmatrix},\qquad a=-\tan\frac\theta2,\quad b=\sin\theta ,
+\end{equation}
+each a row-by-row Fourier shift, exactly orthogonal. The rigid motion
+\begin{equation}
+W(\theta,t)=T_t\,S_x(a)\,S_y(b)\,S_x(a)
+\end{equation}
+is orthogonal and differentiable in $(\theta,t)$. For a rotation by
+$23^\circ$ and a translation by $(1.37,-0.62)$ pixels on a $17\times17$ grid, $\max|W^\top W-I_M|$ is $3\times10^{-15}$, against 1.0 for bilinear resampling, whose singular values reach 0; a
+footprint is moved to its exact position with a relative error of 0.0012, against 0.069; and the spectrum of a Gram matrix is preserved exactly
+(Fig.~\ref{fig:operators}). For a shared rigid motion this removes a systematic error: 0.006--0.010 pixels whatever the motion, where bilinear resampling gives
+0.017 pixels for $7^\circ$ and fails at $25^\circ$; per sample, where the limit is information, it brings the estimate onto the Cramér--Rao bound.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_operators}
+\caption{An exactly reversible rotation. (a--d)~Three footprints rotated by $30^\circ$ through three shears, each a row-by-row Fourier shift. (e)~The footprints
+at the exactly rotated positions. (f,g)~The error of the three-shear rotation and of bilinear resampling against (e), on the same colour scale: relative
+errors 0.0002 and 0.073. (h)~Singular values of the two operators: all exactly 1 for the reversible one, spread from about 1.2 down to 0 for bilinear
+resampling.}\label{fig:operators}
+\end{figure}
+
+%--------------------------------------------------------------------------
+\subsection{The response as a symmetry breaker}\label{sec:al-response}\label{sec:gl-convex}
+
+Geometry alone can be ambiguous. A pattern that is symmetric, or dominated by a few footprints, fits the shared geometry equally well in several
+frames: any rotation or relabelling that commutes with $G$ is invisible to it, and a template dominated by one field fits at every shift that puts its
+dominant footprint on \emph{any} field position. The response breaks these ambiguities, because the fields enter it with different weights.
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{For a shared transformation}, the first-order term of the intertwining problem,
+  \begin{equation}\label{eq:gl-qp}
+  \hat W=\arg\min_{W}\ \|G'W-WG\|_F^2+\mu\,\|c'-Wc\|^2+\nu\,\|Q'W-WQ\|_F^2 ,
+  \end{equation}
+  is a lock-in measurement: $c$ correlates every channel with $F$, its noise averages like $\sigma/\sqrt B$ rather than the $\sigma^2/\sqrt B$ of the intensity measurement $G$, and it
+  distinguishes channels that $G$ cannot.
+\item \textbf{For one sample}, the response coupling $p(F_b\mid v_b,W_b)$, from the regression of $F$ on the readings, adds to \eqref{eq:ps-lik}.
+\item \textbf{For a batch template} (Section~\ref{sec:al-step4}), a misplaced template assigns its amplitudes to the wrong fields, so its predicted output disagrees with its
+  batch's measured output.
+\end{itemize}
+The response is the only quantity that knows which field is which; it is also, through its relevance, the test that rejects patterns which repeat but
+mean nothing (Section~\ref{sec:al-step3}).
+
+%--------------------------------------------------------------------------
+\subsection{The pipeline as one estimation problem}\label{sec:al-pipeline}
+
+The training data are $B$ samples with their responses, each sample in its own unknown frame, no reference. Every sample records
+one state of the context, ${\tilde{\mathbf x}}_{s(b)}$, through its own motion $q_b$:
+\begin{equation}\label{eq:gen-model}
+v_b=W(q_b)\,A(\mathbf p)\,{\tilde{\mathbf x}}_{s(b)}+\eta_b,\qquad \eta_b\sim\mathcal N(0,\sigma^2I_M),\qquad F_b=f\big({\tilde{\mathbf x}}_{s(b)}\big)+\epsilon_b ,
+\end{equation}
+with $s(b)$ the label of the state recorded by sample $b$, $A(\mathbf p)$ ($M\times N$) the footprints at the field positions $\mathbf p=(\xi_1,\dots,\xi_N)$ in the ideal space, and $f$ the
+response. The unknowns are the motions $\{q_b\}$, the labels $\{s(b)\}$, the states $\{{\tilde{\mathbf x}}_s\}$, the positions $\mathbf p$ and the response map.
+
+The negative log-likelihood of Eq.~\eqref{eq:gen-model} is an energy,
+\begin{equation}\label{eq:energy}
+\mathcal E=\sum_b\frac{\big\|W(q_b)^{-1}v_b-A(\mathbf p)\,{\tilde{\mathbf x}}_{s(b)}\big\|^2}{2\sigma^2}+\sum_b\frac{\big(F_b-f({\tilde{\mathbf x}}_{s(b)})\big)^2}{2\sigma_F^2},
+\end{equation}
+where $\|W^{-1}v_b-T\|^2$ uses $\|W^{-1}v_b\|=\|v_b\|$ (orthogonal operators): moving a sample back costs nothing. $\mathcal E$ has a \textbf{global symmetry}, the gauge: replacing every
+motion by $q_b\circ G^{-1}$ and the pattern by $W(G)A{\tilde{\mathbf x}}$ leaves it unchanged, so the common frame is defined only up to one transformation $G$
+(Section~\ref{sec:al-gauge}).
+
+Minimising $\mathcal E$ directly is hopeless: the labels are discrete, the motions live on a curved group, and the energy has as many local
+minima as there are ways of misaligning samples. The pipeline minimises it in stages, each a block of the unknowns with the others held fixed or
+relaxed, from the coarsest to the finest:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.2cm}p{2.8cm}p{3.8cm}p{2.9cm}p{3.3cm}@{}}
+\toprule
+Step & unknowns & objective & test (quantile) & algorithm\\
+\midrule
+1 batches by output & labels, coarsely & group equal $F$ (level sets of $f$) & -- & sort, cut at gaps\\
+2 states within a batch & $q_b$, one template $T_g$ per candidate & $\sum_{b\in g}\|W(q_b)^{-1}v_b-T_g\|^2$ & residual $\sigma^2\chi^2_M$ (95\%) & self-consistent alternation, leave-one-out\\
+3 validation & -- & -- & split-half agreement vs mismatched pairs (99th percentile) & permutation test\\
+4 common frame & $\mathrm{off}_g$, $\mathbf p$, amplitudes, blur, response map & Eq.~\eqref{eq:E4}: templates against one geometry, plus response & two-cluster gain (100 nats); placement margin (5 nats) & initialisation, iterated full re-search, block coordinate descent, mixture splitting\\
+5 pooled refinement & $q_b$ in the common frame & $\sum_b\|W(q_b)^{-1}v_b-\bar T_g\|^2$ & posterior mass (0.99) & matched filter, Boltzmann posterior\\
+\bottomrule
+\end{tabular}
+\end{center}
+Steps 2 and 4 decrease $\mathcal E$; Steps 3 and the trust filters guard against the cost of minimising it: the alignment manufactures what it looks for,
+so every structure it finds is tested on data that it did not use.
+
+%--------------------------------------------------------------------------
+\subsection{The shared tool: a matched filter, and its Boltzmann posterior}\label{sec:al-tool}
+
+The elementary problem, used in every step, is to find the motion of one sample $v$ given a template $T$:
+\begin{equation}\label{eq:align}
+\hat q=\arg\min_q\big\|W(q)^{-1}v-T\big\|^2=\arg\max_q\ \big\langle v,\,W(q)\,T\big\rangle ,
+\end{equation}
+the equality following from orthogonality. The right-hand side is a \textbf{matched filter}: the overlap of the sample with the moved template, the optimal
+detector of a known pattern in white noise.
+
+For translations, the overlap at every translation is one cross-correlation, computed for all $L^2$ translations at once by the
+correlation theorem, $C(t)=\mathcal F^{-1}\big[\mathcal F[v]\,\overline{\mathcal F[T]}\big](t)$. For rigid motions, the template is rotated once for every angle of a grid (step $2.5^\circ$, covering
+$\pm(2\theta_{\max}+5^\circ)$, because samples are aligned to each other and to other frames, so relative rotations reach twice a single sample's), and correlated over all
+translations. The best grid point is refined by parabolas through the peak, in translation and in angle, then continuously by the Nelder--Mead simplex
+method on $\langle v,W(q)T\rangle$ (initial steps 0.03 rad, 0.3 pixel). The search is exhaustive on the grid, so no local optimum is missed at that resolution; the
+refinement is local. On a known template at noise 0.1 the median error is 0.17 pixel.
+
+The likelihood of every candidate motion is
+\begin{equation}
+\pi(q)=\frac1Z\exp\!\Big(-\frac{\|W(q)^{-1}v-T\|^2}{2\sigma^2}\Big)=\frac1Z\exp\!\Big(\frac{\langle v,W(q)T\rangle}{\sigma^2}\Big),\qquad Z=\sum_q\exp\!\Big(\frac{\langle v,W(q)T\rangle}{\sigma^2}\Big):
+\end{equation}
+a Boltzmann distribution over the candidate motions, with the residual as energy, the noise variance as temperature, and $Z$ the partition
+function. Its peakedness is the confidence of the alignment.
+
+With $n$ candidate motions, the correct one has overlap $\|T\|^2$ above the others on average, while each of the
+$n-1$ wrong ones has a Gaussian random overlap of standard deviation $\sigma\|T\|$; the largest of them reaches about $\sigma\|T\|\sqrt{2\ln n}$. The correct motion wins when
+\begin{equation}
+\varepsilon=\frac{\|T\|^2}{\sigma^2}\ \gtrsim\ 2\ln n ,
+\end{equation}
+the per-sample energy against the logarithm of the number of candidates, an entropy. This is the freezing transition of the random energy model: below
+it, the posterior is spread over many wrong motions (high temperature); above it, it condenses on the correct one. It is the extreme-value threshold of
+Fig.~\ref{fig:per-sample}, $2\ln L^2\approx11$ for the shifts of a $16\times16$ grid, and it explains why every additional degree of freedom (rotations, a larger search range) raises
+the energy a sample needs.
+
+%--------------------------------------------------------------------------
+\subsection{Step 1: batches by output}\label{sec:al-step1}\label{sec:training}
+
+The output is the only label available, and it plays the role of a conserved quantity: sorting the samples
+by $F$ and cutting thin slices is forming \emph{microcanonical shells}, each containing all the states with nearly the same value of $f$. A shell contains the
+repeats of one state (case A) and every other state on the level set $f({\tilde{\mathbf x}})=F$ (case B): for $N\ge2$ fields the level set is $(N-1)$-dimensional, and only the combination of
+the context that $f$ senses is shared. For a linear response that shared part is the conditional mean,
+$\mathbb E[{\tilde{\mathbf x}}\mid F]=C\beta F/\beta^\top C\beta$, one direction out of $N$.
+
+A batch $g$ of $K$ repeats of one state carries the same context in every sample, with fresh noise each time:
+\begin{equation}\label{eq:batch}
+v_b=W(q_b)\,A\,{\tilde{\mathbf x}}_g+\eta_b\qquad(b\in g).
+\end{equation}
+For one sample the amplitudes were nuisance parameters; in a batch they are common unknowns, so each sample is aligned against a known template, and its
+energy no longer pays for the nuisance (Section~\ref{sec:al-problem}). The ceiling is the alignment against the true pattern: each $q_b$ is still fixed by its own sample. A
+batch that mixes a fraction $p$ of true repeats with case-B states has a blended template,
+\begin{equation}\label{eq:blend}
+\bar a_g\approx p\,{\tilde{\mathbf x}}_g+(1-p)\,\mathbb E\big[{\tilde{\mathbf x}}\mid F_g\big],
+\end{equation}
+which shrinks the components of the context that the output does not fix by about $p$: a bias, not only extra noise.
+
+Sort the samples by $F$; start a new batch at every gap larger than $\Delta F=0.03$ between consecutive outputs; discard batches of fewer than 8
+samples. The gap trades separation of states with close outputs against fragmentation; the measurement noise of $F$ sets its lower limit.
+
+In a test (integer shifts on a $16\times16$ torus, noise 1.0, Fig.~\ref{fig:training}), batches of one state raise the fraction of shifts found exactly towards the
+ceiling, with six fields from 0.29 for single samples to 0.64 at $K=16$ and 0.70 at $K=64$ (ceiling 0.73--0.76); batches of one output value but different states fall
+below the single-sample baseline (0.10--0.13), because their template is a blur of different patterns. Repetition helps when it repeats the state, which is
+why the next step must find the states inside each shell.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_training_mode}
+\caption{Per-sample shifts against the number of samples per batch, noise 1.0. Batches of one physical state (case A, blue) climb towards the alignment
+against the true pattern (dashed, the ceiling); batches of one output value (case B, red) fall below the single-sample baseline (dotted). (a)~Six fields; the
+points for $K=32$ and $64$ come from a second run with 640 samples. (b)~Three fields.}\label{fig:training}
+\end{figure}
+
+%--------------------------------------------------------------------------
+\subsection{Step 2: the states inside a batch}\label{sec:al-step2}
+
+Within a candidate $g$ (a set of samples), with one template and one motion per sample,
+\begin{equation}\label{eq:E2}
+\mathcal E_2\big(\{q_b\},T_g\big)=\sum_{b\in g}\big\|W(q_b)^{-1}v_b-T_g\big\|^2 ,
+\end{equation}
+Eq.~\eqref{eq:energy} restricted to one batch, without geometry: $T_g$ is any image.
+
+$\mathcal E_2$ is minimised by alternating its two exact partial minimisations,
+\begin{equation}
+T_g\leftarrow\frac1K\sum_{b\in g}W(q_b)^{-1}v_b ,\qquad q_b\leftarrow\arg\max_q\langle v_b,W(q)\,T\rangle\quad\text{(Eq.~\eqref{eq:align})},
+\end{equation}
+each of which cannot increase $\mathcal E_2$: the template is the mean field created by the aligned samples, and every sample aligns in that mean field, as in a
+Hartree iteration. It starts from one sample of the batch (chosen at random, with its own seed), and stops after 10 iterations or when no motion changes by more
+than 0.05 pixel.
+
+The mean field contains the sample being aligned. Its overlap with the template then includes its own
+noise, $\langle \eta_b,\eta_b\rangle/K\approx M\sigma^2/K$, an attraction to wherever it already is: with $M=289$ channels at noise 0.5 and $K=24$, about 3, comparable to the signal
+difference between the right motion and one half a pixel off. The cure is the one Hartree--Fock applies to the self-interaction of an electron: each sample is
+aligned to the field of the \emph{others},
+\begin{equation}
+T_{\neg b}=\frac{1}{K-1}\Big(\sum_{b'\in g}W(q_{b'})^{-1}v_{b'}-W(q_b)^{-1}v_b\Big).
+\end{equation}
+For continuous motions this brought the within-batch errors from 2--3 times the per-sample bound to about 1.0--1.7 times; for integer shifts, where a motion is either
+exactly right or clearly wrong, the effect is small.
+
+For a true repeat, the residual after alignment is noise only,
+\begin{equation}
+r_b=\big\|W(q_b)^{-1}v_b-T_g\big\|^2\sim\sigma^2\chi^2_M\qquad\text{(or }\sigma^2\chi^2_N\text{ in the signal subspace, when it is known)} ,
+\end{equation}
+while a case-B sample also deviates by its level-set component. Samples above the 95\% quantile of this law are set aside, the template recomputed from the rest and
+all samples realigned, until the kept set is stable (3--4 rounds): a trimmed estimator. The rejected samples, if at least 12, are processed in the same way as a
+further candidate state, up to four per batch: a greedy decomposition of the shell into states.
+
+Trimming has a breakdown point: the true repeats must be the \emph{majority}, otherwise the template follows the case-B samples and the true
+repeats look like outliers. And each sample must carry enough energy to be aligned, otherwise a misaligned true repeat looks as different as a case-B
+sample. Test (six fields, batches of 32, residual law in the signal subspace; ``shrinkage'' is the factor on the components the output does not fix, 1 meaning
+no bias):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Noise & $p$ & case B removed (true repeats kept) & shrinkage before $\to$ after & state error before $\to$ after\\
+\midrule
+0.5 & 0.75 & \textbf{0.90} (0.95) & $0.89\to\mathbf{0.99}$ & $0.14\to\mathbf{0.08}$\\
+0.5 & 0.5 & \textbf{0.88} (0.93) & $0.75\to\mathbf{0.98}$ & $0.30\to\mathbf{0.09}$\\
+0.5 & 0.25 & 0.56 (0.34) & $0.55\to0.38$ & $0.52\to0.77$\\
+1.0 & 0.75 & 0.30 (0.95) & $0.91\to0.91$ & $0.20\to0.19$\\
+1.0 & 0.5 & 0.25 (0.92) & $0.77\to0.78$ & $0.33\to0.35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%--------------------------------------------------------------------------
+\subsection{Step 3: validating a candidate}\label{sec:al-step3}
+
+Minimising $\mathcal E_2$ maximises the overlaps of the samples with their own average, over all motions. Pure noise then
+produces a template too: the maximum over many motions of random overlaps is large, exactly as a bump in a spectrum is significant only after the trials
+factor of all the places it could have appeared. Aligned noise reaches template energies of 6.5--8.6 for batches of 8 samples, against 0.1--0.7 without alignment.
+A template must therefore be tested on data its alignment did not use, against a null that includes the same trials factor.
+
+The null hypothesis is that the candidate shares no state.
+\begin{enumerate}[leftmargin=*,nosep]
+\item Split the candidate's members at random into two halves; align each \emph{on its own}, from its own random start, by Step 2, giving $T^{(1)}$ and $T^{(2)}$.
+\item Statistic: their normalised overlap, maximised over their relative motion (the two halves are in different gauges),
+  \begin{equation}
+  \rho=\max_q\frac{\langle T^{(1)},W(q)\,T^{(2)}\rangle}{\|T^{(1)}\|\,\|T^{(2)}\|}.
+  \end{equation}
+\item Null distribution: the same statistic between half 1 of a candidate and half 2 of every \emph{other} candidate (mismatched pairs). They went through the same
+  pipeline, with the same maximisation over motions, but share no state: the trials factor is in the null automatically. Threshold: its 99th percentile
+  (a test at level 0.01).
+\end{enumerate}
+A real state appears twice and $\rho$ is high; aligned noise manufactures two independent templates and $\rho$ is at the null. The agreement also measures the
+reliability of the full template, $2\rho/(1+\rho)$ (Spearman--Brown).
+
+The \textbf{heterogeneity}, $\frac1K\sum_b\|\hat a_b-\bar a_g\|^2-N\sigma^2$ with $\hat a_b$ the aligned amplitudes in the signal subspace, is the variance beyond the
+noise: zero for true repeats, growing with the case-B fraction, and \emph{negative} for aligned noise, whose samples were fitted to look alike. The \textbf{held-out
+response}, a linear map from a candidate's amplitudes to its output learned on other candidates, rejects patterns that repeat but are unrelated to
+the response. Test (six fields, noise 1.0, batches of 32, halves aligned from the known signal subspace):
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Batch & split-half agreement & flagged as real & heterogeneity & held-out response\\
+\midrule
+true repeats, $p=1$ & \textbf{0.97} & 0.78 & \textbf{$-0.18$} & \textbf{$+0.99$}\\
+$p=0.5$ & 0.77 & 0.42 & 2.35 & $+0.95$\\
+case B only, $p=0$ & 0.31 & 0.10 & 2.72 & $+0.98$\\
+pure noise & \textbf{$-0.06$} & \textbf{0.00} & $-1.48$ & $+0.18$\\
+repeating background & 0.98 & 0.72 & $-0.56$ & \textbf{$-0.62$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The split rejects noise although its template energy is comparable to real batches'; the agreement gauges the purity; the heterogeneity tells one state from
+several; only the held-out response rejects the repeating background. The test requires noise independent between repeats and enough repeats per
+half for each half to align on its own.
+
+%--------------------------------------------------------------------------
+\subsection{Step 4: the common frame}\label{sec:al-step4}
+
+Each validated candidate provides a template $T_g$ in its own gauge, an average of many repeats with noise level $\sigma_g$. The templates hold
+different states but one geometry, so Eq.~\eqref{eq:energy} becomes, at the level of templates,
+\begin{equation}\label{eq:E4}
+\mathcal E_4\big(\{\mathrm{off}_g\},\mathbf p,\{\mathbf x_g\},w\big)=\sum_g\frac{\big\|W(\mathrm{off}_g)^{-1}T_g-A(\mathbf p)\,\mathbf x_g\big\|^2}{2\sigma_g^2}+\sum_g\frac{\big(F_g-w^\top\mathbf x_g-w_0\big)^2}{2\sigma_F^2}+\lambda\|w\|^2 ,
+\end{equation}
+with $\mathrm{off}_g$ the motion of candidate $g$ into the common frame, $\mathbf p$ the field positions, $\mathbf x_g$ its amplitudes (the state, in the common frame), $F_g$ its mean output and $w$ a
+linear response map. In physical terms it is a \textbf{crystallographic refinement}: one structure (the positions), many observed copies with different
+occupancies (the amplitudes), each seen in its own orientation. Given the motions and positions, the amplitudes and the response map are linear least
+squares; the positions are a nonlinear least-squares problem; the motions are the hard, non-convex part, whose initialisation decides the outcome.
+
+For integer shifts the offsets are found by \textbf{group synchronisation}. The
+relative shift of every pair, $o_{gh}$, is measured by correlating maps that do not depend on the signs of the amplitudes; the choice matters, because amplitudes
+are Gaussian and their squares heavy-tailed, so that $T^2$ is dominated by one or two fields: on templates of different states, 0.28 of the pairwise shifts are
+correct with $T^2$, 0.52 with $|T|$ and \textbf{0.62} with $\sqrt{|T|}$. Each pair gets a weight $w_{gh}$, the margin of its best correlation over the second best. The offsets maximise the
+weighted agreement
+\begin{equation}
+\sum_{g,h}w_{gh}\,\delta\big(\mathrm{off}_h,\ \mathrm{off}_g\circ o_{gh}\big),
+\end{equation}
+the ground state of a Potts-like model whose spins are the offsets and whose couplings are the measured links. It is found at zero temperature by iterated
+conditional modes: fix one offset, then repeatedly set each offset to its weighted majority vote, until none changes. A wrong link is outvoted as long as the
+correct offset collects more votes than any single wrong one.
+
+Correlating maps of different states biases continuous motions (their blobs have
+different weights), and pairwise registration is right only about half the time, so the initialisation uses positions rather than intensities:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{Peaks:} local maxima of $|T_g|$ above $3\sigma_g$, located below the pixel by parabolas, with the template's noise measured on itself,
+  $\sigma_g=\max\big(1.4826\,\mathrm{MAD}(T_g),\,\sigma/\sqrt K\big)$ (real templates are noisier than $\sigma/\sqrt K$).
+\item \emph{Registration with unknown correspondences} (a RANSAC-type vote): for every angle and every pairing of a point of one pattern with a point of the other, the
+  translation superposing them is a hypothesis, scored by the summed weights of the points that then coincide within 1 pixel; the 5 best distinct hypotheses are
+  each refined by the \textbf{Kabsch} (Procrustes) rigid fit on their matched points.
+\item \emph{Consensus:} a reference pattern is seeded with one template's peaks; all templates are registered against it; the inliers (at least 3 matched points,
+  residual below 0.5 pixel) are pooled in the reference frame and clustered (radius 1.2 pixels); the new reference is the cluster centres seen by at least
+  $\max(2,0.3\times\text{inliers})$ templates, at most $N$; repeated until the inliers are stable.
+\item \emph{Selection:} each template chooses, among its 5 candidate motions, the one with the lowest $\mathcal E_4$, the amplitudes refitted by least squares for each.
+\end{enumerate}
+
+Starting from the initialisation, $\mathcal E_4$ is decreased by blocks, 4 rounds:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{response map:} ridge regression of the outputs on the amplitudes of all templates ($\lambda$ = $10^{-2}$ times the mean diagonal of the normal matrix), residual variance
+  $\sigma_F^2$ corrected for degrees of freedom and bounded below by $\frac14\mathrm{Var}(F)$. Fitted on a few inliers it was underdetermined, its variance collapsed, and the response
+  overruled the geometry; bounded, it stays a tie-breaker;
+\item \emph{motions:} each $\mathrm{off}_g$ by Nelder--Mead on its own terms of $\mathcal E_4$ (for discrete shifts, an exhaustive search against the subspace of the other templates);
+\item \emph{positions:} all of $\mathbf p$ by Levenberg--Marquardt on the moved-back templates, with the amplitudes solved inside at every evaluation (\emph{variable projection}):
+  $\min_{\mathbf p}\sum_g\|M_g-A(\mathbf p)A(\mathbf p)^+M_g\|^2$, $M_g=W(\mathrm{off}_g)^{-1}T_g$;
+\item \emph{missing fields}, the crystallographer's \textbf{difference map}: the residual energy of all templates, filtered by one footprint, is examined; if its peak exceeds 3 times
+  its noise expectation, lies more than 1.5 pixels from the known fields, and fewer than $N$ fields are known, a field is added there.
+\end{enumerate}
+Each block decreases $\mathcal E_4$, so the descent converges to a local minimum. \emph{Restarts} from several seed templates keep the solution of lowest $\mathcal E_4$.
+
+Block coordinate descent only refines: a template placed in the wrong basin early never leaves it, and the reference built
+around it adapts to the mistake. The descent is therefore wrapped in rounds of \textbf{full re-search}: every template is placed again by an exhaustive search
+against the current reference, then the positions are refitted and the reference completed, until no placement changes. The full search costs one FFT
+correlation per field and angle, because the overlaps of a template with the moved footprints, $c_k(q)=\langle T_g,W(q)\,a_k\rangle$, give everything else in closed form: the
+overlaps of the footprints among themselves, $G_A=A^\top A$, are unchanged by orthogonal motions, so for every motion of the grid
+\begin{equation}
+\hat{\mathbf x}(q)=G_A^{-1}c(q),\qquad \big\|W(q)^{-1}T_g-A\hat{\mathbf x}(q)\big\|^2=\|T_g\|^2-c(q)^\top G_A^{-1}c(q),
+\end{equation}
+which with the response term is $\mathcal E_4$ for all motions at once. The best grid motion is refined by Nelder--Mead. The reference is completed after every round: while
+it has fewer than $N$ fields, a field is tried at the strongest peak of the difference map and kept if $\mathcal E_4$ decreases. On the translation run with misplaced
+candidates this moved 5 templates in the first round, completed the reference to 6 fields, and lowered $\mathcal E_4$ from 1007.7 to 834.3 in three rounds.
+
+A candidate that merges two states with close outputs passes the split-half test (both states appear in both halves),
+and its template, a superposition, distorts the reference that every other template is placed against. Once a reference exists, every member sample can
+be moved into the common frame and its amplitudes fitted at the reference positions, $\hat{\mathbf a}_b=G_A^{-1}A^\top u_b$; for a true repeat they differ from the candidate's mean by projected noise
+of covariance $\sigma^2G_A^{-1}$, so $d_b=(\hat{\mathbf a}_b-\bar{\mathbf a})^\top G_A(\hat{\mathbf a}_b-\bar{\mathbf a})/\sigma^2\sim\chi^2_N$. The excess variance alone, $\overline{d_b}/N$, does not separate mixtures from single states with a few
+contaminants (1.35--1.91 for single states, 2.04--4.13 for mixtures), because contaminants are scattered while a second state is a cluster. The test is
+therefore a model comparison: the gain in energy of two clusters over one, found by $k$-means in the noise metric $G_A/\sigma^2$ (5 starts). Single states gain 25--83
+nats (the split separates a few contaminants), mixtures 149--302; a candidate is split above 100 nats if both clusters have at least 8 members, each part realigned
+from scratch with leave-one-out templates, and the whole of Step~4 is run again on the new candidates. The two parts of a mixture come out nearly pure
+(0.82/0.96, 0.70/1.00, 0.61/1.00). The threshold is set from the observed gap; a parametric bootstrap of the gain under one cluster would calibrate it.
+
+Alignment errors within a batch smear its template, more at the outer fields when the motions include
+rotations. A model with footprints of fixed width then misdescribes it, and a wrong geometry, positions adapted to the blur, can fit better than the true
+one with sharp footprints. Crystallographic refinement meets the same problem with the thermal motion of atoms and fits a temperature (Debye--Waller)
+factor with every position. Here the blur is a property of each template: its footprints have the effective width $w_g=\sqrt{w_0^2+b_g^2}$, $b_g$ chosen in every round of
+the search by minimising the template's residual on a grid of widths (1.2--2.2 pixels), the field positions staying shared. With $\pm30^\circ$ rotations and 24 repeats per
+state it raises the candidates placed correctly from 2 of 10 to 6 of 11; with 48 repeats, where the templates are sharp, the fitted widths stay at $w_0$ and
+nothing changes.
+
+Once a common frame exists, each candidate's template can be rebuilt in it from its samples
+aligned against the sharp model (Step~5), and Step~4 run again. With 24 repeats this gives 7 of 11 candidates instead of 6, and the re-search moves no template:
+each misplaced candidate's samples, aligned against its own placed model, reproduce its misplacement. The fair test now shows why: with the true fields
+and a fitted blur for every template, the true placement has $\mathcal E_4=1011.6$ and the placement found $933.8$. At this information per template the objective itself
+prefers the wrong placements, and no search can recover them; with 48 repeats it prefers the truth. Those misplacements are confident (margins of 12.5 nats
+or more), so the likelihood margin cannot flag them. The held-out response is the natural independent check: a misplaced candidate assigns its
+amplitudes to the wrong fields, so the map from amplitudes to output learned on the other candidates should predict its output badly. With about 11
+candidates for 7 coefficients it is underpowered: at 24 repeats it flags 2 of the 4 misplaced candidates (standardised residuals 2.37 and 1.92, against at most
+0.74 for the correct ones), and at 48 repeats it misses the misplaced candidate while three correct ones score higher. With 40 states (19 candidates) the map is
+well determined and the check sharpens: two misplaced candidates stand out at 3.94 and 3.07, against at most 1.45 for the 15 correct ones, so a threshold of 2 flags
+them with no false alarm; the other two look normal (0.60 and 0.13). Misplacements are therefore of two kinds. \emph{Response-relevant} ones assign amplitudes to
+fields with different response weights, spoil the prediction of the output, and are detected once there are enough candidates. \emph{Response-neutral} ones
+predict the output as well as the truth: near-symmetric placements, or exchanges of fields with similar weights, members of the approximate stabiliser
+(Section~\ref{sec:al-covariance}) that the response does not break either. Nothing the pipeline measures distinguishes them; they are harmless for predicting the
+output, not for identifying which channels carry signal.
+
+A template can fit almost as well in another placement. Its \textbf{placement margin} is the gap in log-likelihood between its
+best motion and the best clearly different one (moving the field region by at least 2 pixels), read from the full score map; below 5 nats the placement
+is ambiguous and its samples are not trusted. (Without the full search, the margin was the ratio of the energies explained by the two placements, with
+threshold 0.8.) The ambiguities it detects are real: a state dominated by one field, amplitudes $(0.05,\mathbf{2.0},0.19,-0.63,-0.38,-1.09)$, fits at a wrong offset and at
+the right one with scores 16.48 and 16.37, the approximate stabiliser of Section~\ref{sec:al-covariance} being much larger for such a template than for a generic one.
+
+In tests with integer shifts on templates of different states, weighted synchronisation with the response places 96--100\% correctly (9 and 19 states); the
+margin catches all four misplacements of two end-to-end runs, at the cost of 3 of 23 correct templates. Continuous motions, on simulated templates
+(fraction within 0.5 pixel):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Initialisation and refinement & 8 templates & 16 templates\\
+\midrule
+pairwise correlation of maps, synchronisation & 0.33 & --\\
+groupwise registration against a joint reference & 0.50 & 0.38\\
+robust consensus & 0.54 & 0.46\\
++ selection by $\mathcal E_4$ among 5 candidates & 0.58 (basin 0.83) & 0.56 (basin 0.79)\\
++ block coordinate descent on positions and motions & \textbf{0.71} & \textbf{0.71}\\
+\bottomrule
+\end{tabular}
+\end{center}
+With 16 templates the refinement recovers all six fields in every layout, to about 0.3 pixel.
+
+Before these two additions, restarts of the global step did not change its answer, and on a run with misplaced
+candidates the placement found had a lower $\mathcal E_4$ (1007.7) than the true placement (1191.8), which suggested that the objective itself preferred wrong
+placements. That comparison was unfair: the positions for the true placement had been refitted locally from the pipeline's own reference, built around
+the wrong configuration and missing a field. Refitted from the true positions, all six fields, the true placement has $\mathcal E_4=902.9$, below every placement
+the pipeline had found, and an amplitude prior $\frac12\mathbf x_g^\top C^{-1}\mathbf x_g$ changes nothing (the wrong placement did not need implausible amplitudes). The objective prefers the
+truth; the failures were a self-consistent wrong solution of the search, a reference adapted to wrong placements and placements adapted to it, held in
+place by local refinement and by mixed candidates. With the iterated search and the mixture test, every candidate of that run is placed correctly
+(Section~\ref{sec:al-results}).
+
+%--------------------------------------------------------------------------
+\subsection{Step 5: pooled refinement and confidence}\label{sec:al-step5}
+
+With the geometry fixed, every sample is aligned again, now directly into the common frame, against its candidate's template there:
+\begin{equation}
+\mathcal E_5\big(\{q_b\}\big)=\sum_{b\in g}\big\|W(q_b)^{-1}v_b-\bar T_g\big\|^2 ,
+\end{equation}
+with $\bar T_g=U_NU_N^\top\,W(\mathrm{off}_g)^{-1}T_g$ for discrete motions ($U_N$ the top-$N$ subspace of all the templates in the common frame) and $\bar T_g=A(\mathbf p)\,\mathbf x_g$, the fitted
+model, for continuous ones.
+The pooled template borrows strength from all the candidates: its noise outside the signal subspace is removed. It is minimised sample by sample with the
+matched filter (Section~\ref{sec:al-tool}), contaminants removed by the $\sigma^2\chi^2_N$ law in the subspace, and the template recomputed.
+
+For \emph{estimating} a candidate's state, the subspace should include the candidate: left out, the template is
+projected onto a subspace that misses part of its own pattern, and its state gets worse (relative error 0.21--0.25 against 0.10--0.11). For \emph{validating} it, the
+subspace must leave it out, or its own noise is imprinted again.
+
+Each sample's Boltzmann posterior against $\bar T_g$ gives its confidence: for discrete shifts the posterior of the best shift; for continuous
+motions the posterior mass within one grid step (one angle step, one pixel). A sample is \textbf{flagged} if its confidence exceeds 0.99 \emph{and} its candidate's placement
+is not ambiguous. In one batch the flags are calibrated (a posterior above 0.9 is 91--99\% correct, above 0.99 is 98--100\%). For continuous motions the confidence as defined
+measures the scale of a pixel while correctness is judged at 0.5 pixel; a width-based confidence (the curvature of the energy at its minimum, a Laplace
+approximation) would match the tolerance.
+
+%--------------------------------------------------------------------------
+\subsection{End-to-end results}\label{sec:al-results}
+
+For integer shifts: a periodic $16\times16$ grid, six fields, noise 0.5; $S$ states, each recorded 24 times, plus 8 samples per state with the same output but background fields
+(case B); outputs with a small measurement noise, so that states with close outputs share a batch; two batches of pure noise; every sample with its own
+random shift; no reference. The truth is used only for scoring, modulo one global gauge.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& $S=16$ & $S=40$\\
+\midrule
+batches by output (median purity) & 15 (0.75) & 28 (0.75)\\
+validated candidates, states recovered & 9 & 19\\
+noise batches validated & 0 of 2 & 0 of 2\\
+batches in the common frame & 8 of 9 & 16 of 19\\
+misplaced batches detected as ambiguous & 1 of 1 & 3 of 3\\
+shifts correct in the common frame: after Step 3 $\to$ after Step 5 & $0.76\to\mathbf{0.82}$ & $0.64\to\mathbf{0.79}$\\
+flagged at 0.99, without the trust filter (accuracy) & 73\% (0.952) & 73\% (0.917)\\
+flagged at 0.99, with the trust filter (accuracy) & 69\% (\textbf{1.000}) & 62\% (\textbf{0.996})\\
+state error: batch alone / pooled, including the batch & 0.071 / 0.108 & 0.114 / 0.102\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{keyresult}
+\textbf{Without any reference, the pipeline places about 80\% of the samples exactly in one common frame, and flags about two thirds of them with a
+confidence that holds: 99.6--100\% correct at the 0.99 level.} Noise batches are always rejected; the misplaced batches are all detected as ambiguous; pooling
+improves the alignment more as more states are pooled; and the states of the validated batches are recovered to about 10\%.
+\end{keyresult}
+
+For continuous motions: a periodic $17\times17$ grid, six fields, noise 0.5, 16 states; every sample with its own continuous motion; samples correct within 0.5
+pixel of their true motion in the common frame, scored with the common gauge consistent with the most samples:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Motions (repeats) & before & \textbf{now} & mixtures split & error, placed\\
+\midrule
+translations (24), seed 0 & 7/11, 41\% & \textbf{14/14, 97\%} & 3 & 0.19 px\\
+translations (24), seed 2 & 5/8, 59\% & \textbf{10/10, 95\%} & 2 & 0.20 px\\
+rotations $\pm5^\circ$ (24), one stage & 0/10, 5\% & \textbf{9/10, 74\%} & 1 & 0.34 px\\
+rotations $\pm30^\circ$ (48) & 1/11, 16\% & \textbf{13/14, 75\%} & 3 & 0.35 px\\
+rotations $\pm30^\circ$ (24) & 2/10, 20\% & 7/11, 52\%$^\dagger$ & 1--2 & 0.36 px\\
+rotations $\pm30^\circ$ (24), 40 states & -- & 15/19, 67\%$^\dagger$ & 3 & 0.33 px\\
+\bottomrule
+\end{tabular}
+\end{center}
+``Before'' and ``now'' give the candidates placed correctly and the samples within 0.5 pixel, without and with the iterated search and the mixture test
+($^\dagger$ with the temperature factor and one iteration of the pipeline; ``before'' is here the iterated search and the mixture test alone). More states improve the placement as
+well as its checks: a richer set of templates gives a better reference. The
+search converges in three rounds in every case, with a complete reference. Rotations need no special treatment any more: the angle is free in every
+step (the earlier two-stage scheme, the angle held at zero within batches, compensated for the weaknesses of the old global step). The precision of the
+placed candidates is set by the data: about 0.2 pixel for translations, 0.35 pixel with rotations.
+
+%--------------------------------------------------------------------------
+\subsection{Limits and outlook}\label{sec:al-limits}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Coverage.} About half of the states are recovered (9 of 16, 19 of 40 for integer shifts): states with close outputs merge into one shell, and some
+  candidates fail validation. The mixture test recovers part of the merged states.
+\item \textbf{Noise.} At noise 1.0, Step 2 cannot remove the contaminants (a misaligned true repeat looks like a case-B sample); the per-sample flags still hold but
+  cover few samples.
+\item \textbf{Information per template.} Every degree of freedom raises the energy a template needs (Section~\ref{sec:al-tool}). At noise 0.5, $\pm30^\circ$ rotations need about 48
+  repeats per state, twice what translations need; at 24 the objective itself prefers wrong placements for some candidates. The threshold between 24 and
+  48 is not mapped.
+\item \textbf{Detecting confident misplacements.} When the objective prefers a wrong placement its margin is large, so no likelihood-based filter can flag it.
+  The held-out response flags the response-relevant ones once there are enough candidates (2 of 4 with 40 states, no false alarm); the response-neutral
+  ones are undetectable with this information, harmless for predicting the output but not for identifying the channels.
+\item \textbf{Calibration.} The mixture threshold (100 nats) is set from the observed gap rather than a null distribution, and the per-sample confidence for continuous
+  motions measures the scale of a pixel rather than the 0.5-pixel tolerance.
+\end{itemize}
+
+The scripts are in \texttt{global\_test}. For integer shifts: \texttt{e2e\_training.py}. For continuous motions:
+\texttt{e2e\_rigid.py}, with options for the iterated search (\texttt{--research}), the mixture test (\texttt{--split\_mixtures}), the temperature factor
+(\texttt{--bfactor}), iterations of the pipeline (\texttt{--iterate}), two stages and
+restarts, the Wilson-loop diagnostic, and checkpoints, so that long runs resume over
+several sessions, every batch and candidate with its own random seed. The scoring defines accuracy up to one global gauge, the transformation
+consistent with the most samples.
+
+%--------------------------------------------------------------------------
+%==========================================================================
+
+

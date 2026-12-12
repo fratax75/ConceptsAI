@@ -1,0 +1,22 @@
+(1a) shift, M = p: antisymmetric to 3e-15; carried by a = 0.02, the two largest eigenvalues [0.36 1.  ] -> [0.36 1.  ]
+(1a) dilation, M = s p + p s: antisymmetric to 9e-14; carried by a = 0.02, the two largest eigenvalues [0.36 1.  ] -> [0.36 1.  ]
+(1a) third order with constant coefficient, M = p^3: antisymmetric to 5e-13; carried by a = 0.02, the two largest eigenvalues [0.36 1.  ] -> [0.36 1.  ]
+(1a) third order built from the record (KdV), M = B = 4p^3 + 3(q p + p q): antisymmetric to 2e-12; carried by a = 0.02, the two largest eigenvalues [0.36 1.  ] -> [0.36 1.  ]
+(1b) shift, M = p: ([M,L]f)/f for two test functions differs by 6.8e-10 (relative); against ell': 2.2e-11
+(1b) dilation, M = s p + p s: ([M,L]f)/f for two test functions differs by 4.5e-01 (relative)
+(1b) third order with constant coefficient, M = p^3: ([M,L]f)/f for two test functions differs by 7.8e-01 (relative)
+(1b) KdV, M = B = 4p^3 + 3(q p + p q): ([M,L]f)/f for two test functions differs by 3.1e-05 (relative); against D (q''' + 6 q q'), the KdV equation for the record: 3.9e-06 (largest value 6.15)
+(2) reflectionless, kappa = (1.0, 0.6), D = 1.0: expected eigenvalues D kappa^2 = 1.000000, 0.360000
+(2)(3)(5) separation 12.0: reflectionless eigenvalues 1.000000, 0.360000 (third -6.0e-15, the edge); d lambda_n/d x_1 by Hellmann-Feynman -1.0e-13, -4.7e-15; centre of psi_0^2 -7.386; trace identity, largest |ell - 4D sum kappa_n psi_n^2| 1.5e-13 (ell up to 2.00) || two Gaussian bumps: eigenvalues 1.18772, 0.61107; d lambda_0/d x_1 1.2e-09
+(2)(3)(5) separation  4.0: reflectionless eigenvalues 1.000000, 0.360000 (third 1.3e-13, the edge); d lambda_n/d x_1 by Hellmann-Feynman 6.1e-11, 9.6e-11; centre of psi_0^2 -3.364; trace identity, largest |ell - 4D sum kappa_n psi_n^2| 1.2e-13 (ell up to 1.98) || two Gaussian bumps: eigenvalues 1.20572, 0.61906; d lambda_0/d x_1 3.5e-02
+(2)(3)(5) separation  1.0: reflectionless eigenvalues 1.000000, 0.360000 (third 6.7e-14, the edge); d lambda_n/d x_1 by Hellmann-Feynman 3.2e-10, 5.5e-10; centre of psi_0^2 -1.402; trace identity, largest |ell - 4D sum kappa_n psi_n^2| 1.7e-13 (ell up to 1.54) || two Gaussian bumps: eigenvalues 1.94345, 0.48354; d lambda_0/d x_1 3.3e-01
+(2)(3)(5) separation  0.0: reflectionless eigenvalues 1.000000, 0.360000 (third 1.2e-13, the edge); d lambda_n/d x_1 by Hellmann-Feynman -2.8e-10, -4.9e-10; centre of psi_0^2 -0.513; trace identity, largest |ell - 4D sum kappa_n psi_n^2| 1.6e-13 (ell up to 1.51) || two Gaussian bumps: eigenvalues 2.12363, 0.44515; d lambda_0/d x_1 -3.5e-14
+(5b) separation 12.0: int ell = 6.400000 (4 D sum kappa = 6.400000); int ell^2 = 6.485333 ((16/3) D^2 sum kappa^3 = 6.485333)
+(5b) separation 0.0: int ell = 6.400000 (4 D sum kappa = 6.400000); int ell^2 = 6.485333 ((16/3) D^2 sum kappa^3 = 6.485333)
+(4) structures at -2, +2 (overlapping): KdV flow = -4.00000 d/dx_1 -1.44000 d/dx_2, residual 4.6e-09; 4 kappa_n^2 = 4.00000, 1.44000; the shift for comparison: +1.00000, +1.00000
+(6) exact S_eps = e^{eps ell/2} e^{eps D d^2} e^{eps ell/2}, reflectionless record: ln(eigenvalues)/eps, at separations 12, 4, 1, 0
+    eps = 1.0: lambda_0 1.07388, 1.07043, 1.01371, 1.01195 (spread 6.2e-02); lambda_1 0.36439, 0.36522, 0.37343, 0.37375 (spread 9.4e-03)
+    eps = 0.3: lambda_0 1.00864, 1.00820, 1.00145, 1.00125 (spread 7.4e-03); lambda_1 0.36042, 0.36052, 0.36134, 0.36135 (spread 9.3e-04)
+    eps = 0.1: lambda_0 1.00101, 1.00096, 1.00016, 1.00014 (spread 8.7e-04); lambda_1 0.36005, 0.36006, 0.36015, 0.36015 (spread 1.1e-04)
+(7) separation 6.0: closed-form psi_n against the numerical eigenfunctions: overlaps 1.00000000, 1.00000000; norms 1.00000000, 1.00000000
+(7) separation 0.0: closed-form psi_n against the numerical eigenfunctions: overlaps 1.00000000, 1.00000000; norms 1.00000000, 1.00000000

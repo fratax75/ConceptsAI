@@ -1,0 +1,5 @@
+three frame parameters (two shifts, one turn on 24 angles), 33 x 33, T = 200; D* = (1.0, 1.0, 0.5) (rounded walk: 0.992, 1.138, 0.505); sigma* = 0.4; start: sigma from the MAD 0.407, D = (3, 3, 2), a point at the centre
+  EM: 30 maps; D = (1.010, 1.312, 0.607), sigma 0.3992; reference record rms error 0.039 (up to a turn of 315 degrees and a shift); peak 1.06 (true 1.00); evidence monotone True (largest fall 3.61e-05); ln p -110092.1
+  SQUAREM: 39 maps; D = (0.990, 1.272, 0.596), sigma 0.3992; reference record rms error 0.039 (up to a turn of 315 degrees and a shift); peak 1.07 (true 1.00); evidence monotone False (largest fall 0.00355); ln p -110090.1
+With turns by linear interpolation (the first run, check_loop_rotation_results.txt), the evidence falls by 0.07 to 0.23 at turns 19 to 26 and by 0.01 to 0.02 at turns 52 to 54
+of the plain loop (measured separately): the closure is not an exact maximisation. With the exact turns the largest fall is at the level of rounding.

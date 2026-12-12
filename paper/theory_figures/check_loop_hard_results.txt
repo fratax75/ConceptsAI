@@ -1,0 +1,14 @@
+(1) three structures (1, 0.6 overlapping, 0.8), one frame; D* = 1.0, sigma* = 0.5; MAD start sigma = 0.540; evidence of the loop started at the truth -37432.63
+   start: point, D = 5                     | EM             :  184 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: point, D = 5                     | SQUAREM        :  150 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: point, D = 5                     | annealing + EM :  249 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: random reference record, D = 5   | EM             :  102 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: random reference record, D = 5   | SQUAREM        :   39 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: random reference record, D = 5   | annealing + EM :  404 maps; ln p -37396.07 (+36.56 from the truth's loop); D 1.064, sigma 0.4974; template rms error 0.057; frames rms 0.92 px
+   start: point, D = 0.05 (far too small)  | EM             :  166 maps; ln p -37396.17 (+36.46 from the truth's loop); D 1.141, sigma 0.4973; template rms error 0.050; frames rms 0.81 px
+   start: point, D = 0.05 (far too small)  | SQUAREM        :   84 maps; ln p -37396.17 (+36.46 from the truth's loop); D 1.141, sigma 0.4973; template rms error 0.050; frames rms 0.81 px
+   start: point, D = 0.05 (far too small)  | annealing + EM :  306 maps; ln p -37396.17 (+36.46 from the truth's loop); D 1.141, sigma 0.4973; template rms error 0.050; frames rms 0.81 px
+(2) two frame parameters, 32 x 32, T = 300, D* = (1.0, 1.0), sigma* = 0.5, start: point, D = (4, 4), sigma from the MAD 0.512 | EM: 58 maps; D = (1.261, 1.224), sigma 0.4985; template rms error 0.038 (heights 1.02); evidence monotone True
+(2) two frame parameters, 32 x 32, T = 300, D* = (1.0, 1.0), sigma* = 0.5, start: point, D = (4, 4), sigma from the MAD 0.512 | SQUAREM: 51 maps; D = (1.261, 1.224), sigma 0.4985; template rms error 0.038 (heights 1.02); evidence monotone True
+The step that the loop should find is that of the walk as rendered on the grid of pixels (the places are rounded): replaying the draws, the empirical D of the rounded walk is
+1.119 in (1) and (1.169, 1.172) in (2). Against these: (1) 1.064 and 1.141 (the two ends of a flat ridge of the evidence, ln p differing by 0.1); (2) (1.261, 1.224), 8% and 4% high.

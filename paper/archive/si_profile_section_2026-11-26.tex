@@ -1,0 +1,85 @@
+\section{The profile equation of the self-consistent game}\label{si:profile}
+This section derives the equation stated in Section~\ref{M-sec:outlook} of the main text for the footprint of the nonlinear game, and its threshold. One component on a ring of $M$ records, the stream
+$\mathbf z(t)=T_{s(t)}\,w\,x(t)+\mathbf e(t)$ with $T_s$ a shift by $s$, $x\sim\mathcal N(0,1)$, $\mathbf e$ white of variance $\sigma^2$, and the frame parameter $s$ with a prior $p(s)$; the unknown is the profile $w(p)$, a vector
+of the records. Given $s$, $\mathbf z$ is Gaussian of covariance $T_sww^\top T_s^\top+\sigma^2$, and with the identity of Sherman and Morrison its log-likelihood is $u(s)^2/2\sigma^2(\sigma^2+|w|^2)-\frac12\log(1+|w|^2/\sigma^2)$ up to a
+constant, with $u_t(s)=\langle T_sw,\mathbf z_t\rangle=\sum_pw(p-s)\,z_t(p)$ the match of the profile with the record at the shift $s$, its cross-correlation. The evidence of the stream in the profile is
+\begin{equation}\label{si:eq:evidence-w}
+L[w]=\sum_t\ell_t[w],\qquad \ell_t[w]=\log\sum_sp(s)\exp\Big(\frac{u_t(s)^2}{2\sigma^2(\sigma^2+|w|^2)}\Big)-\tfrac12\log\Big(1+\frac{|w|^2}{\sigma^2}\Big).
+\end{equation}
+Its stationarity, $\delta L/\delta w(p)=0$, with $\delta u_t(s)/\delta w(p)=z_t(p+s)$, reads
+\begin{equation}\label{si:eq:profile}
+\begin{aligned}
+w(p)&=\frac{\sum_t\sum_s{\rm post}_t(s)\,\hat x_{ts}\,z_t(p+s)}{\sum_t\sum_s{\rm post}_t(s)\,(\hat x_{ts}^2+c)},\\
+{\rm post}_t(s)&\propto p(s)\,e^{u_t(s)^2/2\sigma^2(\sigma^2+|w|^2)},\qquad \hat x_{ts}=\frac{u_t(s)}{\sigma^2+|w|^2},\qquad c=\frac{\sigma^2}{\sigma^2+|w|^2},
+\end{aligned}
+\end{equation}
+with ${\rm post}_t(s)$ the posterior over the frame of sample $t$, $\hat x_{ts}$ and $c$ the posterior mean and variance of its context given $(\mathbf z_t,s)$, and $z_t(p+s)=(T_s^{-1}\mathbf z_t)(p)$ the record brought back to
+the reference: the profile is the records brought back by their posterior over the frame, weighted by the context they carry. It is the fixed point of the step M of the expectation--maximisation
+iteration, and it is nonlinear in $w$ through the posterior, a softmax in the match. Averaged over the stream, with $\mathbf z_t=T_{s_t}w^\ast x_t+\mathbf e_t$ for a true profile $w^\ast$, the posterior concentrates about
+the true shift with an error $\delta$ whose distribution is $G_\delta$, and the numerator becomes $\sum_tx_t^2\,(w^\ast\ast G_\delta)(p)$, so that
+\begin{equation}\label{si:eq:blur}
+w=A\,(w^\ast\ast G_\delta),\qquad \delta^2=\frac{\sigma^2}{\avg{x^2}\,|w'|^2},
+\end{equation}
+the true profile blurred by the residual error of the frame, with $\delta^2$ the inverse of the Fisher information of the frame in the profile, $|w'|^2=\sum_pw'(p)^2$ its gradient energy, since the
+log-likelihood of $s$ has curvature $x^2|w'|^2/\sigma^2$ at its maximum. The blur depends on $w$ through one global quantity: Eq.~\eqref{si:eq:blur} is linear in $w$ at a given $\delta$, and $\delta$ solves a scalar
+equation, the structure of the strongly nonlocal nonlinear Schr\"odinger equation of Snyder and Mitchell~\cite{snyder1997}, whose nonlinearity depends on the power of the beam rather than on its
+intensity and whose solitons are Gaussian. For a Gaussian $w^\ast$ of width $a$ and energy $E=|w^\ast|^2$, $w^\ast\ast G_\delta$ is Gaussian of width $\sqrt{a^2+\delta^2}$ and, with $\avg{x^2}=1$, $|w'|^2=Ea^2/2(a^2+\delta^2)^{3/2}$
+up to the scale $A$, so that $\delta^2=2\sigma^2(a^2+\delta^2)^{3/2}/Ea$; in units of the width, $y=\delta^2/a^2$ solves
+\begin{equation}\label{si:eq:threshold}
+y=\kappa\,(1+y)^{3/2},\qquad \kappa=\frac{2\sigma^2}{E},
+\end{equation}
+which has a solution only if $\kappa\le\max_yy/(1+y)^{3/2}=2/3^{3/2}$, at $y=2$: the nonlinear game has a localised fixed point only above the energy
+\begin{equation}\label{si:eq:Ec}
+E_c=3\sqrt3\,\sigma^2\simeq5.2\,\sigma^2 ,
+\end{equation}
+whatever the width of the footprint; above it $y\simeq\kappa$ at high energy, $\delta/a\simeq\sqrt{2\sigma^2/E}$, and the fixed point is wider than the footprint by $\sqrt{1+y}$, $1.02$ at $E=50$ and $1.18$ at $E=5.2$. Below
+$E_c$ the blur runs away: the estimate widens, its gradient energy falls, the posterior spreads, and no localised profile is self-consistent. The crossing of the routes measured in
+Section~\ref{si:games} between energies 2 and 5, where alignment fails, is this threshold.
+
+\paragraph{The general equation of the footprints, checked.} The equation of the main text for any generator, any metric of the background and any law of the frames, at the second
+order in the error of the frame, is checked against the exact average $\bar w=\avg{h_{\mathbf s}}^{-1}\avg{h_{\mathbf s}E}\bar w^\ast$ (script \texttt{make\_general\_operator\_check.py}, results in
+\texttt{general\_operator\_check\_results.txt}): a random positive metric on six records, generators $A+\eta S$ with $A$ antisymmetric and $S$ symmetric in the metric, the frames fixed, Gaussian of
+spread $0.5$, or on a half line (mean 1, spread $0.3$) with a contracting symmetric part, the frame that loses information. In every case the residual divided by $\Delta$ falls by a factor $10.0$ when
+$\Delta$ falls by ten, from $2.7\times10^{-3}$ (symmetry) to $3.5\times10^{-1}$ (half line) at $\Delta=10^{-3}$: the equation is exact at the second order. On a ring with the spectral derivative $D$, the operator
+$Q^2+2Q^\top Q$ equals $-(D^2+2aD-a'-3a^2)$ for $Q=-D+a$ and $-(D^2+2\nu D^3-3\nu^2D^4)$ for $Q=-D+\nu D^2$ to machine precision, and the gauge $v=e^{\int a}\bar w$ turns the first into
+$D^2-2a'-4a^2$.
+
+\paragraph{The general generator and the threshold, checked.} For $Q=-\frac12(vD+Dv)+a+D\nu D$ in a white background (symbolic checks by the script \texttt{make\_general\_generator\_check.py}): $A^2f=v^{-1/2}\partial_\xi^2(v^{1/2}f)$ with $\partial_\xi=v\partial_p$; at the first order in the gain and the smoothing, for $v=1$,
+$-\mathcal L=\partial^2+2\nu\partial^3+\nu'\partial^2+(2a-\nu'')\partial-a'$; the gauge $u=e^G\bar w$, $G'=a-\nu''/2$, leaves $\partial^2+2\nu\partial^3+\nu'\partial^2+V$ with $V=-2a'+\nu'''/2$; and the coefficient of $\partial^4$ at the second
+order is $-3\nu^2$, all with zero remainder. The threshold of Eq.~\eqref{M-eq:G-Ec} (script \texttt{make\_threshold\_general.py}), on a ring of 512 records: a Gaussian footprint on a shift gives $E_c=5.196=3\sqrt3$ at widths 2, 4 and 8; 200 random footprints, white noise smoothed over 1 to 8 records under an envelope of 5 to 60, give $3.22$ to
+$8.60$, median $4.68$; a wave packet, $\cos(0.3p)$ under an envelope of 120, gives $2.722$, the bound $e$; a Gaussian of width 4 on a shift with a constant gain of $0.1$, $0.25$, $0.5$ gives $5.57$, $6.73$, $7.60$,
+and a pure gain $8.155=3e$; with a constant smoothing of $1$, $2$, $4$, $5.75$, $6.93$, $9.79$.
+
+\paragraph{Test.} Script \texttt{make\_profile\_equation\_test.py}, results in \texttt{profile\_equation\_results\_E.txt} for each energy $E$: one component on the ring of 200 pixels, footprint of width $a=4$ at pixel 100,
+context of persistence $0.99$, shifts $s(t+1)=0.8s(t)+2.4n(t)$ rounded to the grid (spread $3.95$), unit background, 6000 samples, the posterior over the 31 shifts of the grid with a Gaussian prior
+of the empirical mean and spread. The iteration of Eq.~\eqref{si:eq:profile} is started from the profile of the linear step, the leading eigenvector of $C_0$, the footprint blurred by the whole spread
+of the frame. Measured: the width $a$ of the Gaussian that fits $w^2$ on its core ($|d|\le10$), and the agreement with $w^\ast$, the modulus of the cosine.
+
+\begin{center}
+\small
+\begin{tabular}{rcccccc}
+\hline
+$E$ & start & iter.\ 1 & iter.\ 5 & iter.\ 60 & pred.\ width & pred.\ agreement \\
+\hline
+500 & $5.13$, $0.982$ & $4.01$, $0.9999$ & $4.00$, $1.0000$ & $4.00$, $1.0000$ & $4.01$ & $1.0000$ \\
+50 & $5.14$, $0.981$ & $4.09$, $0.9993$ & $4.00$, $0.9992$ & $4.00$, $0.9991$ & $4.08$ & $0.9995$ \\
+20 & $5.15$, $0.981$ & $4.20$, $0.9983$ & $4.01$, $0.9981$ & $4.02$, $0.9948$ & $4.23$ & $0.9991$ \\
+10 & $5.17$, $0.979$ & $4.33$, $0.9962$ & $4.01$, $0.9963$ & $4.06$, $0.9866$ & $4.55$ & $0.9959$ \\
+5 & $5.19$, $0.975$ & $4.52$, $0.9914$ & $4.03$, $0.9934$ & $4.06$, $0.9663$ & none ($E<E_c$) & -- \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{The closure.} At the fixed point the evidence per sample under the exact posterior over the grid of shifts is compared with its Laplace form, the Gaussian of the peak integrated with the
+curvature read from three points: exact $263.5$, $27.5$, $12.1$, $7.1$, $4.7$ nats at $E=500$, $50$, $20$, $10$, $5$; the Laplace form loses $0.42$, $0.24$, $0.44$, $0.62$, $0.77$ nats, i.e.\ $0.2$, $0.9$, $3.6$, $8.7$, $16.5\%$; the spread of
+the exact posterior is $0.70$, $1.69$, $2.25$, $2.71$, $3.15$ pixels, its median excess kurtosis $+3.8$, $+0.6$, $+0.8$, $+0.7$, $+0.5$, and the share of samples with a second peak above a tenth of the main one, more than two
+pixels away, $0.04$ at $E=50$, $0.47$ at $E=10$ and $0.73$ at $E=5$. At $E=500$ the posterior is narrower than a pixel and the difference is that of a sum on the grid against an integral, not of the closure. With the posterior taken as a sum over its local maxima on the grid, each with its second-order form and the $K$ largest kept, the evidence recovered is $27.28$, $27.34$, $27.35$ at $E=50$ for
+$K=1,2,3$ (loss $0.9$, $0.6$, $0.6\%$), $6.46$, $6.87$, $6.96$ at $E=10$ ($8.7$, $2.9$, $1.6\%$) and $3.89$, $4.39$, $4.55$ at $E=5$ ($16.5$, $5.7$, $2.3\%$): the second-order form of each peak is sufficient, and what the
+single Gaussian misses near the threshold is the number of peaks (script \texttt{make\_profile\_equation\_test.py}, line \texttt{peaks:}).
+
+The collapse from the width of the linear step to that of the footprint takes one to five iterations at every energy above the threshold. The agreement predicted for the Gaussian blur,
+$(2a^2)^{1/4}(2a^2+2\delta^2)^{1/4}/\sqrt{2a^2+\delta^2}$, is met at $E\ge50$ and overestimated toward the threshold, where the posterior has heavier tails than the Gaussian of the Laplace
+approximation and misassigned samples cost more agreement than a blur; the measured core width stays at $4.0$ while the loss of agreement goes into these tails. At $E=5$, below $E_c$, the core
+first sharpens, then the agreement decays steadily with the iterations, the slow runaway of a profile with no fixed point. The energy of the estimate exceeds the true one by $3$ to $8\%$ at all
+energies, the posterior variance of the context in the denominator of Eq.~\eqref{si:eq:profile} being an underestimate on the grid.
+

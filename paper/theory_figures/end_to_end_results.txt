@@ -1,0 +1,18 @@
+# make_end_to_end_test.py, footprint energy 2 (each sample carries the context weakly: its linear reading from the coordinates found leaves about 60% of its variance)
+pretext stage: 5 eigenvalues above the noise edge, a subspace of dimension 5; |eig| [0.631 0.582 0.541 0.282 0.282]
+B=50: truth 1.64e-03 | found ARD 1.15e+00 | found iso 1.00e+00 | records iso 1.00e+00
+B=100: truth 2.33e-04 | found ARD 1.00e+00 | found iso 1.00e+00 | records iso 1.00e+00
+B=200: truth 2.43e-04 | found ARD 1.00e+00 | found iso 9.97e-01 | records iso 1.00e+00
+B=400: truth 1.12e-05 | found ARD 1.00e+00 | found iso 6.96e-01 | records iso 1.00e+00
+B=800: truth 2.85e-07 | found ARD 1.00e+00 | found iso 1.00e+00 | records iso 1.00e+00
+   truth       slope -4.87
+   found ARD   slope 0.00
+   found iso   slope 0.00
+   records iso slope 0.00
+learned lengths on the coordinates found (in units of their spread), at B = 800 : [0.02 0.02 0.02 0.02 0.02]
+# footprint energy 50 (stopped by the time limit after B = 400)
+pretext stage: 12 eigenvalues above the noise edge, a subspace of dimension 12; |eig| [0.929 0.929 0.916 0.836 0.829 0.818 0.688 0.674 0.613 0.484 0.401 0.384]
+B=50: truth 5.59e-03 | found ARD 3.62e-01 | found iso 4.09e-01 | records iso 1.00e+00
+B=100: truth 8.54e-04 | found ARD 2.23e-01 | found iso 2.60e-01 | records iso 1.00e+00
+B=200: truth 2.01e-04 | found ARD 1.46e-01 | found iso 2.08e-01 | records iso 1.00e+00
+B=400: truth 1.03e-04 | found ARD 1.08e-01 | found iso 1.66e-01 | records iso 1.00e+00

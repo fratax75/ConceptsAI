@@ -1,0 +1,18 @@
+1. largest |sum_w exp(l_w) - 1| = 8.9e-16
+3. mean of the frame after 'x y' minus after 'y x' (same start), and 2 D (u_y - u_x):
+   ac: +0.06336   +0.09200    probabilities of the two orders 0.06939, 0.06942
+   ab: +0.03363   +0.04800    probabilities of the two orders 0.08844, 0.08941
+   bc: +0.03104   +0.04400    probabilities of the two orders 0.09200, 0.09103
+2. |[X_a, X_c] - 2 D (u_c - u_a) p| / |2 D (u_c - u_a) p| away from the walls = 1.5e-14
+4. the text 'abcacbba' as a path, each symbol acting for a time g:
+   g = 0.20: |ln - counts| / |ln| = 7.0e-04 ;  with the ordered pairs and the commutators 5.8e-04
+   g = 0.10: |ln - counts| / |ln| = 2.7e-04 ;  with the ordered pairs and the commutators 1.8e-04
+   g = 0.05: |ln - counts| / |ln| = 1.1e-04 ;  with the ordered pairs and the commutators 5.1e-05
+5. harmonic well, 24 symbols: largest difference between the operator on the grid and the Kalman recursion, in mean and variance: 2.5e-16
+   in the steady state the mean frame is a sum of the vectors of the symbols read, each weighted by 0.827 for every symbol read after it: a memory of 5.3 symbols
+   harmonic well: the order of two symbols moves the mean by 2 D (u_y - u_x) times S2 / (S1 + 2 D) = 0.658
+   on the grid, for a and c: +0.06055 against +0.06055
+6. memory of the frame in symbols, from the steady state of the recursion, against 1 / sqrt(2 D c), and the gap of L on a grid:
+   D = 0.0200: memory 5.28 ; 1 / sqrt(2 D c) = 5.27 ; gap of L = 0.18973 ; sqrt(2 D c) = 0.18974 ; -ln(rho) = 0.18945
+   D = 0.0020: memory 16.67 ; 1 / sqrt(2 D c) = 16.67 ; gap of L = 0.06000 ; sqrt(2 D c) = 0.06000 ; -ln(rho) = 0.05999
+   D = 0.0002: memory 52.71 ; 1 / sqrt(2 D c) = 52.70 ; gap of L = 0.01897 ; sqrt(2 D c) = 0.01897 ; -ln(rho) = 0.01897

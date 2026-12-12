@@ -1,0 +1,315 @@
+% Archived SI sections: noise on the response, choice of polynomials, locating the context, correlation of records, significance.
+%--------------------------------------------------------------------------
+\section{Noise on the response}\label{si:noise}
+
+This section gives the estimate of the error on new samples of Eq.~\eqref{M-eq:N-response} of the main text, the measure of the noise, and the test.
+
+\paragraph{The error on new samples.} With the responses $F_t=F({\tilde{\mathbf x}}_t)+\varepsilon_t$, the noise independent and of variance $s^2$, and the field at the samples linear in them, $\hat{\mathbf F}=S\mathbf F$, the error at the same contexts with new
+noise exceeds the error on the record by twice the covariance of the field with the noise, $\frac2B\sum_t\mathrm{cov}(\hat F_t,\varepsilon_t)=\frac{2s^2}B\mathrm{tr}\,S$; half of it, with the factor $\frac12$ of the error, gives Eq.~\eqref{M-eq:N-response}, the estimate of
+Stein and of Mallows, unbiased whatever the response. The trace of $S$ counts the degrees of freedom that the field uses: $B$ for a field that passes through every sample, fewer for a stiffer one.
+
+\paragraph{The measure of the noise.} With the samples ordered along the one component of the context, three neighbours ${\tilde x}_{t-1}<{\tilde x}_t<{\tilde x}_{t+1}$ give the pseudo-residual
+\begin{equation}
+\begin{gathered}
+e_t=a_tF_{t-1}+b_tF_{t+1}-F_t,\qquad a_t=\frac{{\tilde x}_{t+1}-{\tilde x}_t}{{\tilde x}_{t+1}-{\tilde x}_{t-1}},\quad b_t=\frac{{\tilde x}_t-{\tilde x}_{t-1}}{{\tilde x}_{t+1}-{\tilde x}_{t-1}},\\
+s^2\simeq\frac1{B-2}\sum_t\frac{e_t^2}{a_t^2+b_t^2+1} ,
+\end{gathered}
+\end{equation}
+the difference between the response and its linear interpolation from the two neighbours, which removes the local linear trend of the response and keeps the noise; the difference of two neighbouring responses
+alone mistakes the change of the response between distant samples for noise, and overestimates it when the samples are few.
+
+\paragraph{The test.} One component of the context, uniform on $[-1,1]$; $B$ samples, $F_t=F({\tilde x}_t)+\varepsilon_t$ with noise of standard deviation $0.02$; the field of Eq.~\eqref{M-eq:L-potential} on a grid of 1500 nodes, with uniform clouds and the field term
+multiplied by $\omega$ from $10^{-2}$ to $10^4$; the error on new contexts against the response without noise, medians over 10 records (script \texttt{make\_field\_noise\_test.py}):
+
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\hline
+response & $B$ & clouds alone, $\omega=1$ & $\omega$ from Eq.~\eqref{M-eq:N-response} & best $\omega$ \\
+\hline
+$\tanh(8{\tilde x})$ & 20 & $2.8\times10^{-3}$ & $4.8\times10^{-3}$ & $2.1\times10^{-3}$ \\
+ & 50 & $3.9\times10^{-4}$ & $5.8\times10^{-4}$ & $3.9\times10^{-4}$ \\
+ & 200 & $2.1\times10^{-4}$ & $8.5\times10^{-5}$ & $8.5\times10^{-5}$ \\
+$\max(0,{\tilde x})$ & 20 & $2.2\times10^{-4}$ & $2.3\times10^{-4}$ & $2.2\times10^{-4}$ \\
+ & 50 & $3.1\times10^{-4}$ & $1.9\times10^{-4}$ & $1.6\times10^{-4}$ \\
+ & 200 & $2.0\times10^{-4}$ & $4.8\times10^{-5}$ & $4.6\times10^{-5}$ \\
+$|{\tilde x}|$ & 20 & $1.1\times10^{-3}$ & $1.4\times10^{-3}$ & $1.0\times10^{-3}$ \\
+ & 50 & $2.2\times10^{-4}$ & $1.9\times10^{-4}$ & $1.9\times10^{-4}$ \\
+ & 200 & $1.9\times10^{-4}$ & $6.2\times10^{-5}$ & $5.9\times10^{-5}$ \\
+$\sin(3\pi{\tilde x})$ & 20 & $1.4\times10^{-1}$ & $1.6\times10^{-1}$ & $1.2\times10^{-1}$ \\
+ & 50 & $7.6\times10^{-3}$ & $1.0\times10^{-2}$ & $6.0\times10^{-3}$ \\
+ & 200 & $3.4\times10^{-4}$ & $4.0\times10^{-4}$ & $3.3\times10^{-4}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+With few samples the clouds alone are close to the best, the interpolation dominating; with 200 samples the noise dominates, the best strength is 30 to 100 times that of the clouds, and Eq.~\eqref{M-eq:N-response} finds it.
+For the smooth response, $\sin(3\pi{\tilde x})$, the field of first derivatives is the limit, whatever the strength.
+
+%--------------------------------------------------------------------------
+\section{The choice of the polynomials}\label{si:basis}
+
+This section gives the test and the results behind the choice of the polynomials in Section~\ref{M-sec:learn-context} of the main text.
+
+\paragraph{The basis does not change the prediction.} Within a space of polynomials, a change of basis is an invertible linear change of the coefficients, $\beta'=\Lambda\beta$. The prediction, its error, the
+least-squares fit and the descent along the gradient raised by the metric are unchanged by it: the fit minimises the error over the same set of predictions, and the raised gradient transforms as a
+displacement, $\tilde\gamma'^{-1}\nabla'\avg{\mathcal E}=\Lambda\,\tilde\gamma^{-1}\nabla\avg{\mathcal E}$, so that the path in the space of predictions is the same. The metric changes, $\tilde\gamma'=\Lambda^{-\top}\tilde\gamma\Lambda^{-1}$, and with it its condition number, which sets
+how accurately it can be inverted in finite arithmetic.
+
+\paragraph{The test.} A context of two Gaussian components, $F=\tanh(2{\tilde x}_1)\cos{\tilde x}_2$ with a noise of standard deviation 0.02, $B=4000$ samples, and new samples from the same distribution. The polynomials of
+total degree 4 and 8 in the two components, 15 and 45 functions, are written in three bases: powers, Chebyshev polynomials on $[-4,4]$, and Hermite polynomials, orthogonal for the Gaussian distribution.
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+degree & basis & condition number & median & mean & largest\\
+\midrule
+4 & powers & $7.0\times10^2$ & $2.14\times10^{-2}$ & $4.98\times10^{-2}$ & $6.5\times10^1$\\
+ & Chebyshev & $5.0\times10^4$ & $2.14\times10^{-2}$ & $4.98\times10^{-2}$ & $6.5\times10^1$\\
+ & Hermite & $26$ & $2.14\times10^{-2}$ & $4.98\times10^{-2}$ & $6.5\times10^1$\\
+8 & powers & $1.1\times10^8$ & $2.14\times10^{-3}$ & $3.41$ & $6.4\times10^4$\\
+ & Chebyshev & $2.2\times10^8$ & $2.14\times10^{-3}$ & $3.41$ & $6.4\times10^4$\\
+ & Hermite & $3.6\times10^5$ & $2.14\times10^{-3}$ & $3.41$ & $6.4\times10^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns are the median, mean and largest squared error of the prediction on new samples. The three bases give the same errors, and the Hermite basis, orthogonal for the distribution of the
+context, the best conditioned metric, by a factor of 30 to 2000.
+
+\paragraph{The tails.} At degree 8 the median squared error falls tenfold from degree 4, but the mean rises to $3.4$ and the largest to $6.4\times10^4$: the prediction is accurate where the samples are many and
+explodes on the rare samples beyond the range of the record, where a polynomial grows without bound. The number of samples that a least-squares fit needs to be stable grows with the largest value
+of the sum of the squares of the orthonormal predictor functions, which is finite for a bounded context and infinite for a Gaussian one. A ratio whose numerator has a degree not above that of its
+denominator stays bounded far from the data, which removes the explosion.
+
+\paragraph{Several dimensions.} In one dimension the Chebyshev polynomials characterise the best uniform approximation, through the equioscillation of its error, which rests on Chebyshev (Haar) systems
+of functions; in two or more dimensions there are no such systems (the theorem of Mairhuber and Curtis), and that characterisation is lost. What extends to several dimensions is the orthogonality with
+respect to the distribution of the samples: Hermite polynomials for a Gaussian context, after whitening by $C^{-1/2}$, Legendre polynomials for a uniform context on a box, Jacobi polynomials for other bounded
+ones (the scheme of polynomial chaos).
+
+\paragraph{Code.} \texttt{theory\_figures/make\_basis\_test.py} runs the test and prints every number quoted here.
+
+%--------------------------------------------------------------------------
+\section{Locating the context}\label{si:locate}
+
+This section derives the expansion of Section~\ref{M-sec:u-locate} of the main text, Eq.~\eqref{M-eq:u-lancaster}, and gives the test.
+
+\paragraph{The mutual information as a sum of correlations.} Let $p(z,y)$ be the joint density of a record and of the response, $p(z)$ and $p(y)$ their marginals, and $\{\psi_k\}$ and $\{\chi_l\}$ bases of functions of $z$
+and of $y$ orthonormal for the marginals, with $\psi_0=\chi_0=1$. When the ratio $p(z,y)/p(z)p(y)$ has a finite mean square under the product of the marginals, it expands in the products of the two bases,
+\begin{equation}
+\frac{p(z,y)}{p(z)\,p(y)}=\sum_{k,l\ge0}\rho_{kl}\,\psi_k(z)\,\chi_l(y),\qquad \rho_{kl}=\avg{\psi_k(z)\,\chi_l(y)} ,
+\end{equation}
+the average over the joint density, with $\rho_{00}=1$ and $\rho_{k0}=\rho_{0l}=0$ for $k,l\ge1$, since the functions of degree one or more have zero mean under each marginal (the expansion of Lancaster). Write the ratio as
+$1+\delta$, with $\delta=\sum_{k,l\ge1}\rho_{kl}\psi_k\chi_l$, whose average under the product of the marginals vanishes and whose mean square is $\sum_{k,l\ge1}\rho_{kl}^2$ by orthonormality. The mutual information is the average of
+$(1+\delta)\ln(1+\delta)$ under the product of the marginals, and for a weak dependence, $(1+\delta)\ln(1+\delta)=\delta+\frac12\delta^2+O(\delta^3)$, so that
+\begin{equation}
+I=\avg{(1+\delta)\ln(1+\delta)}_{p(z)p(y)}\simeq\tfrac12\avg{\delta^2}_{p(z)p(y)}=\tfrac12\sum_{k,l\ge1}\rho_{kl}^2 ,
+\end{equation}
+Eq.~\eqref{M-eq:u-lancaster} of the main text. Every correlation between a function of the record and a function of the response enters, at every order; the covariant integral of order $k$ of a response of
+one channel and unit variance is $\rho_{k1}$, with $\chi_1$ the response itself.
+
+\paragraph{The test.} A $16\times16$ grid, three independent standard Gaussian components with Gaussian footprints of width 1.5 at separate places, a white Gaussian background of standard deviation 0.3, and $10\,000$
+samples. The mutual information of each standardised record with the response is estimated on $12\times12$ bins of equal probability, against 20 permutations. The largest significance on each footprint and away from all of them (where every footprint is below $10^{-3}$ of its peak):
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+response & statistic & footprint 1 & footprint 2 & footp.\ 3 & away\\
+\midrule
+$He_3({\tilde x}_1)/\sqrt6+{\tilde x}_2$ & mutual inf. & 137.5 & 578.7 & 1.2 & 3.9\\
+$He_5({\tilde x}_1)/\sqrt{120}+{\tilde x}_2$ & mutual inf. & 127.3 & 674.7 & 0.7 & 3.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the threshold set from the permuted data, 5.4 and 5.7 (Section~\ref{si:significance}), the mask holds 72 and 66 records, none away from the footprints, and none on the footprint of component 3. The significance of the mutual information is in units of the spread of its permutations, which is small, and is to be compared with
+its own level away from the footprints, not with a Gaussian score.
+
+\paragraph{Weak, spread-out footprints.} A $16\times16$ grid with a white background of unit variance and $B=5000$ samples, a component A with a footprint of width 4 grid units, reaching most of the
+grid, and amplitude $a$, and a component B with a compact footprint of width 1.5 and amplitude 1; the response, ${\tilde x}_A^2-1+{\tilde x}_B$, depends on A evenly. Footprint A is measured on its 54 records that footprint B does
+not reach. Record by record, the mutual information is tested as above. Pooled by the covariance, the eigenvectors of the covariance of the records above the edge of the band of the background,
+$(1+\sqrt{M/B})^2=1.504$, are tested by the mutual information of the projections of the records with the response. Pooled by the response, the leading eigenvector of the covariance of the whitened records
+weighted by the centred response, $\avg{F\,\mathbf u\mathbf u^\top}$ with $\mathbf u=C^{-1/2}\mathbf z$, is accepted when its eigenvalue exceeds those of 20 permutations of the response, and tested in the same way; without the whitening the strong
+component B dominates the noise of this matrix and the method fails. A is found when the direction correlates with it above 0.5 and passes the test. In the table, record by record gives the largest significance on A and the threshold, and pooled the outcome with the correlation of the direction with A in brackets.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$a$ & $\lambda_A$ & record by record & pooled, covariance & pooled, response\\
+\midrule
+0.03 & 0.04 & 4.7, 4.9 & not found & not found\\
+0.05 & 0.12 & 2.3, 5.7 & not found & not found\\
+0.08 & 0.32 & 2.3, 6.8 & not found (0.33) & not found (0.20)\\
+0.12 & 0.72 & 4.4, 5.6 & found (0.60) & found (0.54)\\
+0.20 & 1.99 & 3.9, 5.4 & found (0.79) & found (0.69)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Record by record A never enters the mask: the correlation of one record with A is at most $a$, and since A enters the response evenly, the dependence of the record on the response scales as the fourth
+power of that correlation. Pooled, the correlation is that of all the records, $\lambda_A/(1+\lambda_A)$ in its square, and both ways of pooling find A from $\lambda_A=0.72$; at $\lambda_A=0.32$, just above the limit $\sqrt{M/B}=0.23$
+below which no direction emerges from the noise of the covariance, the eigenvalue of A barely clears the edge, 1.51 against 1.504, and its eigenvector is still mostly noise.
+
+\paragraph{Code.} \texttt{theory\_figures/make\_dependence\_test.py} runs the test of the compact footprints and prints every number quoted for it; \texttt{theory\_figures/make\_spread\_test.py} runs the test of the
+spread-out footprint.
+
+%--------------------------------------------------------------------------
+\section{The correlation of one record and of all the records}\label{si:pool}
+
+This section derives Eq.~\eqref{M-eq:u-pool} of the main text. The records see one component of the context, of variance $C$, through the footprint $w_i$, over a background of covariance $C^{(e)}_{ij}$ and metric $h^{ij}$,
+its inverse, independent of the context: $z_i=w_i{\tilde x}+e_i$.
+
+\paragraph{One record.} The covariance of record $i$ with the component and the two variances are
+\begin{equation}
+\mathrm{Cov}(z_i,{\tilde x})=w_iC,\qquad \mathrm{Var}\,z_i=w_i^2C+C^{(e)}_{ii},\qquad \mathrm{Var}\,{\tilde x}=C ,
+\end{equation}
+so that the square of their correlation is
+\begin{equation}
+\rho_i^2=\frac{(w_iC)^2}{C\,\big(w_i^2C+C^{(e)}_{ii}\big)}=\frac{\lambda_i}{1+\lambda_i},\qquad \lambda_i=\frac{C\,w_i^2}{C^{(e)}_{ii}} ,
+\end{equation}
+with $\lambda_i$ the variance of the component on the record divided by that of the background.
+
+\paragraph{A combination of the records.} For weights $b^i$, the combination $y=b^iz_i$ has $\mathrm{Cov}(y,{\tilde x})=C\,(b\cdot w)$ and $\mathrm{Var}\,y=C\,(b\cdot w)^2+b^\top C^{(e)}b$, so that
+\begin{equation}
+\rho^2(b)=\frac{C\,r(b)}{C\,r(b)+1},\qquad r(b)=\frac{(b\cdot w)^2}{b^\top C^{(e)}b} ,
+\end{equation}
+which grows with $r$. Writing $b\cdot w=\big((C^{(e)})^{1/2}b\big)\cdot\big((C^{(e)})^{-1/2}w\big)$, the Cauchy--Schwarz inequality gives
+\begin{equation}
+(b\cdot w)^2\le\big(b^\top C^{(e)}b\big)\,\big(w^\top(C^{(e)})^{-1}w\big)\quad\Longrightarrow\quad r(b)\le w_i\,h^{ij}\,w_j=G ,
+\end{equation}
+with equality for $b^i\propto h^{ij}w_j$, the footprint weighted by the metric of the background, the reading of the component by its dual basis. The best combination therefore has
+\begin{equation}
+\rho^2=\frac{CG}{CG+1}=\frac{\lambda}{1+\lambda},\qquad \lambda=C\,G ,
+\end{equation}
+the signal-to-noise ratio of Eq.~\eqref{M-eq:snr} of the main text for one component.
+
+\paragraph{A white background.} For $C^{(e)}_{ij}=\sigma^2\delta_{ij}$, $G=\sum_iw_i^2/\sigma^2$ and $\lambda=\sum_i\lambda_i$: the signal-to-noise ratio of all the records is the sum of those of the single records. A footprint spread thinly over
+$n$ records, each with $\lambda_i\simeq\lambda/n$, leaves each record a correlation of about $\lambda/n$ in its square, while the best combination keeps $\lambda/(1+\lambda)$.
+
+\paragraph{The mutual information.} For Gaussian variables a correlation $\rho$ carries the mutual information $-\frac12\ln(1-\rho^2)$. With $\rho^2=\lambda/(1+\lambda)$ it is $\frac12\ln(1+\lambda)$, the mutual information of Eq.~\eqref{M-eq:mutual} of the main text for
+one component: the best combination of the records carries all that they hold on the component, and a single record $\frac12\ln(1+\lambda_i)$.
+
+\paragraph{An even dependence.} When the response depends on the component through ${\tilde x}^2$, a record sees it through the correlation of $z_i^2$ with ${\tilde x}^2$, which for Gaussian variables is $\rho_i^2$. The mutual
+information of the record with the response then scales as the square of that correlation, $\rho_i^4$: for a footprint spread thinly, the dependence of a single record on the response falls as the fourth power
+of its correlation with the component, which keeps it out of the mask of single records, while the pooled direction keeps the correlation of all of them.
+
+\paragraph{A background that is not Gaussian.} The correlations above use only covariances and hold for any background of finite variance; what changes is that they are no longer all the information.
+For a weak component, $z_i=w_i{\tilde x}+e_i$ with $w_i{\tilde x}$ small against the background, the records form a family of distributions displaced by $w_i{\tilde x}$, and the Fisher information they carry on ${\tilde x}$ is that of
+a displacement, Section~\ref{si:fisher}: $w_iJ_e^{ij}w_j$, with $J_e^{ij}=\avg{\psi^i\psi^j}$ the Fisher information of the background and $\psi^i=-\partial\ln p_e/\partial e_i$ its score. For a Gaussian background $J_e=h$; for any other
+$J_e\succeq h$, the Gaussian being the least informative distribution of a given covariance (Section~\ref{si:gauss}). The signal-to-noise ratio of the best reading of a weak component is therefore
+\begin{equation}
+\lambda_{\rm info}=C\,w_iJ_e^{ij}w_j\;\ge\;C\,w_ih^{ij}w_j=\lambda ,
+\end{equation}
+and it is reached by the reading through the score, $y=w_i\psi^i(\mathbf z)$, the locally optimal statistic, whose squared correlation with the component is $\lambda_{\rm info}/(1+\lambda_{\rm info})$ to the first order in the component.
+For a background independent across records and of unit variance, $J_e=2$ for a Laplace distribution and $J_e=(\nu+1)\nu/((\nu+3)(\nu-2))=2$ for a Student distribution with $\nu=3$ degrees of freedom.
+
+\paragraph{Normal scores.} The score of the background is rarely known. The normal scores of a record, the Gaussian quantiles of the ranks of its values over the samples, make its distribution
+Gaussian without assuming any: heavy tails are pulled in, the extreme samples no longer dominate the covariance, and the transformation acts as an approximate reading through the score. The edge of
+the band of the background, $(1+\sqrt{M/B})^2$, and the limit $\lambda>\sqrt{M/B}$ come from random matrices and hold for any background independent across samples whose fourth moment is finite; on the normal scores
+they hold whatever the background.
+
+\paragraph{The test.} The spread-out footprint of Section~\ref{si:locate}, with the background, of unit variance and independent across records and samples, Gaussian, Laplace, or Student with three degrees
+of freedom, whose fourth moment is infinite. Along the true footprint, the squared correlation with A of the linear reading and of the reading through the score, against the predictions:
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\lambda$ & linear, predicted & linear: Gauss., Laplace, Student & score, predicted & score: Laplace, Student\\
+\midrule
+0.12 & 0.111 & 0.114, 0.124, 0.121 & 0.199 & 0.195, 0.207\\
+0.32 & 0.242 & 0.251, 0.239, 0.241 & 0.389 & 0.375, 0.384\\
+0.72 & 0.418 & 0.414, 0.428, 0.388 & 0.589 & 0.548, 0.559\\
+1.99 & 0.666 & 0.672, 0.672, 0.664 & 0.799 & 0.758, 0.797\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the Gaussian background the reading through the score is the linear one. The linear readings follow $\lambda/(1+\lambda)$ for all three backgrounds, and the readings through the score follow $\lambda_{\rm info}/(1+\lambda_{\rm info})$,
+a little below it at large $\lambda$, where the reading, optimal for a weak component, is no longer exact. Pooled by the covariance, on the raw records and on their normal scores, with the number of eigenvalues
+above the edge and, for each amplitude, the correlation with A of the direction that matches it, and whether A is found:
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & \multicolumn{2}{l}{raw records} & \multicolumn{2}{l}{normal scores}\\
+background & above edge & correlations & above edge & correlations\\
+\midrule
+Gaussian & 1--2 & 0.02, 0.36, \textbf{0.59}, \textbf{0.80} & 1--2 & 0.03, 0.35, \textbf{0.59}, \textbf{0.79}\\
+Laplace & 1--2 & 0.01, 0.31, \textbf{0.60}, \textbf{0.79} & 1--2 & 0.01, 0.41, \textbf{0.65}, \textbf{0.80}\\
+Student & 7--10 & 0.06, 0.19, \textbf{0.52}, \textbf{0.79} & 1--2 & 0.05, \textbf{0.51}, \textbf{0.67}, \textbf{0.83}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The correlations are for $\lambda=0.12$, 0.32, 0.72 and 1.99, in bold where A is found. The Laplace background behaves as the Gaussian on the raw records; the Student background puts single extreme samples above the edge and dilutes the direction
+of A among them, and on the normal scores the spurious eigenvalues disappear and A is found from a smaller amplitude than for the Gaussian background.
+
+\paragraph{Code.} \texttt{theory\_figures/make\_nongaussian\_pool\_test.py} runs the test and prints every number quoted here.
+
+%--------------------------------------------------------------------------
+\section{Computing the significance}\label{si:significance}
+
+This section gives the numerical implementation of the significance of Eq.~\eqref{M-eq:u-mask} of the main text: the estimate of the mutual information, the permutations, and the threshold.
+
+\paragraph{The estimate of the mutual information.} Three estimates use only the $B$ samples of the record and of the response.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{On bins of equal probability.} Each variable is replaced by its rank among the samples, scaled to $[0,1)$, which makes it uniform and changes no mutual information, since the rank is an invertible
+  function of the variable; each axis is cut into $b$ bins of equal probability, and with $n_{jk}$ the number of samples in cell $(j,k)$ and $p_{jk}=n_{jk}/B$,
+  \begin{equation}
+  \hat I_i=\sum_{j,k}p_{jk}\,\ln\big(b^2\,p_{jk}\big),
+  \end{equation}
+  the marginals being $1/b$ by construction. For independent variables its mean is about $(b-1)^2/2B$. More bins resolve finer dependence and leave fewer samples per cell; $b$ of the order of $B^{1/3}$ balances the two.
+\item \emph{By the Lancaster sum, truncated.} Each variable is replaced by its normal score, the quantile of a standard Gaussian at its rank, which makes its distribution Gaussian whatever it was, so that the
+  normalised Hermite polynomials $He_k/\sqrt{k!}$ are orthonormal for it; with $u_i(t)$ and $v(t)$ the normal scores of the record and of the response,
+  \begin{equation}
+  \hat\rho_{i,kl}=\frac1B\sum_t\frac{He_k(u_i(t))}{\sqrt{k!}}\,\frac{He_l(v(t))}{\sqrt{l!}},\qquad \hat I_i=\tfrac12\sum_{k=1}^K\sum_{l=1}^L\hat\rho_{i,kl}^2 ,
+  \end{equation}
+  Eq.~\eqref{M-eq:u-lancaster} of the main text with the orders limited to $K$ and $L$. For independent variables each $\hat\rho^2$ has mean $1/B$, and $\hat I_i$ a mean of about $KL/2B$. Its terms with $l=1$ are the covariant
+  integrals of the record at each order; it sees no dependence above the orders kept.
+\item \emph{By nearest neighbours} (the estimate of Kraskov, Stögbauer and Grassberger), from the distances of each sample to its nearest neighbours in the joint space and in each marginal: no bins and a low
+  bias, at a higher cost; it suits a response of several channels, for which bins in as many dimensions run out of samples.
+\end{enumerate}
+
+\paragraph{The permutations.} The response is permuted across the samples $R$ times, with the same permutation for all the records, so that the records keep their correlations with one another, and the estimate is
+computed on each permuted record set: $\hat I_i^{(r)}$ for $r=1,\dots,R$. Their mean and spread on record $i$ are the reference of Eq.~\eqref{M-eq:u-mask}, $\avg{\hat I_i}_{\rm perm}$ and $(\mathrm{Var}_{\rm perm}\hat I_i)^{1/2}$. The cost is $R+1$
+estimates per record, each linear in $B$, for all $M$ records; twenty permutations give the mean and the spread to a few per cent.
+
+\paragraph{The threshold.} The same permutations give the threshold. For each permutation $r$, the significance of every record is computed as if the permuted data were the data, against the other $R-1$
+permutations, $s_i^{(r)}=\big(\hat I_i^{(r)}-\avg{\hat I_i}_{{\rm perm}\ne r}\big)/(\mathrm{Var}_{{\rm perm}\ne r}\hat I_i)^{1/2}$, and its largest value over the records is recorded. These are the largest significances that $M$ records independent of the response
+reach by chance, with all the correlations of the records kept; the threshold $k_M$ is the largest of them, or a high quantile of them when $R$ is large. For a Gaussian spread and independent records
+they would be about $\sqrt{2\ln M}$; measured on the data they include whatever departs from that.
+
+\paragraph{The numbers of the test.} On the test of Section~\ref{si:locate}, with $b=12$, $B=10\,000$, $M=256$ and $R=20$, the largest significance over the records of a permuted record set has a median of $3.5$ and $3.6$ for
+the two responses, and a largest value of $5.4$ and $5.7$, which are the thresholds; the masks then hold 72 and 66 records, none away from the footprints, against significances of 127 to 675 on the footprints.
+
+\paragraph{The two estimates compared.} With the Lancaster sum truncated at $K=L=5$ in place of the bins, on the same data, the footprints reach significances of 1774 and 2362, or 1333 and 2000, footprint 3
+stays at 1.4, or 1.5, and the records away from the footprints at 1.8, or 2.1: the truncated sum separates the footprints from the background far more sharply than the bins, since it keeps only the
+correlations of low order, where the dependence lies, and none of the noise of the cells. Its threshold from the permuted data is large, 89 and 106, because the products of Hermite polynomials of high order
+are heavy-tailed, and a rare permutation that pairs extreme values of the record and of the response makes one sum large: the masks then hold 60 and 50 records, none away from the footprints, fewer than with
+the bins because the records at the edges of the footprints fall below that threshold. Fewer orders, or a high quantile of the maxima in place of the largest, would lower it.
+
+\paragraph{When the distribution is assumed wrongly.} The Lancaster sum needs functions orthonormal for the true distributions of the record and of the response. Assuming them Gaussian, with only their
+mean and covariance, uses the Hermite polynomials of the standardised variables, which for another distribution are neither orthonormal nor of zero mean: the fourth, for instance, has the excess
+kurtosis as its mean. Under independence the correlations then do not vanish, $\avg{\psi_k\chi_l}=\avg{\psi_k}\avg{\chi_l}$, and the sum is biased and heavy-tailed. The test: the same grid with non-Gaussian
+distributions, components 1 and 3 uniform and component 2 Laplace, all of unit variance, a Laplace background of standard deviation 0.3, and the response ${\tilde x}_1^2-1+{\tilde x}_2$, even in component 1 and linear in
+component 2; orders up to $K=L=4$:
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+estimate & footprint 1 & footprint 2 & footp.\ 3 & away & threshold & mask\\
+\midrule
+Lancaster, assumed Gaussian & 450.5 & 6167.0 & 1.4 & 65.8 & 410.9 & 21, none away\\
+Lancaster, normal scores & 773.7 & 3457.2 & 1.1 & 17.8 & 30.2 & 67, none away\\
+bins & 361.6 & 634.2 & 2.8 & 2.4 & 5.8 & 81, none away\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assumed Gaussian, the uncorrected sum on the records away from the footprints is $3.85\times10^{-2}$, forty-eight times the $KL/2B=8.0\times10^{-4}$ of a correct expansion; on the normal scores it is $8.24\times10^{-4}$. The
+permutations keep both distributions, so that they carry the same bias and the significance stays valid: no record away from the footprints enters any mask. But the heavy tails raise the threshold,
+and the wrongly assumed expansion keeps only 21 records, the cores of the footprints, against 67 on the normal scores and 81 on the bins. The normal scores avoid the error without assuming anything:
+they make each marginal Gaussian by construction, from the ranks of the data, so that the Hermite polynomials are orthonormal whatever the distributions.
+
+\paragraph{Code.} \texttt{theory\_figures/make\_dependence\_test.py} implements the estimates on bins and by the truncated Lancaster sum, the permutations and the threshold, and prints every number quoted here;
+\texttt{theory\_figures/make\_misspecified\_test.py} runs the test with the distributions assumed wrongly.
+

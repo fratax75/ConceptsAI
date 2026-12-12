@@ -1,0 +1,12 @@
+(1) kernel of S: matrix product against e^(ell(s')/2) p_xi(s'-s) e^(ell(s)/2): 0.0e+00; symmetric to 5.6e-17; smallest entry 3.41e-24 (positive); psi_0 > 0 everywhere: True
+(2) Eq. 25, held record, middle of 200 samples: against the brute-force conditional 7.6e-13; columns sum to 1 within 3.9e-12; psi_0^2 carried into itself within 5.6e-17
+(3) general form with beta, records that change: against the brute-force conditional 1.4e-16
+(4) held record, D = 0.05, record strength 0.05: mean step / 2D measured 0.7680; grad ln psi_0 = 0.7890; grad ln beta = grad ln(e^(-ell/2) psi_0) = 0.7678
+(4) held record, D = 0.05, record strength 1.0: mean step / 2D measured 3.3607; grad ln psi_0 = 3.7842; grad ln beta = grad ln(e^(-ell/2) psi_0) = 3.3600
+(4) held record, D = 0.01, record strength 0.05: mean step / 2D measured 1.8491; grad ln psi_0 = 1.8704; grad ln beta = grad ln(e^(-ell/2) psi_0) = 1.8490
+(4) held record, D = 0.01, record strength 1.0: mean step / 2D measured 8.1859; grad ln psi_0 = 8.6126; grad ln beta = grad ln(e^(-ell/2) psi_0) = 8.1856
+(4) held record, D = 0.002, record strength 0.05: mean step / 2D measured 4.1984; grad ln psi_0 = 4.2195; grad ln beta = grad ln(e^(-ell/2) psi_0) = 4.1983
+(4) held record, D = 0.002, record strength 1.0: mean step / 2D measured 18.6868; grad ln psi_0 = 19.1112; grad ln beta = grad ln(e^(-ell/2) psi_0) = 18.6866
+(4) records that change, sample 3 of 8: mean step / 2D measured 1.7551; grad ln beta_t = 1.7541
+(5) Eq. 26, theta in ell: finite difference 2.40078302; integral of psi_0^2 dell/dtheta 2.40078302; with the one-sided posterior instead 2.12996630; (1/T) d ln p(z_1:T)/d theta on 400 samples 2.397763
+(5) theta = D, an unknown of the step: finite difference d lambda_0/dD = -0.036510; the formula of Eq. 26 gives 0 (ell does not depend on D)

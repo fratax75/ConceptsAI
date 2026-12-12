@@ -1,0 +1,24 @@
+noise 0.00 tanh(8x)     B=  20: clouds 3.1e-03 | kernel 4.7e-03 | LOO 5.3e-05 (m=3) | Stein 1.6e-03 (m=3) | oracle 5.3e-05 (m=3) | evidence 4.5e-05 (m=3) | db8 2.2e-03
+noise 0.00 tanh(8x)     B=  50: clouds 2.1e-04 | kernel 1.3e-03 | LOO 1.3e-06 (m=3) | Stein 1.8e-05 (m=3) | oracle 1.3e-06 (m=3) | evidence 1.2e-06 (m=3) | db8 2.8e-06
+noise 0.00 tanh(8x)     B= 200: clouds 3.8e-06 | kernel 2.4e-04 | LOO 1.2e-09 (m=3) | Stein 1.9e-08 (m=3) | oracle 9.8e-10 (m=3) | evidence 1.2e-09 (m=3) | db8 8.3e-10
+noise 0.00 max(0,x)     B=  20: clouds 8.3e-04 | kernel 1.7e-03 | LOO 1.5e-04 (m=3) | Stein 2.2e-04 (m=3) | oracle 8.0e-05 (m=3) | evidence 4.0e-04 (m=3) | db8 5.6e-03
+noise 0.00 max(0,x)     B=  50: clouds 1.4e-04 | kernel 1.5e-04 | LOO 3.0e-06 (m=3) | Stein 2.8e-06 (m=3) | oracle 4.0e-07 (m=3) | evidence 2.3e-06 (m=2) | db8 1.7e-06
+noise 0.00 max(0,x)     B= 200: clouds 3.6e-07 | kernel 1.5e-05 | LOO 9.4e-09 (m=2) | Stein 1.0e-08 (m=3) | oracle 5.2e-09 (m=2) | evidence 7.2e-09 (m=2) | db8 1.2e-08
+noise 0.00 |x|          B=  20: clouds 1.1e-04 | kernel 6.6e-03 | LOO 1.1e-04 (m=3) | Stein 2.5e-04 (m=3) | oracle 1.9e-05 (m=2) | evidence 4.9e-04 (m=3) | db8 4.8e-04
+noise 0.00 |x|          B=  50: clouds 2.3e-05 | kernel 4.9e-04 | LOO 2.8e-06 (m=3) | Stein 4.1e-06 (m=3) | oracle 1.7e-06 (m=2) | evidence 2.8e-06 (m=2) | db8 4.1e-06
+noise 0.00 |x|          B= 200: clouds 1.8e-06 | kernel 3.2e-05 | LOO 8.6e-08 (m=2) | Stein 3.1e-07 (m=3) | oracle 6.6e-08 (m=2) | evidence 7.1e-08 (m=2) | db8 2.1e-07
+noise 0.00 sin(3 pi x)  B=  20: clouds 1.4e-01 | kernel 1.7e-01 | LOO 6.7e-03 (m=3) | Stein 5.0e-02 (m=3) | oracle 3.6e-03 (m=3) | evidence 2.7e-03 (m=3) | db8 6.8e-03
+noise 0.00 sin(3 pi x)  B=  50: clouds 8.7e-03 | kernel 3.0e-02 | LOO 9.3e-04 (m=2) | Stein 2.5e-03 (m=3) | oracle 1.1e-05 (m=3) | evidence 1.1e-05 (m=3) | db8 1.9e-04
+noise 0.00 sin(3 pi x)  B= 200: clouds 7.7e-05 | kernel 1.3e-03 | LOO 9.0e-09 (m=3) | Stein 7.7e-08 (m=3) | oracle 9.0e-09 (m=3) | evidence 1.6e-08 (m=3) | db8 1.3e-08
+noise 0.02 tanh(8x)     B=  20: clouds 1.8e-02 | kernel 4.8e-03 | LOO 2.6e-03 (m=3) | Stein 4.2e-03 (m=3) | oracle 9.0e-04 (m=3) | evidence 5.3e-03 (m=2) | db8 2.5e-01
+noise 0.02 tanh(8x)     B=  50: clouds 3.7e-04 | kernel 1.6e-03 | LOO 2.1e-04 (m=3) | Stein 2.9e-04 (m=3) | oracle 2.1e-04 (m=2) | evidence 2.6e-04 (m=3) | db8 1.1e-03
+noise 0.02 tanh(8x)     B= 200: clouds 2.6e-04 | kernel 3.9e-04 | LOO 4.6e-05 (m=3) | Stein 4.6e-05 (m=3) | oracle 4.3e-05 (m=3) | evidence 4.3e-05 (m=3) | db8 5.9e-05
+noise 0.02 max(0,x)     B=  20: clouds 1.5e-03 | kernel 2.9e-03 | LOO 1.0e-03 (m=3) | Stein 4.1e-04 (m=3) | oracle 2.9e-04 (m=3) | evidence 3.3e-04 (m=3) | db8 2.5e-02
+noise 0.02 max(0,x)     B=  50: clouds 4.1e-04 | kernel 5.5e-04 | LOO 2.0e-04 (m=3) | Stein 2.0e-04 (m=3) | oracle 2.0e-04 (m=3) | evidence 2.1e-04 (m=3) | db8 7.3e-04
+noise 0.02 max(0,x)     B= 200: clouds 2.5e-04 | kernel 3.0e-04 | LOO 3.8e-05 (m=3) | Stein 3.2e-05 (m=3) | oracle 3.2e-05 (m=3) | evidence 4.3e-05 (m=3) | db8 5.4e-05
+noise 0.02 |x|          B=  20: clouds 1.7e-03 | kernel 2.9e-03 | LOO 4.9e-04 (m=3) | Stein 7.8e-04 (m=3) | oracle 3.1e-04 (m=2) | evidence 8.0e-04 (m=2) | db8 6.3e-03
+noise 0.02 |x|          B=  50: clouds 2.9e-04 | kernel 6.5e-04 | LOO 1.4e-04 (m=3) | Stein 1.4e-04 (m=2) | oracle 1.1e-04 (m=3) | evidence 2.1e-04 (m=3) | db8 3.0e-04
+noise 0.02 |x|          B= 200: clouds 2.4e-04 | kernel 3.1e-04 | LOO 3.3e-05 (m=2) | Stein 3.3e-05 (m=2) | oracle 3.3e-05 (m=2) | evidence 5.9e-05 (m=2) | db8 6.5e-05
+noise 0.02 sin(3 pi x)  B=  20: clouds 6.7e-02 | kernel 1.0e-01 | LOO 9.1e-03 (m=3) | Stein 2.9e-02 (m=3) | oracle 9.9e-04 (m=3) | evidence 3.9e-03 (m=3) | db8 9.3e-03
+noise 0.02 sin(3 pi x)  B=  50: clouds 7.5e-03 | kernel 2.9e-02 | LOO 1.2e-03 (m=3) | Stein 7.2e-04 (m=3) | oracle 2.2e-04 (m=3) | evidence 3.8e-04 (m=3) | db8 1.1e-03
+noise 0.02 sin(3 pi x)  B= 200: clouds 3.1e-04 | kernel 2.0e-03 | LOO 5.3e-05 (m=3) | Stein 5.3e-05 (m=3) | oracle 5.3e-05 (m=3) | evidence 7.4e-05 (m=3) | db8 8.2e-05

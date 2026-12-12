@@ -1,0 +1,53 @@
+/home/claude/build/theory_figures/check_soliton_template.py:30: RuntimeWarning: overflow encountered in scalar multiply
+  sub = list(sub); Am = np.array([[c[m] * c[n_] / (ks[m] + ks[n_]) for n_ in sub] for m in sub])
+/home/claude/build/theory_figures/check_soliton_template.py:33: RuntimeWarning: invalid value encountered in subtract
+  lt = logs[:, None] - rates[:, None] * u[None, :]; w = np.exp(lt - logsumexp(lt, 0))
+/home/claude/build/theory_figures/check_soliton_template.py:26: RuntimeWarning: overflow encountered in exp
+  c = np.sqrt(2 * ks) * np.exp(ks * xs); logs, rates = [], []
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2349: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/home/claude/build/theory_figures/check_soliton_template.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  sub = list(sub); Am = np.array([[c[m] * c[n_] / (ks[m] + ks[n_]) for n_ in sub] for m in sub])
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py:527: RuntimeWarning: overflow encountered in dot
+  cost_new = 0.5 * np.dot(f_new, f_new)
+/home/claude/build/theory_figures/check_soliton_template.py:34: RuntimeWarning: overflow encountered in square
+  m1 = (w * rates[:, None]).sum(0); m2 = (w * rates[:, None] ** 2).sum(0)
+/home/claude/build/theory_figures/check_soliton_template.py:34: RuntimeWarning: invalid value encountered in multiply
+  m1 = (w * rates[:, None]).sum(0); m2 = (w * rates[:, None] ** 2).sum(0)
+/home/claude/build/theory_figures/check_soliton_template.py:35: RuntimeWarning: overflow encountered in square
+  return c0 + 2 * beta ** 2 * (m2 - m1 ** 2)
+/home/claude/build/theory_figures/check_soliton_template.py:35: RuntimeWarning: invalid value encountered in subtract
+  return c0 + 2 * beta ** 2 * (m2 - m1 ** 2)
+/home/claude/build/theory_figures/check_soliton_template.py:25: RuntimeWarning: overflow encountered in exp
+  beta = np.exp(p[0]); ks = np.exp(p[1:1 + Ns]); xs = p[1 + Ns:1 + 2 * Ns]; c0 = p[-1]
+/home/claude/build/theory_figures/check_soliton_template.py:26: RuntimeWarning: invalid value encountered in multiply
+  c = np.sqrt(2 * ks) * np.exp(ks * xs); logs, rates = [], []
+/home/claude/build/theory_figures/check_soliton_template.py:33: RuntimeWarning: invalid value encountered in multiply
+  lt = logs[:, None] - rates[:, None] * u[None, :]; w = np.exp(lt - logsumexp(lt, 0))
+/home/claude/build/theory_figures/check_soliton_template.py:26: RuntimeWarning: overflow encountered in multiply
+  c = np.sqrt(2 * ks) * np.exp(ks * xs); logs, rates = [], []
+/home/claude/build/theory_figures/check_soliton_template.py:33: RuntimeWarning: overflow encountered in multiply
+  lt = logs[:, None] - rates[:, None] * u[None, :]; w = np.exp(lt - logsumexp(lt, 0))
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+(a) skewed: D* = 1.0, sigma* = 0.5, T = 400
+   free (128 values) : 130 numbers; ln p -37226.3; ln p - (k/2) ln(Tn) -37931.2; record rms error 0.0482; frames rms 0.91 px, lost 0.2%; D 1.108; sigma 0.4961; 186 turns
+   solitons, N = 1   :   6 numbers; ln p -37427.6; ln p - (k/2) ln(Tn) -37460.2; record rms error 0.0430; frames rms 0.99 px, lost 0.0%; D 0.939; sigma 0.4999; 18 turns; beta 2.51, kappa_n [0.283], invariants beta^2 kappa_n^2 [0.504]
+   solitons, N = 2   :   8 numbers; ln p -37346.6; ln p - (k/2) ln(Tn) -37390.0; record rms error 0.0343; frames rms 0.94 px, lost 0.0%; D 0.949; sigma 0.4989; 211 turns; beta 1.44, kappa_n [0.571, 0.303], invariants beta^2 kappa_n^2 [0.678, 0.191]
+   solitons, N = 3   :  10 numbers; ln p -37346.2; ln p - (k/2) ln(Tn) -37400.4; record rms error 0.0346; frames rms 0.94 px, lost 0.0%; D 0.949; sigma 0.4989; 220 turns; beta 1.45, kappa_n [0.567, 0.301, 0.051], invariants beta^2 kappa_n^2 [0.679, 0.191, 0.005]
+   solitons, N = 4   :  12 numbers; ln p -37318.9; ln p - (k/2) ln(Tn) -37384.0  <- chosen; record rms error 0.0219; frames rms 0.86 px, lost 0.0%; D 0.911; sigma 0.4985; 97 turns; beta 1.04, kappa_n [0.838, 0.575, 0.302, 0.073], invariants beta^2 kappa_n^2 [0.76, 0.357, 0.099, 0.006]
+   solitons, N = 5   :  14 numbers; ln p -37318.9; ln p - (k/2) ln(Tn) -37394.8; record rms error 0.0219; frames rms 0.86 px, lost 0.0%; D 0.911; sigma 0.4985; 206 turns; beta 1.04, kappa_n [0.838, 0.575, 0.302, 0.073, 0.001], invariants beta^2 kappa_n^2 [0.76, 0.357, 0.099, 0.006, 0.0]
+(b) flat top: D* = 1.0, sigma* = 0.5, T = 400
+   free (128 values) : 130 numbers; ln p -37214.9; ln p - (k/2) ln(Tn) -37919.7; record rms error 0.0487; frames rms 0.95 px, lost 0.2%; D 0.995; sigma 0.4962; 294 turns
+   solitons, N = 1   :   6 numbers; ln p -37471.5; ln p - (k/2) ln(Tn) -37504.0; record rms error 0.0502; frames rms 0.93 px, lost 0.0%; D 0.887; sigma 0.5009; 22 turns; beta 3.12, kappa_n [0.22], invariants beta^2 kappa_n^2 [0.47]
+   solitons, N = 2   :   8 numbers; ln p -37330.8; ln p - (k/2) ln(Tn) -37374.2  <- chosen; record rms error 0.0263; frames rms 0.82 px, lost 0.0%; D 0.973; sigma 0.4989; 18 turns; beta 1.50, kappa_n [0.537, 0.367], invariants beta^2 kappa_n^2 [0.652, 0.303]
+   solitons, N = 3   :  10 numbers; ln p -37329.2; ln p - (k/2) ln(Tn) -37383.4; record rms error 0.0265; frames rms 0.82 px, lost 0.0%; D 0.974; sigma 0.4988; 17 turns; beta 1.51, kappa_n [0.537, 0.366, 0.06], invariants beta^2 kappa_n^2 [0.656, 0.306, 0.008]
+   solitons, N = 4   :  12 numbers; ln p -37329.2; ln p - (k/2) ln(Tn) -37394.3; record rms error 0.0265; frames rms 0.82 px, lost 0.0%; D 0.974; sigma 0.4988; 17 turns; beta 1.51, kappa_n [0.537, 0.366, 0.06, 0.0], invariants beta^2 kappa_n^2 [0.656, 0.306, 0.008, 0.0]
+   solitons, N = 5   :  14 numbers; ln p -37329.2; ln p - (k/2) ln(Tn) -37405.1; record rms error 0.0265; frames rms 0.82 px, lost 0.0%; D 0.974; sigma 0.4988; 17 turns; beta 1.51, kappa_n [0.537, 0.366, 0.06, 0.0, 0.0], invariants beta^2 kappa_n^2 [0.656, 0.306, 0.008, 0.0, 0.0]
+(c) two peaks: D* = 1.0, sigma* = 0.5, T = 400
+   free (128 values) : 130 numbers; ln p -37289.8; ln p - (k/2) ln(Tn) -37994.6; record rms error 0.0457; frames rms 0.83 px, lost 0.2%; D 1.072; sigma 0.4965; 148 turns
+   solitons, N = 1   :   6 numbers; ln p -37638.7; ln p - (k/2) ln(Tn) -37671.3; record rms error 0.0656; frames rms 1.03 px, lost 0.0%; D 0.920; sigma 0.5027; 23 turns; beta 2.66, kappa_n [0.238], invariants beta^2 kappa_n^2 [0.399]
+   solitons, N = 2   :   8 numbers; ln p -37379.7; ln p - (k/2) ln(Tn) -37423.0  <- chosen; record rms error 0.0303; frames rms 0.81 px, lost 0.2%; D 1.076; sigma 0.4984; 173 turns; beta 1.21, kappa_n [0.643, 0.462], invariants beta^2 kappa_n^2 [0.6, 0.309]
+   solitons, N = 3   :  10 numbers; ln p -37378.1; ln p - (k/2) ln(Tn) -37432.3; record rms error 0.0302; frames rms 0.80 px, lost 0.2%; D 1.076; sigma 0.4984; 173 turns; beta 1.21, kappa_n [0.642, 0.461, 0.067], invariants beta^2 kappa_n^2 [0.602, 0.311, 0.007]
+   solitons, N = 4   :  12 numbers; ln p -37376.4; ln p - (k/2) ln(Tn) -37441.5; record rms error 0.0180; frames rms 0.71 px, lost 0.5%; D 1.088; sigma 0.4984; 297 turns; beta 1.21, kappa_n [0.641, 0.46, 0.46, 0.07], invariants beta^2 kappa_n^2 [0.603, 0.311, 0.311, 0.007]
+   solitons, N = 5   :  14 numbers; ln p -37375.1; ln p - (k/2) ln(Tn) -37451.0; record rms error 0.0164; frames rms 0.72 px, lost 0.5%; D 1.090; sigma 0.4984; 300 turns; beta 1.22, kappa_n [0.639, 0.459, 0.43, 0.081, 0.075], invariants beta^2 kappa_n^2 [0.606, 0.313, 0.274, 0.01, 0.008]

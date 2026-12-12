@@ -1,0 +1,18 @@
+1D: ring of 240, structures (height, width, place) [(1.0, 3.0, 50.0), (0.8, 3.5, 64.0), (1.2, 4.0, 150.0)], white background sigma = 0.25; gamma = 0.1, b^2 = 14.0, D = 1.4000000000000001; the chain finds 3 structures
+   structure at 149.74: nu = 0.89, kappa = 0.235; evidence per sample, chain 0.0611, Rayleigh quotient of the guess 0.0613 / exact (eigenfunction 0) 0.0614; place, chain 149.74 / centre of exact psi^2 149.72; overlap 0.9999
+   structure at 49.62: nu = 0.69, kappa = 0.258; evidence per sample, chain 0.0448, Rayleigh quotient of the guess 0.0453 / exact (eigenfunction 1) 0.0468; place, chain 49.62 / centre of exact psi^2 51.55; overlap 0.9763
+   structure at 64.07: nu = 0.65, kappa = 0.210; evidence per sample, chain 0.0258, Rayleigh quotient of the guess 0.0288 / exact (eigenfunction 2) 0.0196; place, chain 64.07 / centre of exact psi^2 63.32; overlap 0.7913
+   LOBPCG to the 3 leading eigenvectors (tol 1e-6): from the chain 38 iterations, from random vectors 71
+   Ritz in the span of the 3 guesses (one application of S each): evidence 0.0613 / exact 0.0614; overlap with exact eigenfunction 0 0.9999; centre 149.74 / 149.72
+   Ritz in the span of the 3 guesses (one application of S each): evidence 0.0465 / exact 0.0468; overlap with exact eigenfunction 1 0.9987; centre 51.32 / 51.55
+   Ritz in the span of the 3 guesses (one application of S each): evidence 0.0187 / exact 0.0196; overlap with exact eigenfunction 2 0.9938; centre 63.04 / 63.32
+   LOBPCG from the Ritz vectors: 38 iterations
+   200 records, structure at 50: place by the chain, bias +0.53, rms 1.53 px (found 195); centre of the exact eigenfunction on it, bias +4.39, rms 4.66 px (found 185)
+   200 records, structure at 64: place by the chain, bias -0.86, rms 1.74 px (found 166); centre of the exact eigenfunction on it, bias -3.75, rms 4.12 px (found 159)
+   200 records, structure at 150: place by the chain, bias +0.02, rms 0.69 px (found 200); centre of the exact eigenfunction on it, bias +0.01, rms 0.43 px (found 200)
+2D: 64 x 64 periodic, a tilted ellipse (widths 3, 6 at 30 degrees, at (20,22)) and a curved structure (at (44,42)), sigma = 0.15; gamma = 0.1, b^2 = 6.0, D = 0.6000000000000001; the chain finds 2
+   structure at (20.3, 22.3): evidence per sample, Rayleigh quotient of the product guess 0.0324 (a lower bound) / exact 0.0342; centre of exact psi^2 (19.9, 22.2); overlap 0.9866
+   structure at (44.2, 41.7): evidence per sample, Rayleigh quotient of the product guess 0.0183 (a lower bound) / exact 0.0231; centre of exact psi^2 (43.9, 42.9); overlap 0.9572
+   Ritz in the span of the guesses: evidence 0.0324 / exact 0.0342; overlap 0.9866
+   Ritz in the span of the guesses: evidence 0.0183 / exact 0.0231; overlap 0.9572
+   LOBPCG to the 2 leading eigenvectors (tol 1e-6): from the chain 34 iterations, from random vectors 61

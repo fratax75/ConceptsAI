@@ -1,0 +1,18 @@
+practice: agreement of the two footprints with the true ones 0.9998, 0.9998
+task A: floor (the true law through the posteriors of the new records) 0.057 of the variance
+   n = 32 samples of training: error of the law 0.067; error of the predictor 0.088; right class chosen in 5 of 5 draws
+task B: floor (the true law through the posteriors of the new records) 0.021 of the variance
+   n =  3 samples of training: error of the law 0.082; error of the predictor 0.319; right class chosen in 5 of 5 draws
+   n =  4 samples of training: error of the law 0.043; error of the predictor 0.753; right class chosen in 5 of 5 draws
+   n =  6 samples of training: error of the law 0.036; error of the predictor 0.087; right class chosen in 5 of 5 draws
+   n =  8 samples of training: error of the law 0.034; error of the predictor 0.048; right class chosen in 5 of 5 draws
+   n = 16 samples of training: error of the law 0.026; error of the predictor 0.044; right class chosen in 5 of 5 draws
+   n = 32 samples of training: error of the law 0.027; error of the predictor 0.032; right class chosen in 5 of 5 draws
+task C: floor (the true law through the posteriors of the new records) 0.140 of the variance
+   n =  4 samples of training: error of the law 0.478; error of the predictor 1.041
+   n =  6 samples of training: error of the law 0.315; error of the predictor 1.126
+   n =  8 samples of training: error of the law 0.657; error of the predictor 2.062
+   n = 12 samples of training: error of the law 0.226; error of the predictor 0.773
+   n = 16 samples of training: error of the law 0.203; error of the predictor 0.694
+   n = 32 samples of training: error of the law 0.188; error of the predictor 0.567
+   n = 64 samples of training: error of the law 0.170; error of the predictor 0.289

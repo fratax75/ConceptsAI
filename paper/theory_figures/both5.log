@@ -1,0 +1,10 @@
+energy 5.0, background persistence 0.0: spread of the true s 3.97; next-step game 6 coordinates; inside them the footprints 0.948, their derivatives 0.526, the footprints times the gain profile 0.951; a from the span: quotient eigenvalues [0.0085 0.026  0.0325 0.2484], agreement 0.152; stage 1: quotient eigenvalues [0.4034 0.4755 0.5134 0.9929], v at the bumps [0.306 1.323 1.183], agreement of a 0.998, 1 s
+      round 4: evidence per sample -109.854, prior on s 0.55 +- 6.53, v at the bumps [0.944 1.084 0.98 ], a at the bumps [ 0.038 -0.131  0.039], 274 s
+   true generator                        : v at the bumps [1. 1. 1.], a at the bumps [ 0.046 -0.15   0.046], agreement of a 1.000; spread of s 5.65; explains 0.7401
+   true v, no gain, isometric likelihood : v at the bumps [1. 1. 1.], a at the bumps [0. 0. 0.], agreement of a 0.000; spread of s 6.22; explains 0.5919
+   true v, no gain, this likelihood      : v at the bumps [1. 1. 1.], a at the bumps [0. 0. 0.], agreement of a 0.000; spread of s 6.22; explains 0.5919
+   stage 1                               : v at the bumps [0.306 1.323 1.183], a at the bumps [ 0.002 -0.006  0.002], agreement of a 0.998; spread of s 9.85; explains 0.6120
+   stage 2                               : v at the bumps [0.944 1.084 0.98 ], a at the bumps [ 0.038 -0.131  0.039], agreement of a 1.000; spread of s 6.53; explains 0.7346
+   B=100: truth 1.68e-02 | true generator 4.93e-01 | true v, no gain, isometric likelihood 7.55e-01 | true v, no gain, this likelihood 7.55e-01 | stage 1 7.67e-01 | stage 2 5.52e-01
+   B=400: truth 3.19e-04 | true generator 5.82e-01 | true v, no gain, isometric likelihood 7.40e-01 | true v, no gain, this likelihood 7.40e-01 | stage 1 7.46e-01 | stage 2 5.92e-01
+   305 s

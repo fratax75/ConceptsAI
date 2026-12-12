@@ -1,0 +1,8 @@
+error 0.05: n =  5 values: om found 0.703 (true 0.7), spread over the draws 0.063; theta_0/theta_2 = 0.984
+error 0.05: n =  8 values: om found 0.701 (true 0.7), spread over the draws 0.020; theta_0/theta_2 = 0.996
+error 0.05: n = 16 values: om found 0.701 (true 0.7), spread over the draws 0.008; theta_0/theta_2 = 1.001
+error 0.05: n = 64 values: om found 0.701 (true 0.7), spread over the draws 0.002; theta_0/theta_2 = 1.000
+error 0.005: n =  5 values: om found 0.700 (true 0.7), spread over the draws 0.006; theta_0/theta_2 = 0.998
+error 0.005: n =  8 values: om found 0.700 (true 0.7), spread over the draws 0.002; theta_0/theta_2 = 0.999
+error 0.005: n = 16 values: om found 0.700 (true 0.7), spread over the draws 0.001; theta_0/theta_2 = 1.000
+error 0.005: n = 64 values: om found 0.700 (true 0.7), spread over the draws 0.000; theta_0/theta_2 = 1.000

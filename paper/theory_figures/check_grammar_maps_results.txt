@@ -1,0 +1,67 @@
+A. WHY THE MOTIONS OF THE PLANE DID NOT ASK FOR A STATED GRAMMAR
+A1. An implementation carries its grammar. The three matrices of the plane on the points (x, y, 1), multiplied:
+    [J, p_x] = -1 p_y ; [J, p_y] = +1 p_x ; [p_x, p_y] = 0 (largest constant 0e+00) ; remainder outside the three letters 0e+00
+    the same constants from the matrices on the functions 1, x, y: largest difference 0e+00
+A2. Small steps hide the order. A turn by theta, then a shift by a, against the shift, then the turn: the two ends differ by a shift of
+    theta =   1.5 deg, a =   1 px:  0.026 px (2 a sin(theta/2) =  0.026)   one step of the grid of the game
+    theta =  12.0 deg, a =   8 px:  1.672 px (2 a sin(theta/2) =  1.672)   the whole range of the grid
+    theta =  90.0 deg, a =   8 px: 11.314 px (2 a sin(theta/2) = 11.314)   a step that is not small
+    in general, for steps of size eps in both letters, (what the order changes) / (what the step does):
+    eps = 0.30: ratio 0.17299 = 0.577 eps
+    eps = 0.10: ratio 0.05773 = 0.577 eps
+    eps = 0.03: ratio 0.01732 = 0.577 eps
+    eps = 0.01: ratio 0.00577 = 0.577 eps
+A3. The step of the walk adds in the chart (s_y, s_x, theta). The composition of the plane is (t, theta)(dt, dtheta) = (t + R(theta) dt, theta + dtheta):
+    D of the two shifts = [2.0, 2.0]: | R D R^T - D | at 12 deg = 0.000
+    D of the two shifts = [2.0, 1.0]: | R D R^T - D | at 12 deg = 0.203
+    with the same D for the two shifts, to add in the chart is the composition, exactly; otherwise to first order in the step.
+A4. What can be visited. Frames of the grid of the first step: 17 x 17 x 17 = 4913. Strings of T words out of V:
+    V =   10, T = 3: 1.0e+03
+    V =   10, T = 5: 1.0e+05
+    V =   50, T = 3: 1.2e+05
+    V =   50, T = 5: 3.1e+08
+    V = 1000, T = 5: 1.0e+15
+
+B. ONE GRAMMAR, SEVERAL LANGUAGES
+B1 (G9). One concept, two orders of the words. Language X writes every x to the left, language P every p to the left. The only rule is [p, x] = 1.
+    x p         in X: + x p                        in P: + p x -1                       there and back: same ; on a function, X - P = 0
+    x^2 p^2     in X: + x^2 p^2                    in P: + p^2 x^2 -4 p x +2            there and back: same ; on a function, X - P = 0
+    (x p)(x p)  in X: + x^2 p^2 + x p              in P: + p^2 x^2 -3 p x +1            there and back: same ; on a function, X - P = 0
+    p^2 + x^2   in X: + x^2 + p^2                  in P: + x^2 + p^2                    there and back: same ; on a function, X - P = 0
+    [p^3, x^3]  in X: +9 x^2 p^2 +18 x p +6        in P: +9 p^2 x^2 -18 p x +6          there and back: same ; on a function, X - P = 0
+B2 (G10). One grammar, two alphabets. The second language has three letters that are an unknown mixture M of J, p_x, p_y; the learner has the two tables of constants only.
+    M = [[2.041, -2.556, 0.418], [-0.568, -0.453, -0.216], [-2.02, -0.232, -0.865]] (determinant 0.512)
+    what does not depend on the alphabet: signs of the form of Killing (+, -, 0), number of independent commutators, freedom of a dictionary
+    G2  x, p, 1                       Killing (0, 0, 3) ; commutators 1 ; freedom 6
+    G3  J, p_x, p_y                   Killing (0, 1, 2) ; commutators 2 ; freedom 4
+    G3  in the second alphabet        Killing (0, 1, 2) ; commutators 2 ; freedom 4
+    turns of space                    Killing (0, 3, 0) ; commutators 3 ; freedom 3
+    degree two: x^2/2, xp+1/2, p^2/2  Killing (2, 1, 0) ; commutators 3 ; freedom 3
+    dictionaries found from the two tables alone (each is exact: it carries one table into the other):
+      N = [[2.041, -1.845, -1.811], [-0.568, 0.099, -0.588], [-2.02, 1.036, -0.892]] ; remainder 4e-15 ; distance from the true M: 2.23
+      N = [[2.041, -0.255, 0.016], [-0.568, 0.247, 1.15], [-2.02, 0.461, 2.774]] ; remainder 6e-15 ; distance from the true M: 3.64
+      N = [[2.041, -0.014, 0.188], [-0.568, 0.222, 1.095], [-2.02, 0.323, 2.595]] ; remainder 7e-15 ; distance from the true M: 3.46
+    they differ: the grammar fixes the dictionary up to its own symmetries. In all of them the first column, how much of the turn each letter holds, is the same.
+      a change of the direction of the axes (0.4 rad)                  changes the table of G3 by 0.0e+00
+      a change of the unit of length (x 2.5)                           changes the table of G3 by 0.0e+00
+      a change of the centre of the turn (J + 0.7 p_x - 1.1 p_y)       changes the table of G3 by 0.0e+00
+      a change of left and right (J to -J, p_y to -p_y)                changes the table of G3 by 0.0e+00
+      a change of for contrast, a shear of the shifts (p_x + 0.5 p_y)  changes the table of G3 by 5.0e-01
+    the first three are the four continuous freedoms counted above (the centre counts for two); the fourth is the mirror.
+    two words told (the first two rows of M), and the rule [e'_1, e'_2] of the second language: the third word follows, error 2.2e-16
+B3 (G11). One grammar, two implementations: the maps S with S A = B S for every letter.
+    turns of space on vectors, and the same in another basis: 1 map ; it is the change of basis up to a number (overlap 1.000000000000)
+    turns of space on vectors, and on a spin one half with a scalar (same constants: difference 2e-16): 0 map
+    a number says so before trying: the invariant of degree two is [2.0, 2.0, 2.0] on the first and [-0.0, 0.75, 0.75] on the second
+    motions of the plane on the points (x, y, 1), and on the functions 1, x, y: 1 map, of rank 1 : [[0.0, 0.0, 1.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+    it keeps one number of the three (the 1 of the point goes to the function 1): a map that keeps the rules and loses the rest.
+B4 (G12). What a translation that keeps the rules can lose: letters that go together (closed under the commutator with every letter).
+    G2              with x: 2 of 3 ; with p: 2 of 3 ; with 1: 1 of 3
+    G3              with J: 3 of 3 ; with p_x: 2 of 3 ; with p_y: 2 of 3
+    turns of space  with L_1: 3 of 3 ; with L_2: 3 of 3 ; with L_3: 3 of 3
+    degree two      with x^2/2: 3 of 3 ; with xp+1/2: 3 of 3 ; with p^2/2: 3 of 3
+    G2 with the letter 1 dropped: the largest constant left is 0 : x and p commute, which is G1. To forget the order is such a translation.
+B5. Two languages on one frame (the harmonic model of text). ln Z(u) - ln Z(0) = (1/2) U G U, G = (precision of the walk + c)^(-1).
+    language 1: 3.7469177876 ; language 2, frame s' = A s, vectors u' = A^(-T) u, walk and potential carried along: 3.7469177876 ; difference 4.4e-16
+    the vectors changed and the walk and the potential kept: 6.5629621414 : a different text. The freedom left is the maps A that keep D and c.
+    with D and c the same in every direction, a rotation of the vectors by 0.7 rad: 4.0705749812 against 4.0705749812 (difference 8.9e-16): any rotation is a dictionary.

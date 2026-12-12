@@ -1,0 +1,88 @@
+% Archived: Section 4.1, the resolution of the training set and the catastrophe of the short wavelengths (working derivation; tests in make_planck_*.py).
+\subsection{The resolution of the training set and the catastrophe of the short wavelengths (working derivation)}\label{sec:planck}
+
+The expansion of Eq.~\eqref{eq:L-cloud} stops at the second order because the higher orders alternate in sign and leave the energy unbounded below, and the orders beyond are supplied by a smoothness
+term, which costs the parameters $\lambda$ and $m$. The difficulty is that of a classical field at short wavelengths. In the modes of the field, a Gaussian prior gives each mode a variance inverse to its
+weight in the energy; the field term weighs a mode of wavevector $\mathbf k$ by $\Sigma k^2$, so that at short wavelengths the modes share the variance as in the equipartition of energy, and the variance of
+the field at a point, the sum over the modes, diverges in more than one component, the field of a point source being infinite. It is the catastrophe of the short wavelengths of the classical
+radiation of a black body, and the smoothness term cures it as a cutoff would, by a power of $k$. We derive here the cure that the training set itself provides.
+
+The error over the clouds need not be expanded. With the response known only at the samples, its exact average over the clouds of Eq.~\eqref{eq:L-record} is
+\begin{equation}\label{eq:R-exact}
+\begin{aligned}
+U_{\rm cl}[\hat F]&=\frac1{2B}\sum_t\int p_\xi(\boldsymbol\xi\,|\,\tilde{\mathbf x}_t)\,\big(F_t-\hat F(\tilde{\mathbf x}_t+\boldsymbol\xi)\big)^2d\boldsymbol\xi=\frac12\int\sum_tg_t(\tilde{\mathbf x})\,\big(F_t-\hat F(\tilde{\mathbf x})\big)^2d\tilde{\mathbf x},\\
+g_t(\tilde{\mathbf x})&=\frac1Bp_\xi(\tilde{\mathbf x}-\tilde{\mathbf x}_t\,|\,\tilde{\mathbf x}_t),
+\end{aligned}
+\end{equation}
+and its minimum with respect to $\hat F$, where the functional derivative $-\sum_tg_t(\tilde{\mathbf x})\big(F_t-\hat F(\tilde{\mathbf x})\big)$ vanishes, is
+\begin{equation}\label{eq:R-average}
+\hat F(\tilde{\mathbf x})=\frac{\sum_tg_t(\tilde{\mathbf x})\,F_t}{\sum_tg_t(\tilde{\mathbf x})} .
+\end{equation}
+The clouds are Gaussian, with the second moment measured at each sample,
+\begin{equation}\label{eq:R-gauss}
+p_\xi(\boldsymbol\xi\,|\,\tilde{\mathbf x}_t)=\frac{1}{(2\pi)^{N/2}\det\Sigma(\tilde{\mathbf x}_t)^{1/2}}\,e^{-\frac12\boldsymbol\xi^\top\Sigma^{-1}(\tilde{\mathbf x}_t)\boldsymbol\xi}.
+\end{equation}
+In the mean over the training sets, whose $B$ samples fall with the density $p(\tilde{\mathbf x})$ of the contexts, the sums over the samples in Eq.~\eqref{eq:R-average} become integrals over the context,
+$\sum_tg_t(\tilde{\mathbf x})\,F_t\to\int p(\tilde{\mathbf y})\,p_\xi(\tilde{\mathbf x}-\tilde{\mathbf y}\,|\,\tilde{\mathbf y})\,F(\tilde{\mathbf y})\,d\tilde{\mathbf y}$ and $\sum_tg_t(\tilde{\mathbf x})\to\bar p(\tilde{\mathbf x})$, the density of Eq.~\eqref{eq:L-record}, the mean of the ratio taken as the ratio of the means, to
+leading order in the fluctuations of the training set. Substituted into Eq.~\eqref{eq:R-average}, they give the prediction as the response seen at the resolution of the training set, a smoothing
+$\mathcal S$ by the clouds; for a uniform density $p_0$ and the same cloud everywhere, $\Sigma_{ab}=\sigma^2\delta_{ab}$, a convolution, which, with $\hat{\mathcal F}(\mathbf k)$ and $\mathcal F(\mathbf k)$ the Fourier transforms of
+$\hat F$ and $F$, filters each mode:
+\begin{equation}\label{eq:R-filter}
+\hat F(\tilde{\mathbf x})=(\mathcal SF)(\tilde{\mathbf x})=\frac1{\bar p(\tilde{\mathbf x})}\int p(\tilde{\mathbf y})\,p_\xi(\tilde{\mathbf x}-\tilde{\mathbf y}\,|\,\tilde{\mathbf y})\,F(\tilde{\mathbf y})\,d\tilde{\mathbf y},\qquad \hat{\mathcal F}(\mathbf k)=e^{-\sigma^2k^2/2}\,\mathcal F(\mathbf k) :
+\end{equation}
+the wavelengths longer than the cloud pass, and the shorter ones are suppressed exponentially. Where the density and the clouds vary slowly on the scale of a cloud, $\mathcal S$ acts at each
+context as the convolution with the local cloud, of filter $e^{-\mathbf k^\top\Sigma(\tilde{\mathbf x})\mathbf k/2}$. The field term of Eq.~\eqref{eq:L-potential}, the energy of the gradient of the field measured by the
+clouds, gives instead, with the smoothness term set aside, $\lambda=0$, and for uniform density and clouds, the field equation, Eq.~\eqref{eq:L-field} at $\beta=B/s^2$, $(1-\sigma^2\nabla^2)\hat F=F$, that is
+$\hat{\mathcal F}=\mathcal F/(1+\sigma^2k^2)$: a suppression of the short wavelengths by a power. Its first order in $\sigma^2k^2$, $1-\sigma^2k^2$, is twice that of Eq.~\eqref{eq:R-filter}, $1-\sigma^2k^2/2$; the difference is the third term of
+Eq.~\eqref{eq:L-cloud}, the residual times the curvature, neglected in Eq.~\eqref{eq:L-potential}, which kept gives $\hat F=F+\frac12\sigma^2\nabla^2F$, the first order of Eq.~\eqref{eq:R-filter}.
+
+The clouds can be read instead as a prior on the field. Take the responses at the samples only, $F_t=F(\tilde{\mathbf x}_t)+\eta_t$, with errors $\eta_t$ Gaussian of variance $s^2$, independent of the
+response and from sample to sample: the probability of the responses given the field is the product of the probabilities of the errors, $p(\mathsf F\,|\,\hat F)\propto\exp\big(-\sum_t(F_t-\hat F(\tilde{\mathbf x}_t))^2/2s^2\big)$,
+with $\mathsf F=(F_1,\dots,F_B)^\top$ the responses of the samples. Take for the field a Gaussian prior, $p(\hat F)\propto\exp\big(-\frac12\int\hat F\,\mathcal A\,\hat F\,d\tilde{\mathbf x}\big)$, with $\mathcal A$ an operator
+to be found. By the rule of Bayes the probability of the field given the responses is the product of the two Gaussians, and minus its logarithm the sum of their exponents; the sum over the samples
+is an integral with their distribution $p_t$ of Eq.~\eqref{eq:L-record}, which in the mean over the training sets is the density of the contexts, $p_t\to p$; and for a uniform density $p_0$ and the same cloud
+everywhere the operator is the same at every context and acts on each mode by multiplication, by its symbol $\mathcal A(\mathbf k)$, so that by the theorem of Parseval, the integral of a product being that of the
+products of the modes,
+\begin{equation}\label{eq:R-modes}
+\begin{aligned}
+Q_{\rm cl}[\hat F]&=\sum_t\frac{\big(F_t-\hat F(\tilde{\mathbf x}_t)\big)^2}{2s^2}+\frac12\int\hat F\,\mathcal A\,\hat F\,d\tilde{\mathbf x}\\
+&=\frac B{2s^2}\int p_t(\tilde{\mathbf x})\,\big(F(\tilde{\mathbf x})-\hat F(\tilde{\mathbf x})\big)^2d\tilde{\mathbf x}+\frac12\int\hat F\,\mathcal A\,\hat F\,d\tilde{\mathbf x}\\
+&\to\frac B{2s^2}\int p(\tilde{\mathbf x})\,\big(F(\tilde{\mathbf x})-\hat F(\tilde{\mathbf x})\big)^2d\tilde{\mathbf x}+\frac12\int\hat F\,\mathcal A\,\hat F\,d\tilde{\mathbf x}\\
+&=\frac12\int\Big(\frac{Bp_0}{s^2}\,|\mathcal F(\mathbf k)-\hat{\mathcal F}(\mathbf k)|^2+\mathcal A(\mathbf k)\,|\hat{\mathcal F}(\mathbf k)|^2\Big)\frac{d\mathbf k}{(2\pi)^N},
+\end{aligned}
+\end{equation}
+with $F$ at the samples, in the second line, the responses with their errors. The density weighs the error on the responses: with $Bp$ samples in each unit volume of the
+context, each with an error of variance $s^2$, the error per unit volume is $n_0=s^2/Bp$, and the variance of a mode under the prior is the inverse of the symbol, $C(\mathbf k)=1/\mathcal A(\mathbf k)$. The minimum of $Q_{\rm cl}$ solves $(n_0^{-1}+\mathcal A)\hat F=n_0^{-1}F$, and in the
+modes $\hat{\mathcal F}=\mathcal F\,C/(C+n_0)$. The two readings give the same field, the error averaged over the clouds of Eq.~\eqref{eq:R-filter} and the error at the samples with the prior, for every response if
+and only if $(n_0^{-1}+\mathcal A)^{-1}n_0^{-1}=\mathcal S$, that is $\mathcal A=n_0^{-1}(\mathcal S^{-1}-1)$. The operator of a Gaussian prior must be symmetric, and $\mathcal S$ of Eq.~\eqref{eq:R-filter} is not where the clouds vary,
+each sample's cloud weighing the pair of contexts differently; the overlap of the clouds is made symmetric by giving each pair of contexts the mean of their two clouds and of their two
+densities, $W(\tilde{\mathbf x},\tilde{\mathbf y})=\frac12\big(\bar p(\tilde{\mathbf x})+\bar p(\tilde{\mathbf y})\big)\,\mathcal N\big(\tilde{\mathbf x}-\tilde{\mathbf y};\frac12(\Sigma(\tilde{\mathbf x})+\Sigma(\tilde{\mathbf y}))\big)$, as local covariances are knitted into a global one~\cite{paciorek2006}, which changes $\mathcal S$ only at
+the first order in the gradients of the clouds. With $R$ the multiplication by $r(\tilde{\mathbf x})=\int W(\tilde{\mathbf x},\tilde{\mathbf y})\,d\tilde{\mathbf y}$, the smoothing is $\mathcal S=R^{-1}W$, the error per unit volume $n_0=s^2/Br$, and the
+prior, symmetric and positive, and for uniform density and clouds the variance of the modes,
+\begin{equation}\label{eq:R-planck}
+\begin{gathered}
+\mathcal A=\frac B{s^2}\big(RW^{-1}R-R\big),\qquad C=\mathcal A^{-1}=\frac{s^2}B\Big[(R-W)^{-1}-R^{-1}\Big],\\
+C(\mathbf k)=\frac{n_0}{e^{\sigma^2k^2/2}-1},\qquad \mathcal A=\frac1{n_0}\Big(e^{-\sigma^2\nabla^2/2}-1\Big)=\frac1{n_0}\sum_{n\ge1}\frac1{n!}\Big(\frac{\sigma^2}2\Big)^n(-\nabla^2)^n :
+\end{gathered}
+\end{equation}
+averaging the error over the clouds is the same as a prior on the field with the error at the samples alone, and the prior is the clouds rewritten: the inverse of $R-W$, the
+Laplacian of the graph that joins the contexts whose clouds overlap, less its diagonal. Where the density and the clouds vary
+slowly, the variance of a mode at each context is that of the local cloud and the local density, $C(\tilde{\mathbf x},\mathbf k)=n_0(\tilde{\mathbf x})/(e^{\mathbf k^\top\Sigma(\tilde{\mathbf x})\mathbf k/2}-1)$, anisotropic where the clouds are.
+
+The variance has the form of the occupation of a mode in the statistics of Bose and Einstein, $1/(e^{\epsilon/T}-1)$, with $\mathbf k^\top\Sigma\mathbf k/2$ in the place of $\epsilon/T$: at long wavelengths, $C\simeq2n_0/\mathbf k^\top\Sigma\mathbf k$,
+the equipartition of the field term, the limit of Rayleigh and Jeans; at short wavelengths, $C\simeq n_0e^{-\mathbf k^\top\Sigma\mathbf k/2}$, the limit of Wien, the modes shorter than the cloud frozen out, and the variance of
+the field at a point finite in any number of components. The cloud plays the part of the thermal wavelength, and the operator of the energy, $\mathbf k^\top\Sigma\mathbf k/2$ the energy of a free particle of
+mass tensor $\Sigma^{-1}$, is that of the imaginary time of Section~\ref{sec:field} carried to all orders. Its expansion contains every degree of the derivatives, with coefficients fixed by the cloud: the first is
+the field term with $\Sigma/2$ in the place of $\Sigma$, the factor that the term neglected in Eq.~\eqref{eq:L-potential} accounts for, and the others replace the smoothness term, with no $\lambda$ and no $m$. The
+expansion of the energy over the cloud, Eq.~\eqref{eq:L-cloud}, alternates in sign and diverges; the expansion of the inverse of the filter, Eq.~\eqref{eq:R-planck}, has only positive terms and converges.
+
+The modes that the prior keeps are those with $\mathbf k^\top\Sigma\mathbf k\lesssim1$, about $\int d\tilde{\mathbf x}/\det\Sigma^{1/2}$ of them, the number of the cells of the clouds, $(L/\sigma)^N$ for uniform clouds in a context of size
+$L$, which take $N\log_2(L/\sigma)$ bits to address, the first term of the complexity of Eq.~\eqref{eq:L-samples} with the cloud in the place of the correlation length. The derivation makes two approximations. The local form of Eq.~\eqref{eq:R-planck} takes the clouds that
+overlap at a context to be alike, the density and the second moment changing little over the width of one cloud, the approximation of the local density, or the first order of an expansion in
+the gradients: $\sigma|\nabla\ln p|\ll1$ and $|\nabla\sigma|\ll1$, which, with the clouds set by the spacing of the samples, $\sigma\propto(Bp)^{-1/N}$ and so $|\nabla\sigma|=\sigma|\nabla\ln p|/N$, are the one condition that the density
+change little over the spacing of the samples. It holds better as the training set grows, and fails at the edges of the data and where the density changes abruptly, where the prior of the graph of the clouds
+still holds and only its local form errs, at first order in $\sigma|\nabla\ln p|$; the locality of $\mathcal S$ is not an approximation, each cloud decaying exponentially beyond its width.
+The integrals that replace the sums over the samples are their means over the training sets: a cloud, of the size of the spacing, holds about one sample, so that the sums fluctuate at order one
+from one training set to another, and the prior of Eq.~\eqref{eq:R-planck} is that of the smoothing averaged over the training sets, not of each. Whether this prior, with $\Sigma$ the measured moment of the
+clouds, learns as Eq.~\eqref{eq:L-samples} requires is to be tested.
+

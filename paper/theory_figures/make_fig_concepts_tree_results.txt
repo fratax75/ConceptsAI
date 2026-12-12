@@ -1,0 +1,3 @@
+record  1: correlation with the scene 0.979 once turned and shifted (0.979 as it is); what is left: 0.22 of the spread of the scene
+record 18: correlation with the scene 0.991 once turned and shifted (0.689 as it is); what is left: 0.14 of the spread of the scene
+record 36: correlation with the scene 0.982 once turned and shifted (0.395 as it is); what is left: 0.21 of the spread of the scene

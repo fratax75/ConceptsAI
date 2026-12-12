@@ -1,0 +1,6 @@
+(3) invariants along a stream (gamma = 0.1, D = 1.0, b^2 = 10.0): applications of S_t to reach lambda_0 within 1e-6 / an overlap of 0.9999 with psi_0: from a flat vector, median 190 / 160 (90th percentile 500 / 500); from the eigenvector of the record before, carried by the step, median 62 / 40 (90th percentile 356 / 339)
+(4) records that do not follow each other: frames independent and uniform, T = 400, sigma* = 0.5; sigma from the MAD 0.540
+   start point         | EM     :  514 maps; ln p -38565.80; sigma 0.4972; reference record rms error 0.048; frames: lost (> 3 px) 0.8%, rms of the rest 0.84 px; evidence monotone True
+   start point         | SQUAREM:  303 maps; ln p -38565.80; sigma 0.4972; reference record rms error 0.048; frames: lost (> 3 px) 0.8%, rms of the rest 0.84 px; evidence monotone True
+   start random record | EM     :  317 maps; ln p -38565.80; sigma 0.4972; reference record rms error 0.048; frames: lost (> 3 px) 0.8%, rms of the rest 0.84 px; evidence monotone True
+   start random record | SQUAREM:  189 maps; ln p -38565.80; sigma 0.4972; reference record rms error 0.048; frames: lost (> 3 px) 0.8%, rms of the rest 0.84 px; evidence monotone True

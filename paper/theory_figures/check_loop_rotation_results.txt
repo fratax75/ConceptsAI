@@ -1,0 +1,3 @@
+three frame parameters (two shifts, one turn on 24 angles), 32 x 32, T = 200; D* = (1.0, 1.0, 0.5) (rounded walk: 1.103, 1.068, 0.616); sigma* = 0.4; start: sigma from the MAD 0.407, D = (3, 3, 2), a point at the centre
+  EM: 156 maps; D = (1.103, 1.103, 0.557), sigma 0.4001; reference record rms error 0.032 (up to a turn of 180 degrees and a shift); peak 0.81 (true 1.00); evidence monotone False; ln p -103926.4
+  SQUAREM: 222 maps; D = (1.095, 1.064, 0.610), sigma 0.4001; reference record rms error 0.032 (up to a turn of 180 degrees and a shift); peak 0.82 (true 1.00); evidence monotone False; ln p -103932.1
