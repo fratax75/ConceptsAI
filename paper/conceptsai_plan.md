@@ -1,7 +1,9 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 11:00)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 11:15)
 
-This file is the starting point for a new chat. It goes with the package `paper_handover_2026-12-10.zip`
-(manuscript, SI, notes, reading lists, check scripts, the Python prototype). Upload both to the new chat.
+This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
+notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
+archive). A new chat attaches the repository (`add_repo fratax75 ConceptsAI`, push access), clones it, and reads this file (it is `paper/conceptsai_plan.md` there and
+`claude/conceptsai_plan.md` in the claude.ai project; the two are kept identical). No upload is needed.
 
 ## 1. Decisions of the user (2026-12-09)
 
@@ -276,5 +278,8 @@ each sentence. More steps, each one under control.
   the fixed points of a transformer, reference `geva2021` added (read in part, recorded in the bib's comment); archived as
   `archive/games_of_concepts_before_fixed_points_line_2026-12-12.tex`; equation numbers unchanged; the `.aux` committed to the code (`a1f8a18`); `equation_check.md` §41 and
   `handover_summary.md` §2b record it; the changed files sent to the user as `manuscript_edit_2026-12-12.zip`. **The manuscript lives in the package on both sides, not
-  in the repository:** the user has the zip; Claude's copy is `/home/claude/handover/` (a new chat needs the package uploaded again, or the manuscript put in the repository,
-  which Claude proposed).
+  in the repository:** the user has the zip; Claude's copy is `/home/claude/handover/`.
+- **12-12, 11:15 (user): the package moved into the repository as `paper/`** (`aa5f4f8`, 22 MB, 459 files; `paper/README.md` lists it and restates the rules);
+  `tools/build_paper.sh` compiles the manuscript and the SI, puts the PDFs in `paper/` and the `.aux` in `docs/manuscript/`, and regenerates `docs/equations.dox`
+  (run on 12-12: 46 and 29 pages, no undefined reference, the `.aux` unchanged). The manuscript is edited in `paper/` from now on, still archived in `paper/archive/`
+  before each edit; `/home/claude/handover/` is no longer used.
