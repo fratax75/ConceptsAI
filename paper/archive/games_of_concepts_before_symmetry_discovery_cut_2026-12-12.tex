@@ -1,0 +1,667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{theory_figures/}{figs/}}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,filecolor=red]{hyperref}
+\externaldocument[SI-]{games_of_concepts_si}
+\newcommand{\SIsec}[1]{SI, Section~\ref{SI-#1}, \emph{\nameref{SI-#1}}}
+
+\newtcolorbox{keyresult}{colback=yellow!6,colframe=Dandelion!80!black,
+  boxrule=0.6pt,arc=1mm,breakable}
+
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Conceptual learning and its learner via nonlinear games of knowledge}
+\author{}
+\date{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.2ex minus 0.1ex}
+\usepackage{lineno}
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}{\linenomath\csname old#1\endcsname}{\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}\patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}\patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}\patchBothAmsMathEnvironmentsForLineno{multline}}
+
+\begin{document}
+\linenumbers
+\maketitle
+
+\begin{abstract}
+% to be written at the end
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==========================================================================
+\section*{Notation}\addcontentsline{toc}{section}{Notation}
+
+Four kinds of index are used:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index & Range & Labels\\
+\midrule
+$t$ & $0\le t\le B$ (or $1,\dots,B$) & sample counter; never summed implicitly\\
+$i,j,k,l$ & $1,\dots,M$ & the records, and their dual readings\\
+$a,b,c,d$ & $1,\dots,N$ & the components of an input, and the concepts not yet known\\
+$o$ & $1,\dots,L$ & the channels of the response\\
+\bottomrule
+\end{tabular}
+\end{center}
+A repeated index, once up and once down, is summed (Einstein's convention). \textbf{Bold} symbols are whole vectors, without indices, and plain
+symbols with indices are their components: $\mathbf z$ has components $z_i$ and $\mathbf y$ has components $y_a$; products of vectors are written as contractions of their components, such as $a^iz_i$ for any coefficients $a^i$. Recorded quantities carry a lower index, $y_a$, $z_i$; their dual readings, the
+coefficients of the response and its derivatives an upper one; metrics and covariances have lower indices, their inverses upper ones. $B$ is the number of samples, or their duration when time is treated as continuous. The scalar product
+of two functions of the samples is the average of their product over the samples, $(f,h)=\frac1B\int_0^Bf(t)\,h(t)\dd t$ (a sum over the samples, divided by $B$, when they are counted one by one), and
+$\avg{\cdot}$ is the ensemble average over the distribution of the fields at one time, to which $(\cdot,\cdot)$ tends on a long record, by stationarity and ergodicity.
+
+%==========================================================================
+%==========================================================================
+\section{The goal and the setting}\label{sec:goal}
+
+The goal is a theory of learning that builds on itself, with its implementation: a scheme in which what has been learned is used to learn what is more complex, at a cost that can be
+sustained as the scheme grows.
+
+Following the human experience, the learning of one task is taken in two stages, \textbf{training} and \textbf{practice}. Training is what teaching is to a person. An unknown function $\mathbf F$
+is recorded as a \textbf{response} of $L$ channels, one value per channel and sample, each with an error $\eta_o$,
+\begin{equation}\label{eq:response}
+F_o(t)=\tilde F_o(t)+\eta_o(t),\qquad o=1,\dots,L,
+\end{equation}
+where $\tilde F_o(t)$ is the true value of the function at the sample, and $t$ is the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each other, as
+along a recording, $t$ is also their time. What is observed are the \textbf{records}, $M$ quantities $z_i(t)$ on a grid, such as the pixels of an image or the samples of a sound,
+and in training each record comes with its response: the samples of training are labelled. Practice is what exercises are to a person. It is a stream of records alone, with no response,
+continuous in time, each record following the one before. Training is much shorter than practice, as experience has it. In the language of machine learning and statistics, the records are
+the observations, the inputs of a model, and the response is the target, or label.
+
+The setting is what a record contains. The records live in a space of their own, the \textbf{embedding space}, and
+\begin{equation}\label{eq:observation}
+z_i(t)=\tilde z_i(t)+e_i(t).
+\end{equation}
+The first term, $\tilde z_i(t)$, is the true value of the record. It changes from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed, and the true
+value of the response changes with it, in a manner that is not known and need not be linear. The second, $e_i(t)$, is the \textbf{background},
+what the records hold besides: a process independent of the first, with nothing in it to be learned. Nothing is assumed of the true record. What it is made of is what the theory has to
+find, and the answer of Section~\ref{sec:C-hidden} is concepts: the $N$ ways are the positions of the sample along them.
+
+The problem has been met before, under other names. To follow, through records that each tell little, something that persists from one record to the next is the problem of
+filtering~\cite{zakai1969}. Summed over the histories of what persists, it is the sum over paths of Feynman and Kac~\cite{kac1949}, the partition function of a polymer in a random medium
+and the growth of a surface~\cite{kpz1986}, and the diffusion that Schr\"odinger set beside the wave function~\cite{schrodinger1931}; and when the weight of the histories is itself the most
+probable one, it is the nonlinear Schr\"odinger equation with its solitons~\cite{krajenbrink2021}. These are one structure, a variable that persists and a weight on each of its histories,
+and each of these fields has developed a part of its mathematics. This work brings those parts together.
+
+%==========================================================================
+\section{First-principles learning from fixed points}\label{sec:predictor}
+
+The learning of practice today uses a \textbf{predictor}: a function $P_o(\mathbf y)$ of an input $\mathbf y$ of $N$ components that returns a target. The target is a label of training, Eq.~\eqref{eq:response}, or a part of
+the data that a pretext game sets as target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the
+records. The predictor is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this section studies learning from
+fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to extend it.
+
+The predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the samples. It is defined as a field, the solution of an equation on the
+space of the input whose sources are the samples. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its derivatives, the
+scale of the prior fixed by the evidence, and the Gaussian fields of the Mat\'ern family as priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
+From $B$ samples $(\mathbf y(t),F_o(t))$, with the targets of error variance $s_o^2$, the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes
+its constants,
+\begin{equation}\label{eq:L-field}
+\Big[\beta\Big(-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda\,(-\nabla^2)^m\Big)+\frac1{s_o^2}\sum_t\delta(\mathbf y-\mathbf y(t))\Big]P_o=\frac1{s_o^2}\sum_t F_o(t)\,\delta(\mathbf y-\mathbf y(t)) ,
+\end{equation}
+\begin{equation}\label{eq:L-theta}
+\hat\theta=\arg\max_\theta\,\ln p(\mathsf F_o\,|\,\theta),\qquad \theta=(m,\lambda,\beta,s_o^2),
+\end{equation}
+with $\partial^a=\partial/\partial y_a$. A new input is a sample and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a sample stands, its \textbf{cloud}, measured on the samples, with
+$\bar p$ the samples smoothed by their clouds; $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the samples do not resolve; $\beta$ is the inverse temperature of the
+prior; and $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ are the targets, whose probability with the field integrated out is the evidence. The four constants are those that make the evidence largest, and
+the data fix them. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and these four constants. The equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients are measured on the samples, plus the smoothness term and a term
+concentrated at the samples, which pins the field to the targets there. It has a single solution.
+
+Eq.~\eqref{eq:L-field} says what this learning is. In the imitation game of Turing a machine is judged by how well its answers pass for those of a person~\cite{turing1950}. Here the predictor
+is judged by how well its values pass for the targets, sample by sample: learning with a predictor is an imitation game. The imitation is not a repetition. It is the making and the
+validation of a model, the field, which the samples drive as its sources.
+
+The field equation sets how many samples the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a
+wavenumber $k_c$, in number proportional to the samples it keeps, and its error is the variance of the target in the variations beyond. With $L$ the size of the input, $\sigma_F^2$ the variance of
+the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its derivatives, the two statements are
+$B\propto V_N(Lk_c/2\pi)^N$ and $\varepsilon/\sigma_F^2=A\,(k_c\ell)^{-2\nu}$, and for a mean error $\varepsilon$ on new inputs (\SIsec{si:law})
+\begin{equation}\label{eq:L-samples}
+B\simeq2^{\Sigma(\varepsilon)\,N},\qquad \Sigma(\varepsilon)=\log_2\frac{L}{2\pi\ell}+\frac1{2\nu}\log_2\frac{A\,\sigma_F^2}{\varepsilon}+\frac1N\log_2V_N ,
+\end{equation}
+with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball in $N$ dimensions and $A=\Gamma(\nu+N/2)(2\nu)^\nu/\nu\,\Gamma(\nu)\Gamma(N/2)$ the amplitude of the tail of the spectrum of a target of the Mat\'ern family.
+$\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the accuracy $\varepsilon$: the samples grow as $(L/\ell)^N(\sigma_F^2/\varepsilon)^{N/2\nu}$, exponentially with the number of components, and every
+parameter of the task enters through this one number per component.
+
+Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built from the smoothness of the target and the distances between the samples alone: for a target
+known by its smoothness no function of $B$ samples has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the field with the prior of the target reaches it, so that its samples are
+the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this class to the accuracy
+$\varepsilon$, its entropy, which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and a lower bound. In the networks of practice, the foundation
+models among them, the same exponent, with the same dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of
+samples~\cite{sharma2022,bahri2024}, as if the parameters carried the information of fixed points.
+
+The law is seen on numerical simulations of the field equation: targets of known smoothness, Gaussian fields of Mat\'ern spectrum with $\nu=3/2$ and $5/2$, on one to four
+components, learned from 30 to 6000 samples (SI). The samples at which each learning curve reaches an accuracy, from $50\%$ to $0.1\%$ of the variance, fall on the line of
+Eq.~\eqref{eq:L-samples} for both families: 52 points, with a slope of $0.96$ against one and a scatter of a factor $1.4$ in $B$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_memory.pdf}
+\caption{What the law of the samples of a predictor, Eq.~\eqref{eq:L-samples}, asks of the tasks of practice. (a) The exponents $\alpha$ of the learning curves of deep networks,
+error $\propto B^{-\alpha}$, measured in~\cite{hestness2017}; bars, the factor $2^{1/\alpha}$ by which the samples must grow to halve the error; right-hand axis, the time that factor takes at one doubling
+of the memory every two years. (b) The complexity gained against time, one bit for each doubling of what is kept: at the doubling time of the number of parameters of language models, 4 to 8
+months~\cite{sevilla2022} (band), and at that of Moore's law, two years (line) (script \texttt{make\_fig\_memory.py}).}
+\label{fig:memory}
+\end{figure}
+
+The law has been observed on the learners of practice. The error of deep networks falls as a power of the samples, $B^{-\alpha}$, in translation, language modelling, the classification of
+images and the recognition of speech, with exponents between $0.07$ and $0.35$ that do not depend on the architecture~\cite{hestness2017}; in controlled models the exponents are inversely proportional
+to the number of components that the data hold, close to four over their intrinsic dimension~\cite{sharma2022,bahri2024,spigler2020}, which is tens at most for natural
+images~\cite{pope2021}. In Eq.~\eqref{eq:L-samples} the exponent is $2\nu/N$, the same with a smoothness of two. Fig.~\ref{fig:memory}a reads the measured exponents with no constant of the law
+and no assumption on the task: to halve the error, the samples must grow by $2^{1/\alpha}$. That is a factor of 9 for the classification of images, 10 for the recognition of speech, 225 for
+translation, 1600 for a language model of characters and 36000 for one of words. An accuracy is always within reach of some memory; what the law sets is the price of the next step, and the price
+grows with the components of the task.
+
+For a learning that builds on itself the law is a requirement. A learner that learns a new task with what it has learned works on an input of more components, the old and the new
+together, and so does a learner of one task of many components: the complexity adds, component by component, and the memory multiplies. The memory of our machines has grown as an
+exponential of time, doubling every two years~\cite{moore1965,moore1975}; at that pace Eq.~\eqref{eq:L-samples} gives one bit of complexity for each doubling, half a bit a year, and
+the right-hand axis of Fig.~\ref{fig:memory}a gives the time for an error to be halved: six to seven years for images and speech, sixteen for translation, twenty to thirty for the
+models of language. The field has asked for more: the compute of the largest trainings doubled every 3.4 months from 2012 to 2018~\cite{amodei2018}, and the parameters of language
+models double every 4 to 8 months~\cite{sevilla2022}, which with the parameters as carriers of fixed points is $1.5$ to $3$ bits of complexity a year against the half bit that the
+hardware sustains, Fig.~\ref{fig:memory}b. The difference is made up by building larger machines.
+
+A learner keeps something that does not move, its samples, the weights of a network, the parameters of a model: a set of fixed points in a wider sense, and what it returns away
+from them is an interpolation around them. Learners differ in what they keep and in how much of it a task asks for. The predictor keeps the samples, at the price of
+Eq.~\eqref{eq:L-samples}. The matrices that a
+network learns, those of the attention of a transformer among them~\cite{vaswani2017}, and the generators, as matrices, that the methods of symmetry discovery find in a set of
+records~\cite{benton2020,dehmamy2021,yang2023}, are fixed points as well: numbers that hold for the records and for the representation in which they were learned. In a transformer the
+fixed points can be named: its feed-forward layers hold pairs of a key and a value, a pattern of the input and the step it asks for, stored one by one and read by a gate that
+interpolates between them~\cite{geva2021}; the attention of a head reads the records of the context in the same way. Points that are one record moved by a transformation are stored
+as many. Two ways are then
+open. One is to go on with larger machines. The other is to search for the learning that keeps the fewest fixed points, in which the same growth of the memory buys more. Its fixed
+points are concepts: a few numbers each, which hold for every sample of a law.
+
+%==========================================================================
+\section{Learning by concepts}\label{sec:concepts}
+
+The predictor of Eq.~\eqref{eq:L-field} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least energy of its derivatives: the
+interpolation that oscillates the least (\SIsec{si:oscillation}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A
+learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. This is why it cannot leave the law of Fig.~\ref{fig:memory}:
+whatever it is given to learn, the concept is the same and the fixed points have to be kept.
+
+The other way is to learn the concept behind the data: a rule that belongs to the task, different for each task. A function that is held at one of its values only has to be produced from it, and what a rule produces from one value is an orbit. Learning then takes place on orbits. This is the way of Lie, in which a differential equation is known by the transformations
+that generate its solutions~\cite{olver1993}: the generator of the transformation is the whole of the equation, and one generator holds every solution of its orbit. We call it
+\textbf{learning by concepts}. The steps behind the equations of this section are in the \SIsec{si:concepts}.
+
+\subsection{Concepts, implementation, and description}\label{sec:C-triad}
+
+Take a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it by keeping the points. The same function obeys
+an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
+\begin{equation}\label{eq:C-sine}
+\big(p^2+\omega^2\big)F=0,\quad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s,\quad
+\frac{d}{ds}\begin{pmatrix}F\\F'\end{pmatrix}=\begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}\begin{pmatrix}F\\F'\end{pmatrix} ,
+\end{equation}
+with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$: three numbers, whatever the number of points. Four things are in Eq.~\eqref{eq:C-sine}, and they are kept apart
+in what follows, with a name and a symbol for each of the three that are easily taken for one.
+
+The \textbf{generator}, $Q_{\mathrm{op}}$, is $p$. Its exponential carries the function along its orbit, the second of Eqs.~\eqref{eq:C-sine}, the function as a whole and no
+point of it singled out: this is the form of Lie. The \textbf{law}, $Q_{\mathrm{law}}$, is $p^2+\omega^2$: a polynomial in the generator, set to zero on the orbit, the first of
+Eqs.~\eqref{eq:C-sine}. The law moves nothing. It states what does not change along the orbit, here the number $\omega$, and it holds for every sine of that frequency, whatever the
+amplitude and the phase, and in every representation. The \textbf{concept} is the two together, the generator with the value of its invariant: the generator says how the function
+moves and the law says what is kept, and neither is the concept alone.
+
+The \textbf{implementation}, $Q_{\mathrm{mat}}$, is the generator written in a representation of one's choice, as for the operators of quantum mechanics: its matrix on a set of
+functions that the shift carries into one another. On the pair $(F,F')$ it is the matrix with rows $(0,1)$ and $(-\omega^2,0)$, the third of Eqs.~\eqref{eq:C-sine}, and the law is
+its minimal polynomial; on two values a step $h$ apart its exponential by $h$, the step, is the matrix with rows $(2\cos\omega h,-1)$ and $(1,0)$, the next value from the last
+two, and the law of its logarithm is the same; on the two exponentials $e^{\pm i\omega y}$ it is diagonal. The matrices are numbers that change with the
+representation, and it is through them that a concept acts on what is measured. In general, for a response of $L$ channels,
+\begin{equation}\label{eq:C-response}
+F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^{o'}\,c_{o'}+\eta_o(t),
+\end{equation}
+with a sum over $k$: $c$ is the response at a reference point, the $R^k$ are the generators, the same for every sample, $s_k(t)$ is one number for each generator and each sample, and
+$\eta_o$ is the error of Eq.~\eqref{eq:response}. The form is universal: a polynomial of the $s_k$ is of this form, and so, to any accuracy, is any continuous function on a bounded region,
+with generators of growing size. For a target that follows a law the size is that of the law, two channels for the sine whatever the number of points. Implementations compose,
+$e^{sR}e^{s'R'}$, so that what is learned adds to what was learned before, and each is undone by the same generator, $e^{-sR}$. An implementation is a set of numbers that holds for the records and for the representation in which it is written, and there it does all the work; the concept is what is carried
+from one task to another: the law holds for every sine of that frequency, whatever measures it, and each of the three matrices above holds for one way of measuring it. To find the
+matrices of the transformations of a set of records is to find an implementation, $Q_{\mathrm{mat}}$; the concept is what all its implementations have in common, the
+generator and the spectrum that the law states.
+
+The positions $s_k(t)$ are the \textbf{description}. They say which of the functions of the concept a sample is, and along a stream they are a path, what was done with the concept
+there, as the walk of a cat is to the cat. The concept is the same for all its samples and is learned once. The description is of one sample and is found for each; it is a record in its
+turn, of a few numbers, with concepts of its own, and it is what words tell of a sample when they name a concept and say what it did.
+
+With more than one concept there is one more thing to keep. In an implementation with generators $R^k$, a change of the order of two of them leaves
+$[R^k,R^l]=R^kR^l-R^lR^k=f^{kl}{}_m\,R^m$, with a sum over $m$, and the numbers $f$ are the same in every implementation. They are the \textbf{algebra} of the
+concepts~\cite{hall2000}: for the two shifts and the turn of a plane, that the shifts commute and that the turn carries each shift into the other. The table is short, and it holds the
+products: for transformations that are not large, $e^{s_kR^k}e^{s'_kR^k}$ is a transformation of the same form, with amounts fixed by $s$, $s'$ and the $f$
+alone~\cite{chen1957,hall2000}. An implementation carries its algebra inside its numbers. The products of its matrices return it, and nothing has to be stated. This is how the motions
+of a picture are learned with no mention of their algebra: it is given with the geometry of the plane, and along a stream of small steps the order of two concepts counts at the second
+order of the step. A concept kept as an operator is defined by these relations, as $p$ is by $[p,y]=1$, and its algebra is kept with it, as a part of what is learned. The relations can
+be found from the records, from what two concepts leave when they are applied in the two orders. They can also be told, as a rule is told by a teacher, and a relation that is told gives
+a concept that need not be learned: the second shift of the plane follows from the first, the turn, and one relation (SI).
+
+The algebra also says what two descriptions of the same records share. Two languages of the same concepts can differ in the order in which they write them, in the concepts that they
+take as basic, and in the numbers of their implementation. The algebra fixes the map from one to the other: all of it for the order, all but its own symmetries for the choice of the
+basic concepts, and all but one number for an implementation that does not split into smaller ones~\cite{hall2000}. For the plane the symmetries are the direction of the axes, the unit
+of length, the centre of the turn, and left and right. What the algebra leaves open is fixed by words that are told, or by the records, when both languages describe
+them~\cite{harnad1990}. We take the following as a working assumption for text. What is common to those who describe the same records is the concepts of the records, with their
+algebra. A language is one reading of them, with its own words, its own order, and its own choice of what has a name, and its grammar is the algebra in that reading: the relations that
+make a text compact, and the part of a language that is taught. A translation goes through the concepts, and it is exact where two languages name alike. Mathematics is the reading in
+which every relation is stated, and it is one across languages. The assumption has a test with a number for an answer: the size of the algebra that the words of a text generate (SI).
+
+\subsection{The hidden concepts of a record}\label{sec:C-hidden}
+
+A record is made by concepts that act on a record that is held. With $Q^k$ the generators of the concepts that a learner knows, in their implementation on the record, $s_k(t)$ their
+description for sample $t$, which we call its \textbf{frame}, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eqs.~\eqref{eq:observation} and~\eqref{eq:C-response} are
+\begin{equation}\label{eq:C-setting}
+\begin{gathered}
+z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j(t)+e_i(t),\qquad
+F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^j\,\bar z_j(t)+\eta_o(t),\\
+\bar z_j(t)=\big(e^{\tilde s_a(t)\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
+\end{gathered}
+\end{equation}
+with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the background. The second line says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
+description of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
+$\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still scene
+it is the scene, of which each record is a window. The response is tied to the record through $\bar{\mathbf z}$, with $R^k$ the generators of the concept that is being learned. The
+concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we take it: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo
+solo in s\'e non circonscriva}, the best of artists has no concept that a single block does not hold within itself (\emph{Rime}, 151, first printed in~\cite{varchi1549}).
+
+Concepts are of three kinds, by what they do to what a record holds, and they are the three kinds of transformation of quantum mechanics. A \textbf{unitary concept} changes nothing of
+what the record holds: for a white background $e^{s_kQ^k}$ is an orthogonal matrix, and the background is left as it is; the shifts and the rotations of an image are of this kind. An
+\textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are; a gain and a dilation are of this kind. These two kinds are properties of the generator, read from
+its adjoint. A \textbf{selection concept}
+changes both: it carries a record to a part of it, one kind among several, one of a few labels, as a measurement does in quantum mechanics; what it selected is its outcome, and the
+rest of the record is on its other outcomes. A selection is not a generator and has no exponential to take: it is a projector, $A^2=A$, on the functions that a law selects. The three ask for
+different data. A unitary and an invertible concept carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. What a selection
+carries a record to has to be told, by a label.
+
+Eq.~\eqref{eq:C-setting} writes a record as a \textbf{linear orthography}. Concepts in general do not commute: the steps of a frame compose in order, and a path of frames is an
+ordered product of the exponentials of its steps. What describes such a path whatever the implementation is known: the iterated integrals of Chen~\cite{chen1957},
+$\int ds_{k_1}\cdots ds_{k_p}$ taken over the instants of the path in their order, one for each word $k_1\dots k_p$ in the letters of the generators. They do not depend on the pace
+at which the path is run. The series that they form for a path followed by another is the product of the two series. And the ordered product is the sum over the words of each
+integral times the generators of its letters, multiplied in the order of the word, so that any implementation is a linear function of them; its logarithm is one generator, a
+combination of the $Q^k$ and of their commutators, which for generators closed under commutation is the $s_k(t)Q^k$ of Eq.~\eqref{eq:C-setting} (SI). A record is thus written as a
+line of text is, from one side to the other, each letter a concept and the order of the letters part of what is said. The words of an alphabet are the branches of a tree, each
+word continued by one more letter, and so are the concepts of a record.
+
+In this tree the unitary and the invertible concepts are the trunk: they are undone on the records one after the other, each leaving its
+description, down to a record that is held and a background. A selection is a branching: after it the concepts go on, on what was selected, which has a frame of its own, to further
+selections. A branch ends on a leaf, where the record has been carried to a few numbers, a response. A label of training tells which branch a sample is on, and the record is then in a
+\textbf{pure state}; a label that is not told is summed over, and the record is in a \textbf{mixed state}.
+
+Eq.~\eqref{eq:C-setting} read from right to left makes records. A record that is held, the generators and a path of frames give the true records of a stream, to which a draw of the
+background is added: the held record and the generators are given once, and each sample is then its description, a few numbers in the place of the $M$ of a record. A stream is kept,
+and a new one is made, from its description; and a selection read the other way, from an outcome that is asked for, returns the records of its branch.
+
+\subsection{The self-consistent game of knowledge}\label{sec:C-game}
+
+A learner that undoes the concepts it knows is left with $\bar{\mathbf z}(t)$, which still changes from one sample to the next. To the first order the change is
+$\bar{\mathbf z}-\bar{\mathbf z}^0=\tilde s_a\tilde Q^a\bar{\mathbf z}^0$, a sum of generators acting on the record, one for each concept still to be learned; when what is left is no
+more than the background, none is. For a video from a camera held by hand the two shifts leave $15\%$ of the change from one record to the next, the rotation with them $5\%$, and
+a dilation then adds nothing (SI). Learning one more concept is a game of two steps. The first uses what is known: the records are aligned with the known concepts, which
+gives for each record its frame and the record in the reference frame. The second uses the pairs that the aligned records make, with each other for a unitary or an invertible concept
+and with their responses for a selection: from them the new generators are learned. The background is what no concept accounts for, and the number of concepts of a record is the least
+number that, undone, leaves a record that is held and a background.
+
+The two steps are one minimisation. We follow the idea of the theory of the brain in which perception and learning make one quantity smallest, the variational free energy, a bound
+on the surprise of what is sensed~\cite{friston2010,dayan1995}. What a sample carries and is not observed is integrated out, and what is made largest is the
+probability of all the data, the evidence,
+\begin{equation}\label{eq:C-evidence}
+L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in training}}\ln p(\mathbf z_t,\mathbf F_t),
+\end{equation}
+with $\theta$ the unknowns, the generators and the density of the records in the reference frame; a sample of practice has its record alone, a sample of training its record and its
+response. The probabilities are those of Eq.~\eqref{eq:C-setting}: the joint probability of a sample, $p(\mathbf z,\mathbf F,\bar{\mathbf z},\mathbf s)$, is the product of the density of the
+background at $\mathbf z-e^{s_kQ^k}\bar{\mathbf z}$, of that of the error of the response at $\mathbf F-e^{s_kR^k}\bar{\mathbf z}$, of the density of the records in the reference frame
+and of the prior of the frame, and $p(\mathbf z_t,\mathbf F_t)$ is its integral over $\bar{\mathbf z}$ and $\mathbf s$ (SI). Minus the evidence is the surprise. For any density $q$ of what a sample carries and is not observed, its frame $\mathbf s$ and its record in the reference frame,
+\begin{equation}\label{eq:C-F}
+L\;\ge\;\mathcal F[\theta,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,\mathbf F_t,\bar{\mathbf z},\mathbf s)\big\rangle_q+H(q)\Big),\qquad
+\frac1B\,L[\theta]\;\longrightarrow\;-H(p^\ast)-\mathrm{KL}\big(p^\ast\,\big\|\,p_\theta\big),
+\end{equation}
+with $H$ the entropy and $\mathrm{KL}(p\,\|\,q)=\int p\ln(p/q)$ the relative entropy, the divergence of Kullback and Leibler~\cite{kullback1951}. In the first, $-\mathcal F$ is the variational free
+energy: it is smallest in $q$ when $q$ is the posterior of each sample, and it is then the surprise. The second is the limit of many samples, $B$ of them drawn from a density
+$p^\ast$, with $p_\theta$ the density of the data in the model: to make the evidence largest is to make smallest the relative entropy of the data from the model. The relative entropy
+is positive and vanishes only where the two densities coincide. What the game makes smallest is therefore bounded from below, and the bound is reached: at the true unknowns, and at
+those related to them by the \textbf{gauge}, the changes of the unknowns that leave the density of the data as it is. For data that are not of the class of the model the game returns
+the member of the class closest to them. The relative entropy is convex in the density of the model and not in the unknowns, which enter it through exponentials: the evidence can have
+more than one maximum, and the bound says what the best one is worth (SI). We call $\mathcal F$ the \textbf{self-consistent evidence}, a function
+of the concepts and of the knowledge that the data have of each sample, made largest over both together, and the maximisation the \textbf{self-consistent game of knowledge}.
+
+The evidence also counts the concepts. With a prior density $p(\theta_n)$ on the unknowns of a learner of $n$ concepts, these are integrated out as the frames are,
+$L_n=\ln\int d\theta_n\,p(\theta_n)\,e^{L[\theta_n]}$, and for $B$ samples $L_n=L[\hat\theta_n]-\frac12d_n\ln B$ up to terms that do not grow with $B$, with $\hat\theta_n$ the best
+unknowns and $d_n$ the number of them that the data fix (SI). One more concept raises the first term by what it explains of the records and lowers the second by the size of its
+generators. The number of concepts of a record is the $n$ of largest $L_n$, which is the least number of above made precise: the comparison of models by their evidence, by which in
+the theory of the brain the model itself is selected~\cite{friston2010}.
+
+Once the game is played the concepts are known, and the answer to a record never seen follows. The record is aligned with the concepts, which gives its frame and its record in the
+reference frame, and the response is read from them,
+\begin{equation}\label{eq:C-prediction}
+\hat F_o=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;\big(e^{s_kR^k}\big)_o{}^j\,\bar z_j,
+\end{equation}
+with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame. No sample is consulted. What is kept is the generators and the density of the records in the reference frame. The same relation read the other way, from a response that is asked for, returns the
+record that corresponds to it (SI).
+
+\subsection{The evidence as a concept for pure states}\label{sec:C-pure}
+
+Take a record in a pure state, along a stream. A stream has a memory: the frame of a sample is that of the sample before, moved by a random step,
+$s_k(t+1)=s_k(t)+\xi_k(t)$, with $\avg{\xi_k}=0$ and $\avg{\xi_k\xi_l}=2D^{kl}$, a property of the stream that is found with the rest. This is what the continuity of a stream in time
+is, for the frames. A record depends on its own frame alone. Let $\pi_t(\mathbf s)=p(\mathbf z_{1:t},\mathbf s_t=\mathbf s)$ be the probability of the records up to sample $t$ together with the frame of that sample, and
+$\beta_t(\mathbf s)=p(\mathbf z_{t+1:T}\,|\,\mathbf s_t=\mathbf s)$ the probability of the records after it given that frame, with $\mathbf z_{1:t}$ the records from the first to
+sample $t$ and $T$ the last sample. By the rule of Bayes~\cite{bayes1763} (SI),
+\begin{equation}\label{eq:C-operator}
+\pi_{t+1}=\mathcal T_{t+1}\,\pi_t,\qquad \beta_t=\mathcal T_{t+1}^{\dagger}\,\beta_{t+1},\qquad \mathcal T_t=e^{\ell(\mathbf z_t,\mathbf s)}\;e^{D^{kl}p_kp_l},\qquad p_k=\frac{\partial}{\partial s_k},
+\end{equation}
+with $\ell(\mathbf z_t,\mathbf s)=\ln p(\mathbf z_t\,|\,\mathbf s)=\ln\int d\bar{\mathbf z}\,\bar p(\bar{\mathbf z})\,p_e\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big)$ the logarithm of
+the probability of the record at the frame $\mathbf s$, $\bar p$ and $p_e$ the densities of the records in the reference frame and of the background, $p_k$ the generator of the shifts
+of the frame, and $\mathcal T^\dagger=e^{D^{kl}p_kp_l}e^{\ell}$ the adjoint. The evidence of the stream is $\ln p(\mathbf z_{1:t})=\ln\int d\mathbf s\,\mathcal T_t\cdots\mathcal T_1\pi_0$, a sum
+over the paths of the frame, with $\pi_0$ the probability of the frame before any record, and the posterior of the frame given all the $T$ records is
+$\pi_t\beta_t/p(\mathbf z_{1:T})$. We call $\mathcal T_t$ the \textbf{operator of the evidence}. Eq.~\eqref{eq:C-operator} is exact, and it is the form of Lie for a probability: each
+sample acts on the probability of the frame as exponentials of generators, the rule of Bayes is the composition of these operators, and the logarithm of a probability is a generator.
+The two factors do not commute, $[p_k,\ell]=\partial\ell/\partial s_k$, which is the statement that the record says something of a frame that moves. The same operator is that of the
+theory of filters, of the sum over paths of Feynman and Kac, and of a directed polymer in a random medium~\cite{zakai1969,feynman1948,kac1949,parisi1990,mezardparisi1991}.
+
+For a record that is held, $\ell(\mathbf z_t,\mathbf s)=\ell(\mathbf s)$ at every sample of a stretch, the operator is the same at every sample, and a change of the function it acts on
+makes it its own adjoint, $\mathcal S=e^{-\ell/2}\,\mathcal T\,e^{\ell/2}=e^{\ell/2}\,e^{D^{kl}p_kp_l}\,e^{\ell/2}$, the \textbf{symmetric operator of the evidence}. With $\psi_n$ and
+$e^{\lambda_n}$ its eigenfunctions and eigenvalues, $\lambda_0$ the largest, for a long stretch (SI)
+\begin{equation}\label{eq:C-ground}
+p(\mathbf z_{1:t})\propto e^{\lambda_0t},\qquad p(\mathbf s_t\,|\,\mathbf z_{1:t})\propto e^{\ell(\mathbf s_t)/2}\,\psi_0(\mathbf s_t),\qquad p(\mathbf s_t\,|\,\mathbf z_{1:T})=\psi_0(\mathbf s_t)^2 ,
+\end{equation}
+with no approximation. $\lambda_0$ is the evidence for each sample. The second is the posterior of the frame given the records up to that sample, and the third its posterior given
+all the records, those before and those after. The evidence changes with any unknown $\theta$ of $\ell$ as
+\begin{equation}\label{eq:C-hf}
+\frac{\partial\lambda_0}{\partial\theta}=\int d\mathbf s\;\psi_0(\mathbf s)^2\,\frac{\partial\ell}{\partial\theta} ,
+\end{equation}
+the average over the posterior of the derivative of the logarithm of the probability, the theorem of Hellmann and Feynman~\cite{hellmann1937,feynman1939} (SI); along a stream the posterior of each
+sample, $\pi_t\beta_t/p(\mathbf z_{1:T})$, stands in the place of $\psi_0^2$. This is how the variational free energy is made smallest. Eq.~\eqref{eq:C-F} says what is minimised,
+exactly and from first principles, and Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf} how: the posterior from the operator of the evidence, and the unknowns from the posterior, by turns. The equation for the
+posterior is linear, and the record that enters it is made from its solution: the game is nonlinear, where the predictor of Section~\ref{sec:predictor} obeys one linear equation.
+
+The third of Eqs.~\eqref{eq:C-ground} is a product of the solution that runs forwards and the one that runs backwards, the structure that Schr\"odinger found for a diffusion and set
+beside the wave function~\cite{schrodinger1931}. In the limit of small steps it is a wave function. Let the learner take little from each record, $\ell=\gamma\,\zeta$, with $\gamma$ a small number and
+$\zeta(\mathbf z_t,\mathbf s)=\ell(\mathbf z_t,\mathbf s)/\gamma$, of order one, the logarithm of the probability of the record in units of $\gamma$; and let the frame move little
+at each sample, $D^{kl}=\gamma\,b^{kl}$, with $b^{kl}$ of order one. Then (SI)
+\begin{equation}\label{eq:C-limit}
+\mathcal S=e^{\gamma\zeta/2}\,e^{\gamma\,b^{kl}p_kp_l}\,e^{\gamma\zeta/2}=e^{\gamma\,\mathcal L_b+O(\gamma^3)},\qquad \gamma\,\mathcal L_b=\mathcal L=D^{kl}p_kp_l+\ell ,
+\end{equation}
+so that $\mathcal L\psi_0=\lambda_0\psi_0$. Minus $\mathcal L$ is the operator of Schr\"odinger~\cite{schrodinger1926} with the potential $-\ell$, $\hbar=1$, the inverse of the
+mass $2D^{kl}$, and for the imaginary time the number of the sample, $\tau=t$, which in this limit is a continuous variable~\cite{nelson1966,zambrini1986}: $\psi_0$ is its ground
+state and $\lambda_0$ minus its energy. For a structure taken for a point of amplitude $A$ in a white Gaussian background of variance $v$, $\gamma=A/v$ and $\zeta$ is the record
+itself, read at the place of the frame: minus the record is the potential. Along a stream, in this limit, the recursions of Eq.~\eqref{eq:C-operator} become equations in $\tau$
+for the same two functions, $\pi(\tau,\mathbf s)=\pi_t(\mathbf s)$ and $\beta(\tau,\mathbf s)=\beta_t(\mathbf s)$ at $t=\tau$: $\partial_\tau\pi=\mathcal L\pi$ and
+$-\partial_\tau\beta=\mathcal L\beta$, with $\mathcal L=D^{kl}p_kp_l+\ell(\tau,\mathbf s)$ and $\ell(\tau,\mathbf s)=\ell(\mathbf z_\tau,\mathbf s)$ the record of sample $\tau$.
+The two equations follow from one action,
+\begin{equation}\label{eq:C-action}
+\begin{gathered}
+\mathcal A[\beta,\pi]=\int d\tau\;\langle\beta|\,\partial_\tau-\mathcal L\,|\pi\rangle,\\
+\pi(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{\sigma(\tau,\mathbf s)},\qquad \beta(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{-\sigma(\tau,\mathbf s)} ,
+\end{gathered}
+\end{equation}
+with $\langle\beta|M|\pi\rangle=\int d\mathbf s\;\beta(\tau,\mathbf s)\,M\,\pi(\tau,\mathbf s)$ for an operator $M$, and
+$Z=\langle\beta|\pi\rangle=\int d\mathbf s\;\beta\,\pi=p(\mathbf z_{1:T})$, the evidence, which does not change with $\tau$. $\mathcal A$ does not change, to the first order, when
+$\beta$ is changed and when $\pi$ is changed: it is the action of the Schr\"odinger equation, with the pair $\pi$, $\beta$, a ket and a bra, in the place of the wave function and
+its conjugate. The second and the third of Eqs.~\eqref{eq:C-action} write the pair as two real functions, $\psi_0$ and $\sigma$. The first is the wave function of the frame:
+$\psi_0(\tau,\mathbf s)^2=\pi\beta/Z$ is the posterior of the frame of sample $\tau$ given all the records, the rule of Born~\cite{born1926}, with the rule of Bayes in the place
+of the postulate; for a record that is held it does not depend on $\tau$, and it is the $\psi_0(\mathbf s)$ of Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf}. For any operator $M$,
+$d\avg{M}/d\tau=\avg{[M,\mathcal L]}$ with $\avg{M}=\langle\beta|M|\pi\rangle/Z$, the equation of Heisenberg~\cite{heisenberg1925,bornjordan1925}. The phase
+$\sigma(\tau,\mathbf s)$ is where the record acts, as a potential, and its gradient is the velocity with which the posterior moves, $v_k=-2D^{kl}\partial_l\sigma$; for a record
+that is held nothing moves. This is quantum mechanics with the time imaginary: there the bra is the complex conjugate of the ket, here it is the ket of the stream read
+backwards~\cite{zambrini1986,aharonov1964}.
+
+With one frame parameter, one generator and one number $s$ for each sample, this limit is solved. Let the same held record be seen in another frame, carried by a transformation of the frame of generator $M$ by an amount $a$. With
+$M=p$, the shift, and with $M=4p^3+\frac3D(\ell p+p\ell)$ in the limit of Eq.~\eqref{eq:C-limit} (SI),
+\begin{equation}\label{eq:C-lax}
+\mathcal S(a)=e^{aM}\,\mathcal S\,e^{-aM},\qquad \frac{d\mathcal S}{da}=\big[M,\mathcal S(a)\big];\qquad \frac{\partial\ell}{\partial a}=\ell'''+\frac6D\,\ell\,\ell' .
+\end{equation}
+The first two are the equation of Lax, in which a linear operator is moved by another with its eigenvalues unchanged~\cite{lax1968,ggkm1967}. The eigenvalues are the invariants, what
+a record is whatever its frame, $\lambda_0$ the evidence for each sample; the places of the eigenfunctions are the frames. The third is what the equation of Lax becomes for the second
+$M$, an equation for the record alone, that of Korteweg and de Vries~\cite{korteweg1895}, the first after the shift of a hierarchy of flows that commute. Each flow keeps every eigenvalue: the flows are
+the directions in which a record can change without changing the evidence. A record is without reflection when all of it is in its bound levels. It is then fixed by $N$ eigenvalues,
+$\lambda_n=D\kappa_n^2$, and by $N$ places $s_n$, and by nothing else~\cite{kay1956}:
+\begin{equation}\label{eq:C-solitons}
+\begin{gathered}
+\ell=4D\sum_n\kappa_n\,\psi_n^2,\qquad \psi_n=\sum_m\big[(1+A)^{-1}\big]_{nm}\,c_m\,e^{-\kappa_ms},\\
+A_{mn}=\frac{c_mc_n\,e^{-(\kappa_m+\kappa_n)s}}{\kappa_m+\kappa_n},\qquad c_n^2=2\kappa_n\,e^{2\kappa_ns_n} .
+\end{gathered}
+\end{equation}
+The record is the sum of the squares of its own eigenfunctions, one for each of its structures, a soliton. The $\kappa_n$ are its invariants and the $s_n$ its frames, one of each for
+each structure, exactly, and the flows of the hierarchy move the places and never the invariants.
+
+With several frame parameters the transformations of the frame that leave the step as it is are its isometries: the shifts, $M=p_k$, and the rotations between two coordinates along
+which the step is the same, $M=s_kp_l-s_lp_k$. For each the equation of Lax holds, and the eigenvalues are the invariants up to the isometries. For a record that is not a sum of
+records of one coordinate each, no other transformation is known that keeps the invariants~\cite{manakov1976,taimanov2022}: there is no hierarchy, and an approximation is needed. It comes from the action. A structure has frame coordinates of its own, $u_a(\mathbf s)$: the frame $\mathbf s$ carried by maps of the frame, a shift to the place of the
+structure, a rotation to its axes, a stretch to its widths. Each map $\mu$ has a generator, $M_\mu=v^\mu_k(\mathbf s)\,p_k$, and an amount, $a_\mu$, and it carries a function of
+the frame as $e^{a_\mu M_\mu}$, as $e^{sp}$ does in Eq.~\eqref{eq:C-sine}: $M_\mu=p_k$ for the shifts, and $M_\mu=(s-m)_kp_l$ for the linear maps about a centre $\mathbf m$,
+which are the rotations, the stretches and the shears. Let the pair be a product of functions of one frame coordinate each, $\pi=\prod_a\pi_a(\tau,u_a)$ and
+$\beta=\prod_a\beta_a(\tau,u_a)$: a \textbf{packet}. $\mathcal A$ does not change under a change of one factor when (SI)
+\begin{equation}\label{eq:C-hartree}
+\partial_\tau\pi_a=\big(D_a\,p_a^2+\bar\ell_a\big)\pi_a,\qquad -\partial_\tau\beta_a=\big(D_a\,p_a^2+\bar\ell_a\big)\beta_a,\qquad
+\bar\ell_a(\tau,u_a)=\int\ell\,\prod_{b\neq a}\frac{\pi_b\,\beta_b}{\langle\beta_b|\pi_b\rangle}\,du_b ,
+\end{equation}
+with $D_a$ the step along the frame coordinate $u_a$ and $p_a=\partial/\partial u_a$: the record averaged over the other frame coordinates, the mean field of Hartree~\cite{hartree1928}. Each frame coordinate is a problem of one frame parameter, with a record that changes with the sample. Its operator, $-\partial_\tau+D\,p^2+\bar\ell$, is the one whose flows are the hierarchy of
+Kadomtsev and Petviashvili~\cite{kadomtsev1970,boiti2011}, and it has records without reflection in closed form: with $f$ any positive solution of the equation without a record
+(SI),
+\begin{equation}\label{eq:C-kp}
+\bar\ell(\tau,s)=2D\,\frac{\partial^2}{\partial s^2}\ln f,\qquad f=\sum_na_n\,e^{\kappa_ns+D\kappa_n^2\tau},\qquad \beta=\frac1f .
+\end{equation}
+With two terms it is one soliton that moves, at the velocity $-D(\kappa_1+\kappa_2)$, and at rest it is that of Eq.~\eqref{eq:C-solitons}; with more, solitons that move each at its
+velocity, meet and merge. Several frame parameters are thus as many problems of one, each of the form that has a hierarchy and records in closed form, tied by their mean fields. What ties the frame coordinates $\mathbf u$ to the frame $\mathbf s$ is the same action. It does not change under a change of the amount $a_\mu$ of a map when
+$d\avg{M_\mu}/d\tau=\avg{[M_\mu,\mathcal L]}$, the equation of Heisenberg for the maps that the packet is free to make~\cite{epstein1961}, one equation for each map $\mu$. For a
+record that is held nothing moves, the pair is one function, $\Psi(\mathbf s)=\prod_a\psi_a(u_a)$, which stands for $\psi_0$, and (SI)
+\begin{equation}\label{eq:C-packet}
+\avg{\Psi|\,[M_\mu,\mathcal L]\,|\Psi}=0\ \ \text{for each map }\mu:\qquad
+\avg{\partial_k\ell}=0,\qquad 2D\!\int\!\partial_k\Psi\,\partial_l\Psi\,d\mathbf s=-\avg{(s-m)_k\,\partial_l\ell} ,
+\end{equation}
+the first for the shifts, $M_\mu=p_k$, and the second for the linear maps about the centre $\mathbf m$ of the packet, $M_\mu=(s-m)_kp_l$, with the averages over $\Psi^2$. At the best place the record
+exerts no force on the packet. At the best width along an axis the cost of the width, $D\int(\partial_k\Psi)^2$, and the pull of the record balance, which is the theorem of the virial~\cite{hirschfelder1960};
+the mixed terms do the same for the shears. The difference of two shears is a rotation, which costs no width: the record exerts no torque on the packet, and this fixes its axes. The
+amounts of the isometries are the frame of the structure, its place and its orientation, and those of the other maps are its shape. For a structure that is an ellipse turned by $34$
+degrees from the axes of the frame, a product in the axes of the frame misses $3.6\%$ of the evidence and the packet, turned by the angle of no torque, $0.06\%$ (SI).
+
+What a trial pair misses is given by a bound. In Eq.~\eqref{eq:C-F} the density $q$ is, for a stream, the law of the whole path of the frame. Let it be that of a walk with the step
+$D^{kl}$ and a drift, with density $\psi^2$ at sample $\tau$ and velocity $\mathbf v$, the two tied by $\partial_\tau\psi^2+\partial_k(\psi^2v_k)=0$. Then (SI)
+\begin{equation}\label{eq:C-bound}
+\ln p(\mathbf z_{1:T})\;\ge\;\int d\tau\,\Big[\avg{\ell}-D^{kl}\!\int\!\partial_k\psi\,\partial_l\psi\,d\mathbf s-\tfrac14\,(D^{-1})_{kl}\avg{v_kv_l}\Big]
++\tfrac12\big(H_T-H_0\big)-\mathrm{KL}\big(\psi^2\big|_{\tau=0}\,\big\|\,\pi_0\big),
+\end{equation}
+with the averages over $\psi^2$ and $H_\tau$ the entropy of $\psi^2$ at sample $\tau$. The bound is reached by the $\psi_0$ and the velocity of Eq.~\eqref{eq:C-action}. It is the free
+energy of the theory of the brain in its form of accuracy and complexity~\cite{friston2010}, with the two in closed form. The accuracy is $\avg{\ell}$, what the record says where
+the wave function is. The complexity, the divergence of the law of the path from that of the walk, is for each sample a kinetic energy: that of the width of the wave function,
+$D^{kl}\int\partial_k\psi\,\partial_l\psi\,d\mathbf s$, and that of its motion, of a mass $1/2D$. There, the recognition density is taken Gaussian and its mean descends the bound.
+Here a packet is a trial pair in Eq.~\eqref{eq:C-bound}, its equations hold where it makes the bound largest, and what it misses of the evidence is measured: $1.4\%$ for a Gaussian
+packet on a record that moves and changes (SI). For a record that is held nothing moves, and for each sample $\lambda_0\ge\avg{\Psi|\mathcal L|\Psi}$ for any $\Psi$ of unit norm:
+the evidence is minus the energy of the ground state, and its bound is the variational principle of quantum mechanics.
+
+\subsection{The game, step by step}\label{sec:C-steps}
+
+The first step of the game runs on the records alone, in a loop. (i) \emph{Given}: the records $\mathbf z_t$ and the known generators $Q^k$, which fix the frame and how a record is
+carried, $e^{s_kQ^k}$ (Eq.~\eqref{eq:C-setting}). (ii) \emph{Assumed, to be fixed by the loop}: the density $p_e$ of the background, first read from the bulk of the values of the
+records; the density $p_\xi$ of the step, a first guess; and the record that is held, $\bar{\mathbf z}^0$, first a point, for which the record itself is the potential
+(Eq.~\eqref{eq:C-limit}). (iii) \emph{Integrated}: with $\ell(\mathbf z_t,\mathbf s)=\ln p_e(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0)$, the operator of the evidence of each sample
+(Eq.~\eqref{eq:C-operator}) is applied, never formed: two multiplications and one step of the diffusion. Along a stream one pass forwards and one backwards give the posterior of each
+frame, that of each pair of consecutive frames, and the evidence; for a record that is held, the leading eigenfunctions of $\mathcal S$ (Eq.~\eqref{eq:C-ground}), started in closed
+form from Eqs.~\eqref{eq:C-solitons} and~\eqref{eq:C-hartree}. (iv) \emph{What comes out}: the frame of each record with its posterior, the invariants and the places of the
+structures, the evidence, and each record carried back by its frame and averaged over the posterior. (v) \emph{The closure}: what was assumed in (ii) is computed anew, with the
+posteriors held. Let $\avg{f}_t$ be the average of a function of the frame over the posterior of sample $t$, $\pi_t\beta_t/p(\mathbf z_{1:T})$, and $\avg{f}_{t,t+1}$ that over the
+posterior of two consecutive frames $\mathbf s$, $\mathbf s'$,
+$\beta_{t+1}(\mathbf s')\,e^{\ell(\mathbf z_{t+1},\mathbf s')}\,p_\xi(\mathbf s'-\mathbf s)\,\pi_t(\mathbf s)/p(\mathbf z_{1:T})$. The self-consistent evidence of
+Eq.~\eqref{eq:C-F} is largest, with nothing assumed of the form of the two densities, at (SI)
+\begin{equation}\label{eq:C-closure}
+\begin{gathered}
+p_e(e)=\frac1{Tn}\sum_{t,i}\Big\langle\delta\big(e-\big[\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0\big]_i\big)\Big\rangle_t,\qquad
+p_\xi(\boldsymbol\xi)=\frac1{T-1}\sum_t\Big\langle\delta\big(\boldsymbol\xi-\mathbf s'+\mathbf s\big)\Big\rangle_{t,t+1},\\
+\sum_t\Big\langle\big(e^{s_kQ^k}\big)^{\!\top}\,\frac{p_e'}{p_e}\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0\big)\Big\rangle_t=0 ,
+\end{gathered}
+\end{equation}
+for $T$ records of $n$ values each, with $p_e'/p_e$ taken at each value. The new background is the density of what is left of the records once the held record is taken out, as the
+posteriors see it; the new step is the density of the differences of consecutive frames; and the new held record is the one for which what is left, weighted by the slope of
+$\ln p_e$ and carried back, averages to zero. For a Gaussian background of variance $v$, a Gaussian step and unitary concepts these are
+$\bar{\mathbf z}^0=\frac1T\sum_t\avg{e^{-s_kQ^k}\mathbf z_t}_t$, $v=\frac1{Tn}\sum_t\avg{|\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0|^2}_t$ and
+$2D^{kl}=\frac1{T-1}\sum_t\avg{(s'-s)_k(s'-s)_l}_{t,t+1}$. Each is the derivative of the evidence in what is assumed, set to zero: Eq.~\eqref{eq:C-hf}, with the posterior of each
+sample in the place of $\psi_0^2$. It is also the condition of Nishimori~\cite{nishimori1981,iba1999,zdeborova2016}. Under the true model a frame drawn from the posterior has,
+together with the records, the law of the true frame, so that the right sides of Eq.~\eqref{eq:C-closure}, computed with the true densities, return them on average. The closure
+imposes this on the data in hand: its fixed point is where what is assumed is what the posteriors return. Steps (iii) to (v) are repeated, and no turn lowers the evidence: it is the
+algorithm of expectation and maximisation~\cite{dempster1977,baum1970,neal1998}, and the loop of a self-consistent field. The held record need not be free, one number for each
+pixel: written as Eq.~\eqref{eq:C-solitons}, and across the frame parameters with Eq.~\eqref{eq:C-hartree}, it is its invariants and its places, a few numbers, counted by the
+evidence as the concepts are.
+
+The second step runs on the samples of training. The first hands to it, for each sample, its frame and its record in the reference frame, with its response. The new concept is the
+$R^k$ of Eq.~\eqref{eq:C-setting} that make the evidence largest, by Eq.~\eqref{eq:C-hf}, with the closures of the first step and the response in the place of the record. The two
+steps are turns of one maximisation, that of Eq.~\eqref{eq:C-F}, and they are tied: with the response in hand the posterior of the frame is that given the record and the response,
+which is carried by the same frame and says where the frame is. The loop is therefore closed over everything, the posteriors and then the closures of both steps, by turns. Its start
+is the two steps done in order, and the order is needed: started from nothing, the loop lets the stronger of the record and the response fix the frame, and can stop on a lower
+maximum, which the evidence tells from the true one~\cite{zdeborova2016}. On that video, with nothing given but its 36 records, the first step finds the scene,
+the background, the step and the path of the frame; with the rotation added to the two shifts the evidence rises by $9.6\times10^5$, and it is the evidence that says that the hand
+turns the camera (SI).
+
+
+\subsection{Text}\label{sec:C-text}
+
+Following recently reported results on the development of children~\cite{vong2024}, text is taken here in the order in which it is learned. Children look and listen for months before
+they speak, and between six and nine months of age they begin to link the words that they hear to what they see. Harnad gave the principle~\cite{harnad1990}. A system of symbols learned from symbols alone has nowhere to stop, as a
+language learned from its own dictionary. Its first symbols have to be names, each given to a category that is told apart by what is invariant in what the senses receive, and the strings
+of symbols then inherit their meaning from the names of which they are made. That this order is enough has been shown on data: a generic network given 61 hours of what one child saw and
+heard between 6 and 25 months of age learns many of the pairs of word and referent of that child, and carries them to referents that it has not seen~\cite{vong2024}. Three principles
+follow, and this section keeps to them. The concepts of the records come first, and are learned from the stream with no word (Sections~\ref{sec:C-hidden} to~\ref{sec:C-steps}). A word
+is a label that is told, and what it labels is a part of the description of a record. Words compose as descriptions do. In the terms of Section~\ref{sec:C-triad} the invariants of
+Harnad are the concepts, each defined by what its transformation does not move, and his categories are the outcomes of the selections.
+
+The description of a record is the branch $a$ on which the selections have put it and its frame $\mathbf s$ on that branch. The record reads it through the
+implementation, Eq.~\eqref{eq:C-setting}. A word $w$ of a vocabulary reads it too, as a response whose channels are the words and of which one is told:
+\begin{equation}\label{eq:C-text}
+p(\mathbf z,w\,|\,a,\mathbf s)=p(\mathbf z\,|\,a,\mathbf s)\;e^{\ell_w},\qquad \ell_w=\mathbf u_w\!\cdot\boldsymbol\phi-\ln\sum_{w'}e^{\mathbf u_{w'}\cdot\boldsymbol\phi},
+\end{equation}
+with $\boldsymbol\phi(a,\mathbf s,\Delta\mathbf s)$ what a word can read of the description, the branch, the frame and its step $\Delta\mathbf s$ from the record before, and
+$\mathbf u_w$ the \textbf{vector of the word}, one number for each of them. The form is that of the models of text with a hidden vector that walks~\cite{arora2016}; here the hidden
+vector is the description of a record, and the records fix it.
+
+A noun reads the branch: it is the label of a selection, the name of a thing of the scene. A verb reads the step, which concept moved the frame and how;
+the classes of verbs by the shape in time of what they tell~\cite{vendler1957} are then classes of paths. An adjective or an adverb reads an amount, a region of a coordinate of the
+frame~\cite{gardenfors2012}. A sentence names a selection and then what the concepts did to it, in their order. It is a word in the letters of the generators, and a text is the linear
+orthography of Eq.~\eqref{eq:C-setting} told aloud.
+
+In the game of Section~\ref{sec:C-game} a word that is told is one more factor of the evidence of its sample. The potential of the record in the operator of
+Eq.~\eqref{eq:C-operator} takes that of the word beside it, $\ell\to\ell+\ell_{w_t}$, and Sections~\ref{sec:C-pure} and~\ref{sec:C-steps} hold as they stand (SI). A word that is told
+sharpens the posterior of the description. A record whose word is not told is in a mixed state over the words, and the posterior of the word is the description of the record in text,
+Eq.~\eqref{eq:C-prediction} with a word for the response. Read the other way, from a word that is asked for, the same relation returns the records of its branch. The vector of a word
+is learned as every other parameter is, by Eq.~\eqref{eq:C-hf}:
+\begin{equation}\label{eq:C-word}
+\frac{\partial\ln p}{\partial\mathbf u_w}=\sum_{t:\,w_t=w}\langle\boldsymbol\phi\rangle_t-\sum_t\big\langle e^{\ell_w}\boldsymbol\phi\big\rangle_t ,
+\end{equation}
+with the averages over the posterior of the description at each sample. The vector moves to the descriptions at which the word was told, and away from those at which it was expected.
+With the concepts known the description has a few coordinates, and a word is one point of that space: its fixed points are as many numbers.
+
+A text with no records is the same stream with the first factor of Eq.~\eqref{eq:C-text} left out: labels that are told of a description that is not seen. Its evidence is that of
+Eq.~\eqref{eq:C-evidence} with the description integrated out, and the words then act on each other. For a frame that stays near one maximum of its potential the integral is Gaussian
+(SI), and
+\begin{equation}\label{eq:C-pairs}
+\ln p(w_1,\dots,w_T)=\frac12\sum_{t,t'}\mathbf u_{w_t}\!\cdot G_{tt'}\,\mathbf u_{w_{t'}}+\text{const},
+\end{equation}
+an interaction between all the pairs of words of the text, which falls with their separation over the memory of the frame; further from the maximum, interactions of three and more
+words follow. In this limit the game is the filter of Kalman~\cite{kalman1960}, and the model is of the kind of the models of text with a hidden vector~\cite{arora2016}. A learner of
+text alone has to find the space of the description from the words. A learner that has the records is given it, and learns a word from the samples at which it is told.
+
+\subsection{Mixed states}\label{sec:C-mixed}
+
+Up to here one frame carried the whole record, and one operator the whole stream. In the language of quantum mechanics, which the operator of the evidence has had since
+Eq.~\eqref{eq:C-operator}, these are pure states. A state is mixed when something that is not observed and is not a frame is summed over: on which structure the frame is, of which kind the
+record is, to which thing a part of the record belongs. This subsection is the theory of that case, to be developed after the pure states and the text; apart from the checks that are
+quoted, it has not been run.
+
+\emph{The density operator.} The equations of this section are those of the density operator of quantum mechanics~\cite{vonneumann1927,landau1927}, read for the frames. Along a stream, with $\pi_t$ and $\beta_t$ of Section~\ref{sec:C-pure} as a ket and a bra,
+\begin{equation}\label{eq:G-rho}
+\rho_t=\frac{|\pi_t\rangle\langle\beta_t|}{\langle\beta_t|\pi_t\rangle},\qquad \mathrm{Tr}\,\rho_t=1,\qquad \rho_t^2=\rho_t,\qquad \rho_{t+1}\,\mathcal T_{t+1}=\mathcal T_{t+1}\,\rho_t .
+\end{equation}
+Its diagonal is the posterior of the frame given all the records, $\pi_t\beta_t/p(\mathbf z_{1:T})$, and every average of the closure, Eq.~\eqref{eq:C-closure}, is a trace with it; the
+derivative of the evidence in anything that $\ell$ holds is $\sum_t\mathrm{Tr}\,(\rho_t\,\partial\ell_t)$, which is Eq.~\eqref{eq:C-hf} for a stream. The last of Eq.~\eqref{eq:G-rho} is
+the equation of Lax, Eq.~\eqref{eq:C-lax}, with the sample as the parameter, $\rho_{t+1}=\mathcal T_{t+1}\,\rho_t\,\mathcal T_{t+1}^{-1}$, and in the limit of small samples
+$\partial_\tau\rho=[\mathcal L,\rho]$, the equation of von Neumann without the $i$. For a record that is held $\rho$ does not move: it is
+$e^{\ell/2}|\psi_0\rangle\langle\psi_0|e^{-\ell/2}$, the projector on the leading eigenfunction of the symmetric operator $\mathcal S$ of Section~\ref{sec:C-pure}. $\rho_t$ is a pure state, one stream with one operator, fixed
+from the past and from the future as the state between two measurements of~\cite{aharonov1964}. As an equation it stands for the two passes; as a computation it does not, the inverse of
+a diffusion not being computable, and $\pi$ is carried forwards and $\beta$ backwards as before (SI).
+
+\emph{Several structures.} For a record that is held, after $T$ samples the probability of the frame is
+$\pi_T=\sum_\alpha e^{\lambda_\alpha T}\,e^{\ell/2}\psi_\alpha\,\avg{\psi_\alpha|e^{-\ell/2}\pi_0}$, each structure weighted by its own evidence, until the largest takes all. As an
+operator, for a stretch of $T$ samples closed on itself,
+\begin{equation}\label{eq:G-gibbs}
+\rho_T=\frac{\mathcal S^T}{\mathrm{Tr}\,\mathcal S^T}=\sum_\alpha W_\alpha\,|\psi_\alpha\rangle\langle\psi_\alpha|,\qquad W_\alpha=\frac{e^{\lambda_\alpha T}}{\sum_\beta e^{\lambda_\beta T}} ,
+\end{equation}
+the state of Gibbs, with the number of samples as the inverse of the temperature and, in the limit of small samples, $-\mathcal L$ as the Hamiltonian; its trace is the evidence. Each
+structure has its packet, found alone as in Section~\ref{sec:C-pure}, and what is added is one weight for each: this is the same approximation, not another. A packet says where the
+frame is on a structure, and the weights say on which structure. The purity $\mathrm{Tr}\,\rho_T^2=\sum_\alpha W_\alpha^2$ measures how far the records have decided, and it is one when
+the largest has taken all. Until then a single packet would say that the frame is known when it is not: for two structures with the evidences $1.00$ and $0.86$ for each sample, the
+weights of the two packets are the exact ones to $0.002$ at every $T$; for two equal structures a single packet settles on one of them, with the evidence right to $0.2\%$ and the posterior
+wrong, all on one structure in the place of half on each (SI). It is the form that Mézard and Parisi find for a polymer in a given medium, states that are each a Gaussian
+packet around a path, with weights the exponentials of minus their free energies, and in their solution for many transverse components the purity averaged over the media is
+$1-(\beta_c/\beta)^{1/3}$, with $\beta$ what is taken from each record and $\beta_c$ its threshold~\cite{mezardparisi1991}, and on a tree it is $1-\beta_c/\beta$~\cite{derridaspohn1988}; in the theory of filtering it is the sum of Gaussians, each a filter of
+Kalman weighted by its evidence~\cite{alspach1972}, and for a mean field its extension to mixtures~\cite{bishop1998}. The record itself is a mixed state of its structures: by
+Eq.~\eqref{eq:C-solitons} a record without reflection is the diagonal of $4D\sum_n\kappa_n|\psi_n\rangle\langle\psi_n|$, each structure with a \textbf{population}, its $\kappa_n$, and a
+probability, $\psi_n^2$, the posterior of the frame on that structure. The structures need not be real. A background alone makes structures by chance: for a
+record that is held and a white background the most probable of them is the soliton of Eq.~\eqref{eq:C-solitons}, and their number with an invariant above $\lambda$, for each unit of
+the frame, falls as $\exp(-\frac83\sqrt D\,\lambda^{3/2}/W)$ with one frame parameter, $W$ being $\gamma^2\sigma^2$ times the spacing of the frames, and as the exponential of the power
+$2-d/2$ of $\lambda$ with $d$ of them, below four~\cite{halperin1966,zittartz1966,yaida2016}. A structure holds the frame when its invariant is above the largest of these over the frames
+allowed. A learner that is fed a background alone, or that takes from each record more than it holds, has its weight on these packets of chance, on one and then on another as the records
+come, a sharp and wrong posterior. With the true model the weights are what the records warrant, and along a stream, when the frame is followed, the packet of the structure takes all of it.
+
+\emph{Labels.} What is summed over in a mixed state is a label, and a label can be held over a stream, over a sample, or over a part of a record. Over a sample: the record in the
+reference frame is one of a few kinds, $\bar{\mathbf z}_c$ with populations $\rho_c$, drawn anew at each sample. Two expressions change, the potential $\ell$ of Eq.~\eqref{eq:C-operator} and the closure
+of the record in the reference frame, the last of Eq.~\eqref{eq:C-closure}; for a Gaussian background,
+\begin{equation}\label{eq:G-kinds}
+\ell(\mathbf z_t,\mathbf s)=\ln\sum_c\rho_c\,e^{\ell_c(\mathbf z_t,\mathbf s)},\qquad
+\bar{\mathbf z}_c=\frac{\sum_t\avg{\delta_c\,e^{-s_kQ^k}\mathbf z_t}_t}{\sum_t\avg{\delta_c}_t},\qquad \rho_c=\frac1T\sum_t\avg{\delta_c}_t ,
+\end{equation}
+with $\ell_c$ the potential of the record $\bar{\mathbf z}_c$ alone and the averages over the posterior of the frame and of the kind together, $p(\mathbf s,c\,|\,\cdot)\propto\rho_c\,e^{\ell_c}$ times that of
+the frame. The operator of a sample is then a sum, $\mathcal T_t=\sum_c\rho_c\,\mathcal T_t^{(c)}$, and the state of the frame stays pure. Over a stream, the same kind all along and not
+known which, $p(\mathbf z_{1:T})=\sum_c\rho_c\,p(\mathbf z_{1:T}\,|\,c)$ and the state is mixed, $\rho=\sum_cw_c\,\rho^{(c)}$, each kind with its own operator and with the weight of its
+evidence, $w_c\propto\rho_c\,p(\mathbf z_{1:T}\,|\,c)$. On streams made with one kind each, the evidence of the kind that is held exceeds that of a kind drawn at each sample, and the weight of the
+true kind is one (SI). A label that takes continuous values is a frame, that of a concept not yet known, and for small values the sum is an integral over it,
+with $\bar{\mathbf z}=\bar{\mathbf z}^0+\tilde s_a\tilde Q^a\bar{\mathbf z}^0$ (Section~\ref{sec:C-game}), Gaussian for a Gaussian step and background. With a response the same sum or integral is taken over
+the two factors of the joint probability of Eq.~\eqref{eq:C-evidence} together, the record and the response of a sample being of the same kind.
+
+\emph{Parts of a record.} Over a part of a record the label is which thing a value of the record belongs to, when things move each on its own. Let the record be made of components $a$,
+each with its record in the reference frame $\bar{\mathbf z}_a$ and its frame $\mathbf s^a$, and let the value $i$ of the record belong to one of them, to $a$ with the probability
+$m_{a,i}$:
+\begin{equation}\label{eq:G-parts}
+\ell=\sum_i\ln\sum_am_{a,i}\,e^{\ell_{a,i}},\qquad
+m_{a,i}=\frac{\rho_a\,\big[e^{s^a_kQ^k}\bar{\mathbf p}_a\big]_i}{\sum_b\rho_b\,\big[e^{s^b_kQ^k}\bar{\mathbf p}_b\big]_i},\qquad
+\ell_{a,i}=\ln\frac{p_e\big(z_i-[e^{s^a_kQ^k}\bar{\mathbf z}_a]_i\big)}{p_e(z_i)} ,
+\end{equation}
+which is Eq.~\eqref{eq:G-kinds} taken at each value of the record in the place of once for the whole record. $\rho_a$ is the population of the component and $\bar{\mathbf p}_a$ its
+probability over the values of its record in the reference frame, which says where the component is, as $\psi_n^2$ does for a structure. It is carried by the frame of the
+component as its record is, and with the populations it gives by the rule of Bayes the probability $m_{a,i}$ that a value is of that component. A frame that is known only through its
+posterior carries this probability by the average of $e^{s^a_kQ^k}$ over that posterior, for a shift a convolution with the posterior of the frame, which leaves it as it is when the frame is known;
+components that do not overlap give probabilities of zero and one, a mask. The probability is learned as the rest is. Its closure is the posterior of the label carried back and averaged
+over the stream, $\bar{\mathbf p}_a\propto\sum_t\avg{e^{-s^a_kQ^k}\mathbf r_{a,t}}_t$, with $r_{a,t,i}$ the posterior probability that the value $i$ of record $t$ is of the component $a$,
+and at the true model the posterior returns it, as it returns $p_e$ in Eq.~\eqref{eq:C-closure}. The frames of the components are the coordinates of one frame space, the product of
+theirs, and the packet of Eq.~\eqref{eq:C-hartree} is there a product over the components, each seeing the others averaged, tied only where they overlap. There are two
+ways of putting two things in one record, and they are the two of quantum mechanics. Things that add, as two sounds, are $\mathbf z=\sum_ae^{s^a_kQ^k}\bar{\mathbf z}_a+\mathbf e$: the
+amplitudes add, no label is summed over, and the state is pure, in the product of the frame spaces. Things of which one hides the other, as two people in a street, are
+Eq.~\eqref{eq:G-parts}: each value is of one of them, and the state is mixed.
+
+\emph{Classification.} A selection is the measurement of an observable, and the density operator is the state in which it is measured. In the space of the frame and of the kind
+together the operator of the evidence does not mix the kinds, and the kind is an observable that commutes with it, $C=\sum_cc\,P_c$ with $P_c$ the projector on the kind $c$. Its
+eigenvalues are the labels, and the probability of a label given the records is $\mathrm{Tr}\,(\rho\,P_c)$, the weight $w_c$ above, which is the evidence of that kind. Before the outcome
+is told the state is mixed, Eqs.~\eqref{eq:G-kinds} and~\eqref{eq:G-parts}; a label of training tells it, the state of that sample is pure again, and the concepts go on, on what was
+selected, down the tree of Section~\ref{sec:C-hidden}. The answer to a new record, Eq.~\eqref{eq:C-prediction}, is the same, written as a trace: $\hat F_o=\mathrm{Tr}\,(\rho\,A_o)$ with
+$A_o=(e^{s_kR^k})_o{}^j\bar z_j$, the kind being held in $\bar{\mathbf z}$ and the posterior of Eq.~\eqref{eq:C-prediction} being the diagonal of $\rho$. The response is an
+observable, training learns the observable and practice the state. A response about how the frame moves is a function of two consecutive frames; it needs the elements of $\rho_t$
+off the diagonal, $\pi_t$ at one frame and $\beta_t$ at another, joined by the step, which Eq.~\eqref{eq:C-prediction}, written for one record, does not hold: the trace is the
+general form. A classification that does not depend on the frames is an
+observable that commutes with the known concepts, a function of their invariants. For a record without reflection these are in hand: the $\kappa_n$ of
+Eq.~\eqref{eq:C-solitons} do not change when the record is carried along its orbits, and they label the record up to the places of its structures.
+
+%==========================================================================
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

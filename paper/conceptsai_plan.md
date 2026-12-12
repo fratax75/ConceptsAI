@@ -302,3 +302,6 @@ each sentence. More steps, each one under control.
   `algebra.md` §5–7 before `Lattice`, `Support`, `Record`.
 - **12-12, 19:05 (user).** 3.1 cleaned of how others compute $Q_{\rm mat}$ (symmetry discovery, trained networks); $Q_{\rm mat}$ stays. Archived. The
   connections to the literature are for the end. **He reads `Concept` and `Algebra` next; no more today.**
+- **12-12, 20:05 (user).** Section 2: the clause on symmetry discovery cut (they learn generators inside supervised predictors; the bib notes of 11-27 agree);
+  the sentence on fixed points rests on the transformer, which our test supports. **Standing rule for the narrative (user):** the leanest core of what we do; cite
+  at the base of the tree what we take; the leaves (every related method) addressed only at the end, politely, as particular cases, not as a review.

@@ -3392,3 +3392,12 @@ matrices of the transformations of a set of records is to find an implementation
 `archive/games_of_concepts_before_lean_Qmat_2026-12-12.tex`. Section 2's sentence on the fixed points of a network and of symmetry discovery
 (his earlier text) is left as it is; the connections are for the end. The notes and the Doxygen comments keep their one line on what
 others keep, as working notes.
+
+**20:03 (user): Section 2, the clause on symmetry discovery cut** ("and the generators, as matrices, that the methods of symmetry discovery
+find in a set of records [benton2020, dehmamy2021, yang2023]"); archive `archive/games_of_concepts_before_symmetry_discovery_cut_2026-12-12.tex`.
+His reason: those methods do not keep $Q_{\rm mat}$ as fixed points; they compute generators and use them, as features or augmentations, inside
+a supervised predictor, which keeps samples as fixed points as any predictor does. The reading notes of 11-27 in `references.bib` agree:
+Augerino learns its augmentations from the training loss with the network on labelled data; L-conv learns the $L_i$ from pairs or from
+predicting the angle, a label; LieGAN needs a labelled set and puts its generators in an equivariant network or in the augmentation of a
+predictor. The sentence now rests on the transformer alone (vaswani2017, geva2021, and our GPT-2 test), which is what we know. The three
+entries stay in the bib, uncited, for the leaves at the end. Reference list 85 entries.

@@ -183,8 +183,8 @@ hardware sustains, Fig.~\ref{fig:memory}b. The difference is made up by building
 A learner keeps something that does not move, its samples, the weights of a network, the parameters of a model: a set of fixed points in a wider sense, and what it returns away
 from them is an interpolation around them. Learners differ in what they keep and in how much of it a task asks for. The predictor keeps the samples, at the price of
 Eq.~\eqref{eq:L-samples}. The matrices that a
-network learns, those of the attention of a transformer among them~\cite{vaswani2017}, and the generators, as matrices, that the methods of symmetry discovery find in a set of
-records~\cite{benton2020,dehmamy2021,yang2023}, are fixed points as well: numbers that hold for the records and for the representation in which they were learned. In a transformer the
+network learns, those of the attention of a transformer among them~\cite{vaswani2017}, are fixed points as well: numbers that hold for the records and for the representation in
+which they were learned. In a transformer the
 fixed points can be named: its feed-forward layers hold pairs of a key and a value, a pattern of the input and the step it asks for, stored one by one and read by a gate that
 interpolates between them~\cite{geva2021}; the attention of a head reads the records of the context in the same way. Points that are one record moved by a transformation are stored
 as many. Two ways are then
