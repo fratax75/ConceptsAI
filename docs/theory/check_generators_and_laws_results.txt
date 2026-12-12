@@ -1,0 +1,22 @@
+1. e^{s Q_op} f(x) = f(e^{sR} x): the pullback.
+   difference up to s^11: 0
+2. The map A -> Q_op reverses the commutator: [Q_op^A, Q_op^B] = -Q_op^{[A,B]}.
+   [Q^A,Q^B]f + Q^{[A,B]}f = 0  (so the sign flips; with f(e^{-sA}x) it does not)
+3. The law of the turn: m(Q_op) = Q_op^2 + 1 annihilates x and y, and on polynomials its kernel is the sector of angular frequency one.
+   (Q^2+1) x = 0 ,  (Q^2+1) y = 0
+   degree <= 1: kernel of dimension 2, expected 2*floor((d+1)/2) = 2
+   degree <= 3: kernel of dimension 4, expected 2*floor((d+1)/2) = 4
+   degree <= 5: kernel of dimension 6, expected 2*floor((d+1)/2) = 6
+   degree <= 7: kernel of dimension 8, expected 2*floor((d+1)/2) = 8
+   the kernel for degree <= 3: span of x, y, (x^2+y^2) x, (x^2+y^2) y; check (Q^2+1)[(x^2+y^2)x] = 0
+4. The sine of Eq. (6): generator p, law p^2 + w^2, implementation on (F, F'), its minimal polynomial and the orbit.
+   minimal polynomial of the implementation: lambda**2 + omega**2
+   e^{sM} = [[cos(omega*s), sin(omega*s)/omega], [-omega*sin(omega*s), cos(omega*s)]]
+   e^{sM} = c0(s) 1 + c1(s) M with c0 = cos(ws), c1 = sin(ws)/w: True
+   m(d/ds) c_k = 0: 0 0 ; c0(0), c0'(0), c1(0), c1'(0) = 1 0 0 1
+5. Memory: a generic N x N implementation keeps N^2 numbers, its minimal polynomial N, its vector field on the plane 2 coefficients.
+   N = 2: matrix 4 numbers, roots of the law 2 (distinct: True)
+   N = 4: matrix 16 numbers, roots of the law 4 (distinct: True)
+   N = 8: matrix 64 numbers, roots of the law 8 (distinct: True)
+6. The exponential of a law is not a motion: e^{s(Q^2+1)} on x^2 (angular frequencies 0 and 2) is a gain, not a point transformation.
+   e^{s(Q^2+1)} x^2 = s**3*(-13*x**2 + 14*y**2)/6 + s**2*(5*x**2 - 4*y**2)/2 - s*(x**2 - 2*y**2) + x**2   (x^2 = (r^2 + r^2 cos 2t)/2: the two sectors scaled by e^{s} and e^{-3s})
