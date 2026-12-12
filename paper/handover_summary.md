@@ -212,3 +212,8 @@ computes the operator, and not its matrix, from the data.
 `games_of_concepts.tex`, `games_of_concepts_si.tex`, `references.bib`, `fig_*.pdf`; `theory_figures/` (scripts with their results); `archive/` (dated copies of every earlier
 state); `equation_check.md`; `literature_evidence_operator.md`, `literature_learning_a_concept.md`, `literature_text.md` (reading notes); `writing rules.md`; `numerical benchmark tests.md`; this file.
 Package: `paper_handover_<date>.zip` of all of these.
+
+## 2c. The core manuscript (2026-12-12)
+
+Section 4 and SI S5 cut to the mixed states (now Section 3.7 and an SI paragraph), all figures but Fig. 1 dropped to `archive/figures_dropped_2026-12-12/`,
+Sections 1 to 3 read once with equations and claims untouched: `equation_check.md` §42 has every cut and every remapped reference. Main text 22 pages, SI 16.

@@ -93,7 +93,7 @@ def main(argv):
     out = ["/**", "\\page equations Equations of the manuscript", "",
            f"Built on {today} by `tools/eqlabels.py` from " + ", ".join(f"`{os.path.basename(p)}`" for p in args.aux) + ".",
            "A comment in the code refers to a label of the manuscript as `\\eq{C-closure}`, `\\sec{C-steps}`,",
-           "`\\fig{C-tree}` or `\\si{concepts}`, and the number below is what the reader sees. When the manuscript",
+           "`\\fig{memory}` or `\\si{concepts}`, and the number below is what the reader sees. When the manuscript",
            "changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.", ""]
     total = 0
     for path in args.aux:

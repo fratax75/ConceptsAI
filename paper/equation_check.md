@@ -3306,3 +3306,42 @@ pairs of a key and a value, a pattern of the input and the step it asks for, sto
 attention of a head reads the records of the context in the same way. Points that are one record moved by a transformation are stored as many." Reference added:
 Geva, Schuster, Berant, Levy, EMNLP 2021 (read in part, see the bib). Equation numbers unchanged (118 labels, the same numbers; pages 9 to 46 shifted by one at
 places); the `.aux` files committed to the code as `docs/manuscript/`. Main 46 pages, SI 29.
+
+## 42. The core manuscript (2026-12-12, user's decision of 10:39): Section 4 and SI S5 cut to the mixed states, the figures dropped, Sections 1 to 3 read once
+
+**Archives (before any edit):** `archive/games_of_concepts_before_core_2026-12-12.tex`, `archive/games_of_concepts_si_before_core_2026-12-12.tex`; the dropped
+figures, their scripts and the data that only they read in `archive/figures_dropped_2026-12-12/` (41 files; nothing deleted).
+
+**Main text.** Section 4, *The self-consistent game of concepts* (4.1 to 4.8, source lines 583 to 1393), is removed except 4.7 *Mixed states*, which is now
+Section 3.7 (`sec:C-mixed`, after *Text*), with its equations kept and their labels unchanged (`eq:G-rho`, `G-gibbs`, `G-kinds`, `G-parts`, now Eqs. 27 to 30).
+Its text is as it was, with its references to Section 4 mapped to Section 3: `eq:G-ground` → `C-operator` (the operator of the evidence), `G-closure` → `C-closure`,
+`G-hf` → `C-hf`, `G-lax` → `C-lax`, `G-prediction` → `C-prediction`, `G-symmetric` → "the symmetric operator $\mathcal S$ of Section 3.4", `G-ell` → "the potential
+$\ell$ of Eq. C-operator", `G-trace` and `G-reflectionless` → `C-solitons`, `G-ell-training` → "the joint probability of Eq. C-evidence", `sec:G-learning` and
+`sec:G-first-way` → `sec:C-pure`, `sec:G-records` → `sec:C-game` (where $\tilde s_a\tilde Q^a$ is defined) or `sec:C-hidden` (the tree), `fig:tree` → "the tree
+of Section 3.2"; the density $q$ of the background written $p_e$, as in Section 3; the pointers `\SIsec{si:game}` → "(SI)"; one sentence added at its head, that
+the subsection is to be developed after the pure states and the text. Its paragraph heads (*Labels.*, ...) are left as they were: the user asked that the mixed
+states be read later. Equation numbers of Sections 1 to 3 unchanged (1 to 26). Figures: `fig:C-tree` (the video) dropped; its five references rewritten ("for a
+video from a camera held by hand", "on that video, with nothing given but its 36 records", "the name of a thing of the scene"); the figure of Section 2,
+`fig:memory`, kept as the only figure. Sections 1 to 3 read once for repetition, with every equation, label, number and citation as it was: Section 2, the
+three paragraphs on the law of the memory (source 146 to 151, 175 to 181, 183 to 192) shortened, the Moore's-law sentence to one doubling time, the paragraph
+"What Eq. L-samples counts is common to every learner" merged with the next; "The next section develops it" removed (a forward reference); the double pointer to
+S2 removed; Section 3.1, the two sentences "An implementation is a set of numbers ... The concept is general ..." merged. Nothing else of Sections 1 to 3 changed.
+Main text 46 → 22 pages.
+
+**SI.** S5 *The self-consistent game of concepts* (`si:game`, lines 571 to 1084) removed, except its two paragraphs that the mixed states quote, *The density
+operator* and the *Two structures* check of the packets, now one paragraph *Mixed states* at the end of S4 (`si:concepts`), one SI section per main section.
+The figure `fig:law` of S2 dropped (the law on simulations keeps its paragraph and its numbers); S3's pointer to "the statement that opens Section 4" → Section 3,
+where that statement is. S4's three pointers to S5 rewritten: the starts and the annealing in one sentence; the cases run by the loop in one sentence; the
+paragraph *What the known concepts leave* now carries the video's loop numbers that the main text quotes (shifts alone, annealed, $\ln p=1334558$,
+$\sigma=0.086$; with the turn on the grid of $1.5°$ from $-21°$ to $21°$, $\ln p=2294972$, higher by $9.6\times10^5$, $\sigma=0.035$, $19.5°$ over the clip;
+`check_loop_video_results.txt` line 5 and `check_loop_video_rot21_results.txt`), in the place of the correlations of records 1, 18, 36 with the held record,
+which were the figure's. *Noted:* the old S5 paragraph *A video* quoted $9.4\times10^5$ from the earlier run on 17 angles (`check_loop_video_rot_results.txt`,
+$\ln p=2278276$); the main text's $9.6\times10^5$ is the run on the wider grid, the one the figure used, and the SI now says so. SI 29 → 16 pages. Both
+compile with no undefined reference and no overfull box (`tools/build_paper.sh`, which now compiles the SI once more after the main text, for a clean build);
+`.aux` files and `docs/equations.dox` (56 labels, from 118) committed to the code.
+
+**Left in `theory_figures/`:** the check scripts of the old Section 4 and S5 (about 120 scripts with their results), no longer cited by the SI. They are the
+record of the tests of the game and may be needed when the game is rewritten in the new terms; to archive or not is the user's call.
+
+**Not done, on purpose:** no equation, number or claim of Sections 1 to 3 changed; the mixed states not read; no conclusion written (the document ends on
+Section 3.7 as it ended on 4.8).

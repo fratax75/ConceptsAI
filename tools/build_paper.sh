@@ -13,9 +13,11 @@ for name in games_of_concepts_si games_of_concepts; do
   pdflatex -interaction=nonstopmode "$name.tex" > "$name.log2" 2>&1 || true
   pdflatex -interaction=nonstopmode "$name.tex" > "$name.log3" 2>&1 || true
 done
-pdflatex -interaction=nonstopmode games_of_concepts.tex > games_of_concepts.log4 2>&1 || true   # the references to the SI
+pdflatex -interaction=nonstopmode games_of_concepts.tex > games_of_concepts.log4 2>&1 || true      # the references to the SI
+pdflatex -interaction=nonstopmode games_of_concepts_si.tex > games_of_concepts_si.log4 2>&1 || true   # the references to the main text, in a clean build
 grep -c "undefined" games_of_concepts.log4 | sed 's/^/undefined references in the main text: /'
-grep -o "Output written on [^(]*([0-9]* pages" games_of_concepts.log4 games_of_concepts_si.log3 | sed 's/.*Output written on //'
+grep -c "undefined" games_of_concepts_si.log4 | sed 's/^/undefined references in the SI: /'
+grep -o "Output written on [^(]*([0-9]* pages" games_of_concepts.log4 games_of_concepts_si.log4 | sed 's/.*Output written on //'
 cp games_of_concepts.pdf games_of_concepts_si.pdf "$root/paper/"
 cp games_of_concepts.aux games_of_concepts_si.aux "$root/docs/manuscript/"
 python3 "$root/tools/eqlabels.py" "$root/docs/manuscript/games_of_concepts.aux" "$root/docs/manuscript/games_of_concepts_si.aux" -o "$root/docs/equations.dox"

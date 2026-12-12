@@ -1,4 +1,4 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 11:15)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 12:30)
 
 This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
 notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
@@ -283,3 +283,11 @@ each sentence. More steps, each one under control.
   `tools/build_paper.sh` compiles the manuscript and the SI, puts the PDFs in `paper/` and the `.aux` in `docs/manuscript/`, and regenerates `docs/equations.dox`
   (run on 12-12: 46 and 29 pages, no undefined reference, the `.aux` unchanged). The manuscript is edited in `paper/` from now on, still archived in `paper/archive/`
   before each edit; `/home/claude/handover/` is no longer used.
+- **12-12, 12:30 (user's decision of 10:39): the core manuscript.** Archived first (`paper/archive/*_before_core_2026-12-12.tex`). Section 4 cut to its
+  subsection *Mixed states*, now Section 3.7 after *Text*, its references mapped to Section 3 (every one listed in `paper/equation_check.md` §42); SI S5 cut
+  to the two paragraphs the mixed states quote, now a paragraph of S4; all figures but Fig. 1 (`fig:memory`) dropped, the files, scripts and figure-only data
+  moved to `paper/archive/figures_dropped_2026-12-12/` (41 files, nothing deleted); Sections 1 to 3 read once, Section 2 shortened where it repeated the law
+  of the memory, one merge in 3.1, every equation, number, label and citation untouched (equation numbers 1 to 26 unchanged; the mixed states' are 27 to 30).
+  Main 46 → 22 pages, SI 29 → 16, no undefined reference, no overfull box; `tools/build_paper.sh` now recompiles the SI after the main text (needed in a
+  clean build); `.aux` and `docs/equations.dox` (56 labels) regenerated, Doxygen clean. The ~120 check scripts of the old Section 4 stay in
+  `paper/theory_figures/`, uncited, for the user to keep or archive. The mixed states are not read, by his instruction; next is his review of the diff.

@@ -34,7 +34,7 @@ MATHJAX_VERSION        = MathJax_3
 
 # The equations of the manuscript. tools/eqlabels.py writes docs/equations.dox, one entry per label, titled with
 # the number of the equation. A comment writes the label of the manuscript, \eq{C-closure}, \sec{C-steps},
-# \fig{C-tree}, \si{concepts}, and Doxygen renders the number, linked to the page; the number lives only in
+# \fig{memory}, \si{concepts}, and Doxygen renders the number, linked to the page; the number lives only in
 # equations.dox, so the links stay right when the manuscript changes.
 ALIASES               += "eq{1}=\ref eq_\1"
 ALIASES               += "sec{1}=\ref sec_\1"
