@@ -3385,3 +3385,10 @@ the matrix with rows $(0,1),(-1,0)$ and the law $J^2+1$, the same on $\{x,y,r^2x
 quadratics $D-2$; shift on $\{1,x,x^2\}$, $p^3$; shift with the matrix of Eq. 6, `sine(omega)` exactly; the law annihilates the family;
 $\{x\}$ alone throws. `Algebra`: the class comment says the letters are generators and the invariants laws, with no assertion (user).
 Doxygen clean; g++ and clang++ clean.
+
+**19:05 (user): the narrative stays on what we do.** The clause on how others find the matrices ("as the methods of symmetry discovery
+do, or to train the matrices of a network on them") removed from the end of the paragraph of 3.1; $Q_{\rm mat}$ itself stays: "To find the
+matrices of the transformations of a set of records is to find an implementation, $Q_{\rm mat}$". Archive
+`archive/games_of_concepts_before_lean_Qmat_2026-12-12.tex`. Section 2's sentence on the fixed points of a network and of symmetry discovery
+(his earlier text) is left as it is; the connections are for the end. The notes and the Doxygen comments keep their one line on what
+others keep, as working notes.

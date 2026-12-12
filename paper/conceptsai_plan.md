@@ -300,3 +300,5 @@ each sentence. More steps, each one under control.
   `law(family)` (the law belongs to the concept, user); `Algebra` says its letters are generators and its invariants laws, no assertion. Test
   §7 of `Concept`, 81 checks in all; every test, Doxygen, g++ and clang++ clean. `equation_check.md` §43. **Next:** the user's review; then
   `algebra.md` §5–7 before `Lattice`, `Support`, `Record`.
+- **12-12, 19:05 (user).** 3.1 cleaned of how others compute $Q_{\rm mat}$ (symmetry discovery, trained networks); $Q_{\rm mat}$ stays. Archived. The
+  connections to the literature are for the end. **He reads `Concept` and `Algebra` next; no more today.**
