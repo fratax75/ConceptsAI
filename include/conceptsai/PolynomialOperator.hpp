@@ -31,8 +31,6 @@ struct Monomial {
 
 /// The table of coefficients of a polynomial in \f$x\f$ and \f$p\f$: the coefficient \f$c_{ab}\f$ of each monomial \f$x^ap^b\f$.
 using Table = std::map<Monomial, real>;
-/// A small dense matrix, `matrix[i][j]` (row `i`, column `j`): the matrix of an operator on a finite family of functions.
-using Matrix = std::vector<std::vector<real>>;
 
 /// \brief An operator kept as a polynomial in the coordinates \f$x\f$ and the derivatives \f$p=\partial_x\f$: the table of its
 /// coefficients, on which sums, products and commutators are exact (`polynomial_concepts.md`, section 1).

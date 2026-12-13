@@ -1,11 +1,11 @@
 /// \file Concept.hpp
 /// \brief The class Concept: a generator \f$Q_{\mathrm{op}}\f$ with its law \f$Q_{\mathrm{law}}\f$.
 #pragma once
-#include <complex>
 #include <vector>
 
 #include "conceptsai/PolynomialOperator.hpp"
 #include "conceptsai/real.hpp"
+#include "conceptsai/tensor.hpp"
 
 namespace conceptsai {
 
@@ -40,7 +40,8 @@ namespace conceptsai {
 /// shift or a turn; invertible otherwise, as a dilation or a gain. A selection is not a generator and is not here: it is a
 /// projector on the functions that a law selects, and it comes with the records.
 ///
-/// The class is built on `PolynomialOperator`, which it holds and does not extend: sums and products of generators are
+/// Every matrix and vector here is a `torch::Tensor` in double (`tensor.hpp`): the implementation, the roots, the coefficients
+/// of the law; the tables of the operators stay exact maps. The class is built on `PolynomialOperator`, which it holds and does not extend: sums and products of generators are
 /// operators, not generators, so they are written on op(); the commutator of two concepts is a concept, since generators
 /// close under the bracket, and that is the one operation kept here. The algebra of several concepts is the class `Algebra`.
 /// Two concepts are given by name, shift() and turn(), for the tests and the examples; the others are built from the
@@ -73,8 +74,10 @@ public:
     const PolynomialOperator& law() const;
     /// The unit of the description: the scale that brings the roots of the law on the data to the normalised ones (1 when no law is set).
     real unit() const { return unit_; }
-    /// The roots of the normalised law, the spectrum of the generator on the family in units of unit().
-    const std::vector<std::complex<real>>& roots() const { return roots_; }
+    /// The roots of the normalised law, the spectrum of the generator on the family in units of unit(): a complex tensor of shape `(k)`.
+    const torch::Tensor& roots() const { return roots_; }
+    /// The coefficients of the normalised law in the generator, \f$\tilde c_0,\dots,\tilde c_k=1\f$: a tensor of shape `(k+1)`.
+    const torch::Tensor& coefficients() const { return coefficients_; }
     /// The law in the units of the data, \f$m(Q)\f$ with the roots at their values: the operator that annihilates the family.
     PolynomialOperator annihilator() const;
     /// The kind, by the adjoint of the generator: unitary if \f$Q^\dagger=-Q\f$ to a relative `tolerance`, else invertible.
@@ -84,13 +87,14 @@ public:
     /// \brief The implementation, \f$Q_{\mathrm{mat}}\f$, of the generator on a `family` of functions that it carries into itself:
     /// the matrix with \f$Q_{\mathrm{op}}f_j=\sum_i (Q_{\mathrm{mat}})_{ij}f_i\f$ (column \f$j\f$ is the image of \f$f_j\f$ on the family).
     ///
-    /// The functions are operators with no \f$p\f$ on the same coordinates. Each image, `op().apply(f)`, is written on the
-    /// family by least squares on the coefficient vectors over the union of their monomials (normal equations, solved by
-    /// elimination with pivoting; the family must be independent). The relative remainder, \f$|Q_{\mathrm{op}}F-FQ_{\mathrm{mat}}|/|Q_{\mathrm{op}}F|\f$,
-    /// must be below `tolerance`, or the family is not carried into itself and `std::invalid_argument` says so with the
-    /// remainder: the turn carries \f$\{x,y\}\f$ into itself, with \f$Q_{\mathrm{mat}}\f$ of rows \f$(0,1)\f$ and \f$(-1,0)\f$, and not
-    /// \f$\{x\}\f$ alone. On the coordinates themselves, \f$\{1,x_1,\dots,x_n\}\f$, an affine generator gives its matrix on points.
-    Matrix implementation(const std::vector<PolynomialOperator>& family, real tolerance = 1e-10) const;
+    /// The functions are operators with no \f$p\f$ on the same coordinates. The images, `op().apply(f)`, are written on the
+    /// family by least squares on the coefficient vectors over the union of their monomials (`torch::linalg_lstsq`; the family
+    /// must be independent). The relative remainder, \f$|Q_{\mathrm{op}}F-FQ_{\mathrm{mat}}|/|Q_{\mathrm{op}}F|\f$, must be below
+    /// `tolerance`, or the family is not carried into itself and `std::invalid_argument` says so with the remainder: the turn
+    /// carries \f$\{x,y\}\f$ into itself, with \f$Q_{\mathrm{mat}}\f$ of rows \f$(0,1)\f$ and \f$(-1,0)\f$, and not \f$\{x\}\f$ alone. On
+    /// the coordinates themselves, \f$\{1,x_1,\dots,x_n\}\f$, an affine generator gives its matrix on points.
+    /// \return a tensor of shape `(m, m)` for a family of `m` functions.
+    torch::Tensor implementation(const std::vector<PolynomialOperator>& family, real tolerance = 1e-10) const;
 
     /// \brief Set the law from an implementation `Q_mat`: its minimal polynomial \f$m\f$, monic, taken in the
     /// generator, then normalised, with the scale kept as unit().
@@ -101,7 +105,8 @@ public:
     /// zero), and the normalised law is \f$m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k\f$, whose coefficients are
     /// \f$c_j\,\mathrm{unit}^{\,j-k}\f$, exact. For the shift \f$p\f$ with the matrix of \eq{C-sine} on \f$(F,F')\f$, rows
     /// \f$(0,1)\f$ and \f$(-\omega^2,0)\f$: \f$m=\lambda^2+\omega^2\f$, the law \f$p^2+1\f$, the unit \f$\omega\f$, the roots \f$\pm i\f$.
-    void set_law(const Matrix& Q_mat, real tolerance = 1e-10);
+    /// `Q_mat` is a square tensor, `(m, m)`.
+    void set_law(const torch::Tensor& Q_mat, real tolerance = 1e-10);
     /// Set the law from a `family` of functions that the generator carries into itself: set_law() of implementation().
     /// The turn on \f$\{x,y\}\f$ gives \f$Q^2+1\f$; on the quadratics \f$Q(Q^2+1)\f$ with unit 2; the dilation on the quadratics
     /// \f$Q-1\f$ with unit 2; the shift on \f$\{1,x,x^2\}\f$ gives \f$p^3\f$, unit 1.
@@ -111,8 +116,8 @@ private:
     PolynomialOperator op_;                    ///< The generator.
     PolynomialOperator law_;                   ///< The law, normalised (zero until set).
     real unit_ = 1;                            ///< The unit of the description.
-    std::vector<std::complex<real>> roots_;    ///< The roots of the normalised law.
-    std::vector<real> coefficients_;           ///< The coefficients of the normalised law in the generator, \f$\tilde c_0,\dots,\tilde c_k=1\f$.
+    torch::Tensor roots_;                      ///< The roots of the normalised law, complex, `(k)`.
+    torch::Tensor coefficients_;               ///< The coefficients of the normalised law in the generator, \f$\tilde c_0,\dots,\tilde c_k=1\f$, `(k+1)`.
     bool has_law_ = false;                     ///< Whether the law has been set.
 };
 

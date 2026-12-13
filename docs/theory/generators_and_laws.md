@@ -106,9 +106,10 @@ $\omega$, so one number of the value is a unit of the description, and the law i
 at modulus one, the unit apart: for the sine the law is $p^2+1$ and the unit $\omega$. Only one number can be scaled away: the
 turn on the sectors $0,1,2$ of an image has the law $Q(Q^2+1)(Q^2+4)$ with unit 1, and the ratios of the roots stay; for a
 compact generator the unit is fixed by the generator itself (the angle, in which the orbit closes at $2\pi$). `set_law(family)`
-finds the implementation $Q_{\rm mat}$ of the generator on a family of functions it carries into itself (least squares on the
-tables), its minimal polynomial $m$ (the first power that is a combination of the ones before), the roots of $m$ (the
-eigenvalues of the companion matrix, the one call to libtorch in `Concept`), the unit, and the normalised law
+finds the implementation $Q_{\rm mat}$ of the generator on a family of functions it carries into itself (`torch::linalg_lstsq` on
+the coefficient vectors), its minimal polynomial $m$ (the first power that is a combination of the ones before), the roots of $m$ (the
+eigenvalues of the companion matrix); every matrix and vector of `Concept` is a `torch::Tensor` (user, 12-13, 17:42: one object for
+everything that may meet a tensor, so that the structure is one from the start), the tables of the operators staying exact maps, the unit, and the normalised law
 $m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k$, whose coefficients are exact; `set_law(Q_mat)` starts from a matrix given (the
 $(F,F')$ matrix of Eq. 6); the user's recipe $Q_{\rm op}=\sum_{ij}A_{ij}x_j\partial_i$ is the family of the coordinates themselves,
 $\{1,x_1,\dots,x_n\}$, a case of `set_law(family)` (a separate `set_law()` for it was removed on his review, 12-13, 12:12). `annihilator()` is the law in the units of the data, $m(Q)$,
