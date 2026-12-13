@@ -1,0 +1,37 @@
+1. The flow of a generator moves a function as a whole: e^{sJ} f(x,y) = f(x cos s - y sin s, x sin s + y cos s).
+   difference to order s^13: 0
+   e^{sPx} f = f(x + s, y): True
+2. The commutator of two generators is a generator (first order again): [J, Px] = -Py, [J, Py] = Px, [Px, Py] = 0, [D, Px] = -Px.
+   [J,Px] on a generic g: True
+   [J,Py] on a generic g: True
+   [Px,Py] on a generic g: True
+   [D,Px] on a generic g: True
+   [D,J] on a generic g: True
+3. The identity of Jacobi: [J,[Px,Py]] + [Px,[Py,J]] + [Py,[J,Px]] = 0.
+    True
+4. Generators that do not commute: the flows do not either; the difference starts at the commutator (Baker-Campbell-Hausdorff).
+   e^{sJ}e^{sPx}f - e^{sPx}e^{sJ}f = s^2 [J,Px] f + ... : coefficient of s^2 equals [J,Px]f: True ; coefficient of s: 0
+5. Invariant functions and invariant operators (Casimirs).
+   J r^2 = 0   (r^2 is an invariant function of the turn: constant on its orbits)
+   Px r^2 = 2*x   (not of the shifts)
+   [Blur, J] g = 0;   [Blur, Px] g = 0;   [Blur, Py] g = 0;
+   the blur p_x^2 + p_y^2 commutes with every motion of the plane: the Casimir of the Euclidean algebra.
+   [Blur, D] g = 2 Blur g: True  (not with the dilation: the blur has degree -2, the dilation counts the degree)
+6. The law as the Casimir with its value: on the sector of angular frequency m the Casimir J^2 is -m^2.
+   m = 0: J^2 h + m^2 h = 0
+   m = 1: J^2 h + m^2 h = 0
+   m = 2: J^2 h + m^2 h = 0
+   m = 3: J^2 h + m^2 h = 0
+7. The turns of space so(3): J_x = y p_z - z p_y etc.; as vector fields [J_x, J_y] = -J_z (the matrices of the turns give +J_z: the sign of the pullback,
+   generators_and_laws.md section 2); the Casimir J^2 commutes with each; on the harmonics of degree l it is -l(l+1).
+   [Jx,Jy] = -Jz: True
+   [C, Jx] g = 0: True
+   l = 1: C h + l(l+1) h = 0
+   l = 2: C h + l(l+1) h = 0
+   l = 2: C h + l(l+1) h = 0
+   l = 3: C h + l(l+1) h = 0
+8. Straightening (the flow box): the turn is the shift of the angle, J = d/dtheta, away from the origin.
+   J h(r, theta) - dh/dtheta = 0
+9. Noether, in these terms: the generator of a symmetry of the orbit is itself conserved along the orbit (an invariant function of its own flow),
+   and the value of the law is the conserved quantity of the family: for h = r^2 cos(2 theta) (m = 2), J^2 h = -4 h along the whole orbit.
+   J^2 (e^{sJ} h) + 4 e^{sJ} h = 0
