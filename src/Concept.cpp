@@ -103,7 +103,7 @@ Matrix Concept::implementation(const std::vector<PolynomialOperator>& family, re
     const std::vector<Monomial> monomials(seen.begin(), seen.end());
     std::vector<std::vector<real>> basis;
     for (const PolynomialOperator& f : family) basis.push_back(coefficients(f, monomials));
-    Matrix M(m, std::vector<real>(m, 0));
+    Matrix Q_mat(m, std::vector<real>(m, 0));
     for (int j = 0; j < m; ++j) {                 // column j: the image of f_j on the family
         real remainder = 0;
         const std::vector<real> column = least_squares(basis, coefficients(images[j], monomials), remainder);
@@ -113,18 +113,18 @@ Matrix Concept::implementation(const std::vector<PolynomialOperator>& family, re
                 << remainder << " on function " << j << ")";
             throw std::invalid_argument(why.str());
         }
-        for (int i = 0; i < m; ++i) M[i][j] = column[i];
+        for (int i = 0; i < m; ++i) Q_mat[i][j] = column[i];
     }
-    return M;
+    return Q_mat;
 }
 
 
-void Concept::set_law(const Matrix& matrix, real tolerance) {
-    const int m = static_cast<int>(matrix.size());
+void Concept::set_law(const Matrix& Q_mat, real tolerance) {
+    const int m = static_cast<int>(Q_mat.size());
     if (m == 0) throw std::invalid_argument("Concept::set_law: an empty matrix");
-    for (const auto& row : matrix)
+    for (const auto& row : Q_mat)
         if (static_cast<int>(row.size()) != m) throw std::invalid_argument("Concept::set_law: the matrix must be square");
-    // the powers of the matrix as vectors of their entries: 1, M, M^2, ...; the first power that is a combination of the
+    // the powers of Q_mat as vectors of their entries: 1, Q_mat, Q_mat^2, ...; the first power that is a combination of the
     // ones before gives the minimal polynomial m(lambda) = lambda^k - sum_{j<k} c_j lambda^j
     std::vector<std::vector<real>> powers;
     std::vector<std::vector<real>> power(m, std::vector<real>(m, 0));
@@ -136,8 +136,8 @@ void Concept::set_law(const Matrix& matrix, real tolerance) {
     };
     for (int k = 1; k <= m; ++k) {
         powers.push_back(flat(power));
-        std::vector<std::vector<real>> next(m, std::vector<real>(m, 0));   // M^k = M^{k-1} M
-        for (int i = 0; i < m; ++i) for (int j = 0; j < m; ++j) for (int l = 0; l < m; ++l) next[i][j] += power[i][l] * matrix[l][j];
+        std::vector<std::vector<real>> next(m, std::vector<real>(m, 0));   // Q_mat^k = Q_mat^{k-1} Q_mat
+        for (int i = 0; i < m; ++i) for (int j = 0; j < m; ++j) for (int l = 0; l < m; ++l) next[i][j] += power[i][l] * Q_mat[l][j];
         power = next;
         real remainder = 0;
         const std::vector<real> c = least_squares(powers, flat(power), remainder);
@@ -175,15 +175,6 @@ void Concept::set_law(const Matrix& matrix, real tolerance) {
 
 void Concept::set_law(const std::vector<PolynomialOperator>& family, real tolerance) {
     set_law(implementation(family, tolerance), tolerance);
-}
-
-void Concept::set_law(real tolerance) {
-    if (op_.degree_p() != 1 || op_.degree_x() > 1)
-        throw std::invalid_argument("Concept::set_law(): the generator is not affine (degree one in p, at most one in x), so the coordinates are not a family it carries into itself");
-    const int n = coordinates();
-    std::vector<PolynomialOperator> family = {PolynomialOperator::one(n)};
-    for (int i = 0; i < n; ++i) family.push_back(PolynomialOperator::x(i, n));
-    set_law(family, tolerance);
 }
 
 // ---------------------------------------------------------------- the bracket

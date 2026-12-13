@@ -311,6 +311,6 @@ each sentence. More steps, each one under control.
   concepts, no `is_generator`). The new `Concept` holds a generator and its law by composition (`op()`, `law()`), one constructor from the
   generator, `shift()` and `turn()` by name, `kind()` by the adjoint (no selection), the bracket as the one operation kept, and the law from a
   family or a matrix, **normalised with its unit** (user: a scaling of the frame scales the roots; the sine's law is $p^2+1$ with unit
-  $\omega$); the roots by libtorch, the one call. `Algebra` takes concepts and computes on their generators; no assertion. Tests: 63, 48, 96
+  $\omega$); the roots by libtorch, the one call. `Algebra` takes concepts and computes on their generators; no assertion. Tests: 63, 46, 96
   lines of checks, all pass; Doxygen clean; plain g++ for the base test without libtorch; clang++ clean on our files. Note
   `generators_and_laws.md` §4 rewritten. **Next:** the user reads `Algebra`.

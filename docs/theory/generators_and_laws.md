@@ -109,15 +109,14 @@ compact generator the unit is fixed by the generator itself (the angle, in which
 finds the implementation $Q_{\rm mat}$ of the generator on a family of functions it carries into itself (least squares on the
 tables), its minimal polynomial $m$ (the first power that is a combination of the ones before), the roots of $m$ (the
 eigenvalues of the companion matrix, the one call to libtorch in `Concept`), the unit, and the normalised law
-$m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k$, whose coefficients are exact; `set_law(matrix)` starts from a matrix given (the
-$(F,F')$ matrix of Eq. 6); `set_law()` takes the coordinates $\{1,x_1,\dots,x_n\}$ as the family, the user's recipe
-$Q_{\rm op}=\sum_{ij}A_{ij}x_j\partial_i$, for an affine generator. `annihilator()` is the law in the units of the data, $m(Q)$,
-which annihilates the family; `roots()` the spectrum in units of `unit()`. Test (`tests/test_Concept.cpp`, 48 checks): the turn
+$m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k$, whose coefficients are exact; `set_law(Q_mat)` starts from a matrix given (the
+$(F,F')$ matrix of Eq. 6); the user's recipe $Q_{\rm op}=\sum_{ij}A_{ij}x_j\partial_i$ is the family of the coordinates themselves,
+$\{1,x_1,\dots,x_n\}$, a case of `set_law(family)` (a separate `set_law()` for it was removed on his review, 12-13, 12:12). `annihilator()` is the law in the units of the data, $m(Q)$,
+which annihilates the family; `roots()` the spectrum in units of `unit()`. Test (`tests/test_Concept.cpp`, 46 checks): the turn
 on $\{x,y\}$, $J^2+1$, unit 1, roots $\pm i$; the same law on the whole sector $\{x,y,r^2x,r^2y\}$; on the quadratics
 $J(J^2+1)$ with unit 2; on $\{x,y\}$ and the quadratics $J(J^2+1)(J^2+4)$ with unit 1; the dilation on the quadratics $D-1$
 with unit 2; the shift on $\{1,x,x^2\}$, $p^3$; the sine from the matrix of Eq. 6, law $p^2+1$, unit $\omega$, annihilator
-$p^2+\omega^2$ to $10^{-16}$, and the same from the matrix on two values a step $h$ apart; the law on the coordinates for the
-turn, $J(J^2+1)$; the blur refused by `set_law()` as not affine.
+$p^2+\omega^2$ to $10^{-16}$, and the same from the matrix on two values a step $h$ apart.
 
 **Active alignment** (user's point 4, 11:21). Locally every generator that does not vanish is a shift in its own coordinate
 (the flow-box theorem; §5 of `polynomial_concepts.md`), and commuting generators are shifts in common coordinates; the

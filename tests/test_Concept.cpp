@@ -42,11 +42,11 @@ int main() {
 
     // ------------------------------------------------------------ 2. the implementation on a family
     t::section("2. the implementation Q_mat of the turn on {x, y}: J x = -y, J y = x");
-    const Matrix M = J.implementation({X, Y});
-    t::near("M_01 = 1", M[0][1], 1, 0);
-    t::near("M_10 = -1", M[1][0], -1, 0);
-    t::near("M_00 = 0", M[0][0], 0, 0);
-    t::near("M_11 = 0", M[1][1], 0, 0);
+    const Matrix Q_mat = J.implementation({X, Y});
+    t::near("Q_mat_01 = 1", Q_mat[0][1], 1, 0);
+    t::near("Q_mat_10 = -1", Q_mat[1][0], -1, 0);
+    t::near("Q_mat_00 = 0", Q_mat[0][0], 0, 0);
+    t::near("Q_mat_11 = 0", Q_mat[1][1], 0, 0);
     thrown = false;
     try { J.implementation({X}); } catch (const std::invalid_argument&) { thrown = true; }
     t::equal("the turn does not carry {x} alone into itself: implementation() throws", thrown, 1);
@@ -100,16 +100,6 @@ int main() {
     sine2.set_law(Matrix{{omega * c / sn, -omega / sn}, {omega / sn, -omega * c / sn}});
     t::near("another implementation, the same law p^2 + 1", distance(sine2.law(), P::p() * P::p() + 1), 0, 1e-12);
     t::near("and the same unit omega", sine2.unit(), omega, 1e-12);
-
-    // ------------------------------------------------------------ 5. the law on the coordinates
-    t::section("5. set_law() with no family: the coordinates {1, x, y} as the family, for an affine generator");
-    Concept J2 = Concept::turn();
-    J2.set_law();
-    t::near("the turn on {1, x, y}: J (J^2 + 1), the constant 1 being the root zero", distance(J2.law(), J2.op() * (J2.op() * J2.op() + 1)), 0, 1e-12);
-    Concept blur(Px * Px + Py * Py);
-    thrown = false;
-    try { blur.set_law(); } catch (const std::invalid_argument&) { thrown = true; }
-    t::equal("the blur is not affine: set_law() throws", thrown, 1);
 
     return t::summary();
 }

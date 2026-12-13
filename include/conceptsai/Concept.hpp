@@ -82,33 +82,30 @@ public:
 
     // ------------------------------------------------------------ the implementation, and the law from it
     /// \brief The implementation, \f$Q_{\mathrm{mat}}\f$, of the generator on a `family` of functions that it carries into itself:
-    /// the matrix \f$M\f$ with \f$Q f_j=\sum_i M_{ij}f_i\f$ (column \f$j\f$ is the image of \f$f_j\f$ on the family).
+    /// the matrix with \f$Q_{\mathrm{op}}f_j=\sum_i (Q_{\mathrm{mat}})_{ij}f_i\f$ (column \f$j\f$ is the image of \f$f_j\f$ on the family).
     ///
     /// The functions are operators with no \f$p\f$ on the same coordinates. Each image, `op().apply(f)`, is written on the
     /// family by least squares on the coefficient vectors over the union of their monomials (normal equations, solved by
-    /// elimination with pivoting; the family must be independent). The relative remainder, \f$|QF-FM|/|QF|\f$, must be
-    /// below `tolerance`, or the family is not carried into itself and `std::invalid_argument` says so with the remainder:
-    /// the turn carries \f$\{x,y\}\f$ into itself, with the matrix of rows \f$(0,1)\f$ and \f$(-1,0)\f$, and not \f$\{x\}\f$ alone.
+    /// elimination with pivoting; the family must be independent). The relative remainder, \f$|Q_{\mathrm{op}}F-FQ_{\mathrm{mat}}|/|Q_{\mathrm{op}}F|\f$,
+    /// must be below `tolerance`, or the family is not carried into itself and `std::invalid_argument` says so with the
+    /// remainder: the turn carries \f$\{x,y\}\f$ into itself, with \f$Q_{\mathrm{mat}}\f$ of rows \f$(0,1)\f$ and \f$(-1,0)\f$, and not
+    /// \f$\{x\}\f$ alone. On the coordinates themselves, \f$\{1,x_1,\dots,x_n\}\f$, an affine generator gives its matrix on points.
     Matrix implementation(const std::vector<PolynomialOperator>& family, real tolerance = 1e-10) const;
 
-    /// \brief Set the law from an implementation `matrix`: the minimal polynomial \f$m\f$ of the matrix, monic, taken in the
+    /// \brief Set the law from an implementation `Q_mat`: its minimal polynomial \f$m\f$, monic, taken in the
     /// generator, then normalised, with the scale kept as unit().
     ///
-    /// \f$m\f$ is found as the first power \f$M^k\f$ that is a combination of \f$1,M,\dots,M^{k-1}\f$ (least squares on the
-    /// entries, to the relative `tolerance`), \f$m(\lambda)=\lambda^k-\sum_{j<k}c_j\lambda^j\f$. Its roots are the eigenvalues
+    /// \f$m\f$ is found as the first power \f$Q_{\mathrm{mat}}^k\f$ that is a combination of \f$1,Q_{\mathrm{mat}},\dots,Q_{\mathrm{mat}}^{k-1}\f$
+    /// (least squares on the entries, to the relative `tolerance`), \f$m(\lambda)=\lambda^k-\sum_{j<k}c_j\lambda^j\f$. Its roots are the eigenvalues
     /// of the companion matrix (libtorch); the unit is the smallest modulus among the roots that are not zero (1 when all are
     /// zero), and the normalised law is \f$m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k\f$, whose coefficients are
     /// \f$c_j\,\mathrm{unit}^{\,j-k}\f$, exact. For the shift \f$p\f$ with the matrix of \eq{C-sine} on \f$(F,F')\f$, rows
     /// \f$(0,1)\f$ and \f$(-\omega^2,0)\f$: \f$m=\lambda^2+\omega^2\f$, the law \f$p^2+1\f$, the unit \f$\omega\f$, the roots \f$\pm i\f$.
-    void set_law(const Matrix& matrix, real tolerance = 1e-10);
+    void set_law(const Matrix& Q_mat, real tolerance = 1e-10);
     /// Set the law from a `family` of functions that the generator carries into itself: set_law() of implementation().
     /// The turn on \f$\{x,y\}\f$ gives \f$Q^2+1\f$; on the quadratics \f$Q(Q^2+1)\f$ with unit 2; the dilation on the quadratics
     /// \f$Q-1\f$ with unit 2; the shift on \f$\{1,x,x^2\}\f$ gives \f$p^3\f$, unit 1.
     void set_law(const std::vector<PolynomialOperator>& family, real tolerance = 1e-10);
-    /// \brief Set the law on the coordinates themselves, the family \f$\{1,x_1,\dots,x_n\}\f$: for an affine generator
-    /// \f$Q=\sum_{ij}A_{ij}x_j\,p_i+\sum_i b_i\,p_i\f$ this is the matrix \f$A\f$ (with the shift part), and the law is the
-    /// minimal polynomial of \f$A\f$ in \f$Q\f$: \f$Q^2+1\f$ for the turn. Throws when the generator is not affine.
-    void set_law(real tolerance = 1e-10);
 
 private:
     PolynomialOperator op_;                    ///< The generator.
