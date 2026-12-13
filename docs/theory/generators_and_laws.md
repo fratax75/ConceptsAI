@@ -88,23 +88,40 @@ between a concept and its implementation.
   laws, on one coordinate; a transformer keeps implementations (`text_in_transformers.md`). None keeps the generator as a field with
   the values of its invariants, which is the representation-free object, and that is the difference to state in the paper.
 
-## 4. For the code (user, 18:41: the law belongs to `Concept`, since it is part of the concept; no assertions once the roles are clear)
+## 4. For the code (user, 12-13, 11:21 and 11:39: two classes, composition; the law normalised)
 
-Nothing structural: `Concept` is the right ambient object (the Weyl algebra), and the role is a property computed from it, not a
-second class. **What `Concept` holds:** both $Q_{\rm op}$ and $Q_{\rm law}$, and the operators of the game, as tables; the named
-constructors `shift`, `turn`, `dilation`, `shear` are $Q_{\rm op}$, `sine` is a $Q_{\rm law}$, `blur` is an operator of the game. The
-class comment says so, member by member.
+**Two classes.** `PolynomialOperator` is `polynomial_concepts.md` §1 made a class: any polynomial in $x$ and $p$, with the exact
+sum, product, commutator, adjoint, the two orders of writing, and `apply()` on a polynomial function; no meaning attached, no
+`kind`, no named concepts (every example is built from `x()`, `p()` and `one()`). `Concept` is built on it by composition: a
+private generator `op_` and a private law `law_`, read by `op()` and `law()`; one constructor, from the generator; `shift()` and
+`turn()` by name for the tests; `kind()` by the adjoint of the generator (unitary or invertible; no selection, which is a
+projector on a sector of a law and belongs with the records); the bracket of two concepts is a concept, the one operation of
+the base kept on the class, since generators close under it and sums and products of generators are not generators. `Algebra`
+takes concepts and computes on their generators (`generators()`); its invariants and words are operators (laws, products), its
+letters from a rule are concepts. No assertion anywhere: the type says what a letter is.
 
-- `Concept::degree_p()` already tells the role: 1, a generator of a motion; 2, an operator of the game or a law; a law of a given
-  generator is recognised as a polynomial in it. Added: `is_generator()` (degree in $p$ at most one).
-- Added to `Concept`, where the user put it: `implementation(family)`, the matrix $Q_{\rm mat}$ of a generator on a finite family of
-  functions that it carries into itself (least squares on the tables, residual reported); `law(matrix)`, the minimal polynomial of an
-  implementation taken in the generator, $m(Q_{\rm op})$; `law(family)`, the two composed. The law annihilates the family, which the
-  test checks: the turn on $x,y$ gives $Q^2+1$; the shift $p$ on the matrix of Eq. (6) gives `sine`; the dilation on the quadratics
-  gives $D-2$. This is the object that the learning of a concept fits (what the data carry to zero); the Casimir with its value is its
-  general form, which `Algebra::invariants` already computes.
-- `Algebra`: the letters are $Q_{\rm op}$, and the class comment says so; no assertion (user), since the commutator table is
-  meaningful for any elements of the Weyl algebra and the degree-two chain $x^2,p^2,xp$ of the test, which is not of point
-  transformations, closes too.
-- `Implementation` (later): the sign convention of §2, fixed once, with a test that the constants of structure read from the matrices
-  agree with those of the concepts.
+**The law, normalised, with its unit** (user, 11:39). The generator gives the form of the law and not its value: $\omega$ is not
+in $p$, it is what the invariant is worth on the data. A scaling of the description, $s\to\omega s$, scales every root by
+$\omega$, so one number of the value is a unit of the description, and the law is kept with its smallest root that is not zero
+at modulus one, the unit apart: for the sine the law is $p^2+1$ and the unit $\omega$. Only one number can be scaled away: the
+turn on the sectors $0,1,2$ of an image has the law $Q(Q^2+1)(Q^2+4)$ with unit 1, and the ratios of the roots stay; for a
+compact generator the unit is fixed by the generator itself (the angle, in which the orbit closes at $2\pi$). `set_law(family)`
+finds the implementation $Q_{\rm mat}$ of the generator on a family of functions it carries into itself (least squares on the
+tables), its minimal polynomial $m$ (the first power that is a combination of the ones before), the roots of $m$ (the
+eigenvalues of the companion matrix, the one call to libtorch in `Concept`), the unit, and the normalised law
+$m(\mathrm{unit}\cdot Q)/\mathrm{unit}^k$, whose coefficients are exact; `set_law(matrix)` starts from a matrix given (the
+$(F,F')$ matrix of Eq. 6); `set_law()` takes the coordinates $\{1,x_1,\dots,x_n\}$ as the family, the user's recipe
+$Q_{\rm op}=\sum_{ij}A_{ij}x_j\partial_i$, for an affine generator. `annihilator()` is the law in the units of the data, $m(Q)$,
+which annihilates the family; `roots()` the spectrum in units of `unit()`. Test (`tests/test_Concept.cpp`, 48 checks): the turn
+on $\{x,y\}$, $J^2+1$, unit 1, roots $\pm i$; the same law on the whole sector $\{x,y,r^2x,r^2y\}$; on the quadratics
+$J(J^2+1)$ with unit 2; on $\{x,y\}$ and the quadratics $J(J^2+1)(J^2+4)$ with unit 1; the dilation on the quadratics $D-1$
+with unit 2; the shift on $\{1,x,x^2\}$, $p^3$; the sine from the matrix of Eq. 6, law $p^2+1$, unit $\omega$, annihilator
+$p^2+\omega^2$ to $10^{-16}$, and the same from the matrix on two values a step $h$ apart; the law on the coordinates for the
+turn, $J(J^2+1)$; the blur refused by `set_law()` as not affine.
+
+**Active alignment** (user's point 4, 11:21). Locally every generator that does not vanish is a shift in its own coordinate
+(the flow-box theorem; §5 of `polynomial_concepts.md`), and commuting generators are shifts in common coordinates; the
+obstructions are a fixed point (the turn at the origin: polar coordinates make it $\partial_\theta$ everywhere but there) and
+non-commuting generators, for which no coordinates make all of them shifts at once. That second case is where the basis
+enters: in the oscillator basis the turn is diagonal and the shift a band, one generator aligned at a time (`algebra.md` §10).
+It is a change of coordinates of the frame, for `Implementation` and `Frame`; nothing in `Concept` now.

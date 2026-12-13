@@ -1,4 +1,4 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-12, 19:30)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-13, 13:00)
 
 This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
 notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
@@ -52,7 +52,8 @@ A learned concept is then a few coefficients of such a table.
 
 | level | class | what it is (in the words of the paper) | needs | its own test |
 |---|---|---|---|---|
-| 0 | `Concept` | the operator: a polynomial in $x$ and $p$, times a matrix on the channels; sum, product, commutator; kind (unitary, invertible, selection) | nothing | $[p,x]=1$; turn with shift gives shift; $p^2+\omega^2$ sends $\cos\omega x$ to zero; constants of structure of the plane |
+| 0 | `PolynomialOperator` | any polynomial in $x$ and $p$ (later times a matrix on the channels): sum, product, commutator, adjoint, the action on a polynomial function; no meaning attached (12-13) | nothing | $[p,x]=1$; turn with shift gives shift; $p^2+\omega^2$ sends $\cos\omega x$ to zero; the adjoint |
+| 0 | `Concept` | a generator $Q_{\rm op}$ with its law $Q_{\rm law}$ (composition: `op()`, `law()`); the kind by the adjoint; the implementation $Q_{\rm mat}$ on a family of functions and the law from it, normalised, with its unit and roots (12-13) | `PolynomialOperator` | the turn on $\{x,y\}$ gives $J^2+1$; the sine from the matrix of Eq. 6 gives $p^2+1$ with unit $\omega$ |
 | 0 | `Algebra` | a set of concepts with its grammar: the constants of structure, whether it closes and its dimension, the standard form of a string of concepts; rules found or told (user, 19:23: the algebra is the grammar; `polynomial_concepts.md` §8a); what does not depend on the alphabet (signs of the form of Killing, number of commutators, freedom of a dictionary), the letters that go together, and the map between two alphabets (12-10; §8c) | `Concept` | the small languages G1 to G5 of `polynomial_concepts.md` §8a first; then G9, G10, G12 of §8c (G6 to G8 and G11 once `Implementation` exists) |
 | 0 | `Lattice`, `Support` | where a record lives: pixels, channels, spacing; the weights that say which values of a record count (now a disc; later from the data) | nothing | sizes, centres, sums of weights |
 | 0 | `Record`, `Stream` | the values on a lattice; an ordered set of records | `Lattice` | norms, inner products, coarsening by blocks |
@@ -305,3 +306,11 @@ each sentence. More steps, each one under control.
 - **12-12, 20:05 (user).** Section 2: the clause on symmetry discovery cut (they learn generators inside supervised predictors; the bib notes of 11-27 agree);
   the sentence on fixed points rests on the transformer, which our test supports. **Standing rule for the narrative (user):** the leanest core of what we do; cite
   at the base of the tree what we take; the leaves (every related method) addressed only at the end, politely, as particular cases, not as a review.
+- **12-13, 13:00 (user's review of 11:21 and 11:39): `PolynomialOperator` and `Concept`.** The old `Concept` became `PolynomialOperator`, the
+  general polynomial in $x$ and $p$ with no meaning attached (`polynomial_concepts.md` §1; `act` renamed `apply`; no kinds, no named
+  concepts, no `is_generator`). The new `Concept` holds a generator and its law by composition (`op()`, `law()`), one constructor from the
+  generator, `shift()` and `turn()` by name, `kind()` by the adjoint (no selection), the bracket as the one operation kept, and the law from a
+  family or a matrix, **normalised with its unit** (user: a scaling of the frame scales the roots; the sine's law is $p^2+1$ with unit
+  $\omega$); the roots by libtorch, the one call. `Algebra` takes concepts and computes on their generators; no assertion. Tests: 63, 48, 96
+  lines of checks, all pass; Doxygen clean; plain g++ for the base test without libtorch; clang++ clean on our files. Note
+  `generators_and_laws.md` §4 rewritten. **Next:** the user reads `Algebra`.

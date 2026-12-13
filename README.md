@@ -47,10 +47,10 @@ g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
 ```
 
 On macOS the same line with `clang++` and without `-D_GLIBCXX_USE_CXX11_ABI=1` (Apple's libc++ has no such switch).
-A test needs only the sources of the classes it uses; `test_Concept` needs no libtorch at all:
+A test needs only the sources of the classes it uses; `test_PolynomialOperator` needs no libtorch at all:
 
 ```
-g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -I include -I tests tests/test_Concept.cpp src/Concept.cpp -o test_Concept
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -I include -I tests tests/test_PolynomialOperator.cpp src/PolynomialOperator.cpp -o test_PolynomialOperator
 ```
 
 ## Documentation

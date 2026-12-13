@@ -9,6 +9,7 @@
 
 using conceptsai::Algebra;
 using conceptsai::Concept;
+using conceptsai::PolynomialOperator;
 using conceptsai::Monomial;
 using conceptsai::commutator;
 using conceptsai::distance;
@@ -30,12 +31,16 @@ static std::string list(const std::vector<int>& v) {
 
 /// Runs the checks. \return the number of failed checks.
 int main() {
-    const Concept X = Concept::x(), P = Concept::p(), ONE = Concept::one();
-    const Concept Px = Concept::shift(0, 2), Py = Concept::shift(1, 2), J = Concept::turn();
+    using O = PolynomialOperator;
+    const O X = O::x(), P = O::p(), ONE = O::one();
+    const O Px = O::p(0, 2), Py = O::p(1, 2), J = Concept::turn().op();
+    const O Xp = O::x(0, 2), Yp = O::x(1, 2);
+    /// The letters of an algebra are concepts: a generator each.
+    auto C = [](std::initializer_list<O> ops) { std::vector<Concept> out; for (const O& q : ops) out.emplace_back(q); return out; };
 
     // ------------------------------------------------------------ G1: a bag of words
     t::section("G1: p_x, p_y: everything commutes (a bag of words)");
-    const Algebra G1({Px, Py}, {"p_x", "p_y"});
+    const Algebra G1(C({Px, Py}), {"p_x", "p_y"});
     t::same("the constants", G1.str(), "every commutator vanishes\n");
     t::equal("closes", G1.closes(), 1);
     t::equal("dimension", G1.dimension(), 2);
@@ -46,7 +51,7 @@ int main() {
 
     // ------------------------------------------------------------ G2: x, p, 1
     t::section("G2: x, p, 1: order matters by a number only ([p, x] = 1)");
-    const Algebra G2({X, P, ONE}, {"x", "p", "1"});
+    const Algebra G2(C({X, P, ONE}), {"x", "p", "1"});
     t::same("the constants", G2.str(), "[x, p] = -1\n");
     const auto f2 = G2.constants();
     t::near("f[p][x][1]", f2[1][0][2].item<real>(), 1, 1e-12);
@@ -57,7 +62,7 @@ int main() {
     t::equal("the ideal of 1 has dimension (the letter 1 can be lost alone)", G2.ideal_dimension(2), 1);
     t::equal("the ideal of x has dimension (x goes with 1)", G2.ideal_dimension(0), 2);
     t::equal("invariants up to degree 2: the constants alone", static_cast<int>(G2.invariants(2).size()), 1);
-    const Algebra G2_without_one({X, P}, {"x", "p"});
+    const Algebra G2_without_one(C({X, P}), {"x", "p"});
     real remainder = 0;
     G2_without_one.constants(&remainder);
     t::equal("x, p without 1 do not close", G2_without_one.closes(), 0);
@@ -65,7 +70,7 @@ int main() {
 
     // ------------------------------------------------------------ G3: the motions of the plane
     t::section("G3: p_x, p_y, J: the motions of the plane");
-    const Algebra G3({Px, Py, J}, {"p_x", "p_y", "J"});
+    const Algebra G3(C({Px, Py, J}), {"p_x", "p_y", "J"});
     t::same("the constants", G3.str(), "[p_x, J] = p_y\n[p_y, J] = -p_x\n");
     const auto f3 = G3.constants();
     t::near("f[J][p_x][p_y] = -1", f3[2][0][1].item<real>(), -1, 1e-12);
@@ -77,10 +82,10 @@ int main() {
     t::equal("freedom (axes, unit, centre: four numbers)", G3.freedom(), 4);
     t::equal("the ideal of p_x has dimension (the two shifts go together)", G3.ideal_dimension(0), 2);
     t::equal("the ideal of J has dimension (lose the turn, lose all)", G3.ideal_dimension(2), 3);
-    const std::vector<Concept> inv3 = G3.invariants(2);
+    const std::vector<O> inv3 = G3.invariants(2);
     t::equal("invariants up to degree 2: 1 and the blur", static_cast<int>(inv3.size()), 2);
-    t::equal("p_x^2 + p_y^2 is invariant", G3.is_invariant(Concept::blur()), 1);
-    t::equal("the dilation is not", G3.is_invariant(Concept::dilation()), 0);
+    t::equal("p_x^2 + p_y^2 is invariant", G3.is_invariant(Px * Px + Py * Py), 1);
+    t::equal("the dilation is not", G3.is_invariant(Xp * Px + Yp * Py), 0);
     t::equal("J is not", G3.is_invariant(J), 0);
     t::near("the words p_x p_y and p_y p_x mean the same", G3.same({0, 1}, {1, 0}), 0, 0);
     t::near("the words J p_x and p_x J differ by p_y", G3.same({2, 0}, {0, 2}), 1, 0);
@@ -88,20 +93,20 @@ int main() {
 
     // ------------------------------------------------------------ G4: degree two, and our model of text
     t::section("G4: 1, x, p, x^2, xp, p^2 close; our model of text near a maximum: dimension four for any number of words");
-    const Algebra G4({ONE, X, P, X * X, X * P, P * P}, {"1", "x", "p", "x^2", "xp", "p^2"});
+    const Algebra G4(C({ONE, X, P, X * X, X * P, P * P}), {"1", "x", "p", "x^2", "xp", "p^2"});
     t::equal("closes", G4.closes(), 1);
     t::equal("dimension", G4.dimension(), 6);
-    t::same("signs of Killing of degree two (x^2/2, xp + 1/2, p^2/2)", signs(Algebra({0.5 * X * X, X * P + 0.5, 0.5 * P * P})), "(2, 1, 0)");
-    const Algebra sl2({0.5 * X * X, X * P + 0.5, 0.5 * P * P}, {"x^2/2", "xp+1/2", "p^2/2"});
+    t::same("signs of Killing of degree two (x^2/2, xp + 1/2, p^2/2)", signs(Algebra(C({0.5 * X * X, X * P + 0.5, 0.5 * P * P}))), "(2, 1, 0)");
+    const Algebra sl2(C({0.5 * X * X, X * P + 0.5, 0.5 * P * P}), {"x^2/2", "xp+1/2", "p^2/2"});
     t::equal("degree two: independent commutators", sl2.commutators(), 3);
     t::equal("degree two: freedom", sl2.freedom(), 3);
     t::equal("degree two: the ideal of any letter is everything", sl2.ideal_dimension(0), 3);
     t::equal("degree two: invariants up to degree 2 are the constants (the Casimir is a number here)", static_cast<int>(sl2.invariants(2).size()), 1);
     std::vector<Concept> words, words_cubic;
     for (real u : {-1.0, 0.2, 1.3}) {
-        const Concept Xw = 0.02 * P * P - 0.45 * X * X + u * X;
-        words.push_back(Xw);
-        words_cubic.push_back(Xw - 0.1 * X * X * X);
+        const O Xw = 0.02 * P * P - 0.45 * X * X + u * X;
+        words.emplace_back(Xw);
+        words_cubic.emplace_back(Xw - 0.1 * X * X * X);
     }
     std::vector<int> dims;
     const Algebra text(words);
@@ -119,22 +124,22 @@ int main() {
 
     // ------------------------------------------------------------ G5: p^2, x^3
     t::section("G5: p^2, x^3: no finite grammar; where to cut");
-    const Algebra G5({P * P, X * X * X}, {"p^2", "x^3"});
+    const Algebra G5(C({P * P, X * X * X}), {"p^2", "x^3"});
     t::equal("does not close", G5.closes(), 0);
     // By hand (polynomial_concepts.md §6): round 1, c1 = [p^2, x^3] = 6x^2p + 6x; round 2, [c1, p^2] = -24xp^2 - 24p and
     // [c1, x^3] = -18x^4; round 3, from those two: -48p^3 and 144x^3p + 216x^2 (the commutator of -18x^4 with p^2 gives the
     // same, with x^3 zero); round 4, three more: 3, 5, 7, 10, with degrees 3, 4, 5 and no end.
     const Algebra G5_closed = G5.close(4, 100, 1000, &dims);
     t::same("dimension after each round (no cut)", list(dims), "[3, 5, 7, 10]");
-    t::equal("largest degree reached", G5_closed.letters().back().degree() >= 5, 1);
+    t::equal("largest degree reached", G5_closed.generators().back().degree() >= 5, 1);
     const Algebra G5_cut = G5.close(10, 4, 1000, &dims);
     t::equal("with the degree cut at 4 the rounds stop", G5_cut.closes() == 0 && dims.size() < 10, 1);
     t::equal("dimension with the degree cut at 4", G5_cut.size(), dims.back());
 
     // ------------------------------------------------------------ the turns of space
     t::section("the turns of space: J_x, J_y, J_z on three coordinates (compact: Killing definite)");
-    const Concept Jx = Concept::turn(1, 2, 3), Jy = Concept::turn(2, 0, 3), Jz = Concept::turn(0, 1, 3);
-    const Algebra so3({Jx, Jy, Jz}, {"J_x", "J_y", "J_z"});
+    const O Jx = Concept::turn(1, 2, 3).op(), Jy = Concept::turn(2, 0, 3).op(), Jz = Concept::turn(0, 1, 3).op();
+    const Algebra so3(C({Jx, Jy, Jz}), {"J_x", "J_y", "J_z"});
     t::equal("closes", so3.closes(), 1);
     const auto fso3 = so3.constants();
     t::near("|f[J_x][J_y][J_z]| = 1", std::fabs(fso3[0][1][2].item<real>()), 1, 1e-12);
@@ -148,13 +153,13 @@ int main() {
 
     // ------------------------------------------------------------ G8: a rule told
     t::section("G8: J, p_x and the rule [J, p_x] = -p_y: a rule told saves a concept");
-    const Algebra two({J, Px}, {"J", "p_x"});
-    t::near("|p_y from the rule - p_y|", distance(two.from_rule(0, 1, -1), Py), 0, 0);
+    const Algebra two(C({J, Px}), {"J", "p_x"});
+    t::near("|p_y from the rule - p_y|", distance(two.from_rule(0, 1, -1).op(), Py), 0, 0);
     t::equal("J and p_x alone do not close", two.closes(), 0);
 
     // ------------------------------------------------------------ G10: one grammar, two alphabets
     t::section("G10: the plane in two alphabets, the second a mixture M of J, p_x, p_y; the learner has the two tables of constants");
-    const Algebra plane({J, Px, Py}, {"J", "p_x", "p_y"});
+    const Algebra plane(C({J, Px, Py}), {"J", "p_x", "p_y"});
     const torch::Tensor M0 = torch::tensor({{2.041, -2.556, 0.418}, {-0.568, -0.453, -0.216}, {-2.02, -0.232, -0.865}});
     const Algebra other = plane.in_alphabet(M0);
     t::equal("the second alphabet closes", other.closes(), 1);
@@ -181,9 +186,9 @@ int main() {
     t::below("the same for N2", first_column_apart(N2), 1e-6);
     // two words told (the first two letters of the second language) and its rule: the third follows
     const auto g = other.constants();
-    const Concept c01 = commutator(other.letter(0), other.letter(1));
-    const Concept third = (1 / g[0][1][2].item<real>()) * (c01 - g[0][1][0].item<real>() * other.letter(0) - g[0][1][1].item<real>() * other.letter(1));
-    t::below("|third letter from two told and the rule - the third letter|", distance(third, other.letter(2)), 1e-13);
+    const O c01 = commutator(other.generators()[0], other.generators()[1]);
+    const O third = (1 / g[0][1][2].item<real>()) * (c01 - g[0][1][0].item<real>() * other.generators()[0] - g[0][1][1].item<real>() * other.generators()[1]);
+    t::below("|third letter from two told and the rule - the third letter|", distance(third, other.generators()[2]), 1e-13);
 
     // ------------------------------------------------------------ G12: what a translation that keeps the rules can lose
     t::section("G12: letters lost together (the ideals)");

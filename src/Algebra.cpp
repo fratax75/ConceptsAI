@@ -16,15 +16,15 @@ namespace conceptsai {
 namespace {
 
 /// The union of the monomials of a list of concepts, in the order of `Monomial::operator<`.
-std::vector<Monomial> monomials_of(const std::vector<Concept>& list) {
+std::vector<Monomial> monomials_of(const std::vector<PolynomialOperator>& list) {
     std::set<Monomial> all;
-    for (const Concept& A : list)
+    for (const PolynomialOperator& A : list)
         for (const auto& [m, c] : A.table()) all.insert(m);
     return std::vector<Monomial>(all.begin(), all.end());
 }
 
 /// The coefficient matrix of a list of concepts over given monomials: shape (monomials, concepts), one column each.
-torch::Tensor matrix_of(const std::vector<Concept>& list, const std::vector<Monomial>& monomials) {
+torch::Tensor matrix_of(const std::vector<PolynomialOperator>& list, const std::vector<Monomial>& monomials) {
     torch::Tensor V = torch::zeros({static_cast<int64_t>(monomials.size()), static_cast<int64_t>(list.size())});
     auto acc = V.accessor<real, 2>();
     for (size_t j = 0; j < list.size(); ++j)
@@ -43,7 +43,7 @@ int rank_of(const torch::Tensor& A, real tolerance) {
 }
 
 /// The rank of the span of a list of concepts.
-int rank_of(const std::vector<Concept>& list, real tolerance) {
+int rank_of(const std::vector<PolynomialOperator>& list, real tolerance) {
     if (list.empty()) return 0;
     return rank_of(matrix_of(list, monomials_of(list)), tolerance);
 }
@@ -61,8 +61,8 @@ torch::Tensor null_space(const torch::Tensor& A, real tolerance) {
 }
 
 /// The concept with coefficient vector `v` on the letters: \f$\sum_k v_k Q_k\f$.
-Concept combination(const std::vector<Concept>& letters, const torch::Tensor& v) {
-    Concept C(letters.front().coordinates());
+PolynomialOperator combination(const std::vector<PolynomialOperator>& letters, const torch::Tensor& v) {
+    PolynomialOperator C(letters.front().coordinates());
     for (size_t k = 0; k < letters.size(); ++k) C += v[k].item<real>() * letters[k];
     return C;
 }
@@ -80,14 +80,23 @@ std::string number(real c) {
 }  // namespace
 
 // ---------------------------------------------------------------- construction
-Algebra::Algebra(std::vector<Concept> letters, std::vector<std::string> names) : letters_(std::move(letters)), names_(std::move(names)) {
-    if (letters_.empty()) throw std::invalid_argument("Algebra: at least one letter");
-    for (const Concept& Q : letters_)
-        if (Q.coordinates() != letters_.front().coordinates())
+Algebra::Algebra(std::vector<Concept> letters, std::vector<std::string> names) : concepts_(std::move(letters)), names_(std::move(names)) {
+    if (concepts_.empty()) throw std::invalid_argument("Algebra: at least one letter");
+    for (const Concept& Q : concepts_) {
+        if (Q.coordinates() != concepts_.front().coordinates())
             throw std::invalid_argument("Algebra: the letters must have the same number of coordinates");
+        letters_.push_back(Q.op());
+    }
     if (names_.empty())
-        for (const Concept& Q : letters_) names_.push_back(Q.str());
+        for (const PolynomialOperator& Q : letters_) names_.push_back(Q.str());
     if (names_.size() != letters_.size()) throw std::invalid_argument("Algebra: one name for each letter");
+}
+
+/// The concepts of a list of generators, for an algebra built from operators found inside the class.
+static std::vector<Concept> concepts_of(const std::vector<PolynomialOperator>& ops) {
+    std::vector<Concept> out;
+    for (const PolynomialOperator& Q : ops) out.emplace_back(Q);
+    return out;
 }
 
 // ---------------------------------------------------------------- the span and the constants
@@ -97,12 +106,12 @@ torch::Tensor Algebra::coefficient_matrix() const { return matrix_of(letters_, m
 
 int Algebra::dimension() const { return rank_of(letters_, tolerance_); }
 
-torch::Tensor Algebra::constants_of(const std::vector<Concept>& letters, real tolerance, real* remainder) {
+torch::Tensor Algebra::constants_of(const std::vector<PolynomialOperator>& letters, real tolerance, real* remainder) {
     const int64_t K = static_cast<int64_t>(letters.size());
-    std::vector<Concept> coms;
-    for (const Concept& A : letters)
-        for (const Concept& B : letters) coms.push_back(commutator(A, B));
-    std::vector<Concept> all = letters;
+    std::vector<PolynomialOperator> coms;
+    for (const PolynomialOperator& A : letters)
+        for (const PolynomialOperator& B : letters) coms.push_back(commutator(A, B));
+    std::vector<PolynomialOperator> all = letters;
     all.insert(all.end(), coms.begin(), coms.end());
     const std::vector<Monomial> mons = monomials_of(all);
     const torch::Tensor V = matrix_of(letters, mons);  // (monomials, K)
@@ -121,16 +130,16 @@ bool Algebra::closes() const {
     real remainder = 0;
     constants(&remainder);
     real scale = 0;
-    for (const Concept& Q : letters_) scale = std::max(scale, Q.largest());
+    for (const PolynomialOperator& Q : letters_) scale = std::max(scale, Q.largest());
     return remainder <= tolerance_ * std::max<real>(1, scale * scale);
 }
 
 Algebra Algebra::close(int rounds, int max_degree, int max_dimension, std::vector<int>* dimensions) const {
     // an independent subset of the letters first, then rounds of commutators with the letters
-    std::vector<Concept> basis;
+    std::vector<PolynomialOperator> basis;
     std::vector<std::string> names;
     for (size_t k = 0; k < letters_.size(); ++k) {
-        std::vector<Concept> trial = basis;
+        std::vector<PolynomialOperator> trial = basis;
         trial.push_back(letters_[k]);
         if (rank_of(trial, tolerance_) > static_cast<int>(basis.size())) {
             basis.push_back(letters_[k]);
@@ -142,9 +151,9 @@ Algebra Algebra::close(int rounds, int max_degree, int max_dimension, std::vecto
         const size_t before = basis.size();
         for (size_t b = 0; b < before; ++b)
             for (size_t k = 0; k < letters_.size(); ++k) {
-                const Concept C = commutator(basis[b], letters_[k]);
+                const PolynomialOperator C = commutator(basis[b], letters_[k]);
                 if (C.is_zero() || C.degree() > max_degree) continue;
-                std::vector<Concept> trial = basis;
+                std::vector<PolynomialOperator> trial = basis;
                 trial.push_back(C);
                 if (rank_of(trial, tolerance_) > static_cast<int>(basis.size())) {
                     basis.push_back(C);
@@ -155,7 +164,7 @@ Algebra Algebra::close(int rounds, int max_degree, int max_dimension, std::vecto
         if (dimensions) dimensions->push_back(static_cast<int>(basis.size()));
         if (basis.size() == before || static_cast<int>(basis.size()) >= max_dimension) break;
     }
-    Algebra closed(basis, names);
+    Algebra closed(concepts_of(basis), names);
     closed.set_tolerance(tolerance_);
     return closed;
 }
@@ -229,18 +238,18 @@ torch::Tensor Algebra::ideal_of(int k) const {
     return torch::stack(basis);
 }
 
-bool Algebra::is_invariant(const Concept& C) const {
+bool Algebra::is_invariant(const PolynomialOperator& C) const {
     real scale = 0, worst = 0;
-    for (const Concept& Q : letters_) {
+    for (const PolynomialOperator& Q : letters_) {
         scale = std::max(scale, Q.largest() * C.largest());
         worst = std::max(worst, commutator(Q, C).largest());
     }
     return worst <= tolerance_ * std::max<real>(1, scale);
 }
 
-std::vector<Concept> Algebra::invariants(int max_degree) const {
+std::vector<PolynomialOperator> Algebra::invariants(int max_degree) const {
     // the words of length 0 to max_degree, kept when independent of those before: the space of the polynomials in the letters
-    std::vector<Concept> words{Concept::one(coordinates())};
+    std::vector<PolynomialOperator> words{PolynomialOperator::one(coordinates())};
     std::vector<std::vector<int>> last{{}};
     for (int length = 1; length <= max_degree; ++length) {
         std::vector<std::vector<int>> next;
@@ -249,16 +258,16 @@ std::vector<Concept> Algebra::invariants(int max_degree) const {
                 std::vector<int> v = w;
                 v.push_back(k);
                 next.push_back(v);
-                std::vector<Concept> trial = words;
+                std::vector<PolynomialOperator> trial = words;
                 trial.push_back(word(v));
                 if (rank_of(trial, tolerance_) > static_cast<int>(words.size())) words.push_back(word(v));
             }
         last = next;
     }
     // the map C -> ([Q_1, C], ..., [Q_K, C]) on that space, as one matrix; its null space is the invariants
-    std::vector<Concept> coms;
-    for (const Concept& W : words)
-        for (const Concept& Q : letters_) coms.push_back(commutator(Q, W));
+    std::vector<PolynomialOperator> coms;
+    for (const PolynomialOperator& W : words)
+        for (const PolynomialOperator& Q : letters_) coms.push_back(commutator(Q, W));
     const std::vector<Monomial> mons = monomials_of(coms);
     const int64_t B = static_cast<int64_t>(words.size()), K = size(), M = static_cast<int64_t>(mons.size());
     torch::Tensor A = torch::zeros({K * std::max<int64_t>(M, 1), B});
@@ -268,17 +277,17 @@ std::vector<Concept> Algebra::invariants(int max_degree) const {
             if (M > 0) A.slice(0, l * M, (l + 1) * M).select(1, b).copy_(col);
         }
     const torch::Tensor null = null_space(A, tolerance_);
-    std::vector<Concept> result;
+    std::vector<PolynomialOperator> result;
     for (int64_t i = 0; i < null.size(0); ++i) {
-        Concept C = combination(words, null[i]);
+        PolynomialOperator C = combination(words, null[i]);
         result.push_back(C.cleaned(tolerance_ * std::max<real>(1, C.largest())));
     }
     return result;
 }
 
 // ---------------------------------------------------------------- words and rules
-Concept Algebra::word(const std::vector<int>& indices) const {
-    Concept W = Concept::one(coordinates());
+PolynomialOperator Algebra::word(const std::vector<int>& indices) const {
+    PolynomialOperator W = PolynomialOperator::one(coordinates());
     for (int i : indices) W = W * letters_.at(i);
     return W;
 }
@@ -287,17 +296,17 @@ real Algebra::same(const std::vector<int>& first, const std::vector<int>& second
 
 Concept Algebra::from_rule(int k, int l, real c) const {
     if (c == 0) throw std::invalid_argument("Algebra::from_rule: the coefficient of the rule is zero");
-    return (1 / c) * commutator(letters_.at(k), letters_.at(l));
+    return Concept((1 / c) * commutator(letters_.at(k), letters_.at(l)));
 }
 
 Algebra Algebra::in_alphabet(const torch::Tensor& M, std::vector<std::string> names) const {
     if (M.dim() != 2 || M.size(0) != size() || M.size(1) != size())
         throw std::invalid_argument("Algebra::in_alphabet: M must be K x K");
-    std::vector<Concept> letters;
+    std::vector<PolynomialOperator> letters;
     for (int64_t k = 0; k < size(); ++k) letters.push_back(combination(letters_, M[k]));
     if (names.empty())
         for (int k = 0; k < size(); ++k) names.push_back("Q'" + std::to_string(k + 1));
-    Algebra other(letters, names);
+    Algebra other(concepts_of(letters), names);
     other.set_tolerance(tolerance_);
     return other;
 }

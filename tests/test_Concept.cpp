@@ -1,10 +1,11 @@
 /// \file test_Concept.cpp
-/// \brief The test of the class Concept: the rule of the product, the concepts of the plane, the sine, the degree,
-/// the kinds, and the two orders of writing (the examples of `polynomial_concepts.md`, sections 1, 4, 6 and 8c).
+/// \brief The test of the class Concept: the generator, its implementation on a family of functions, the law found from it and
+/// normalised with its unit, the roots, the kinds, and the bracket (`docs/theory/generators_and_laws.md`; `polynomial_concepts.md`,
+/// section 3; the sine of Eq. (6) of the manuscript).
 ///
-/// Every number here is exact or a rounding: the tables of the examples have integer coefficients, and a difference
-/// of tables is checked to be zero. It needs the class Concept and nothing else (no libtorch).
+/// It needs the classes PolynomialOperator and Concept, and libtorch for the roots of a law.
 #include <cmath>
+#include <complex>
 #include <stdexcept>
 #include <vector>
 
@@ -12,8 +13,8 @@
 #include "conceptsai/Concept.hpp"
 
 using conceptsai::Concept;
-using conceptsai::Monomial;
-using conceptsai::Table;
+using conceptsai::Matrix;
+using conceptsai::PolynomialOperator;
 using conceptsai::commutator;
 using conceptsai::distance;
 using conceptsai::real;
@@ -21,145 +22,94 @@ namespace t = conceptsai::test;
 
 /// Runs the checks. \return the number of failed checks.
 int main() {
-    // ------------------------------------------------------------ 1. the rule of the product, on one coordinate
-    t::section("1. the algebra of x and p on tables ([p, x] = 1)");
-    const Concept X = Concept::x(), P = Concept::p(), ONE = Concept::one();
-    t::same("[p, x]", commutator(P, X).str(), "1");
-    t::same("[p^2, x^2]", commutator(P * P, X * X).str(), "4 x p + 2");
-    t::same("[p^3, x^3]", commutator(P * P * P, X * X * X).str(), "9 x^2 p^2 + 18 x p + 6");
-    t::near("|[p^2, x^2] - (4 x p + 2)|", distance(commutator(P * P, X * X), 4 * X * P + 2), 0, 0);
-    t::near("|[p^3, x^3] - (9 x^2 p^2 + 18 x p + 6)|", distance(commutator(pow(P, 3), pow(X, 3)), 9 * X * X * P * P + 18 * X * P + 6), 0, 0);
-    t::near("|p x - (x p + 1)|", distance(P * X, X * P + 1), 0, 0);
-    t::same("(x p)(x p)", (X * P * X * P).str(), "x^2 p^2 + x p");
-    t::equal("terms of [p^3, x^3]", commutator(pow(P, 3), pow(X, 3)).terms(), 3);
-    t::equal("degree of [p^3, x^3]", commutator(pow(P, 3), pow(X, 3)).degree(), 4);
+    using P = PolynomialOperator;
+    const P X = P::x(0, 2), Y = P::x(1, 2), Px = P::p(0, 2), Py = P::p(1, 2), ONE = P::one(2);
 
-    // ------------------------------------------------------------ 2. the concepts of the plane
-    t::section("2. the motions of the plane: J = x p_y - y p_x, p_x, p_y, the dilation and the blur");
-    const Concept J = Concept::turn(), Px = Concept::shift(0, 2), Py = Concept::shift(1, 2);
-    const Concept D = Concept::dilation(), Blur = Concept::blur();
-    t::same("J", J.str(), "x p_y - y p_x");
-    t::same("dilation", D.str(), "x p_x + y p_y");
-    t::same("blur", Blur.str(), "p_x^2 + p_y^2");
-    t::near("|[J, p_x] + p_y|  (the turn carries one shift into the other)", distance(commutator(J, Px), -Py), 0, 0);
-    t::near("|[J, p_y] - p_x|", distance(commutator(J, Py), Px), 0, 0);
-    t::near("|[p_x, p_y]|      (the shifts commute)", commutator(Px, Py).largest(), 0, 0);
-    t::near("|[p_x^2 + p_y^2, J]|  (the invariant of the motions)", commutator(Blur, J).largest(), 0, 0);
-    t::near("|[D, J]|          (dilation and turn commute)", commutator(D, J).largest(), 0, 0);
-    t::near("|[D, p_x] + p_x|  (the dilation scales a shift)", distance(commutator(D, Px), -Px), 0, 0);
-    t::near("|[D, blur] + 2 blur|", distance(commutator(D, Blur), -2 * Blur), 0, 0);
-
-    // ------------------------------------------------------------ 3. the sine: p^2 + omega^2 on the series of cos and sin
-    t::section("3. the sine of Eq. (6): (p^2 + omega^2) on the series of cos(omega x), omega = 1.3");
-    const real omega = 1.3;
-    const int K = 10;  // the series up to x^(2K+1)
-    Concept cosine(1), sine(1), other(1);
-    auto factorial = [](int m) { real f = 1; for (int i = 2; i <= m; ++i) f *= i; return f; };
-    for (int k = 0; k <= K; ++k) {
-        const real sign = (k % 2 == 0) ? 1 : -1;
-        cosine.add(Monomial{{2 * k}, {0}}, sign * std::pow(omega, 2 * k) / factorial(2 * k));
-        sine.add(Monomial{{2 * k + 1}, {0}}, sign * std::pow(omega, 2 * k + 1) / factorial(2 * k + 1));
-        other.add(Monomial{{2 * k}, {0}}, sign * std::pow(1.1 * omega, 2 * k) / factorial(2 * k));
-    }
-    const Concept S = Concept::sine(omega);
-    t::same("the concept", S.str(), "p^2 + 1.69");
-    auto below_top = [](const Concept& A, int top) {  // the largest coefficient of degree below `top`
-        real l = 0;
-        for (const auto& [m, c] : A.table()) if (m.degree() < top) l = std::max(l, std::fabs(c));
-        return l;
-    };
-    t::below("|(p^2 + omega^2) cos| below the cut of the series", below_top(S.act(cosine), 2 * K), 1e-15);
-    t::below("|(p^2 + omega^2) sin| below the cut of the series", below_top(S.act(sine), 2 * K + 1), 1e-15);
-    // (p^2 + omega^2) cos(1.1 omega x) = -0.21 omega^2 cos(1.1 omega x): its largest coefficient is that of x^2
-    t::near("|(p^2 + omega^2) cos(1.1 omega x)| below the cut (not in the kernel)", below_top(S.act(other), 2 * K),
-            0.21 * omega * omega * std::pow(1.1 * omega, 2) / 2, 1e-12);
-    t::same("p acting on x^3", P.act(pow(X, 3)).str(), "3 x^2");
-    t::same("(x p) acting on x^3", (X * P).act(pow(X, 3)).str(), "3 x^3");
-
-    // ------------------------------------------------------------ 4. degree: two closes, three does not
-    t::section("4. degree: up to two closes under the commutator, three does not");
-    const std::vector<Concept> quad = {ONE, X, P, X * X, X * P, P * P};
-    int largest_degree = 0;
-    for (const Concept& A : quad)
-        for (const Concept& B : quad) largest_degree = std::max(largest_degree, commutator(A, B).degree());
-    t::equal("largest degree among the commutators of 1, x, p, x^2, xp, p^2", largest_degree, 2);
-    t::same("[p^2, xp]", commutator(P * P, X * P).str(), "2 p^2");
-    t::same("[x^2, xp]", commutator(X * X, X * P).str(), "-2 x^2");
-    const Concept P2 = P * P, X3 = pow(X, 3);
-    const Concept c1 = commutator(P2, X3), c2 = commutator(X3, c1), c3 = commutator(P2, c2), c4 = commutator(X3, c3);
-    t::same("[p^2, x^3]", c1.str(), "6 x^2 p + 6 x");
-    t::same("[x^3, [p^2, x^3]]", c2.str(), "-18 x^4");
-    t::equal("degrees of the chain: 3", c1.degree(), 3);
-    t::equal("degrees of the chain: 4", c2.degree(), 4);
-    t::equal("degrees of the chain: 4", c3.degree(), 4);
-    t::equal("degrees of the chain: 5", c4.degree(), 5);
-
-    // ------------------------------------------------------------ 5. the adjoint and the kinds
-    t::section("5. the adjoint (x^+ = x, p^+ = -p) and the kinds of concept");
-    t::same("(x p)^+", (X * P).adjoint().str(), "-x p - 1");
-    t::same("(p^2)^+", (P * P).adjoint().str(), "p^2");
-    t::equal("p_x is unitary", Px.is_unitary(), 1);
-    t::equal("J is unitary", J.is_unitary(), 1);
-    t::equal("the dilation is not unitary", D.is_unitary(), 0);
-    t::same("the adjoint of the dilation, D^+ = -D - 2", D.adjoint().str(), "-x p_x - y p_y - 2");
-    t::equal("D + 1 is unitary (the dilation with its half for each coordinate)", (D + 1).is_unitary(), 1);
-    t::equal("the blur is self-adjoint", Blur.is_selfadjoint(), 1);
-    t::equal("p^2 + omega^2 is self-adjoint", S.is_selfadjoint(), 1);
-    t::equal("kind of J is unitary", J.kind() == Concept::Kind::unitary, 1);
-    t::equal("kind of the dilation is invertible", D.kind() == Concept::Kind::invertible, 1);
-    t::equal("kind of 1 is selection", ONE.kind() == Concept::Kind::selection, 1);
-    const Concept A = X * X * P + 2 * P, B = X * P * P - X;
-    t::near("|(AB)^+ - B^+ A^+|  (the adjoint reverses a product)", distance((A * B).adjoint(), B.adjoint() * A.adjoint()), 0, 0);
-    t::near("|(A^+)^+ - A|", distance(A.adjoint().adjoint(), A), 0, 0);
-
-    // ------------------------------------------------------------ 6. the two orders of writing (G9 of section 8c)
-    t::section("6. one concept, two sentences: x to the left (X) and p to the left (P), from [p, x] = 1 alone");
-    struct Row { const char* name; Concept inX; Table inP; };
-    const std::vector<Row> rows = {
-        {"x p", X * P, {{Monomial{{1}, {1}}, 1}, {Monomial{{0}, {0}}, -1}}},
-        {"x^2 p^2", X * X * P * P, {{Monomial{{2}, {2}}, 1}, {Monomial{{1}, {1}}, -4}, {Monomial{{0}, {0}}, 2}}},
-        {"(x p)(x p)", X * P * X * P, {{Monomial{{2}, {2}}, 1}, {Monomial{{1}, {1}}, -3}, {Monomial{{0}, {0}}, 1}}},
-        {"p^2 + x^2", P * P + X * X, {{Monomial{{0}, {2}}, 1}, {Monomial{{2}, {0}}, 1}}},
-        {"[p^3, x^3]", commutator(pow(P, 3), pow(X, 3)), {{Monomial{{2}, {2}}, 9}, {Monomial{{1}, {1}}, -18}, {Monomial{{0}, {0}}, 6}}},
-    };
-    for (const Row& r : rows) {
-        // the two tables are compared as tables: wrapped in a Concept only for the difference of their coefficients
-        t::near(std::string("|P form of ") + r.name + " - expected|", distance(Concept(1, r.inX.p_left()), Concept(1, r.inP)), 0, 0);
-        t::near(std::string("|back from P form of ") + r.name + " - original|", distance(Concept::from_p_left(1, r.inX.p_left()), r.inX), 0, 0);
-    }
-    t::near("|P form of J - J| (different coordinates commute)", distance(Concept(2, J.p_left()), J), 0, 0);
-
-    // ------------------------------------------------------------ 7. generator, law, implementation (generators_and_laws.md)
-    t::section("7. one concept, three objects: the generator Q_op, its implementation Q_mat on a family, and its law Q_law = m(Q_op)");
-    t::equal("the turn is a generator", J.is_generator(), 1);
-    t::equal("the dilation is a generator", D.is_generator(), 1);
-    t::equal("p^2 + omega^2 is not a generator (a law)", S.is_generator(), 0);
-    t::equal("the blur is not a generator", Blur.is_generator(), 0);
-    const Concept Xp = Concept::x(0, 2), Yp = Concept::x(1, 2);
-    const conceptsai::Matrix Mturn = J.implementation({Xp, Yp});
-    t::near("turn on {x, y}: M_01 = 1 (J y = x)", Mturn[0][1], 1, 0);
-    t::near("turn on {x, y}: M_10 = -1 (J x = -y)", Mturn[1][0], -1, 0);
-    t::near("turn on {x, y}: M_00 = 0", Mturn[0][0], 0, 0);
-    t::near("|law of the turn on {x, y} - (J^2 + 1)|", distance(J.law({Xp, Yp}), J * J + 1), 0, 1e-12);
-    t::near("|law of the turn on {x, y, r^2 x, r^2 y} - (J^2 + 1)| (the same sector, the same law)",
-            distance(J.law({Xp, Yp, (Xp * Xp + Yp * Yp) * Xp, (Xp * Xp + Yp * Yp) * Yp}), J * J + 1), 0, 1e-12);
-    t::near("|law of the turn on {x^2, x y, y^2} - J (J^2 + 4)| (sectors 0 and 2)", distance(J.law({Xp * Xp, Xp * Yp, Yp * Yp}), J * (J * J + 4)), 0, 1e-12);
-    t::near("|law of the dilation on the quadratics - (D - 2)|", distance(D.law({Xp * Xp, Xp * Yp, Yp * Yp}), D - 2), 0, 1e-12);
-    t::near("|law of the shift on {1, x, x^2} - p^3|", distance(P.law({ONE, X, X * X}), pow(P, 3)), 0, 1e-12);
-    const conceptsai::Matrix Msine = {{0, 1}, {-omega * omega, 0}};   // omega as in section 2
-    t::near("|law of the shift with the matrix of Eq. C-sine - sine(omega)|", distance(P.law(Msine), Concept::sine(omega)), 0, 1e-12);
-    t::same("that law, as text", P.law(Msine).str(), Concept::sine(omega).str());
-    // on two values a step h apart the step e^{hp} is the matrix with rows (2 cos(omega h), -1) and (1, 0), the next value from the
-    // last two (Section 3.1); its generator is the logarithm over h: with c = cos(omega h), s = sin(omega h), (1/h) log M = omega K,
-    // K = (M - c 1) / s, K^2 = -1. Another implementation of the same generator, and the same law.
-    const real h = 0.7, c = std::cos(omega * h), sn = std::sin(omega * h);
-    const conceptsai::Matrix Mstep = {{omega * c / sn, -omega / sn}, {omega / sn, -omega * c / sn}};
-    t::near("|law of the shift with its matrix on two values a step h apart - sine(omega)| (the same law in another representation)",
-            distance(P.law(Mstep), Concept::sine(omega)), 0, 1e-12);
-    for (const Concept& f : {Xp, Yp}) t::near("the law annihilates the family: |(J^2 + 1) f|", J.law({Xp, Yp}).act(f).largest(), 0, 1e-12);
+    // ------------------------------------------------------------ 1. the generator and the kinds
+    t::section("1. a concept holds its generator Q_op; the kinds by the adjoint; the bracket of two concepts is a concept");
+    Concept J = Concept::turn(), Sx = Concept::shift(0, 2), Sy = Concept::shift(1, 2);
+    Concept D(X * Px + Y * Py);
+    t::same("the generator of the turn", J.op().str(), "x p_y - y p_x");
+    t::same("the generator of the shift along x", Sx.op().str(), "p_x");
+    t::equal("the turn is unitary", J.kind() == Concept::Kind::unitary, 1);
+    t::equal("the shift is unitary", Sx.kind() == Concept::Kind::unitary, 1);
+    t::equal("the dilation is invertible", D.kind() == Concept::Kind::invertible, 1);
+    t::near("|[J, S_x] + S_y| (the bracket, on the generators)", distance(commutator(J, Sx).op(), -Sy.op()), 0, 0);
+    t::equal("no law before set_law: has_law() is false", J.has_law(), 0);
     bool thrown = false;
-    try { J.implementation({Xp}); } catch (const std::invalid_argument&) { thrown = true; }
+    try { J.law(); } catch (const std::logic_error&) { thrown = true; }
+    t::equal("law() before set_law throws", thrown, 1);
+
+    // ------------------------------------------------------------ 2. the implementation on a family
+    t::section("2. the implementation Q_mat of the turn on {x, y}: J x = -y, J y = x");
+    const Matrix M = J.implementation({X, Y});
+    t::near("M_01 = 1", M[0][1], 1, 0);
+    t::near("M_10 = -1", M[1][0], -1, 0);
+    t::near("M_00 = 0", M[0][0], 0, 0);
+    t::near("M_11 = 0", M[1][1], 0, 0);
+    thrown = false;
+    try { J.implementation({X}); } catch (const std::invalid_argument&) { thrown = true; }
     t::equal("the turn does not carry {x} alone into itself: implementation() throws", thrown, 1);
+
+    // ------------------------------------------------------------ 3. the law from a family, normalised, with its unit and its roots
+    t::section("3. the law Q_law = m(Q_op) from a family: the turn on {x, y} gives J^2 + 1, unit 1, roots +-i");
+    J.set_law({X, Y});
+    t::equal("has_law() after set_law", J.has_law(), 1);
+    t::near("|law - (J^2 + 1)|", distance(J.law(), J.op() * J.op() + 1), 0, 1e-12);
+    t::near("unit", J.unit(), 1, 0);
+    t::equal("two roots", static_cast<int>(J.roots().size()), 2);
+    t::near("|roots| = 1", std::abs(J.roots()[0]), 1, 1e-12);
+    t::near("the roots are imaginary: Re = 0", J.roots()[0].real(), 0, 1e-12);
+    t::near("the annihilator is the law itself when the unit is 1", distance(J.annihilator(), J.law()), 0, 1e-12);
+    for (const P& f : {X, Y}) t::near("the law annihilates the family: |(J^2 + 1) f|", J.law().apply(f).largest(), 0, 1e-12);
+    t::near("the same law on the whole sector of angular frequency one, {x, y, r^2 x, r^2 y}",
+            (J.set_law({X, Y, (X * X + Y * Y) * X, (X * X + Y * Y) * Y}), distance(J.law(), J.op() * J.op() + 1)), 0, 1e-12);
+    J.set_law({X * X, X * Y, Y * Y});
+    t::near("on the quadratics, sectors 0 and 2: the law normalised is J (J^2 + 1)", distance(J.law(), J.op() * (J.op() * J.op() + 1)), 0, 1e-12);
+    t::near("and the unit is 2", J.unit(), 2, 1e-12);
+    t::near("the annihilator, J (J^2 + 4), annihilates x^2", J.annihilator().apply(X * X).largest(), 0, 1e-12);
+    t::equal("three roots", static_cast<int>(J.roots().size()), 3);
+    J.set_law({X, Y, X * X, X * Y, Y * Y});
+    t::near("on {x, y} and the quadratics, sectors 0, 1, 2: the law J (J^2 + 1)(J^2 + 4), unit 1 (the ratio of the roots stays)",
+            distance(J.law(), J.op() * (J.op() * J.op() + 1) * (J.op() * J.op() + 4)), 0, 1e-12);
+    t::near("unit 1", J.unit(), 1, 1e-12);
+    D.set_law({X * X, X * Y, Y * Y});
+    t::near("the dilation on the quadratics: law D - 1, unit 2 (the degree)", distance(D.law(), D.op() - 1), 0, 1e-12);
+    t::near("unit 2", D.unit(), 2, 1e-12);
+    Concept Sh = Concept::shift(0, 1);
+    const P x1 = P::x(0, 1), one1 = P::one(1);
+    Sh.set_law({one1, x1, x1 * x1});
+    t::near("the shift on {1, x, x^2}: the law p^3 (every root zero), unit 1", distance(Sh.law(), pow(Sh.op(), 3)), 0, 1e-12);
+    t::near("unit 1 when every root is zero", Sh.unit(), 1, 0);
+
+    // ------------------------------------------------------------ 4. the law from a matrix: the sine of Eq. (6)
+    t::section("4. the sine of Eq. (6): the shift p with the matrix on (F, F'), rows (0, 1) and (-omega^2, 0), omega = 1.3");
+    const real omega = 1.3;
+    Concept sine = Concept::shift(0, 1);
+    sine.set_law(Matrix{{0, 1}, {-omega * omega, 0}});
+    t::near("the law normalised is p^2 + 1", distance(sine.law(), P::p() * P::p() + 1), 0, 1e-12);
+    t::near("the unit is omega", sine.unit(), omega, 1e-12);
+    t::near("the annihilator is p^2 + omega^2", distance(sine.annihilator(), P::p() * P::p() + omega * omega), 0, 1e-12);
+    t::same("the annihilator as text", sine.annihilator().str(), (P::p() * P::p() + omega * omega).str());
+    t::near("the roots are +-i: |Im| = 1", std::abs(sine.roots()[0].imag()), 1, 1e-12);
+    // on two values a step h apart the step e^{hp} is the matrix with rows (2 cos(omega h), -1) and (1, 0), the next value from
+    // the last two (Section 3.1); its generator is the logarithm over h: with c = cos(omega h), s = sin(omega h),
+    // (1/h) log M = omega K, K = (M - c 1) / s, K^2 = -1. Another implementation of the same generator: the same law and unit.
+    const real h = 0.7, c = std::cos(omega * h), sn = std::sin(omega * h);
+    Concept sine2 = Concept::shift(0, 1);
+    sine2.set_law(Matrix{{omega * c / sn, -omega / sn}, {omega / sn, -omega * c / sn}});
+    t::near("another implementation, the same law p^2 + 1", distance(sine2.law(), P::p() * P::p() + 1), 0, 1e-12);
+    t::near("and the same unit omega", sine2.unit(), omega, 1e-12);
+
+    // ------------------------------------------------------------ 5. the law on the coordinates
+    t::section("5. set_law() with no family: the coordinates {1, x, y} as the family, for an affine generator");
+    Concept J2 = Concept::turn();
+    J2.set_law();
+    t::near("the turn on {1, x, y}: J (J^2 + 1), the constant 1 being the root zero", distance(J2.law(), J2.op() * (J2.op() * J2.op() + 1)), 0, 1e-12);
+    Concept blur(Px * Px + Py * Py);
+    thrown = false;
+    try { blur.set_law(); } catch (const std::invalid_argument&) { thrown = true; }
+    t::equal("the blur is not affine: set_law() throws", thrown, 1);
 
     return t::summary();
 }

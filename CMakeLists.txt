@@ -17,6 +17,7 @@ include(cmake/LibTorch.cmake)
 # ---------------------------------------------------------------- the library: one source per class
 # A class is added here when it is written: src/<Class>.cpp, with include/conceptsai/<Class>.hpp.
 set(CONCEPTSAI_SOURCES
+  src/PolynomialOperator.cpp
   src/Concept.cpp
   src/Algebra.cpp
 )
@@ -39,7 +40,8 @@ function(conceptsai_test name)
   add_test(NAME ${name} COMMAND ${name})
 endfunction()
 conceptsai_test(test_setup)     # the library is found, double is the default, the machine
-conceptsai_test(test_Concept)   # the rule of the product, the plane, the sine, the degree, the kinds, the two orders
+conceptsai_test(test_PolynomialOperator)   # the rule of the product, the plane, the sine, the degree, the adjoint, the two orders
+conceptsai_test(test_Concept)              # the generator, its implementation on a family, the law normalised with its unit, the kinds
 conceptsai_test(test_Algebra)   # G1 to G5, the invariants of a grammar, G8, G10, G12
 
 # ---------------------------------------------------------------- documentation: cmake --build build --target doc
