@@ -3401,3 +3401,49 @@ Augerino learns its augmentations from the training loss with the network on lab
 predicting the angle, a label; LieGAN needs a labelled set and puts its generators in an equivariant network or in the augmentation of a
 predictor. The sentence now rests on the transformer alone (vaswani2017, geva2021, and our GPT-2 test), which is what we know. The three
 entries stay in the bib, uncited, for the leaves at the end. Reference list 85 entries.
+
+## 44. The turn of the Casimir (2026-12-14, the user's analysis of 16:16): the concept as a letter, the data as streams, no response
+
+**The decision (user).** A concept is a generator $Q_{\rm op}$, a letter of an algebra; the law is a Casimir of the algebra with a value on a
+family, shared by every letter, not a property of one concept (the correction of §43's attribution; the mathematics stands). Learning is
+driven by the invariant being built: the next concept is one that keeps it, and the turn is the unique affine letter after the shifts that
+keeps the Laplacian (`docs/theory/check_casimir_as_pheromone.py`; the working paper `concepts_algebra_skills_memory_game.md` §10 has the whole
+picture, the precisions, and what is not for the paper). Teaching is a temporal sequence fixed by a teacher, from which the letters and the
+frame are learned; practice is a sequence the learner orders alone; there are no labels and no response, a label being a selection shown by
+a sequence.
+
+**Olver read** (the user's PDF, §1.3, pp. 24–34; the reading in the bib comment of `olver1993`) and cited in 3.1 for: the generator of a
+one-parameter group, (1.12); its exponential acting on functions, (1.17)–(1.18); the linear vector field with flow $e^{sA}x$ (p. 29); the
+bracket, (1.27)–(1.28).
+
+**Manuscript** (archives `archive/games_of_concepts_before_letters_2026-12-14.tex`, `_si_`). *Section 1:* training → teaching; the setting
+is records in time, $z_i(t)$ with their background, in sequences fixed by a teacher or ordered by the learner; the response and Eq. (2)
+removed from the setting ("There are no labels: a label is a part of a record that a teacher's sequence singles out, and it is a record as
+the others are"); "the true value of the response changes with it" removed. *Section 2:* the predictor "fixes the sequence of the records by
+the records themselves: a record is read as a pair, an input $\mathbf y$, the key, and a target $F_o$, the value", with Eq. (2),
+`eq:response`, moved here and $F_o(t)=F_o(\mathbf y(t))$ stated; the rest as it was. *Section 3, opening:* "Its data are the streams of
+Section 1: records in time with their background, in sequences fixed by a teacher or ordered by the learner, and nothing else." *3.1:* Eq. 6
+with its first two parts; "Three things"; the concept as the generator in the sense of Lie, with the one-parameter group $\Psi$, the
+generator $Q=v\cdot p$, $v=d\Psi/ds|_0$, and $e^{sQ}f=f\circ\Psi_s$ (Olver); the implementation as the generator written as a matrix on a
+set of functions, the linear vector field and $e^{sA}$ (Olver), the three matrices of the shift, "made from the concept when it is needed,
+and it is not what is kept"; the paragraph of the four things, the response Eq. (7) `eq:C-response` with its universality, and the
+composition sentence removed; the algebra paragraph on $Q^k$ in place of $R^k$, with the commutator of two generators a generator (Olver);
+**a new paragraph on the invariant**: the Casimir of an algebra (the Laplacian for the plane), the law as the invariant with a value on a
+family (the first of Eqs. 6 for the sines under the shifts), "the law belongs to the algebra and holds for every concept in it", "a concept
+is thus a letter of an alphabet, the generators of one algebra, known by the invariant that the alphabet keeps". The description and the
+languages paragraphs unchanged. *3.2:* "the game is always the same: to undo the concepts of a record, letter by letter, until the same
+held record is seen through every sample of a stream"; Eq. 8 without the response line (now one line of two parts); "The response is tied
+to the record ..." removed; a selection "is shown, by the sequence of a teacher, and that is what a label is"; "a response" removed from the
+leaf; "label of training" → "of teaching". *3.3:* the second step "chooses, among the letters of the alphabet to which the known concepts
+belong, the ones that account for what is left, with their frames: a teacher's sequence shows them, one at a time, and in practice they
+are found by the evidence below"; Eq. 9 with teaching as $\ln p(\mathbf z_t|\mathbf s_t)$, the frame shown; the joint probability without the
+response; Eq. 10 without $\mathbf F_t$; Eq. 11 now the description of a new record, $(\hat{\mathbf s},\hat{\bar{\mathbf z}})$ as the posterior
+mean, "read the other way, from a description that is asked for". *3.4 to 3.7 untouched* (user: kept until the library game is set).
+Equation numbers: Eq. 7 of the old numbering (the response) gone, so Eqs. 8 to 30 of the core are now 7 to 29; the labels unchanged. *SI:*
+the two references to the response equation replaced by the exponential form of Eq. 8. 22 and 16 pages, no undefined reference, no
+overfull box; `.aux` and `equations.dox` regenerated.
+
+**Left stale on purpose, to revise with the library game:** 3.5 ("the samples of training", "$R^k$ of Eq. 8", "with the response in
+hand"), 3.6 ("a response whose channels are the words", "Eq. 11 with a word for the response"), 3.7 ("the record and the response of a
+sample", "$A_o=(e^{s_kR^k})_o{}^j\bar z_j$", "training learns the observable"); in the SI, S4's paragraphs on the form of the response and
+on the evidence with $\mathbf F$. Listed here so that none is forgotten.

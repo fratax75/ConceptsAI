@@ -249,13 +249,13 @@ e^{sR}=\cos\omega s+\frac{\sin\omega s}{\omega}\,R,\qquad F(y_0+s)=F(y_0)\cos\om
 \end{equation}
 the second of Eqs.~\eqref{M-eq:C-sine} with $a=F(y_0)$ and $b=F'(y_0)/\omega$. On two values a step $h$ apart, $F(y+h)=2\cos\omega h\,F(y)-F(y-h)$, the matrix with rows
 $(2\cos\omega h,-1)$ and $(1,0)$. The first matrix has the characteristic polynomial $x^2+\omega^2$ and the second $x^2-2\cos\omega h\,x+1$, with roots $\pm i\omega$ and
-$e^{\pm i\omega h}$: the two matrices differ in every entry and share $\omega$, the value that the law states. For the universality of Eq.~\eqref{M-eq:C-response}, take one position $s$ and
+$e^{\pm i\omega h}$: the two matrices differ in every entry and share $\omega$, the value that the law states. For the universality of the exponential form $e^{s_kQ^k}$ of Eq.~\eqref{M-eq:C-setting}, take one position $s$ and
 the matrix $R$ that lowers the index of $n+1$ channels by one, $R_{j,j+1}=1$ and zero elsewhere, so that $R^{n+1}=0$. Then
 \begin{equation}
 \big(e^{sR}\big)_{0j}=\frac{s^j}{j!},\qquad F(s)=\big(e^{sR}\big)_{0j}\,c_j=\sum_{j=0}^{n}c_j\,\frac{s^j}{j!} ,
 \end{equation}
 any polynomial of degree $n$; with several positions the generators are the commuting matrices that lower the degree in each. A continuous function on a bounded closed region is the
-uniform limit of polynomials, the theorem of Weierstrass~\cite{weierstrass1885}, and so of Eq.~\eqref{M-eq:C-response} with $n$ growing.
+uniform limit of polynomials, the theorem of Weierstrass~\cite{weierstrass1885}, and so of the exponential form $e^{s_kQ^k}$ of Eq.~\eqref{M-eq:C-setting} with $n$ growing.
 
 \paragraph{The algebra of the concepts.} {\sloppy Scripts \texttt{check\_polynomial\_concepts.py} and \texttt{check\_grammar\_maps.py}.\par} With $p=d/dx$ and $[p,x]=1$, an operator
 built from $x$ and $p$ is kept as the table of the coefficients $c_{ab}$ of $\sum_{ab}c_{ab}\,x^ap^b$, and the product of two tables follows from the rule of Leibniz,

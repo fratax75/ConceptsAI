@@ -223,3 +223,11 @@ Sections 1 to 3 read once with equations and claims untouched: `equation_check.m
 The user's analysis: the concept is the generator $Q_{\rm op}$ with its law $Q_{\rm law}$; $Q_{\rm mat}$ is an implementation. Applied to 3.1
 (Eq. 6 rewritten in three parts, the paragraph of the four things), 3.2 (the kinds), Section 2 (symmetry discovery finds matrices), the SI,
 every note, and the code (`Concept::is_generator`, `implementation`, `law`). `equation_check.md` §43; `docs/theory/generators_and_laws.md`.
+
+## 2e. The turn of the Casimir (2026-12-14)
+
+The user's analysis: a concept is a letter of an algebra, the law is the algebra's Casimir with a value, learning follows the invariant
+being built (the turn is the unique next letter that keeps the shifts' Laplacian), teaching is a fixed temporal sequence, there is no
+response and no label. Applied to Sections 1, 2 (the predictor reads a record as key and value), 3's opening, 3.1, 3.2, 3.3; Olver §1.3 read
+and cited; 3.4 to 3.7 kept for the library game. `equation_check.md` §44; the working paper `docs/theory/concepts_algebra_skills_memory_game.md`
+§10; the code's `Concept` without the law.

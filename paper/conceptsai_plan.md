@@ -1,4 +1,4 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-13, 13:00)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-14, 18:30)
 
 This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
 notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
@@ -317,3 +317,12 @@ each sentence. More steps, each one under control.
 - **12-13, 13:30.** `docs/theory/lie_primer.md` with `check_lie_primer.py` (user's request): one source for generators, flows, brackets, invariants and laws, with the dictionary to the code. The user's question on a geometric picture (general relativity, a curved space in which the held record is the same) answered in the chat and kept for later: the fibre-bundle reading (records = total space, orbits = held records, group = frames, the step = a connection, the structure constants = the curvature), Wigner's labels (laws = Casimir values), and the metric that a record puts on the frame space (Fisher; the Jacobi form of the motion of the frame in the potential $\ell$), all from memory, to read when the time comes.
 - **12-13, 13:45 (user, 12:33).** `docs/theory/roots_of_the_tree.md`: the unifying ideas of other fields that the tree rests on, each with how it enters and what to read before citing (status read / from memory); the leaves stay in the literature notes for the end. **Standing aim (user):** a base of ideas other fields hold as unifying makes the tree firmer and brings their readers in; the picture to make precise is one theory of learning combining what humans and machines do best.
 - **12-13, 18:00 (user, 17:42): tensors everywhere a matrix or a vector may meet one.** `Concept::implementation()` returns a `torch::Tensor`, `set_law()` takes one, `roots()` is a complex tensor, `coefficients()` a tensor; the hand-written elimination replaced by `torch::linalg_lstsq`; the `Matrix` alias removed. `PolynomialOperator` keeps its exact map and no libtorch. What stays `std::vector`: lists of operators, names, indices and exponents, which never meet a tensor. All tests pass, Doxygen clean. **Standing rule (user):** every numeric matrix or vector is a `torch::Tensor` from the start.
+- **12-14, 18:30 (user's analysis of 16:16, "the turn of the Casimir").** A concept is a generator, a letter of an algebra; the law is the Casimir of the
+  algebra with a value on a family, shared by every letter (the correction of 12-12's attribution); the next concept to learn is one that keeps the
+  invariant already built, and the turn is the unique affine letter after the shifts that keeps the Laplacian (`check_casimir_as_pheromone.py`);
+  the harmonic oscillator is the Casimir of the translations with its value; teaching is a temporal sequence fixed by a teacher, from which the
+  letters are chosen from a library (the alphabet of the algebra of the invariant) and the frame learned; no labels, no response. Working paper
+  §10 has it all with the precisions. **Code:** the law out of `Concept` (a letter: `op()`, `kind()`, the bracket, `implementation()`); the invariants
+  stay in `Algebra`. **Manuscript** (archived): Sections 1, 2, 3's opening, 3.1, 3.2, 3.3 rewritten to the core in the new logic, Olver §1.3 read and
+  cited; 3.4 to 3.7 kept, with their stale sentences listed in `equation_check.md` §44 for the library game. **Next:** the user reads `Algebra`; then
+  the library game (the choice of letters from an alphabet over a stream) and `Algebra::centralizer()`.

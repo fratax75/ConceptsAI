@@ -77,23 +77,20 @@ $\avg{\cdot}$ is the ensemble average over the distribution of the fields at one
 The goal is a theory of learning that builds on itself, with its implementation: a scheme in which what has been learned is used to learn what is more complex, at a cost that can be
 sustained as the scheme grows.
 
-Following the human experience, the learning of one task is taken in two stages, \textbf{training} and \textbf{practice}. Training is what teaching is to a person. An unknown function $\mathbf F$
-is recorded as a \textbf{response} of $L$ channels, one value per channel and sample, each with an error $\eta_o$,
-\begin{equation}\label{eq:response}
-F_o(t)=\tilde F_o(t)+\eta_o(t),\qquad o=1,\dots,L,
-\end{equation}
-where $\tilde F_o(t)$ is the true value of the function at the sample, and $t$ is the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each other, as
-along a recording, $t$ is also their time. What is observed are the \textbf{records}, $M$ quantities $z_i(t)$ on a grid, such as the pixels of an image or the samples of a sound,
-and in training each record comes with its response: the samples of training are labelled. Practice is what exercises are to a person. It is a stream of records alone, with no response,
-continuous in time, each record following the one before. Training is much shorter than practice, as experience has it. In the language of machine learning and statistics, the records are
-the observations, the inputs of a model, and the response is the target, or label.
+Following the human experience, the learning of one task is taken in two stages, \textbf{teaching} and \textbf{practice}. What is observed are the \textbf{records}, $M$ quantities
+$z_i(t)$ on a grid, such as the pixels of an image or the samples of a sound, and $t$ is the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each
+other, as along a recording, $t$ is also their time. Teaching is what a parent does with a child: a stream of records whose sequence the teacher fixes, one thing done at a time, slowly
+and again, from which the learner takes what is done and how. Practice is what exercises are to a person: a stream of records that the learner orders itself, or leaves as it comes,
+continuous in time, each record following the one before. Teaching comes first and is much shorter than practice, as experience has it. There are no labels: a label is a part of a
+record that a teacher's sequence singles out, and it is a record as the others are. In the language of machine learning and statistics, the records are the observations; the targets
+of a model are records that a sequence singles out.
 
 The setting is what a record contains. The records live in a space of their own, the \textbf{embedding space}, and
 \begin{equation}\label{eq:observation}
 z_i(t)=\tilde z_i(t)+e_i(t).
 \end{equation}
-The first term, $\tilde z_i(t)$, is the true value of the record. It changes from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed, and the true
-value of the response changes with it, in a manner that is not known and need not be linear. The second, $e_i(t)$, is the \textbf{background},
+The first term, $\tilde z_i(t)$, is the true value of the record. It changes from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed. The second,
+$e_i(t)$, is the \textbf{background},
 what the records hold besides: a process independent of the first, with nothing in it to be learned. Nothing is assumed of the true record. What it is made of is what the theory has to
 find, and the answer of Section~\ref{sec:C-hidden} is concepts: the $N$ ways are the positions of the sample along them.
 
@@ -106,10 +103,16 @@ and each of these fields has developed a part of its mathematics. This work brin
 %==========================================================================
 \section{First-principles learning from fixed points}\label{sec:predictor}
 
-The learning of practice today uses a \textbf{predictor}: a function $P_o(\mathbf y)$ of an input $\mathbf y$ of $N$ components that returns a target. The target is a label of training, Eq.~\eqref{eq:response}, or a part of
-the data that a pretext game sets as target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the
-records. The predictor is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this section studies learning from
-fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to extend it.
+The learning of practice today uses a \textbf{predictor}. It fixes the sequence of the records by the records themselves: a record is read as a pair, an input $\mathbf y$ of $N$
+components, the key, and a target of $L$ channels, the value, one number per channel and sample, each with an error $\eta_o$,
+\begin{equation}\label{eq:response}
+F_o(t)=\tilde F_o(t)+\eta_o(t),\qquad o=1,\dots,L,
+\end{equation}
+with $\tilde F_o(t)$ the true value, and what is learned is the value from the key, $F_o(t)=F_o(\mathbf y(t))$. The target is a label, or a part of the data that a pretext game sets as
+target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the records. The predictor is a function
+$P_o(\mathbf y)$ that returns the target, and it is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this
+section studies learning from fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to
+extend it.
 
 The predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the samples. It is defined as a field, the solution of an equation on the
 space of the input whose sources are the samples. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its derivatives, the
@@ -199,56 +202,53 @@ interpolation that oscillates the least (\SIsec{si:oscillation}). Its differenti
 learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. This is why it cannot leave the law of Fig.~\ref{fig:memory}:
 whatever it is given to learn, the concept is the same and the fixed points have to be kept.
 
-The other way is to learn the concept behind the data: a rule that belongs to the task, different for each task. A function that is held at one of its values only has to be produced from it, and what a rule produces from one value is an orbit. Learning then takes place on orbits. This is the way of Lie, in which a differential equation is known by the transformations
+The other way is to learn the concept behind the data: a rule that belongs to the task, different for each task. A function that is held at one of its values only has to be produced
+from it, and what a rule produces from one value is an orbit. Learning then takes place on orbits. This is the way of Lie, in which a differential equation is known by the transformations
 that generate its solutions~\cite{olver1993}: the generator of the transformation is the whole of the equation, and one generator holds every solution of its orbit. We call it
-\textbf{learning by concepts}. The steps behind the equations of this section are in the \SIsec{si:concepts}.
+\textbf{learning by concepts}. Its data are the streams of Section~\ref{sec:goal}: records in time with their background, in sequences fixed by a teacher or ordered by the learner, and
+nothing else. The steps behind the equations of this section are in the \SIsec{si:concepts}.
 
 \subsection{Concepts, implementation, and description}\label{sec:C-triad}
 
 Take a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it by keeping the points. The same function obeys
 an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
 \begin{equation}\label{eq:C-sine}
-\big(p^2+\omega^2\big)F=0,\quad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s,\quad
-\frac{d}{ds}\begin{pmatrix}F\\F'\end{pmatrix}=\begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}\begin{pmatrix}F\\F'\end{pmatrix} ,
+\big(p^2+\omega^2\big)F=0,\qquad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s ,
 \end{equation}
-with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$: three numbers, whatever the number of points. Four things are in Eq.~\eqref{eq:C-sine}, and they are kept apart
-in what follows, with a name and a symbol for each of the three that are easily taken for one.
+with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$: three numbers, whatever the number of points. Three things are in Eq.~\eqref{eq:C-sine}, and they are kept apart
+in what follows.
 
-The \textbf{generator}, $Q_{\mathrm{op}}$, is $p$. Its exponential carries the function along its orbit, the second of Eqs.~\eqref{eq:C-sine}, the function as a whole and no
-point of it singled out: this is the form of Lie. The \textbf{law}, $Q_{\mathrm{law}}$, is $p^2+\omega^2$: a polynomial in the generator, set to zero on the orbit, the first of
-Eqs.~\eqref{eq:C-sine}. The law moves nothing. It states what does not change along the orbit, here the number $\omega$, and it holds for every sine of that frequency, whatever the
-amplitude and the phase, and in every representation. The \textbf{concept} is the two together, the generator with the value of its invariant: the generator says how the function
-moves and the law says what is kept, and neither is the concept alone.
+The \textbf{concept} is the generator, $p$, in the sense of Lie~\cite{olver1993}. A one-parameter group of transformations $\Psi(s,\mathbf x)$ of the coordinates, with $\Psi(0,\mathbf x)=\mathbf x$ and
+$\Psi(s,\Psi(s',\mathbf x))=\Psi(s+s',\mathbf x)$, has an infinitesimal generator, the vector field $Q=v(\mathbf x)\cdot p$ with $v=\frac{d}{ds}\Psi(s,\mathbf x)|_{s=0}$, and the group is recovered from it
+as its exponential, $e^{sQ}\mathbf x=\Psi(s,\mathbf x)$; on a function the flow acts as a whole, $e^{sQ}f(\mathbf x)=f(\Psi(s,\mathbf x))$, with no point of it singled out. The shift is the generator
+with $v=1$, $\Psi=y+s$, and the second of Eqs.~\eqref{eq:C-sine} is its orbit through $F(y_0)$. A concept is the same in every representation and for every function of its orbit, and it is
+what is carried from one task to another.
 
-The \textbf{implementation}, $Q_{\mathrm{mat}}$, is the generator written in a representation of one's choice, as for the operators of quantum mechanics: its matrix on a set of
-functions that the shift carries into one another. On the pair $(F,F')$ it is the matrix with rows $(0,1)$ and $(-\omega^2,0)$, the third of Eqs.~\eqref{eq:C-sine}, and the law is
-its minimal polynomial; on two values a step $h$ apart its exponential by $h$, the step, is the matrix with rows $(2\cos\omega h,-1)$ and $(1,0)$, the next value from the last
-two, and the law of its logarithm is the same; on the two exponentials $e^{\pm i\omega y}$ it is diagonal. The matrices are numbers that change with the
-representation, and it is through them that a concept acts on what is measured. In general, for a response of $L$ channels,
-\begin{equation}\label{eq:C-response}
-F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^{o'}\,c_{o'}+\eta_o(t),
-\end{equation}
-with a sum over $k$: $c$ is the response at a reference point, the $R^k$ are the generators, the same for every sample, $s_k(t)$ is one number for each generator and each sample, and
-$\eta_o$ is the error of Eq.~\eqref{eq:response}. The form is universal: a polynomial of the $s_k$ is of this form, and so, to any accuracy, is any continuous function on a bounded region,
-with generators of growing size. For a target that follows a law the size is that of the law, two channels for the sine whatever the number of points. Implementations compose,
-$e^{sR}e^{s'R'}$, so that what is learned adds to what was learned before, and each is undone by the same generator, $e^{-sR}$. An implementation is a set of numbers that holds for the records and for the representation in which it is written, and there it does all the work; the concept is what is carried
-from one task to another: the law holds for every sine of that frequency, whatever measures it, and each of the three matrices above holds for one way of measuring it. To find the
-matrices of the transformations of a set of records is to find an implementation, $Q_{\mathrm{mat}}$; the concept is what all its implementations have in common, the
-generator and the spectrum that the law states.
+Its \textbf{implementation} is the generator written as a matrix on a set of functions that it carries into one another, numbers that change with the set. For a linear vector field,
+$Q=A_{ij}x_j\,p_i$, the flow is the exponential of the matrix, $e^{sA}\mathbf x$~\cite{olver1993}; on the pair $(F,F')$ the shift is the matrix with rows $(0,1)$ and $(-\omega^2,0)$, and
+its characteristic polynomial, taken in $p$, is the first of Eqs.~\eqref{eq:C-sine}, the equation that the orbit obeys, with the roots $\pm i\omega$. On two values a step $h$ apart the
+shift by $h$ is the matrix with rows $(2\cos\omega h,-1)$ and $(1,0)$, the next value from the last two; on the two exponentials $e^{\pm i\omega y}$ it is diagonal. The three matrices
+differ in every entry and share $\omega$. It is through its matrices that a concept acts on what is measured, and an implementation holds for the records and for the representation
+in which it is written, and there it does all the work; it is made from the concept when it is needed, and it is not what is kept.
 
 The positions $s_k(t)$ are the \textbf{description}. They say which of the functions of the concept a sample is, and along a stream they are a path, what was done with the concept
 there, as the walk of a cat is to the cat. The concept is the same for all its samples and is learned once. The description is of one sample and is found for each; it is a record in its
 turn, of a few numbers, with concepts of its own, and it is what words tell of a sample when they name a concept and say what it did.
 
-With more than one concept there is one more thing to keep. In an implementation with generators $R^k$, a change of the order of two of them leaves
-$[R^k,R^l]=R^kR^l-R^lR^k=f^{kl}{}_m\,R^m$, with a sum over $m$, and the numbers $f$ are the same in every implementation. They are the \textbf{algebra} of the
+With more than one concept there is one more thing to keep. The commutator of two generators is a generator, and a change of the order of two concepts leaves
+$[Q^k,Q^l]=Q^kQ^l-Q^lQ^k=f^{kl}{}_m\,Q^m$, with a sum over $m$, and the numbers $f$ are the same in every implementation~\cite{olver1993}. They are the \textbf{algebra} of the
 concepts~\cite{hall2000}: for the two shifts and the turn of a plane, that the shifts commute and that the turn carries each shift into the other. The table is short, and it holds the
-products: for transformations that are not large, $e^{s_kR^k}e^{s'_kR^k}$ is a transformation of the same form, with amounts fixed by $s$, $s'$ and the $f$
+products: for transformations that are not large, $e^{s_kQ^k}e^{s'_kQ^k}$ is a transformation of the same form, with amounts fixed by $s$, $s'$ and the $f$
 alone~\cite{chen1957,hall2000}. An implementation carries its algebra inside its numbers. The products of its matrices return it, and nothing has to be stated. This is how the motions
 of a picture are learned with no mention of their algebra: it is given with the geometry of the plane, and along a stream of small steps the order of two concepts counts at the second
 order of the step. A concept kept as an operator is defined by these relations, as $p$ is by $[p,y]=1$, and its algebra is kept with it, as a part of what is learned. The relations can
 be found from the records, from what two concepts leave when they are applied in the two orders. They can also be told, as a rule is told by a teacher, and a relation that is told gives
 a concept that need not be learned: the second shift of the plane follows from the first, the turn, and one relation (SI).
+
+What the concepts of an algebra share is its \textbf{invariant}: a polynomial in the generators that commutes with every one of them, the same in every implementation, for the motions
+of the plane the Laplacian $p_x^2+p_y^2$. With a value on a family of records the invariant is the \textbf{law} that the family obeys, the first of Eqs.~\eqref{eq:C-sine} for the
+sines of frequency $\omega$ under the shifts: the law belongs to the algebra and holds for every concept in it, and it is what a learner keeps of a family while its concepts change. A
+concept is thus a letter of an alphabet, the generators of one algebra, known by the invariant that the alphabet keeps.
 
 The algebra also says what two descriptions of the same records share. Two languages of the same concepts can differ in the order in which they write them, in the concepts that they
 take as basic, and in the numbers of their implementation. The algebra fixes the map from one to the other: all of it for the order, all but its own symmetries for the choice of the
@@ -261,20 +261,17 @@ which every relation is stated, and it is one across languages. The assumption h
 
 \subsection{The hidden concepts of a record}\label{sec:C-hidden}
 
-A record is made by concepts that act on a record that is held. With $Q^k$ the generators of the concepts that a learner knows, in their implementation on the record, $s_k(t)$ their
-description for sample $t$, which we call its \textbf{frame}, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eqs.~\eqref{eq:observation} and~\eqref{eq:C-response} are
+A record is made by concepts that act on a record that is held, and the game is always the same: to undo the concepts of a record, letter by letter, until the same held record is seen
+through every sample of a stream, and what is left is the background. With $Q^k$ the generators of the concepts that a learner knows, in their implementation on the record, $s_k(t)$
+their description for sample $t$, which we call its \textbf{frame}, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eq.~\eqref{eq:observation} is
 \begin{equation}\label{eq:C-setting}
-\begin{gathered}
 z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j(t)+e_i(t),\qquad
-F_o(t)=\big(e^{s_k(t)R^k}\big)_o{}^j\,\bar z_j(t)+\eta_o(t),\\
 \bar z_j(t)=\big(e^{\tilde s_a(t)\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
-\end{gathered}
 \end{equation}
-with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the background. The second line says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
+with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the background. The second says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
 description of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
 $\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still scene
-it is the scene, of which each record is a window. The response is tied to the record through $\bar{\mathbf z}$, with $R^k$ the generators of the concept that is being learned. The
-concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we take it: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo
+it is the scene, of which each record is a window. The concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we take it: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo
 solo in s\'e non circonscriva}, the best of artists has no concept that a single block does not hold within itself (\emph{Rime}, 151, first printed in~\cite{varchi1549}).
 
 Concepts are of three kinds, by what they do to what a record holds, and they are the three kinds of transformation of quantum mechanics. A \textbf{unitary concept} changes nothing of
@@ -282,9 +279,9 @@ what the record holds: for a white background $e^{s_kQ^k}$ is an orthogonal matr
 \textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are; a gain and a dilation are of this kind. These two kinds are properties of the generator, read from
 its adjoint. A \textbf{selection concept}
 changes both: it carries a record to a part of it, one kind among several, one of a few labels, as a measurement does in quantum mechanics; what it selected is its outcome, and the
-rest of the record is on its other outcomes. A selection is not a generator and has no exponential to take: it is a projector, $A^2=A$, on the functions that a law selects. The three ask for
-different data. A unitary and an invertible concept carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. What a selection
-carries a record to has to be told, by a label.
+rest of the record is on its other outcomes. A selection is not a generator and has no exponential to take: it is a projector, $A^2=A$, on the functions that an invariant selects. The three
+ask for different data. A unitary and an invertible concept carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. What a
+selection carries a record to is shown, by the sequence of a teacher, and that is what a label is.
 
 Eq.~\eqref{eq:C-setting} writes a record as a \textbf{linear orthography}. Concepts in general do not commute: the steps of a frame compose in order, and a path of frames is an
 ordered product of the exponentials of its steps. What describes such a path whatever the implementation is known: the iterated integrals of Chen~\cite{chen1957},
@@ -297,7 +294,7 @@ word continued by one more letter, and so are the concepts of a record.
 
 In this tree the unitary and the invertible concepts are the trunk: they are undone on the records one after the other, each leaving its
 description, down to a record that is held and a background. A selection is a branching: after it the concepts go on, on what was selected, which has a frame of its own, to further
-selections. A branch ends on a leaf, where the record has been carried to a few numbers, a response. A label of training tells which branch a sample is on, and the record is then in a
+selections. A branch ends on a leaf, where the record has been carried to a few numbers. A label of teaching tells which branch a sample is on, and the record is then in a
 \textbf{pure state}; a label that is not told is summed over, and the record is in a \textbf{mixed state}.
 
 Eq.~\eqref{eq:C-setting} read from right to left makes records. A record that is held, the generators and a path of frames give the true records of a stream, to which a draw of the
@@ -310,22 +307,23 @@ A learner that undoes the concepts it knows is left with $\bar{\mathbf z}(t)$, w
 $\bar{\mathbf z}-\bar{\mathbf z}^0=\tilde s_a\tilde Q^a\bar{\mathbf z}^0$, a sum of generators acting on the record, one for each concept still to be learned; when what is left is no
 more than the background, none is. For a video from a camera held by hand the two shifts leave $15\%$ of the change from one record to the next, the rotation with them $5\%$, and
 a dilation then adds nothing (SI). Learning one more concept is a game of two steps. The first uses what is known: the records are aligned with the known concepts, which
-gives for each record its frame and the record in the reference frame. The second uses the pairs that the aligned records make, with each other for a unitary or an invertible concept
-and with their responses for a selection: from them the new generators are learned. The background is what no concept accounts for, and the number of concepts of a record is the least
-number that, undone, leaves a record that is held and a background.
+gives for each record its frame and the record in the reference frame. The second chooses, among the letters of the alphabet to which the known concepts belong, the ones that account
+for what is left, with their frames: a teacher's sequence shows them, one at a time, and in practice they are found by the evidence below. The background is what no concept accounts
+for, and the number of concepts of a record is the least number that, undone, leaves a record that is held and a background.
 
 The two steps are one minimisation. We follow the idea of the theory of the brain in which perception and learning make one quantity smallest, the variational free energy, a bound
 on the surprise of what is sensed~\cite{friston2010,dayan1995}. What a sample carries and is not observed is integrated out, and what is made largest is the
 probability of all the data, the evidence,
 \begin{equation}\label{eq:C-evidence}
-L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in training}}\ln p(\mathbf z_t,\mathbf F_t),
+L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in teaching}}\ln p(\mathbf z_t\,|\,\mathbf s_t),
 \end{equation}
-with $\theta$ the unknowns, the generators and the density of the records in the reference frame; a sample of practice has its record alone, a sample of training its record and its
-response. The probabilities are those of Eq.~\eqref{eq:C-setting}: the joint probability of a sample, $p(\mathbf z,\mathbf F,\bar{\mathbf z},\mathbf s)$, is the product of the density of the
-background at $\mathbf z-e^{s_kQ^k}\bar{\mathbf z}$, of that of the error of the response at $\mathbf F-e^{s_kR^k}\bar{\mathbf z}$, of the density of the records in the reference frame
-and of the prior of the frame, and $p(\mathbf z_t,\mathbf F_t)$ is its integral over $\bar{\mathbf z}$ and $\mathbf s$ (SI). Minus the evidence is the surprise. For any density $q$ of what a sample carries and is not observed, its frame $\mathbf s$ and its record in the reference frame,
+with $\theta$ the unknowns, the generators and the density of the records in the reference frame; a sample of practice has its record alone, a sample of teaching its record with
+the frame that the teacher's sequence shows. The probabilities are those of Eq.~\eqref{eq:C-setting}: the joint probability of a sample, $p(\mathbf z,\bar{\mathbf z},\mathbf s)$, is the
+product of the density of the background at $\mathbf z-e^{s_kQ^k}\bar{\mathbf z}$, of the density of the records in the reference frame and of the prior of the frame, and $p(\mathbf z_t)$ is
+its integral over $\bar{\mathbf z}$ and $\mathbf s$ (SI). Minus the evidence is the surprise. For any density $q$ of what a sample carries and is not observed, its frame $\mathbf s$ and its
+record in the reference frame,
 \begin{equation}\label{eq:C-F}
-L\;\ge\;\mathcal F[\theta,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,\mathbf F_t,\bar{\mathbf z},\mathbf s)\big\rangle_q+H(q)\Big),\qquad
+L\;\ge\;\mathcal F[\theta,q]=\sum_t\Big(\big\langle\ln p(\mathbf z_t,\bar{\mathbf z},\mathbf s)\big\rangle_q+H(q)\Big),\qquad
 \frac1B\,L[\theta]\;\longrightarrow\;-H(p^\ast)-\mathrm{KL}\big(p^\ast\,\big\|\,p_\theta\big),
 \end{equation}
 with $H$ the entropy and $\mathrm{KL}(p\,\|\,q)=\int p\ln(p/q)$ the relative entropy, the divergence of Kullback and Leibler~\cite{kullback1951}. In the first, $-\mathcal F$ is the variational free
@@ -343,13 +341,14 @@ unknowns and $d_n$ the number of them that the data fix (SI). One more concept r
 generators. The number of concepts of a record is the $n$ of largest $L_n$, which is the least number of above made precise: the comparison of models by their evidence, by which in
 the theory of the brain the model itself is selected~\cite{friston2010}.
 
-Once the game is played the concepts are known, and the answer to a record never seen follows. The record is aligned with the concepts, which gives its frame and its record in the
-reference frame, and the response is read from them,
+Once the game is played the concepts are known, and a record never seen is read. The record is aligned with the concepts, which gives its frame and its record in the reference
+frame,
 \begin{equation}\label{eq:C-prediction}
-\hat F_o=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;\big(e^{s_kR^k}\big)_o{}^j\,\bar z_j,
+(\hat{\mathbf s},\hat{\bar{\mathbf z}})=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;(\mathbf s,\bar{\mathbf z}),
 \end{equation}
-with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame. No sample is consulted. What is kept is the generators and the density of the records in the reference frame. The same relation read the other way, from a response that is asked for, returns the
-record that corresponds to it (SI).
+with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame: its description, and the held record it is read from. No
+sample is consulted. What is kept is the generators and the density of the records in the reference frame. The same relation read the other way, from a description that is asked for,
+returns the record that corresponds to it (SI).
 
 \subsection{The evidence as a concept for pure states}\label{sec:C-pure}
 
