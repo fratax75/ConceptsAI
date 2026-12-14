@@ -315,10 +315,11 @@ The two steps are one minimisation. We follow the idea of the theory of the brai
 on the surprise of what is sensed~\cite{friston2010,dayan1995}. What a sample carries and is not observed is integrated out, and what is made largest is the
 probability of all the data, the evidence,
 \begin{equation}\label{eq:C-evidence}
-L[\theta]=\sum_{t\ \text{in practice}}\ln p(\mathbf z_t)+\sum_{t\ \text{in teaching}}\ln p(\mathbf z_t\,|\,\mathbf s_t),
+L[\theta]=\sum_{t\ \text{in teaching and in practice}}\ln p(\mathbf z_t),
 \end{equation}
-with $\theta$ the unknowns, the generators and the density of the records in the reference frame; a sample of practice has its record alone, a sample of teaching its record with
-the frame that the teacher's sequence shows. The probabilities are those of Eq.~\eqref{eq:C-setting}: the joint probability of a sample, $p(\mathbf z,\bar{\mathbf z},\mathbf s)$, is the
+with $\theta$ the unknowns, the generators and the density of the records in the reference frame. A sample has its record and nothing else, in teaching as in practice: what a
+teacher gives is temporal continuity, a sequence ordered so that each frame is near the one before and the concept shown is easy to follow, and the frame itself stays to be found.
+The probabilities are those of Eq.~\eqref{eq:C-setting}: the joint probability of a sample, $p(\mathbf z,\bar{\mathbf z},\mathbf s)$, is the
 product of the density of the background at $\mathbf z-e^{s_kQ^k}\bar{\mathbf z}$, of the density of the records in the reference frame and of the prior of the frame, and $p(\mathbf z_t)$ is
 its integral over $\bar{\mathbf z}$ and $\mathbf s$ (SI). Minus the evidence is the surprise. For any density $q$ of what a sample carries and is not observed, its frame $\mathbf s$ and its
 record in the reference frame,

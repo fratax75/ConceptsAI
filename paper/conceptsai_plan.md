@@ -326,3 +326,6 @@ each sentence. More steps, each one under control.
   stay in `Algebra`. **Manuscript** (archived): Sections 1, 2, 3's opening, 3.1, 3.2, 3.3 rewritten to the core in the new logic, Olver §1.3 read and
   cited; 3.4 to 3.7 kept, with their stale sentences listed in `equation_check.md` §44 for the library game. **Next:** the user reads `Algebra`; then
   the library game (the choice of letters from an alphabet over a stream) and `Algebra::centralizer()`.
+- **12-14, 17:00 (user).** Eq. 9: one sum over teaching and practice, the teacher giving temporal continuity and no frame. The pheromone rule is the
+  learning of the alphabet, on images and on text alike (working paper §10.10). **To assess at `Implementation`:** the game in the straightened
+  coordinates of one concept at a time (active alignment, no memory) against a basis in which the generator is diagonal.

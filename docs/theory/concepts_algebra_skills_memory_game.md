@@ -279,3 +279,13 @@ and `implementation(family)` as $Q_{\rm mat}$; the polynomial invariants are `Al
 minimal polynomial of an implementation (the law with its value and unit) returns there when the game needs it. Later: the
 library game (the selection of letters from an alphabet over a stream) and the centralizer as the rule for the next letter
 (`Algebra::centralizer(C)`), both after the user's reading of `Algebra`.
+
+**10.10 Three points of the user, 12-14, 16:47.** (i) *Helmholtz:* the waves, the simplest algebra a wave physicist ever built, are the
+Casimir of the eye's algebra with a value; a sign of the right turn. (ii) *The pheromone rule is learning the alphabet:* first the ABC of
+$[p_x,p_y,J]$, then, on text, the same again: letters, then words, then sentences, the algebras of each. (iii) *Teaching gives no frame:* a
+teacher can only give temporal continuity, a sequence ordered so that $s(t+1)$ from $s(t)$ is easy to follow; the frame stays to be found.
+Eq. 9 of the manuscript corrected accordingly (archive `games_of_concepts_before_teaching_term_2026-12-14.tex`): one sum $\ln p(\mathbf z_t)$
+over teaching and practice alike, the two stages differing only in who ordered the stream. (iv) *For the code, to assess when `Implementation`
+comes:* every reversible concept is $Q=v(\mathbf x)\cdot p$ and is a shift in its own coordinates (Prop. 1.29 of Olver), so the game could be
+played in the straightened coordinates of one concept at a time, which is what active alignment does and what spares memory; whether it
+is better than a basis in which the generator is diagonal, or the same thing, is to be measured, not assumed.

@@ -3447,3 +3447,7 @@ overfull box; `.aux` and `equations.dox` regenerated.
 hand"), 3.6 ("a response whose channels are the words", "Eq. 11 with a word for the response"), 3.7 ("the record and the response of a
 sample", "$A_o=(e^{s_kR^k})_o{}^j\bar z_j$", "training learns the observable"); in the SI, S4's paragraphs on the form of the response and
 on the evidence with $\mathbf F$. Listed here so that none is forgotten.
+
+**16:47 (user): teaching gives no frame.** Eq. 9 is one sum, $\sum_t\ln p(\mathbf z_t)$ over teaching and practice alike, with the sentence "what a
+teacher gives is temporal continuity, a sequence ordered so that each frame is near the one before and the concept shown is easy to follow, and the
+frame itself stays to be found." Archive `archive/games_of_concepts_before_teaching_term_2026-12-14.tex`.
