@@ -1,5 +1,11 @@
 # One concept, three objects: the generator, the law, the implementation
 
+> **Corrected on 2026-12-14** (`concepts_algebra_skills_memory_game.md` §10): the mathematics below stands, the attribution does not.
+> A concept is the generator alone, a letter of an algebra; the law is a Casimir of the *algebra* with its value on a family,
+> shared by every letter, and it belongs to `Algebra`, not to `Concept`. Read "the concept is the generator with its law" below
+> as "the letter, and the invariant of its alphabet". The code of §4 (law normalised with its unit) was removed from `Concept`
+> on 12-14 and is in the history (`fd1095b`) for when the game needs it in `Algebra`.
+
 *2026-12-12, from the user's question of 18:14 (the turn written as a matrix, as a polynomial, and as a vector field), and his
 answer of 18:41, which fixed the names: the **concept is the generator with its law**, $Q_{\rm op}$ and $Q_{\rm law}$, the two objects one
 needs to operate; $Q_{\rm mat}$ is an implementation, what symmetry discovery and a trained network keep. The notation is now in the

@@ -66,7 +66,7 @@ $J_x^2+J_y^2+J_z^2$, whose value on the harmonics of degree $l$ is $-l(l+1)$ (ch
 momentum without the $\hbar$ and the $i$. `Algebra::invariants()` finds the Casimirs of an alphabet as the null space of
 $C\mapsto([Q_1,C],\dots,[Q_K,C])$ on the words.
 
-**The law.** The law of a concept, $Q_{\rm law}$, is a Casimir set to its value on a family: $J^2+m^2$ on the sector $m$,
+**The law.** The law, $Q_{\rm law}$, is a Casimir of the algebra set to its value on a family (it belongs to the alphabet, not to one letter; 12-14): $J^2+m^2$ on the sector $m$,
 $p^2+\omega^2$ on the sines of frequency $\omega$ (Eq. 6 of the manuscript). It annihilates the family and moves nothing. For one
 generator it is the minimal polynomial of the generator's matrix on the family (Prony), and its roots are the spectrum: the part
 of any implementation that does not depend on the representation. Along an orbit the value is conserved: $J^2(e^{sJ}h)=-4\,e^{sJ}h$
@@ -78,7 +78,7 @@ $s\to\omega s$, scales every root, so the law is kept normalised and the scale i
 |---|---|
 | invariant function, $Qh=0$ | what labels an orbit: the held record up to its frame |
 | Casimir, $[C,Q_k]=0$ | `Algebra::invariants()`, `is_invariant()`; the blur, $J^2$ |
-| Casimir with its value on a family | the law, `Concept::law()` with `unit()`; Eq. 6 |
+| Casimir with its value on a family | the law; `Algebra::invariants()` with a value on a family; Eq. 6 |
 | conserved along the orbit | the value of the law, the same at every $s$ |
 | Wigner–Eckart: a representation is labelled by its Casimir values | the sectors of a record: `algebra.md` §10 |
 

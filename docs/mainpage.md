@@ -13,11 +13,11 @@ The manuscript separates three things (\sec{C-triad}), and the code has one clas
 - An **operator** is a polynomial in the coordinates \f$x\f$ and the derivatives \f$p=\partial_x\f$, kept as a short
   table of coefficients, on which sums, products and commutators are computed exactly by the one rule that moves a
   power of \f$p\f$ through a power of \f$x\f$. This is the class `PolynomialOperator`, with no meaning attached.
-- A **concept** is a generator with its law, the same in every representation. The generator \f$Q_{\mathrm{op}}\f$ is an
-  operator that moves a function as a whole: a shift is \f$p_x\f$, the turn \f$x\,p_y-y\,p_x\f$. The law \f$Q_{\mathrm{law}}\f$
-  is a polynomial in the generator that moves nothing and states what is kept, found from the generator on a family of
-  functions and kept normalised with its unit: the sine of \eq{C-sine} has the generator \f$p\f$, the law \f$p^2+1\f$ and
-  the unit \f$\omega\f$. This is the class `Concept`.
+- A **concept** is a generator, \f$Q_{\mathrm{op}}\f$, the same in every representation: an operator that moves a function as
+  a whole, in the sense of Lie: a shift is \f$p_x\f$, the turn \f$x\,p_y-y\,p_x\f$. It is a letter of an algebra, and what
+  the letters share is the algebra's invariant, its Casimir, which with a value on a family of records is the law the family
+  obeys (\f$p^2+\omega^2\f$ for the sines of \eq{C-sine}); the invariant belongs to the algebra, not to the letter. This is the
+  class `Concept`.
 - Its **implementation** \f$Q_{\mathrm{mat}}\f$ is the generator written in a representation, numbers: the matrix that turns the
   values of a record on a lattice, or in a basis (\eq{C-response}); what symmetry discovery and a trained network keep.
   This is the class `Implementation`.
@@ -34,8 +34,8 @@ every member documented with its formula.
 | level | class | what it is | needs |
 |---|---|---|---|
 | 0 | `PolynomialOperator` | a polynomial in \f$x\f$ and \f$p\f$ (later times a matrix on the channels): sum, product, commutator, adjoint, the action on a polynomial function; no meaning attached | nothing |
-| 0 | `Concept` | a generator \f$Q_{\mathrm{op}}\f$ with its law \f$Q_{\mathrm{law}}\f$: the kind by the adjoint; the implementation \f$Q_{\mathrm{mat}}\f$ of the generator on a family of functions, and the law from it, normalised, with its unit and its roots | `PolynomialOperator` |
-| 0 | `Algebra` | a set of concepts with its grammar, computed on their generators: constants of structure, closure and dimension, standard form, invariants, maps between alphabets | `Concept` |
+| 0 | `Concept` | a generator \f$Q_{\mathrm{op}}\f$, a letter: the kind by the adjoint; the bracket; the implementation \f$Q_{\mathrm{mat}}\f$ of the generator on a family of functions | `PolynomialOperator` |
+| 0 | `Algebra` | a set of concepts with its grammar and its invariants (the Casimirs, the laws), computed on their generators: constants of structure, closure and dimension, standard form, invariants, maps between alphabets | `Concept` |
 | 0 | `Lattice`, `Support` | where a record lives: pixels, channels, spacing; the weights that say which values count | nothing |
 | 0 | `Record`, `Stream` | the values of a record in a representation (the lattice of pixels first); an ordered set of records | `Lattice` |
 | 0 | `Density` | a density with its logarithm and its closure from weighted samples: the background \f$p_e\f$, the step \f$p_\xi\f$ | nothing |
