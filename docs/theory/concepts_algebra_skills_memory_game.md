@@ -185,3 +185,97 @@ Nothing changes in `Concept` or `Algebra` now.
 Stone and von Neumann; Gabor 1946; Balian and Low; Sukhbaatar et al. 2019 (persistent memory); Saffran, Aslin and
 Newport 1996; Kuhl (the sounds of the mother tongue); Piaget (conservation); the ages of binocular vision, grasping and
 shape sorting (a textbook of child development).
+
+## 10. The turn of 2026-12-14: the Casimir as what is felt and kept, the concept as a letter, teaching as a fixed sequence
+
+*The user's picture of 12-14 (16:16), in his order, with Claude's precisions in brackets. Every number from
+`check_casimir_as_pheromone.py` (results in `check_casimir_as_pheromone_results.txt`). Olver §1.3 (pp. 24–34, the user's PDF) read
+on 12-14 for the definitions used here and in the manuscript: the flow $\Psi(\varepsilon,x)$, (1.9)–(1.11); the generator from the
+flow, (1.12); $\exp(\varepsilon\mathbf v)x\equiv\Psi(\varepsilon,x)$, (1.13)–(1.15); the linear vector field
+$\mathbf v_A=\sum_{ij}a_{ij}x^j\partial_i$ with flow $e^{\varepsilon A}x$ (p. 29); the rotation $-y\partial_x+x\partial_y$ (p. 29); the
+straightening, Prop. 1.29; the action on functions and the Lie series, (1.17)–(1.18); the bracket, (1.27)–(1.28), Prop. 1.32.*
+
+**10.1 The correction.** A concept is a generator, $Q_{\rm op}$, a letter of an algebra. The law is not a property of one concept:
+it is a Casimir of the algebra, which commutes with every letter and is therefore shared by all of them, with a value on a
+family of records. "One law, many $Q_{\rm op}$" is the definition of a Casimir. What was wrong in `generators_and_laws.md` §1 and
+in 3.1 as rewritten on 12-12 was the attribution, not the mathematics: the pair (generator, law) is (letter, invariant of the
+alphabet), and the invariant belongs to the alphabet. The law was not used in training, which was the sign. [Precision: for one
+generator alone every polynomial in it commutes with it, so the Casimir is degenerate; the invariant is a real thing only for an
+algebra of at least two letters. The two shifts of the eye are the first one, and their invariant that survives the next rung is
+the Laplacian, $p_x^2+p_y^2$ (check 1).] Harnad's invariants (the manuscript's 3.6) are then not our concepts: many concepts map
+one invariant. What they are is the subject of this section.
+
+**10.2 Why the turn after the shifts, and what drives the choice of the next game (the user's questions a, b).** When a concept is
+learned something persistent begins to be built: the invariants of the algebra it belongs to, its Casimirs. They are felt, as a
+pheromone is: the ant that returns has passed twice on its path and its trace is stronger; the next ant follows the stronger
+trace; the colony finds the food as a byproduct. The next game a child plays is the one that feels the strongest Casimir, the
+one that keeps building what already pervades its senses; closing the algebra is following the trace; learning is the byproduct.
+[The rule is computable: the next letter is one that *keeps* the Casimir already built, i.e. commutes with it, the centralizer.
+Among the six affine motions of the plane the ones that commute with the Laplacian are exactly $p_x$, $p_y$ and $J$ (check 2): the
+turn is the unique next letter after the shifts; the dilation rescales it, $[\Delta,D]=2\Delta$, the Casimir demoted to an amount,
+as §2 found; the shears break it. The invariants of degree $\le2$ along the ladder are 6, then 2 (the constant and the
+Laplacian), then 1 (check 5): the Laplacian is what the turn keeps and the dilation demotes. So "the turn feels the same Casimir
+as the shifts" is a theorem, and the order of the ladder follows from it.]
+
+**10.3 How the turn game is taught.** A parent takes a shape, shows the rotation, shows the motions that put it in the mould.
+No labels, no key–value pairs: a temporal sequence, fixed by the teacher, $z(t)=e^{s(t)Q}\bar z+$ noise, with the concept shown
+and the frame $s(t)$ unfolded slowly and repeated. The child is attracted to it because the game feels the Casimir it has built.
+What the child fits is not a new free $R$ as in the second step of Eq. 8 as written, but *which letters act*, from a library, the
+alphabet of the algebra that shares the Casimir it feels, with the frame $s(t)$ the teacher shows; by repeating, it builds the
+Casimir and learns to close the algebra. This is a simpler game (alignment from a library) with a harder mathematics (a sequence
+of operators chosen from an algebra, fitted to a stream), the same step as from the Fourier transform to the inverse scattering
+transform: a spectral transform on an operator rather than on a function. [The Lax pair of Eq. 16 is already that setting; what
+changes is that the unknown is the membership of the operator in the library, not its entries. In the code: `Algebra` gives the
+alphabet, the game selects the letters and their frames.] **A concept, in this view: an operator $Q_{\rm op}$ that is a letter of an
+alphabet made by an algebra that shares an invariant, a Casimir, a shape that pervades the senses and can be kept building.**
+
+**10.4 The law, as an adult: the harmonic oscillator.** The Casimir keeps building after the algebra is closed. The most used
+equation of physics is the harmonic oscillator; every model is derived the same way, from general equations by peeling away
+the concepts in excess, the approximations, until the familiar shape appears, and the applications live in that limit. [One
+word to change: $p^2+x^2$ is not a Casimir of the Heisenberg algebra $[1,x,p]$, whose only Casimir is the central 1 (check 4).
+What is true, and stronger: the oscillator is the **Casimir of the translations with its value**: on the line $p^2=-\omega^2$, the
+shifts of time, with solutions $\cos\omega t,\sin\omega t$ (check 3); on the plane $p_x^2+p_y^2=-k^2$, the Casimir of the eye's
+algebra fixed, the Helmholtz equation of waves and harmonics (check 3). So the oldest and strongest Casimir is the one of the
+first algebra the eye closes, and the oscillator is that Casimir fixed. The peeling is, in these terms, restricting to the sector
+of the lowest root near a fixed point: linearization, the matrix $A$ of p. 29 of Olver and its minimal polynomial.] The tendency
+of the field to reduce phenomena to a few models that are always the same is, in this view, the feeding of the Casimirs most of
+us have grown since babies.
+
+**10.5 One Casimir shared by different algebras: meaning, and translational research.** The Casimir is what says "these mean the
+same": concepts from different fields with the same Casimir can be used in the same game of peeling to the same held record,
+which is why translation between fields is fruitful (a letter never used in a field, with the right Casimir, fits where the
+field's own letters do not). How to choose the letters and when to stop is open; the simplest principle is to grow the Casimir:
+the best set is the one spanning the fewest Casimirs, a few strong ones rather than many weak. [The number of independent
+Casimirs of an algebra is its index, computed in §2 (2, 1, 0, 0 along the ladder); whether "few and strong" is best for a
+machine is where the theory may take a turn that humans did not, and it is not for the paper until it has a computable form.]
+
+**10.6 Training and learning.** There is no labelled against unlabelled; there is temporal continuity, and a teacher who fixes a
+sequence and points to the letters and the frame. For a baby the pointing is easy, few letters; for an adult it is a
+combinatorial fit from a large library, with the memory as the library (its algebra, §3–§5 of `algebra.md`); the advantage of
+the adult is that the form of the letters is fixed in advance by the library, and the library underpins the Casimirs being
+grown. Claude's own steps in mathematics are this game: a temporal sequence of abstract letters unfolded on a frame the reader
+replicates. What AI does today is read input–output pairs as key–value; what it must do is read them as a temporal succession
+with letters and a frame: the game behind the data. Labels are selections, concepts with their own $Q_{\rm op}$, $s(t)$ and held
+record.
+
+**10.7 For the manuscript (applied 12-14, see `equation_check.md` §44).** The opening of Section 3: temporal data
+$z_i(t)$ with noise only; teaching data first (a sequence fixed by a teacher, from which the letters and $s(t)$ are learned),
+then practice on sequences one sorts alone or leaves unsorted; no $F$, no labels. Section 2 stays, with the remark that the
+predictor fixes its sequence by the pair $(x,y)$, a key and a value, which is a different model of learning. 3.1: Eq. 6 with its
+first two parts only; the concept defined as a generator in the sense of Lie ((1.12) of Olver in our notation, $Q=v(x)\cdot p$
+with its flow), the linear vector field of p. 29 as the matrix, its minimal polynomial the differential equation of the orbit;
+the invariant of an algebra as its Casimir; the text cut to the core. 3.2: one game, peeling the letters to see the same held
+record; the library game to be developed. 3.3: the first step only, with temporal data. 3.4 as it is; 3.5, 3.6, 3.7 kept until
+the library game is set. The notes `generators_and_laws.md` and `lie_primer.md` corrected in their attribution of the law.
+
+**10.8 Questions to search later, not for the paper.** (i) Whether the Casimirs appear in the brain as a few persistent rhythms,
+reinforced by every game that rests on them (Buzsáki is in `text_in_transformers.md` §9; nothing read on this point). (ii) Whether
+repetitive patterns unrelated to any Casimir, loud repetitive music for one, weaken learning: the user recalls reading so; no
+sound literature known to either of us; a hypothesis, not a claim. (iii) What Harnad's invariants are in these terms, with the
+paper re-read.
+
+**10.9 For the code (applied 12-14).** The law leaves `Concept`: a concept is `op()` with its kind, `shift()`, `turn()`, the bracket,
+and `implementation(family)` as $Q_{\rm mat}$; the polynomial invariants are `Algebra::invariants()`, where they belong, and the
+minimal polynomial of an implementation (the law with its value and unit) returns there when the game needs it. Later: the
+library game (the selection of letters from an alphabet over a stream) and the centralizer as the rule for the next letter
+(`Algebra::centralizer(C)`), both after the user's reading of `Algebra`.
