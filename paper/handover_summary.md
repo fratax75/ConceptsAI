@@ -242,3 +242,9 @@ makes the game worth playing, with the counts 6, 2, 1 in the SI. `equation_check
 
 The paper is now Introduction (WarGames; AI at the frontier with three reviews read in part; the means; the goal), *The complexity of learning*, *Learning as a game of
 concepts* with the setting inside it. The three reviews (jordan2015, lecun2015, wang2023) are to be read in full before submission. `equation_check.md` §46.
+
+## 2h. Section 2 without noise (2026-12-15)
+
+Section 2 rewritten to the user's logic: Turing's definition, fixed points, the field equation and the evidence with exact targets (no $s_o$, no $\beta$; checked by
+`check_noise_free_predictor.py`), the law unchanged, the observations, two ways open; no simulations in the text or the SI. Section 3 *The learner of the game of concepts*, records
+defined at Eq. 7. `equation_check.md` §47.

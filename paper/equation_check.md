@@ -3517,3 +3517,36 @@ this section is concepts", the language of machine learning, and the paragraph "
 nonlinear Schrödinger equation), parked for the end with its citations (kpz1986 and krajenbrink2021 now leave the text; zakai1969, kac1949 and schrodinger1931 stay
 cited in 3.1). Section 3's first paragraph goes straight to "Take the problem of Section 2". At Eq. 7: "A record $\mathbf z(t)$ is made by concepts ..." and the
 background defined there, "what the records hold besides: a process independent of the first, with nothing in it to be learned". 21 pages.
+
+## 47. Section 2 rewritten from scratch: the complexity of learning without noise (2026-12-15, user's instruction of 16:18)
+
+Archives `archive/games_of_concepts_before_section2_rewrite_2026-12-15.tex`, `archive/games_of_concepts_si_before_section2_rewrite_2026-12-15.tex`.
+**The logic (user):** learning defined by Turing's imitation game → every learner keeps fixed points → in the most favourable case (exact targets, no architecture)
+learning from fixed points is a quantifiable complexity, which binds every learner → observed on networks and transformers → two ways open. No index $t$, no temporal
+continuity, no noise, no simulations, no conclusion drawn.
+
+**Section 2 now.** (1) Turing~\cite{turing1950} as the definition: a learner judged on a set of pairs $(\mathbf y_n,F_{o,n})$, $n=1,\dots,B$, exact; the pairs are its fixed
+points; the imitation is not a repetition. (2) Fixed points bind every learner (samples, weights, parameters); supervised learning, the labelled samples; the transformer
+(geva2021, vaswani2017). (3) First principles in the most favourable case: the field equation **without noise**, Eq. 1: $\mathcal A P_o=\sum_n\mu_{o,n}\delta(\mathbf y-\mathbf y_n)$ with
+$P_o(\mathbf y_n)=F_{o,n}$, the sources' strengths set by the fixed points (Lagrange multipliers); the evidence, Eq. 2, profiled over the scale $\beta$ of the prior in
+closed form, $-\frac B2\ln(\mathsf F^\top\mathcal K^{-1}\mathsf F)-\frac12\ln\det\mathcal K+$ const, $\mathcal K_{nn'}=G(\mathbf y_n,\mathbf y_{n'})$, over $\theta=(m,\lambda)$; the
+predictor as the sum of the fields of its sources; the degree $m>N/2$ from the finite field of a point source (the ultraviolet catastrophe), the orders beyond supplied by
+the smoothness term. (4) The law of the samples, Eq. 3, **unchanged**: its derivation (SI S2) rests on the resolution $k_c$ and the tail of the spectrum alone, with no noise
+in it. (5) Binds every learner (yangbarron1999, kolmogorov1959, sharma2022, bahri2024). (6) Observed: hestness2017, the exponents, Fig. 1a; the summary of the memory's doubling,
+Moore, amodei2018, sevilla2022, Fig. 1b; **no conclusion sentence**. (7) "Two ways are then open to all of us ... the learning that keeps the fewest fixed points, whose growth
+is sustainable with the development of our technology." Dropped: the simulations paragraph; the pretext sentence (lee2021, haochen2021 leave the text); "Points that are
+one record moved by a transformation are stored as many"; "Its fixed points are concepts". The field-theory citations kept.
+
+**SI.** S1: the paragraph *The prior and the most probable predictor* (Eq. S6) removed with $s_o^2$ and $\beta$ as unknowns; *The field equation* rewritten with the constraints
+and the multipliers, the sum of the sources as an equation; *The evidence* rewritten: the Boltzmann prior with its scale $\beta$, the targets as the field's values exactly,
+the maximum over $\beta$ in closed form, $\hat\beta=B/\mathsf F^\top\mathcal K^{-1}\mathsf F$, the profiled evidence with its constant $\frac B2(\ln\frac B{2\pi}-1)$. Checked:
+`theory_figures/check_noise_free_predictor.py` (a periodic one-dimensional case: the field takes the targets to $10^{-11}$, has the least energy among twenty interpolants,
+the profiled evidence equals the numerical maximum over $\beta$, at $\beta=41.31$ against $41.33$). S2: the two simulation paragraphs (the table of exponents, the
+collapse) removed; the derivation and the published exponents stay. S3: the statement without noise ("among the functions that take the targets at the fixed points");
+the filter sentence rewritten as the weight of $E$ on a wavevector. The simulation scripts (`make_learning_curve_test.py`, `make_complexity_curves.py`,
+`make_complexity_collapse.py`) and their results stay in `theory_figures/`, uncited.
+
+**Section 3.** Title *The learner of the game of concepts*. "the game requires the temporal continuity of the output values $F(t)$ and nothing else"; teaching and practice
+defined in the game paragraph (they had been in Section 2); "the value that is held" for "the held record" before Eq. 7, and the kinds without the word record; at Eq. 7:
+"Temporal continuity is expressed in the game as a set of time-varying records, $\mathbf z(t)$, $M$ quantities on a grid ..., with $t$ the sample counter"; "The second says what
+changes from one sample to the next once the known concepts are undone" (Eq. observation no longer exists). 21 and 15 pages; no undefined reference; no overfull box.

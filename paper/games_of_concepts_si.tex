@@ -46,8 +46,9 @@
 \section{The predictor as a field}\label{si:predictor}
 
 This section derives the field equation and the evidence of Eqs.~\eqref{M-eq:L-field} and~\eqref{M-eq:L-theta} of the main text, in the order of the construction: the error of a predictor over the
-inputs, the samples and their clouds, the energy that the predictor minimises, its prior, the equation, the evidence, and the measure of the clouds. The predictor of channel $o$ is
-$P_o(\mathbf y)$, the samples are $(\mathbf y(t),F_o(t))$, $t=1,\dots,B$, and $\partial^a=\partial/\partial y_a$.
+inputs, the fixed points and their clouds, the energy that the predictor minimises, the equation, the evidence, and the measure of the clouds. The predictor of channel $o$ is
+$P_o(\mathbf y)$, the fixed points are $(\mathbf y(t),F_o(t))$, $t=1,\dots,B$, exact, and $\partial^a=\partial/\partial y_a$; the main text writes them $(\mathbf y_n,F_{o,n})$, and "sample" below is a
+fixed point.
 
 \paragraph{The error and its force.} The mean error of a predictor over the distribution $p(\mathbf y)$ of the inputs, and its functional derivative, the force on the predictor at each input, are
 \begin{equation}\label{si:eq:L-error}
@@ -84,50 +85,40 @@ U[P_o]=\int\Big(\tfrac12\,p_t\,\big(F_o-P_o\big)^2+\tfrac12\,\bar p\,\Sigma_{ab}
 the error at the samples; the \textbf{field term}, which varies with the density of the samples; and the \textbf{smoothness term}, which describes the target, whose smoothness does not depend on where
 the samples fall.
 
-\paragraph{The prior and the most probable predictor.} The targets carry an error, Gaussian of variance $s_o^2$, so that the probability of the targets $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ given the
-predictor is $p(\mathsf F_o\,|\,P_o)\propto\exp\big(-\sum_tr_o(t)^2/2s_o^2\big)$. Before the targets are seen the predictor is a random function, with the prior of Boltzmann, $p(P_o)\propto\exp(-\beta E[P_o])$, with $E$ the
-field and smoothness terms of $U$ and $\beta$ an inverse temperature. By the rule of Bayes the most probable predictor minimises
-\begin{equation}\label{si:eq:L-posterior}
-Q[P_o]=\sum_t\frac{r_o(t)^2}{2s_o^2}+\beta E[P_o],\qquad Q[P_o]\big|_{\beta=B/s_o^2}=\frac{B}{s_o^2}\,U[P_o] :
-\end{equation}
-at large $\beta$ the predictor is smooth and need not pass through the samples, at small $\beta$ it follows them closely. Four quantities are left open: the degree $m$ and the strength $\lambda$ of the smoothness
-term, the inverse temperature $\beta$, and the variance $s_o^2$ of the error, $\theta=(m,\lambda,\beta,s_o^2)$.
-
-\paragraph{The field equation.} The functional derivative of $Q$, with the gradient terms integrated by parts, is
+\paragraph{The field equation.} The targets are exact, so that the error term of $U$ vanishes at the minimum: the predictor minimises $E[P_o]$, the field and smoothness terms of
+Eq.~\eqref{si:eq:L-potential}, among the functions that take the targets at the samples, $P_o(\mathbf y(t))=F_o(t)$. With a multiplier $\mu_o(t)$ for each of the $B$ constraints the
+functional derivative, the gradient terms integrated by parts, gives
 \begin{equation}\label{si:eq:L-motion}
-\frac{\delta Q}{\delta P_o}=-\frac1{s_o^2}\sum_tr_o(t)\,\delta(\mathbf y-\mathbf y(t))+\beta\Big[-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^bP_o\big)+\lambda\,(-\nabla^2)^mP_o\Big],
+\mathcal A\,P_o=\sum_t\mu_o(t)\,\delta(\mathbf y-\mathbf y(t)),\qquad \mathcal A=-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda(-\nabla^2)^m,\qquad P_o(\mathbf y(t))=F_o(t),
 \end{equation}
-and the most probable predictor is where it vanishes. With $r_o(t)=F_o(t)-P_o(\mathbf y(t))$ written out and the predictor at the samples moved to the left, this is Eq.~\eqref{M-eq:L-field} of the main text: a
-diffusion whose coefficients are measured on the samples, the smoothness term, and a term concentrated at the samples, with the targets as sources. The descent of $Q$,
-$\partial_\vartheta P_o=-\delta Q/\delta P_o$, is a diffusion with sources at the samples, of which the field equation is the stationary state.
+which is Eq.~\eqref{M-eq:L-field} of the main text: a diffusion whose coefficients are measured on the samples, the smoothness term, and sources at the samples whose strengths the targets
+set. The operator $\mathcal A$ is symmetric and positive, with $E[P_o]=\frac12\int P_o\,\mathcal A\,P_o\,d\mathbf y$. With $G_{\mathcal A}$ its Green's function, $\mathcal A\,G_{\mathcal A}(\cdot,\mathbf y')=\delta(\cdot-\mathbf y')$, the
+predictor is the sum of the fields of its sources,
+\begin{equation}
+P_o(\mathbf y)=\sum_t\mu_o(t)\,G_{\mathcal A}(\mathbf y,\mathbf y(t)),\qquad \boldsymbol\mu_o=\mathcal K^{-1}\mathsf F_o,\qquad \mathcal K_{tt'}=G_{\mathcal A}(\mathbf y(t),\mathbf y(t')),
+\end{equation}
+with $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ the targets, the constraints fixing the strengths. Two quantities are left open, the degree $m$ and the strength $\lambda$ of the smoothness term,
+$\theta=(m,\lambda)$. The descent of $E$ under the constraints is a diffusion with sources at the samples, of which the field equation is the stationary state.
 
-\paragraph{The evidence.} The energy of the prior is quadratic in the field,
+\paragraph{The evidence.} Before the targets are seen the predictor is a random function, with the prior of Boltzmann, $p(P_o)\propto\exp(-\beta E[P_o])$, a Gaussian measure on the fields of
+zero mean and covariance $(\beta\mathcal A)^{-1}$: its value between two inputs is the Green's function of $\mathcal A$ over $\beta$,
 \begin{equation}
-E[P_o]=\frac12\int P_o\,\mathcal A\,P_o\,d\mathbf y,\qquad \mathcal A=-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda(-\nabla^2)^m ,
+\big\langle P_o(\mathbf y)\,P_o(\mathbf y')\big\rangle_\theta=\frac1\beta\,G_{\mathcal A}(\mathbf y,\mathbf y'),
 \end{equation}
-after integration by parts, with $\mathcal A$ the operator of the field and smoothness terms, symmetric and positive. The prior $p(P_o)\propto\exp(-\beta E[P_o])$ is then a Gaussian measure on the fields, of
-zero mean and covariance $(\beta\mathcal A)^{-1}$: its value between two inputs is the Green's function of $\beta\mathcal A$,
+and at the samples the vector of the values of the field is Gaussian of covariance $\mathcal K/\beta$. The targets are these values, exactly, so that the targets with the field integrated out
+are Gaussian of zero mean and covariance $\mathcal K/\beta$,
 \begin{equation}
-\big\langle P_o(\mathbf y)\,P_o(\mathbf y')\big\rangle_\theta=\frac1\beta\,G_{\mathcal A}(\mathbf y,\mathbf y'),\qquad \mathcal A\,G_{\mathcal A}(\cdot,\mathbf y')=\delta(\cdot-\mathbf y'),
+\ln p(\mathsf F_o\,|\,\theta,\beta)=-\frac\beta2\,\mathsf F_o^\top\mathcal K^{-1}\mathsf F_o-\frac12\ln\det\mathcal K+\frac B2\ln\beta-\frac B2\ln2\pi .
 \end{equation}
-and at the samples the vector of the values of the field, $P_o(t)=P_o(\mathbf y(t))$, is Gaussian of covariance $\mathcal K_{tt'}=G_{\mathcal A}(\mathbf y(t),\mathbf y(t'))/\beta$. The targets are these values plus the errors,
-$\mathsf F_o=\mathsf P_o+\boldsymbol\eta$, with $\boldsymbol\eta$ Gaussian of covariance $s_o^2\mathbf 1$ and independent of the field; the sum of two independent Gaussian vectors is Gaussian, of the summed covariance, so that
-the targets, with the field integrated out, are Gaussian of zero mean and covariance $\mathcal C=s_o^2\mathbf 1+\mathcal K$,
-\begin{equation}
-p(\mathsf F_o\,|\,\theta)=\int p(\mathsf F_o\,|\,P_o)\,p(P_o\,|\,\theta)\,\mathcal DP_o=\frac{1}{(2\pi)^{B/2}(\det\mathcal C)^{1/2}}\exp\Big(-\frac12\mathsf F_o^\top\mathcal C^{-1}\mathsf F_o\Big),
-\end{equation}
-whose logarithm is the evidence,
+The inverse temperature $\beta$ is the scale of the prior, and its maximum is in closed form, $\hat\beta=B/\mathsf F_o^\top\mathcal K^{-1}\mathsf F_o$; with it,
 \begin{equation}\label{si:eq:evidence}
-\ln p(\mathsf F_o\,|\,\theta)=-\tfrac12\,\mathsf F_o^\top\mathcal C^{-1}\mathsf F_o-\tfrac12\ln\det\mathcal C-\tfrac B2\ln2\pi,\quad \mathcal C=s_o^2\,\mathbf 1+\mathcal K,\quad \mathcal K_{tt'}=\big\langle P_o(\mathbf y(t))\,P_o(\mathbf y(t'))\big\rangle_\theta ,
+\ln p(\mathsf F_o\,|\,\theta)=-\frac B2\ln\big(\mathsf F_o^\top\mathcal K^{-1}\mathsf F_o\big)-\frac12\ln\det\mathcal K+\frac B2\Big(\ln\frac B{2\pi}-1\Big),\qquad \mathcal K_{tt'}=G_{\mathcal A}(\mathbf y(t),\mathbf y(t')) ,
 \end{equation}
-with $\mathcal K$ the covariance of the field at the samples under the prior and $\mathcal C$ that of the targets. Its maximum over the continuous quantities $\theta_k=\lambda,\beta,s_o^2$, Eq.~\eqref{M-eq:L-theta} of the main text, is where its derivatives vanish,
-\begin{equation}
-\frac{\partial\ln p(\mathsf F_o\,|\,\theta)}{\partial\theta_k}=\frac12\,\mathsf F_o^\top\mathcal C^{-1}\frac{\partial\mathcal C}{\partial\theta_k}\,\mathcal C^{-1}\mathsf F_o-\frac12\operatorname{tr}\Big(\mathcal C^{-1}\frac{\partial\mathcal C}{\partial\theta_k}\Big)=0,
-\end{equation}
-with $\partial\mathcal C/\partial s_o^2=\mathbf 1$, $\partial\mathcal C/\partial\beta=-\mathcal K/\beta$, and $\partial\mathcal C/\partial\lambda$ from the derivative of the Green's function of $\mathcal A$; the degree, an integer, is searched over its values. Since $\mathcal C$ scales with an
-overall factor when $s_o^2$ and $1/\beta$ scale together, the maximum over that factor is in closed form, the mean of $\mathsf F_o^\top\mathcal M^{-1}\mathsf F_o$ over the samples for the covariance $\mathcal M$ of unit scale. 
+which is Eq.~\eqref{M-eq:L-theta} of the main text, with the constant written out (checked on a periodic case, script \texttt{check\_noise\_free\_predictor.py}: the field takes the targets to
+$10^{-11}$, has the least energy among twenty interpolants tried, and the profiled evidence equals the maximum over $\beta$ found numerically). Its maximum over $\lambda$ is where the derivative vanishes, with $\partial\mathcal K/\partial\lambda$ from the derivative of the
+Green's function of $\mathcal A$; the degree, an integer, is searched over its values.
 
-The first term of the logarithm measures the fit of the targets; the second, $-\frac12\ln\det\mathcal C$, penalises the volume of the targets that the prior allows, an Occam factor~\cite{mackay1992}: a prior too stiff cannot produce the
+The first term of the logarithm measures the fit of the targets; the second, $-\frac12\ln\det\mathcal K$, penalises the volume of the targets that the prior allows, an Occam factor~\cite{mackay1992}: a prior too stiff cannot produce the
 targets, a prior too loose spreads its probability over too many sets of targets.
 
 \paragraph{Measuring the clouds.} A single sample cannot measure its own cloud: the cloud is the neighbourhood that the sample stands for, and its moments belong to the set of samples around the sample. The most direct reading is the
@@ -150,7 +141,7 @@ weight is the same everywhere, and for more the dense regions dominate.
 
 \section{The law of the samples}\label{si:law}
 
-This section derives Eq.~\eqref{M-eq:L-samples} of the main text, gives the simulations, and the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
+This section derives Eq.~\eqref{M-eq:L-samples} of the main text and gives the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
 
 \paragraph{The derivation.} A predictor that keeps $B$ samples resolves the Fourier modes of the target up to a wavenumber $k_c$. The modes of wavenumber below $k_c$ in an input of size $L$ in $N$
 dimensions are $V_N(Lk_c/2\pi)^N$ in number, with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball, and the samples kept are in proportion to them,
@@ -172,50 +163,6 @@ B\propto V_N\Big(\frac{L}{2\pi\ell}\Big)^N\Big(\frac{A\,\sigma_F^2}{\varepsilon}
 which is Eq.~\eqref{M-eq:L-samples}. The error falls with the samples as $B^{-2\nu/N}$, the exponent of the learning curves of kernel methods~\cite{spigler2020}, and halving the distance between the
 samples takes $2^N$ times more of them.
 
-\paragraph{The exponent on simulations.} Targets: Gaussian fields of Mat\'ern spectrum of index $\nu=1/2$, $3/2$ and $5/2$, length $0.5$ and unit variance, drawn exactly at the samples and at the new
-inputs together through the Cholesky factor of their covariance, with a jitter of $10^{-10}$. Inputs uniform on $[-1,1]^N$, $N=1$ to 4 and 6; $B=125$, 250, 500, 1000, 2000 and 4000, nested; 2000 new inputs;
-three sets of samples, medians. The predictor is the solution of the field equation for the prior of the same family, the posterior mean, solved exactly; the error on new inputs is relative to the
-variance of the target. The dimension is read from the samples as minus the inverse of the slope of the logarithm of the mean distance of a sample to its nearest neighbour against $\log B$ (script
-\texttt{make\_learning\_curve\_test.py}). The predicted slope, $-2\nu/N$, the slope over the last three sets and over all six, the errors at 125 and 4000 samples, and the dimension read from the samples:
-
-\begin{center}
-\small
-\begin{tabular}{rrrrrccr}
-\hline
-$N$ & $\nu$ & predicted & last three & all & error, 125 & error, 4000 & $N$ from the training set \\
-\hline
-1 & $1/2$ & -1.00 & -1.03 & -1.11 & $5.5\times10^{-2}$ & $1.2\times10^{-3}$ & 0.99 \\
-1 & $3/2$ & -3.00 & -2.82 & -2.90 & $4.6\times10^{-5}$ & $2.3\times10^{-9}$ & 0.99 \\
-1 & $5/2$ & -5.00 & -0.29 & -2.52 & $2.8\times10^{-6}$ & $5.7\times10^{-10}$ & 0.99 \\
-2 & $1/2$ & -0.50 & -0.50 & -0.50 & $2.3\times10^{-1}$ & $4.1\times10^{-2}$ & 1.95 \\
-2 & $3/2$ & -1.50 & -1.57 & -1.49 & $2.8\times10^{-2}$ & $1.4\times10^{-4}$ & 1.95 \\
-2 & $5/2$ & -2.50 & -2.79 & -2.58 & $1.2\times10^{-2}$ & $1.6\times10^{-6}$ & 1.95 \\
-3 & $1/2$ & -0.33 & -0.34 & -0.33 & $4.6\times10^{-1}$ & $1.4\times10^{-1}$ & 2.78 \\
-3 & $3/2$ & -1.00 & -1.14 & -1.02 & $2.4\times10^{-1}$ & $6.6\times10^{-3}$ & 2.78 \\
-3 & $5/2$ & -1.67 & -1.57 & -1.46 & $1.8\times10^{-1}$ & $1.2\times10^{-3}$ & 2.78 \\
-4 & $1/2$ & -0.25 & -0.26 & -0.24 & $7.9\times10^{-1}$ & $3.4\times10^{-1}$ & 3.60 \\
-4 & $3/2$ & -0.75 & -0.68 & -0.59 & $4.9\times10^{-1}$ & $6.7\times10^{-2}$ & 3.60 \\
-4 & $5/2$ & -1.25 & -1.11 & -0.93 & $4.8\times10^{-1}$ & $1.9\times10^{-2}$ & 3.60 \\
-6 & $1/2$ & -0.17 & -0.14 & -0.12 & $9.1\times10^{-1}$ & $6.1\times10^{-1}$ & 5.47 \\
-6 & $3/2$ & -0.50 & -0.30 & -0.26 & $8.6\times10^{-1}$ & $3.6\times10^{-1}$ & 5.47 \\
-6 & $5/2$ & -0.83 & -0.39 & -0.32 & $8.4\times10^{-1}$ & $2.7\times10^{-1}$ & 5.47 \\
-\hline
-\end{tabular}
-\end{center}
-
-Up to three components the slope is the predicted one within a few percent. On one component with $\nu=5/2$ the error reaches the floor set by the jitter, about $6\times10^{-10}$, from 1000 samples; before
-it, the slope is close to $-5$. On four components the slope approaches the prediction as the samples grow, and on six it is about half of it: with 4000 samples in six components the mean distance to
-the nearest sample is comparable to the correlation length of the target, and the error is still 30 to $60\%$ of the variance.
-
-\paragraph{The law on simulations.} Learning curves on 30 to 6000 samples: the configuration above with $B=30$, 60, 125, 250, 500, 1000, 2000, 4000 and 6000, $N=1$ to 4, $\nu=3/2$ and $5/2$, 1000 new
-inputs, medians of two draws (script \texttt{make\_complexity\_curves.py}). By interpolation of the logarithm of the error against $\log B$ they give the samples at which each curve crosses an accuracy of
-50, 30, 20, 10, 5, 3, 2, 1, $0.5$, $0.2$ or $0.1\%$ of the variance, where the curve covers it: 52 points (script \texttt{make\_complexity\_collapse.py}). Against $\Sigma(\varepsilon)N$ a free
-fit of $\log_2B$ has a slope of $0.955$, $0.99$ for $\nu=3/2$ and $0.93$ for $\nu=5/2$; with the slope fixed at one, $\log_2B=\Sigma N+1.56$ on average, with a scatter of $0.51$ bits, a factor $1.4$ in $B$. The
-offset, the factor of proportionality of Eq.~\eqref{si:eq:modes}, is $2.9$ samples for each mode resolved; it is $2.3$ bits at $N=1$ and $1.4$, $1.6$ and $1.2$ bits at $N=2$, 3 and 4. Without the volume
-of the ball and the amplitude of the tail, that is with $\Sigma=\log_2(L/\ell)+(1/2\nu)\log_2(\sigma_F^2/\varepsilon)$, the same points have slopes of $0.78$ and $0.77$: the two factors carry the number of components and
-belong in the complexity (script \texttt{make\_fig\_memory.py}).
-
-
 \paragraph{The published exponents.} The exponents of the learning curves of deep networks, error $\propto B^{-\alpha}$, in Table~1 of~\cite{hestness2017}: translation $0.128$; language models of words $0.066$
 and of characters $0.094$; classification of images, error of the first choice, $0.309$; recognition of speech $0.299$. To halve the error the samples must grow by $2^{1/\alpha}$: 225, 36000, 1600, 9 and 10.
 At one doubling of the memory every two years that takes $2/\alpha$ years: 16, 30, 21, $6.5$ and $6.7$. Neither number uses a constant of the law, nor an assumption on the task.
@@ -225,16 +172,15 @@ At one doubling of the memory every two years that takes $2/\alpha$ years: 16, 3
 This section shows the statement that opens Section~\ref{M-sec:concepts} of the main text: the predictor is, among the functions that take the targets at the fixed points, the one that oscillates
 the least.
 
-\paragraph{The statement.} By Eq.~\eqref{si:eq:L-posterior} the predictor minimises $Q[P_o]=\sum_tr_o(t)^2/2s_o^2+\beta E[P_o]$, with $E$ the energy of its derivatives, the field and the smoothness terms of
-Eq.~\eqref{si:eq:L-potential}. As the error of the targets goes to zero, $s_o^2\to0$, the first term forces the residuals to vanish, $P_o(\mathbf y(t))=F_o(t)$, and what is left to minimise is $E$: the predictor is the
-function of least energy of its derivatives among those that pass through the targets. For a finite error it is the function of least energy among those that pass within the error. The
-operator of the field equation is the derivative of $E$, and it holds nothing of the task: the task is in the fixed points alone.
+\paragraph{The statement.} By Eq.~\eqref{si:eq:L-motion} the predictor minimises $E[P_o]$, the energy of its derivatives, the field and the smoothness terms of
+Eq.~\eqref{si:eq:L-potential}, among the functions that take the targets at the fixed points, $P_o(\mathbf y(t))=F_o(t)$: it is the function of least energy of its derivatives among those that
+pass through them. The operator of the field equation is the derivative of $E$, and it holds nothing of the task: the task is in the fixed points alone.
 
 \paragraph{Between the fixed points.} With the field term alone, $\lambda=0$, the field equation between the samples has no source, $\partial^a\big(\bar p\,\Sigma_{ab}\partial^bP_o\big)=0$, whose solutions have no
 maximum and no minimum inside a region free of sources, the principle of the maximum: every extremum of the field lies at a sample, and for one component the field runs monotonically from one sample to the next,
-along the broken line through them for uniform clouds. On the ensemble, for a uniform distribution of the inputs and the same cloud for every sample, $\Sigma_{ab}=\sigma^2\delta_{ab}$, and $\beta=B/s_o^2$, a component of wavevector $\mathbf k$
-of the field is $P_o(\mathbf k)=F(\mathbf k)/\big(1+\sigma^2k^2+\lambda'k^{2m}\big)$, with $\lambda'=\lambda/p_0$, $p_0$ the uniform density of the inputs: the wavelengths longer than the cloud pass, and the shorter ones are suppressed, as $1/(\sigma k)^2$ by the field term and
-faster by the smoothness term, so that the field does not oscillate on the scales that the set of samples does not resolve. With the smoothness term the principle of the maximum no longer holds, and the field may overshoot the samples
+along the broken line through them for uniform clouds. For a uniform distribution of the inputs and the same cloud for every sample, $\Sigma_{ab}=\sigma^2\delta_{ab}$, the energy $E$ weighs a component of wavevector $\mathbf k$ of the field by
+$\sigma^2k^2+\lambda'k^{2m}$, with $\lambda'=\lambda/p_0$, $p_0$ the uniform density of the inputs: the wavelengths longer than the cloud are cheap, and the shorter ones cost as $(\sigma k)^2$ by the field term and
+faster by the smoothness term, so that the field does not oscillate on the scales that the set of fixed points does not resolve. With the smoothness term the principle of the maximum no longer holds, and the field may overshoot the samples
 slightly between them, as the cubic spline, the function of least energy of its second derivatives, does; the field is then, among all the functions that take given values at the samples, the one of least energy of
 the field and smoothness terms together.
 

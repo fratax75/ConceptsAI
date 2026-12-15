@@ -72,69 +72,58 @@ sustained as the scheme grows.
 %==========================================================================
 \section{The complexity of learning}\label{sec:predictor}
 
-The learning of practice today uses a \textbf{predictor}. It fixes the sequence of the records that are given as a pair of data, an input $\mathbf y$ of $N$ components, the key,
-and a target of $L$ channels, the value, one number per channel and sample, each with an error $\eta_o$,
-\begin{equation}\label{eq:response}
-F_o(t)=\tilde F_o(t)+\eta_o(t),\qquad o=1,\dots,L,
-\end{equation}
-with $\tilde F_o(t)$ the true value, and what is learned is the value from the key, $F_o(t)=F_o(\mathbf y(t))$. What is observed are the \textbf{records}, $M$ quantities $z_i(t)$ on a
-grid, such as the pixels of an image or the samples of a sound, with $t$ the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each other, as along
-a recording, $t$ is also their time. A record is its true value and a background,
-\begin{equation}\label{eq:observation}
-z_i(t)=\tilde z_i(t)+e_i(t),
-\end{equation}
-the first changing from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed, the second a process independent of the first. Following the human
-experience, the learning of one task is taken in two stages: \textbf{teaching}, a stream of records whose sequence a teacher fixes, one thing done at a time, slowly and again, and
-\textbf{practice}, a stream that the learner orders itself or leaves as it comes, each record following the one before; teaching comes first and is much shorter than practice. A label
-is a part of a record that a teacher's sequence singles out, and it is a record as the others are. The target of the predictor is such a label, or a part of the data that a pretext
-game sets as target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the records. The predictor is a function
-$P_o(\mathbf y)$ that returns the target, and it is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this
-section studies learning from fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to
-extend it.
+In the imitation game of Turing a machine is judged by how well its answers pass for those of a person~\cite{turing1950}. Taken as the definition of learning, which we do, it says
+that a learner is judged on a set of pairs, a question and the answer that passes: inputs $\mathbf y_n$ of $N$ components, the keys, and targets $F_{o,n}$ of $L$ channels, the
+values, $n=1,\dots,B$, exact, as if measured with no error. Whatever the learner is asked among them, it answers with the value: the pairs are its \textbf{fixed points}, and what it
+is judged on is what it returns away from them. Learning with a predictor is an imitation game, and the imitation is not a repetition: it is the making of a model held to its
+fixed points.
 
-The predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the samples. It is defined as a field, the solution of an equation on the
-space of the input whose sources are the samples. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its derivatives, the
-scale of the prior fixed by the evidence, and the Gaussian fields of the Mat\'ern family as priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
-From $B$ samples $(\mathbf y(t),F_o(t))$, with the targets of error variance $s_o^2$, the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes
-its constants,
+Fixed points bind every learner. The moment a learner keeps something that does not move, its samples, the weights of a network, the parameters of a model, it holds a set of fixed
+points in a wider sense, and what it returns away from them is an interpolation around them. In supervised learning the fixed points are the labelled samples given in training. In
+a transformer they can be named: its feed-forward layers hold pairs of a key and a value, a pattern of the input and the step it asks for, stored one by one and read by a gate that
+interpolates between them~\cite{geva2021}; the attention of a head reads the context in the same way~\cite{vaswani2017}.
+
+This section studies learning from fixed points from first principles, in the most favourable case, exact targets and no architecture chosen, to know what it requires in the end. The
+predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the fixed points. It is defined as a field, the solution of an equation
+on the space of the input whose sources are the fixed points. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its
+derivatives, the scale of the prior fixed by the evidence, and the Gaussian fields of the Mat\'ern family as
+priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
+From $B$ fixed points the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes its constants,
 \begin{equation}\label{eq:L-field}
-\Big[\beta\Big(-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda\,(-\nabla^2)^m\Big)+\frac1{s_o^2}\sum_t\delta(\mathbf y-\mathbf y(t))\Big]P_o=\frac1{s_o^2}\sum_t F_o(t)\,\delta(\mathbf y-\mathbf y(t)) ,
+\Big[-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big)+\lambda\,(-\nabla^2)^m\Big]P_o(\mathbf y)=\sum_{n=1}^{B}\mu_{o,n}\,\delta(\mathbf y-\mathbf y_n),\qquad P_o(\mathbf y_n)=F_{o,n},
 \end{equation}
 \begin{equation}\label{eq:L-theta}
-\hat\theta=\arg\max_\theta\,\ln p(\mathsf F_o\,|\,\theta),\qquad \theta=(m,\lambda,\beta,s_o^2),
+\hat\theta=\arg\max_{\theta}\ln p(\mathsf F_o\,|\,\theta),\qquad \ln p(\mathsf F_o\,|\,\theta)=-\frac B2\ln\big(\mathsf F_o^\top\mathcal K^{-1}\mathsf F_o\big)-\frac12\ln\det\mathcal K+\text{const},\qquad
+\theta=(m,\lambda),
 \end{equation}
 with $\partial^a=\partial/\partial y_a$; a repeated index, once up and once down, is summed, and bold symbols are whole vectors, plain symbols with indices their components. A new
-input is a sample and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a sample stands, its \textbf{cloud}, measured on the samples, with
-$\bar p$ the samples smoothed by their clouds; $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the samples do not resolve; $\beta$ is the inverse temperature of the
-prior; and $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ are the targets, whose probability with the field integrated out is the evidence. The four constants are those that make the evidence largest, and
-the data fix them. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and these four constants. The equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients are measured on the samples, plus the smoothness term and a term
-concentrated at the samples, which pins the field to the targets there. It has a single solution.
+input is a fixed point and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a fixed point stands, its \textbf{cloud}, measured on the
+set, with $\bar p$ the fixed points smoothed by their clouds; $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the fixed points do not resolve: a point
+source has a finite field only if the energy of the derivatives has a degree $m>N/2$, which the clouds give for one component and not for more, and the orders beyond are
+supplied by the smoothness term, as in Bayesian field theory. The $\mu_{o,n}$ are the strengths of the sources, and the values at the fixed points set them: with $G$ the Green's
+function of the operator on the left, the predictor is the sum of the fields of its sources, $P_o(\mathbf y)=\sum_nG(\mathbf y,\mathbf y_n)\,\mu_{o,n}$, and $\mathcal K_{nn'}=G(\mathbf y_n,\mathbf y_{n'})$
+is their covariance at the fixed points, whose probability with the field integrated out is the evidence, with the scale of the prior at its maximum in closed form. The two
+constants are those that make the evidence largest, and the fixed points fix them. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and two constants. The
+equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients are measured on the fixed points, plus the smoothness term, with sources at the fixed
+points. It has a single solution.
 
-Eq.~\eqref{eq:L-field} says what this learning is. In the imitation game of Turing a machine is judged by how well its answers pass for those of a person~\cite{turing1950}. Here the predictor
-is judged by how well its values pass for the targets, sample by sample: learning with a predictor is an imitation game. The imitation is not a repetition. It is the making and the
-validation of a model, the field, which the samples drive as its sources.
-
-The field equation sets how many samples the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a
-wavenumber $k_c$, in number proportional to the samples it keeps, and its error is the variance of the target in the variations beyond. With $L$ the size of the input, $\sigma_F^2$ the variance of
-the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its derivatives, the two statements are
+The field equation sets how many fixed points the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a
+wavenumber $k_c$, in number proportional to the fixed points it keeps, and its error is the variance of the target in the variations beyond. With $L$ the size of the input,
+$\sigma_F^2$ the variance of the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its derivatives, the two statements are
 $B\propto V_N(Lk_c/2\pi)^N$ and $\varepsilon/\sigma_F^2=A\,(k_c\ell)^{-2\nu}$, and for a mean error $\varepsilon$ on new inputs (\SIsec{si:law})
 \begin{equation}\label{eq:L-samples}
 B\simeq2^{\Sigma(\varepsilon)\,N},\qquad \Sigma(\varepsilon)=\log_2\frac{L}{2\pi\ell}+\frac1{2\nu}\log_2\frac{A\,\sigma_F^2}{\varepsilon}+\frac1N\log_2V_N ,
 \end{equation}
 with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball in $N$ dimensions and $A=\Gamma(\nu+N/2)(2\nu)^\nu/\nu\,\Gamma(\nu)\Gamma(N/2)$ the amplitude of the tail of the spectrum of a target of the Mat\'ern family.
-$\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the accuracy $\varepsilon$: the samples grow as $(L/\ell)^N(\sigma_F^2/\varepsilon)^{N/2\nu}$, exponentially with the number of components, and every
+$\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the accuracy $\varepsilon$: the fixed points grow as $(L/\ell)^N(\sigma_F^2/\varepsilon)^{N/2\nu}$, exponentially with the number of components, and every
 parameter of the task enters through this one number per component.
 
-Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built from the smoothness of the target and the distances between the samples alone: for a target
-known by its smoothness no function of $B$ samples has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the field with the prior of the target reaches it, so that its samples are
-the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this class to the accuracy
-$\varepsilon$, its entropy, which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and a lower bound. In the networks of practice, the foundation
-models among them, the same exponent, with the same dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of
+Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built from the smoothness of the target and the distances between the fixed points alone: for a
+target known by its smoothness no function of $B$ fixed points has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the field with the prior of the target reaches it, so
+that its fixed points are the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this
+class to the accuracy $\varepsilon$, its entropy, which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and a lower bound. In deep networks
+and foundation models the same exponent, with the same dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of
 samples~\cite{sharma2022,bahri2024}, as if the parameters carried the information of fixed points.
-
-The law is seen on numerical simulations of the field equation: targets of known smoothness, Gaussian fields of Mat\'ern spectrum with $\nu=3/2$ and $5/2$, on one to four
-components, learned from 30 to 6000 samples (SI). The samples at which each learning curve reaches an accuracy, from $50\%$ to $0.1\%$ of the variance, fall on the line of
-Eq.~\eqref{eq:L-samples} for both families: 52 points, with a slope of $0.96$ against one and a scatter of a factor $1.4$ in $B$.
 
 \begin{figure}[t]
 \centering
@@ -146,34 +135,24 @@ months~\cite{sevilla2022} (band), and at that of Moore's law, two years (line) (
 \label{fig:memory}
 \end{figure}
 
-The law has been observed on the learners of practice. The error of deep networks falls as a power of the samples, $B^{-\alpha}$, in translation, language modelling, the classification of
-images and the recognition of speech, with exponents between $0.07$ and $0.35$ that do not depend on the architecture~\cite{hestness2017}; in controlled models the exponents are inversely proportional
-to the number of components that the data hold, close to four over their intrinsic dimension~\cite{sharma2022,bahri2024,spigler2020}, which is tens at most for natural
-images~\cite{pope2021}. In Eq.~\eqref{eq:L-samples} the exponent is $2\nu/N$, the same with a smoothness of two. Fig.~\ref{fig:memory}a reads the measured exponents with no constant of the law
-and no assumption on the task: to halve the error, the samples must grow by $2^{1/\alpha}$. That is a factor of 9 for the classification of images, 10 for the recognition of speech, 225 for
-translation, 1600 for a language model of characters and 36000 for one of words. An accuracy is always within reach of some memory; what the law sets is the price of the next step, and the price
-grows with the components of the task.
+The law has been observed on the learners of practice. The error of deep networks falls as a power of the samples, $B^{-\alpha}$, in translation, language modelling, the
+classification of images and the recognition of speech, with exponents between $0.07$ and $0.35$ that do not depend on the architecture~\cite{hestness2017}; in controlled models the
+exponents are inversely proportional to the number of components that the data hold~\cite{sharma2022,bahri2024,spigler2020}, which is tens at most for natural images~\cite{pope2021}. In
+Eq.~\eqref{eq:L-samples} the exponent is $2\nu/N$. Fig.~\ref{fig:memory}a reads the measured exponents with no constant of the law and no assumption on the task: to halve the error,
+the samples must grow by $2^{1/\alpha}$, a factor of 9 for the classification of images, 10 for the recognition of speech, 225 for translation, 1600 for a language model of
+characters and 36000 for one of words.
 
-For a learning that builds on itself the law is a requirement. A learner that learns a new task with what it has learned works on an input of more components, the old and the new
-together, and so does a learner of one task of many components: the complexity adds, component by component, and the memory multiplies. The memory of our machines has grown as an
-exponential of time, doubling every two years~\cite{moore1965,moore1975}; at that pace Eq.~\eqref{eq:L-samples} gives one bit of complexity for each doubling, half a bit a year, and
-the right-hand axis of Fig.~\ref{fig:memory}a gives the time for an error to be halved: six to seven years for images and speech, sixteen for translation, twenty to thirty for the
-models of language. Practice has moved faster than that: the compute of the largest trainings doubled every 3.4 months from 2012 to 2018~\cite{amodei2018}, and the parameters of language
-models double every 4 to 8 months~\cite{sevilla2022}, which with the parameters as carriers of fixed points is $1.5$ to $3$ bits of complexity a year against the half bit that the
-hardware sustains, Fig.~\ref{fig:memory}b. The difference has been made up by building larger machines, and the law says that it had to be.
+For a learning that builds on itself the complexity adds, component by component, and the memory multiplies. The memory of our machines doubles every two
+years~\cite{moore1965,moore1975}; at that pace Eq.~\eqref{eq:L-samples} gives one bit of complexity for each doubling, half a bit a year, and the right-hand axis of
+Fig.~\ref{fig:memory}a gives the time for an error to be halved: six to seven years for images and speech, sixteen for translation, twenty to thirty for the models of language. The
+compute of the largest trainings doubled every 3.4 months from 2012 to 2018~\cite{amodei2018}, and the parameters of language models double every 4 to 8 months~\cite{sevilla2022},
+which with the parameters as carriers of fixed points is $1.5$ to $3$ bits of complexity a year against the half bit that the hardware sustains, Fig.~\ref{fig:memory}b.
 
-A learner keeps something that does not move, its samples, the weights of a network, the parameters of a model: a set of fixed points in a wider sense, and what it returns away
-from them is an interpolation around them. Learners differ in what they keep and in how much of it a task asks for. The predictor keeps the samples, at the price of
-Eq.~\eqref{eq:L-samples}. The matrices that a
-network learns, those of the attention of a transformer among them~\cite{vaswani2017}, are fixed points as well: numbers that hold for the records and for the representation in
-which they were learned. In a transformer the
-fixed points can be named: its feed-forward layers hold pairs of a key and a value, a pattern of the input and the step it asks for, stored one by one and read by a gate that
-interpolates between them~\cite{geva2021}; the attention of a head reads the records of the context in the same way. Points that are one record moved by a transformation are stored
-as many. Two ways are then open to all of us. One is to go on with larger machines. The other is to search for the learning that keeps the fewest fixed points, in which the
-same growth of the memory buys more. Its fixed points are concepts: a few numbers each, which hold for every sample of a law.
+Two ways are then open to all of us. One is to go on with larger machines. The other is to search for the learning that keeps the fewest fixed points, whose growth is sustainable
+with the development of our technology.
 
 %==========================================================================
-\section{Learning as a game of concepts}\label{sec:concepts}\label{sec:C-game}\label{sec:C-triad}\label{sec:C-hidden}
+\section{The learner of the game of concepts}\label{sec:concepts}\label{sec:C-game}\label{sec:C-triad}\label{sec:C-hidden}
 
 The predictor of Eq.~\eqref{eq:L-field} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least energy of its derivatives: the
 interpolation that oscillates the least (\SIsec{si:oscillation}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A
@@ -190,10 +169,11 @@ obeys an equation with no source, built from $p=d/dy$, the generator of the shif
 \end{equation}
 with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$. The second of Eqs.~\eqref{eq:C-sine} says what the stream is: one value, held at $y_0$, moved by the shift by
 the amount $s(t)=y(t)-y_0$, the \textbf{frame} of the sample. The game is to find, from the outputs in time, the step of the frame $s(t)$ from one sample to the next and the value
-$F(y_0)$ that is held; the input $y$ is never formed. A teacher plays first, ordering the samples in small steps, one concept at a time; then the learner plays alone, and the frame of
-each sample is what it learns. The function at a new input is the held value moved by the frame,
-the second of Eqs.~\eqref{eq:C-sine}: three numbers, $\omega$, $a$ and $b$, whatever the number of points, and no sample consulted. This is the game, and it is the same for every
-task: what changes is the concept that moves the held record, and what is learned is the frame.
+$F(y_0)$ that is held; the input $y$ is never formed, and the game requires the temporal continuity of the output values $F(t)$ and nothing else. Following the human experience it
+has two stages. A teacher plays first, ordering the samples in small steps, one concept at a time: \textbf{teaching}. Then the learner plays alone, on samples that it orders itself or
+leaves as they come, each following the one before: \textbf{practice}, which comes after and lasts much longer. The frame of each sample is what the learner learns. The function at a
+new input is the held value moved by the frame, the second of Eqs.~\eqref{eq:C-sine}: three numbers, $\omega$, $a$ and $b$, whatever the number of points, and no sample consulted.
+This is the game, and it is the same for every task: what changes is the concept that moves the value that is held, and what is learned is the frame.
 
 The \textbf{concept} is the generator, $p$, in the sense of Lie~\cite{olver1993}. A one-parameter group of transformations $\Psi(s,\mathbf x)$ of the coordinates, with
 $\Psi(0,\mathbf x)=\mathbf x$ and $\Psi(s,\Psi(s',\mathbf x))=\Psi(s+s',\mathbf x)$, has an infinitesimal generator, the vector field $Q=v(\mathbf x)\cdot p$ with
@@ -201,18 +181,20 @@ $v=\frac{d}{ds}\Psi(s,\mathbf x)|_{s=0}$, and the group is recovered from it as 
 $e^{sQ}f(\mathbf x)=f(\Psi(s,\mathbf x))$, with no point of it singled out. The shift is the generator with $v=1$, $\Psi=y+s$. A concept is a differential operator, the same for every
 function of its orbit and in every representation, and it is what is carried from one task to another; the first of Eqs.~\eqref{eq:C-sine} is the equation that its orbit obeys,
 with the roots $\pm i\omega$, and it is what the orbit keeps. The game plays with concepts that are reversible, since the frame is unfolded to see the held record and folded back
-to make the stream: a \textbf{unitary concept} changes nothing of what the record holds, $Q^\dagger=-Q$, and for a white background $e^{sQ}$ is an orthogonal matrix, as the shifts
-and the turns of an image; an \textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are, as a gain and a dilation. Both are read
+to make the stream: a \textbf{unitary concept} changes nothing of what is held, $Q^\dagger=-Q$, and $e^{sQ}$ is an orthogonal matrix, as the shifts and the turns of an image; an
+\textbf{invertible concept} changes the amplitudes and leaves the hidden concepts as they are, as a gain and a dilation. Both are read
 from the adjoint of the generator.
 
-A record $\mathbf z(t)$ is made by concepts that act on a record that is held, and the frame is hidden. With $Q^k$ the generators of the concepts that a learner knows, acting on the record,
-$s_k(t)$ their frame for sample $t$, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eq.~\eqref{eq:observation} is
+Temporal continuity is expressed in the game as a set of time-varying \textbf{records}, $\mathbf z(t)$, $M$ quantities on a grid, such as the pixels of an image or the samples of a
+sound, with $t$ the sample counter, which is their time when they follow each other. A record is made by concepts that act on a record that is held, and the frame is hidden. With
+$Q^k$ the generators of the concepts that a learner knows, acting on the record, $s_k(t)$ their frame for sample $t$, and $\tilde Q^a$ the generators of the concepts that it does not
+know yet,
 \begin{equation}\label{eq:C-setting}
 z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j(t)+e_i(t),\qquad
 \bar z_j(t)=\big(e^{\tilde s_a(t)\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
 \end{equation}
 with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the \textbf{background}, what the records hold besides: a process independent of the first, with
-nothing in it to be learned. The second says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
+nothing in it to be learned. The second says what changes from one sample to the next once the known concepts are undone: the
 frame of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
 $\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still
 scene it is the scene, of which each record is a window. The concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we

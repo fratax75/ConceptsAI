@@ -343,3 +343,7 @@ each sentence. More steps, each one under control.
   moved into it. `equation_check.md` §46. **Standing rule (user):** positive and inclusive; the complexity is everybody's, nobody is told they were wrong.
 - **12-15, 14:50 (user).** The Notation section removed; the summation convention stated at Eq. 3. **On the people (user):** the reviews cited are the critics of the field with questions we answer, the friends; those who boast improvements are kept out, to be competed against quantitatively later, and named to the editors as competing. **He goes to the code.**
 - **12-15, 15:10 (user).** The setting trimmed into the opening of Section 2 (records, Eq. observation, the two stages, labels); Section 3 straight to the game; the background defined at Eq. 7; the paragraph on the problem met before parked for the end. **Editing closed for now; the user is on the code.**
+- **12-15, 17:30 (user, 16:18): Section 2 from scratch, without noise.** Turing's imitation game as the definition of learning; fixed points bind every learner; the field
+  equation and the evidence with exact targets (sources with strengths set by the fixed points; the scale of the prior profiled in closed form; unknowns $m$, $\lambda$), checked
+  by `theory_figures/check_noise_free_predictor.py`; the law of the samples unchanged; the observed exponents; two ways open. Simulations out of the text and the SI (scripts
+  stay uncited). Section 3 *The learner of the game of concepts*; records defined at Eq. 7; teaching and practice defined in the game. `equation_check.md` §47.

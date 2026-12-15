@@ -1,0 +1,3 @@
+1. The field passes through the fixed points: max |P(y_n) - F_n| = 1.4645479273767137e-11
+2. Least energy among the interpolants: E(P) = 0.1452; other interpolants cost more in 20 of 20 trials
+3. The evidence profiled over the scale: formula -6.891972, numerical maximum over beta -6.891972, at beta = 41.31 against B/(F K^-1 F) = 41.33
