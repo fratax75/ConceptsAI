@@ -289,3 +289,49 @@ over teaching and practice alike, the two stages differing only in who ordered t
 comes:* every reversible concept is $Q=v(\mathbf x)\cdot p$ and is a shift in its own coordinates (Prop. 1.29 of Olver), so the game could be
 played in the straightened coordinates of one concept at a time, which is what active alignment does and what spares memory; whether it
 is better than a basis in which the generator is diagonal, or the same thing, is to be measured, not assumed.
+
+## 11. The game as the constant of the theory (user, 2026-12-15, 12:20): Eq. 6 and Eq. 7 reconciled, 3.1 to 3.3 one subsection
+
+**The clash the user found.** Eqs. 6 and 7 of the manuscript have the same form, $e^{sQ}$ on a held record, and were read as one thing;
+but in Eq. 6 the data are on $s$ (the input $y$ of the function is the position along the orbit) and in Eq. 7 the data are the record values
+with the frame hidden. **Resolved:** they are the same equation in two situations, the frame given and the frame hidden, and the game
+carries the first into the second. The problem of Section 2, learn $y(x)$ from pairs, is turned into a game by ordering the samples in time
+so that the input moves continuously; the output stream is then one held value moved by one concept, $F(y(t))=e^{s(t)p}F(y_0)$ with
+$s(t)=y(t)-y_0$; the game is to find the step of the frame and the held value from the outputs alone; the input is never formed, and all
+that is needed of it is what temporal continuity gives, that the step is small. A teacher orders the samples so that the step is easy;
+then the learner plays alone. Prediction at a new input is the flow by the frame, no sample consulted. The game, not the concept, is what
+does not change from one task to the next, as the field equation is for the predictor: a theory of learning needs a constant, and this
+one is a game.
+
+**Why the game is advantageous (user), with Claude's precision.** By changing the frame one generates a large space of functions. Precise
+form: the orbit of one held record under the motions of the plane is a three-parameter family, small; the sector of the invariant, all
+functions on which the Casimir has one value $-k^2$, is every solution of Helmholtz at that wavenumber, and the orbit spans it (from one
+plane wave the shifts give every phase and the turn every direction; sums give the rest; sums over $k$ give everything, Fourier). So the
+exponential reach needs records that are sums of parts on one orbit, which is the mixed states: the two claims need each other.
+
+**The physical principle of the attraction to the invariant, as a number.** The alphabet is grown by letters that keep its invariant,
+and the reason is what a held record must carry: with the two shifts six invariants of degree two, with the turn two (the constant and the
+Laplacian), with the dilation one; a letter that keeps the invariant cuts the labels of a held record (the index, 2 → 1 for the turn), a
+letter that does not keep it adds a number. The algebra that plays the game with the least to hold is the smallest one that keeps its
+invariant: the principle of §10.5 in computable form (`check_casimir_as_pheromone.py`, now also `paper/theory_figures/check_invariants_ladder.py`
+for the SI).
+
+**Selections (user).** No selection is a letter: every letter of the game is reversible, since the frame is unfolded to see the held
+record and folded back to make the stream. A record may be a sum of parts, each with its own letters and frame; which part a sample is on
+is one more thing to find, a mixed state when not told and a pure state when a teacher's sequence tells it; that is what a label is. The
+three kinds of the old 3.2 are two, unitary and invertible, and the tree of branches is the parts of a record.
+
+**Words dropped from the text.** "Implementation" and $Q_{\rm mat}$: the concepts act as differential operators, and the matrix of Olver
+p. 29 is not needed in the text (kept in the code as `Concept::implementation()`, the matrix of a generator on a basis, for `Implementation`).
+"Description": the frame is what the game finds for each sample, not a description; one clause keeps what 3.6 needs, that the frame with
+the part a sample is on is what a word reads of a record.
+
+**For text (user).** The ladder of §4 will guide the algebra of text step by step: repetition with the invariant of G2, simple words with
+G3; a higher algebra with more invariants may be what meaning needs, to be found when text is reached.
+
+**Applied** (`equation_check.md` §45): Section 3's opening and one subsection, *The game* (labels `sec:C-game`, `sec:C-triad`,
+`sec:C-hidden` all on it, so that every reference resolves), in the order: the example as the problem of Section 2 turned into a game;
+the concept in the sense of Lie and the two reversible kinds; the setting with the frame hidden, the held record, one game, the parts and
+the mixed states; the algebra, Chen's integrals, the frame as what a word reads; the invariant, the law, the sector it spans, the counts
+6, 2, 1 and the principle; the languages; the two steps; the evidence, the bound, the count of concepts, the prediction. Every equation
+label kept (C-sine, C-setting, C-evidence, C-F, C-prediction). 3.4 to 3.7 untouched.

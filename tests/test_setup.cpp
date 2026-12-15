@@ -4,7 +4,7 @@
 ///
 /// It prints the version of libtorch, the number of threads, and checks on a small example of each operation that
 /// the first classes need: the commutator of two matrices (`Algebra`), the matrix exponential (an implementation,
-/// \eq{C-response}), the eigenvalues of a symmetric matrix (the signs of the form of Killing), the rank (the
+/// \eq{C-setting}), the eigenvalues of a symmetric matrix (the signs of the form of Killing), the rank (the
 /// dimension of an algebra), a least-squares solution (the constants of structure), and a Fourier transform.
 #include <torch/torch.h>
 #include <torch/fft.h>

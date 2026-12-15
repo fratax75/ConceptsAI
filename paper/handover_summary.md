@@ -231,3 +231,9 @@ being built (the turn is the unique next letter that keeps the shifts' Laplacian
 response and no label. Applied to Sections 1, 2 (the predictor reads a record as key and value), 3's opening, 3.1, 3.2, 3.3; Olver §1.3 read
 and cited; 3.4 to 3.7 kept for the library game. `equation_check.md` §44; the working paper `docs/theory/concepts_algebra_skills_memory_game.md`
 §10; the code's `Concept` without the law.
+
+## 2f. One game (2026-12-15)
+
+Eqs. 6 and 7 reconciled (the frame given, the frame hidden; the game carries one into the other); Section 3's opening says the game is the
+constant of the theory; 3.1 to 3.3 are one subsection, *The game*; selections are the parts of a record (mixed states); the invariant is what
+makes the game worth playing, with the counts 6, 2, 1 in the SI. `equation_check.md` §45; working paper §11.

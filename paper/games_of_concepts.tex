@@ -202,106 +202,86 @@ interpolation that oscillates the least (\SIsec{si:oscillation}). Its differenti
 learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. This is why it cannot leave the law of Fig.~\ref{fig:memory}:
 whatever it is given to learn, the concept is the same and the fixed points have to be kept.
 
-The other way is to learn the concept behind the data: a rule that belongs to the task, different for each task. A function that is held at one of its values only has to be produced
-from it, and what a rule produces from one value is an orbit. Learning then takes place on orbits. This is the way of Lie, in which a differential equation is known by the transformations
-that generate its solutions~\cite{olver1993}: the generator of the transformation is the whole of the equation, and one generator holds every solution of its orbit. We call it
-\textbf{learning by concepts}. Its data are the streams of Section~\ref{sec:goal}: records in time with their background, in sequences fixed by a teacher or ordered by the learner, and
-nothing else. The steps behind the equations of this section are in the \SIsec{si:concepts}.
+The other way is to turn the problem into a game that is the same for every task. A theory of learning needs something that does not change from one task to the next, as the
+predictor has its field equation; here it is the game, and the game is played on orbits. A function that is held at one of its values only has to be produced from it, and what a rule
+produces from one value is an orbit. This is the way of Lie, in which a differential equation is known by the transformations that generate its solutions~\cite{olver1993}: the
+generator of the transformation is the whole of the equation, and one generator holds every solution of its orbit. We call it \textbf{learning by concepts}. Its data are the
+streams of Section~\ref{sec:goal}: records in time with their background, in sequences fixed by a teacher or ordered by the learner, and nothing else. The steps behind the equations
+of this section are in the \SIsec{si:concepts}.
 
-\subsection{Concepts, implementation, and description}\label{sec:C-triad}
+\subsection{The game}\label{sec:C-game}\label{sec:C-triad}\label{sec:C-hidden}
 
-Take a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it by keeping the points. The same function obeys
-an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
+Take the problem of Section~\ref{sec:predictor}: a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it
+by keeping the points. The game begins by ordering the samples in time, so that the input moves continuously, $y(t)$, and the outputs make a stream, $F(y(t))$. The same function
+obeys an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
 \begin{equation}\label{eq:C-sine}
 \big(p^2+\omega^2\big)F=0,\qquad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s ,
 \end{equation}
-with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$: three numbers, whatever the number of points. Three things are in Eq.~\eqref{eq:C-sine}, and they are kept apart
-in what follows.
+with $a$ and $b$ the function and its derivative over $\omega$ at $y_0$. The second of Eqs.~\eqref{eq:C-sine} says what the stream is: one value, held at $y_0$, moved by the shift by
+the amount $s(t)=y(t)-y_0$, the \textbf{frame} of the sample. The game is to find, from the outputs in time, the step of the frame from one sample to the next and the value that is
+held; the input is never formed, and what is needed of it is what temporal continuity gives, that the step is small. A teacher plays first, ordering the samples so that the step is
+easy to follow, one concept at a time; then the learner plays alone, and the frame of each sample is what it learns. The function at a new input is the held value moved by the frame,
+the second of Eqs.~\eqref{eq:C-sine}: three numbers, $\omega$, $a$ and $b$, whatever the number of points, and no sample consulted. This is the game, and it is the same for every
+task: what changes is the concept that moves the held record, and what is learned is the frame.
 
-The \textbf{concept} is the generator, $p$, in the sense of Lie~\cite{olver1993}. A one-parameter group of transformations $\Psi(s,\mathbf x)$ of the coordinates, with $\Psi(0,\mathbf x)=\mathbf x$ and
-$\Psi(s,\Psi(s',\mathbf x))=\Psi(s+s',\mathbf x)$, has an infinitesimal generator, the vector field $Q=v(\mathbf x)\cdot p$ with $v=\frac{d}{ds}\Psi(s,\mathbf x)|_{s=0}$, and the group is recovered from it
-as its exponential, $e^{sQ}\mathbf x=\Psi(s,\mathbf x)$; on a function the flow acts as a whole, $e^{sQ}f(\mathbf x)=f(\Psi(s,\mathbf x))$, with no point of it singled out. The shift is the generator
-with $v=1$, $\Psi=y+s$, and the second of Eqs.~\eqref{eq:C-sine} is its orbit through $F(y_0)$. A concept is the same in every representation and for every function of its orbit, and it is
-what is carried from one task to another.
+The \textbf{concept} is the generator, $p$, in the sense of Lie~\cite{olver1993}. A one-parameter group of transformations $\Psi(s,\mathbf x)$ of the coordinates, with
+$\Psi(0,\mathbf x)=\mathbf x$ and $\Psi(s,\Psi(s',\mathbf x))=\Psi(s+s',\mathbf x)$, has an infinitesimal generator, the vector field $Q=v(\mathbf x)\cdot p$ with
+$v=\frac{d}{ds}\Psi(s,\mathbf x)|_{s=0}$, and the group is recovered from it as its exponential, $e^{sQ}\mathbf x=\Psi(s,\mathbf x)$; on a function the flow acts as a whole,
+$e^{sQ}f(\mathbf x)=f(\Psi(s,\mathbf x))$, with no point of it singled out. The shift is the generator with $v=1$, $\Psi=y+s$. A concept is a differential operator, the same for every
+function of its orbit and in every representation, and it is what is carried from one task to another; the first of Eqs.~\eqref{eq:C-sine} is the equation that its orbit obeys,
+with the roots $\pm i\omega$, and it is what the orbit keeps. The game plays with concepts that are reversible, since the frame is unfolded to see the held record and folded back
+to make the stream: a \textbf{unitary concept} changes nothing of what the record holds, $Q^\dagger=-Q$, and for a white background $e^{sQ}$ is an orthogonal matrix, as the shifts
+and the turns of an image; an \textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are, as a gain and a dilation. Both are read
+from the adjoint of the generator.
 
-Its \textbf{implementation} is the generator written as a matrix on a set of functions that it carries into one another, numbers that change with the set. For a linear vector field,
-$Q=A_{ij}x_j\,p_i$, the flow is the exponential of the matrix, $e^{sA}\mathbf x$~\cite{olver1993}; on the pair $(F,F')$ the shift is the matrix with rows $(0,1)$ and $(-\omega^2,0)$, and
-its characteristic polynomial, taken in $p$, is the first of Eqs.~\eqref{eq:C-sine}, the equation that the orbit obeys, with the roots $\pm i\omega$. On two values a step $h$ apart the
-shift by $h$ is the matrix with rows $(2\cos\omega h,-1)$ and $(1,0)$, the next value from the last two; on the two exponentials $e^{\pm i\omega y}$ it is diagonal. The three matrices
-differ in every entry and share $\omega$. It is through its matrices that a concept acts on what is measured, and an implementation holds for the records and for the representation
-in which it is written, and there it does all the work; it is made from the concept when it is needed, and it is not what is kept.
-
-The positions $s_k(t)$ are the \textbf{description}. They say which of the functions of the concept a sample is, and along a stream they are a path, what was done with the concept
-there, as the walk of a cat is to the cat. The concept is the same for all its samples and is learned once. The description is of one sample and is found for each; it is a record in its
-turn, of a few numbers, with concepts of its own, and it is what words tell of a sample when they name a concept and say what it did.
-
-With more than one concept there is one more thing to keep. The commutator of two generators is a generator, and a change of the order of two concepts leaves
-$[Q^k,Q^l]=Q^kQ^l-Q^lQ^k=f^{kl}{}_m\,Q^m$, with a sum over $m$, and the numbers $f$ are the same in every implementation~\cite{olver1993}. They are the \textbf{algebra} of the
-concepts~\cite{hall2000}: for the two shifts and the turn of a plane, that the shifts commute and that the turn carries each shift into the other. The table is short, and it holds the
-products: for transformations that are not large, $e^{s_kQ^k}e^{s'_kQ^k}$ is a transformation of the same form, with amounts fixed by $s$, $s'$ and the $f$
-alone~\cite{chen1957,hall2000}. An implementation carries its algebra inside its numbers. The products of its matrices return it, and nothing has to be stated. This is how the motions
-of a picture are learned with no mention of their algebra: it is given with the geometry of the plane, and along a stream of small steps the order of two concepts counts at the second
-order of the step. A concept kept as an operator is defined by these relations, as $p$ is by $[p,y]=1$, and its algebra is kept with it, as a part of what is learned. The relations can
-be found from the records, from what two concepts leave when they are applied in the two orders. They can also be told, as a rule is told by a teacher, and a relation that is told gives
-a concept that need not be learned: the second shift of the plane follows from the first, the turn, and one relation (SI).
-
-What the concepts of an algebra share is its \textbf{invariant}: a polynomial in the generators that commutes with every one of them, the same in every implementation, for the motions
-of the plane the Laplacian $p_x^2+p_y^2$. With a value on a family of records the invariant is the \textbf{law} that the family obeys, the first of Eqs.~\eqref{eq:C-sine} for the
-sines of frequency $\omega$ under the shifts: the law belongs to the algebra and holds for every concept in it, and it is what a learner keeps of a family while its concepts change. A
-concept is thus a letter of an alphabet, the generators of one algebra, known by the invariant that the alphabet keeps.
-
-The algebra also says what two descriptions of the same records share. Two languages of the same concepts can differ in the order in which they write them, in the concepts that they
-take as basic, and in the numbers of their implementation. The algebra fixes the map from one to the other: all of it for the order, all but its own symmetries for the choice of the
-basic concepts, and all but one number for an implementation that does not split into smaller ones~\cite{hall2000}. For the plane the symmetries are the direction of the axes, the unit
-of length, the centre of the turn, and left and right. What the algebra leaves open is fixed by words that are told, or by the records, when both languages describe
-them~\cite{harnad1990}. We take the following as a working assumption for text. What is common to those who describe the same records is the concepts of the records, with their
-algebra. A language is one reading of them, with its own words, its own order, and its own choice of what has a name, and its grammar is the algebra in that reading: the relations that
-make a text compact, and the part of a language that is taught. A translation goes through the concepts, and it is exact where two languages name alike. Mathematics is the reading in
-which every relation is stated, and it is one across languages. The assumption has a test with a number for an answer: the size of the algebra that the words of a text generate (SI).
-
-\subsection{The hidden concepts of a record}\label{sec:C-hidden}
-
-A record is made by concepts that act on a record that is held, and the game is always the same: to undo the concepts of a record, letter by letter, until the same held record is seen
-through every sample of a stream, and what is left is the background. With $Q^k$ the generators of the concepts that a learner knows, in their implementation on the record, $s_k(t)$
-their description for sample $t$, which we call its \textbf{frame}, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eq.~\eqref{eq:observation} is
+A record is made by concepts that act on a record that is held, and the frame is hidden. With $Q^k$ the generators of the concepts that a learner knows, acting on the record,
+$s_k(t)$ their frame for sample $t$, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eq.~\eqref{eq:observation} is
 \begin{equation}\label{eq:C-setting}
 z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j(t)+e_i(t),\qquad
 \bar z_j(t)=\big(e^{\tilde s_a(t)\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
 \end{equation}
 with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the background. The second says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
-description of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
-$\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still scene
-it is the scene, of which each record is a window. The concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we take it: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo
-solo in s\'e non circonscriva}, the best of artists has no concept that a single block does not hold within itself (\emph{Rime}, 151, first printed in~\cite{varchi1549}).
+frame of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
+$\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still
+scene it is the scene, of which each record is a window. The concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we
+take it: \emph{Non ha l'ottimo artista alcun concetto / c'un marmo solo in s\'e non circonscriva}, the best of artists has no concept that a single block does not hold within itself
+(\emph{Rime}, 151, first printed in~\cite{varchi1549}). The game is always the same: to undo the concepts of a record, letter by letter, until the same held record is seen through
+every sample of a stream, and what is left is the background. A record may be a sum of parts, each a held record of its own with its own concepts and frame; which part a sample
+is on is then one more thing to find, and a record whose part is not told is in a \textbf{mixed state} over its parts, a record whose part is told, by the sequence of a teacher, in
+a \textbf{pure state}. This is what a label is. In what follows a record has one part.
 
-Concepts are of three kinds, by what they do to what a record holds, and they are the three kinds of transformation of quantum mechanics. A \textbf{unitary concept} changes nothing of
-what the record holds: for a white background $e^{s_kQ^k}$ is an orthogonal matrix, and the background is left as it is; the shifts and the rotations of an image are of this kind. An
-\textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are; a gain and a dilation are of this kind. These two kinds are properties of the generator, read from
-its adjoint. A \textbf{selection concept}
-changes both: it carries a record to a part of it, one kind among several, one of a few labels, as a measurement does in quantum mechanics; what it selected is its outcome, and the
-rest of the record is on its other outcomes. A selection is not a generator and has no exponential to take: it is a projector, $A^2=A$, on the functions that an invariant selects. The three
-ask for different data. A unitary and an invertible concept carry a record into a record, so that the records themselves supply the pairs from which the concept is learned. What a
-selection carries a record to is shown, by the sequence of a teacher, and that is what a label is.
+With more than one concept there is one more thing to keep. The commutator of two generators is a generator, and a change of the order of two concepts leaves
+$[Q^k,Q^l]=Q^kQ^l-Q^lQ^k=f^{kl}{}_m\,Q^m$, with a sum over $m$, and the numbers $f$ are the same in every representation~\cite{olver1993}. They are the \textbf{algebra} of the
+concepts~\cite{hall2000}: for the two shifts and the turn of a plane, that the shifts commute and that the turn carries each shift into the other. The table is short, and it holds the
+products: for transformations that are not large, $e^{s_kQ^k}e^{s'_kQ^k}$ is a transformation of the same form, with amounts fixed by $s$, $s'$ and the $f$
+alone~\cite{chen1957,hall2000}. A concept kept as an operator is defined by these relations, as $p$ is by $[p,y]=1$, and its algebra is kept with it, as a part of what is learned.
+The relations can be found from the records, from what two concepts leave when they are applied in the two orders. They can also be told, as a rule is told by a teacher, and a
+relation that is told gives a concept that need not be learned: the second shift of the plane follows from the first, the turn, and one relation (SI). A path of frames is an ordered
+product of the exponentials of its steps, and what describes it whatever the representation is the iterated integrals of Chen~\cite{chen1957}, one for each word in the letters of
+the generators; the ordered product is the sum over the words of each integral times the generators of its letters, and its logarithm is one generator, which for generators closed
+under commutation is the $s_k(t)Q^k$ of Eq.~\eqref{eq:C-setting} (SI). A record is thus written as a line of text is, each letter a concept and the order of the letters part of
+what is said, and the frame of a record, with the part it is on, is what a word reads of it.
 
-Eq.~\eqref{eq:C-setting} writes a record as a \textbf{linear orthography}. Concepts in general do not commute: the steps of a frame compose in order, and a path of frames is an
-ordered product of the exponentials of its steps. What describes such a path whatever the implementation is known: the iterated integrals of Chen~\cite{chen1957},
-$\int ds_{k_1}\cdots ds_{k_p}$ taken over the instants of the path in their order, one for each word $k_1\dots k_p$ in the letters of the generators. They do not depend on the pace
-at which the path is run. The series that they form for a path followed by another is the product of the two series. And the ordered product is the sum over the words of each
-integral times the generators of its letters, multiplied in the order of the word, so that any implementation is a linear function of them; its logarithm is one generator, a
-combination of the $Q^k$ and of their commutators, which for generators closed under commutation is the $s_k(t)Q^k$ of Eq.~\eqref{eq:C-setting} (SI). A record is thus written as a
-line of text is, from one side to the other, each letter a concept and the order of the letters part of what is said. The words of an alphabet are the branches of a tree, each
-word continued by one more letter, and so are the concepts of a record.
+What the concepts of an algebra share is its \textbf{invariant}: a polynomial in the generators that commutes with every one of them, the same in every representation, for the
+motions of the plane the Laplacian $p_x^2+p_y^2$. With a value on a family of records the invariant is the \textbf{law} that the family obeys, the first of Eqs.~\eqref{eq:C-sine} for
+the sines of frequency $\omega$ under the shifts, and it belongs to the algebra and holds for every concept in it. The invariant is what makes the game worth playing. The orbit of
+one held record under the motions of the plane is a family of three parameters; the family on which the Laplacian has one value, $-k^2$, is every solution of the equation of
+Helmholtz at that wavenumber, and the orbit spans it: from one plane wave the shifts give every phase and the turn every direction, and their sums give the rest. A record that is a
+sum of parts on one orbit thus reaches a class of functions that grows with the number of its parts, with one law kept for all of them, and the sums over the values of the law reach
+every function, as a series of Fourier does. A \textbf{concept} is a letter of an alphabet, the generators of one algebra, known by the invariant that the alphabet keeps; and the
+alphabet is grown by the letters that keep its invariant. The two shifts of a plane leave six invariants of degree two, the turn added leaves two, the constant and the Laplacian,
+and a dilation added leaves the constant alone (SI): a letter that keeps the invariant cuts the numbers that a held record has to carry, from two to one for the turn, and a letter that
+does not keep it adds a number instead. The algebra that plays the game with the least to hold is the smallest one that keeps its invariant, and it is the one that the learner has
+reason to grow.
 
-In this tree the unitary and the invertible concepts are the trunk: they are undone on the records one after the other, each leaving its
-description, down to a record that is held and a background. A selection is a branching: after it the concepts go on, on what was selected, which has a frame of its own, to further
-selections. A branch ends on a leaf, where the record has been carried to a few numbers. A label of teaching tells which branch a sample is on, and the record is then in a
-\textbf{pure state}; a label that is not told is summed over, and the record is in a \textbf{mixed state}.
-
-Eq.~\eqref{eq:C-setting} read from right to left makes records. A record that is held, the generators and a path of frames give the true records of a stream, to which a draw of the
-background is added: the held record and the generators are given once, and each sample is then its description, a few numbers in the place of the $M$ of a record. A stream is kept,
-and a new one is made, from its description; and a selection read the other way, from an outcome that is asked for, returns the records of its branch.
-
-\subsection{The self-consistent game of knowledge}\label{sec:C-game}
+The algebra also says what two descriptions of the same records share. Two languages of the same concepts can differ in the order in which they write them, in the concepts that they
+take as basic, and in the numbers of their representation. The algebra fixes the map from one to the other: all of it for the order, all but its own symmetries for the choice of the
+basic concepts, and all but one number for a representation that does not split into smaller ones~\cite{hall2000}. For the plane the symmetries are the direction of the axes, the unit
+of length, the centre of the turn, and left and right. What the algebra leaves open is fixed by words that are told, or by the records, when both languages describe
+them~\cite{harnad1990}. We take the following as a working assumption for text. What is common to those who describe the same records is the concepts of the records, with their
+algebra. A language is one reading of them, with its own words, its own order, and its own choice of what has a name, and its grammar is the algebra in that reading: the relations that
+make a text compact, and the part of a language that is taught. A translation goes through the concepts, and it is exact where two languages name alike. Mathematics is the reading in
+which every relation is stated, and it is one across languages. The assumption has a test with a number for an answer: the size of the algebra that the words of a text generate (SI).
 
 A learner that undoes the concepts it knows is left with $\bar{\mathbf z}(t)$, which still changes from one sample to the next. To the first order the change is
 $\bar{\mathbf z}-\bar{\mathbf z}^0=\tilde s_a\tilde Q^a\bar{\mathbf z}^0$, a sum of generators acting on the record, one for each concept still to be learned; when what is left is no
@@ -347,9 +327,8 @@ frame,
 \begin{equation}\label{eq:C-prediction}
 (\hat{\mathbf s},\hat{\bar{\mathbf z}})=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;(\mathbf s,\bar{\mathbf z}),
 \end{equation}
-with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame: its description, and the held record it is read from. No
-sample is consulted. What is kept is the generators and the density of the records in the reference frame. The same relation read the other way, from a description that is asked for,
-returns the record that corresponds to it (SI).
+with $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)$ the posterior of the record over its frame and its record in the reference frame. No sample is consulted. What is kept is the
+generators and the density of the records in the reference frame. The same relation read the other way, from a frame that is asked for, returns the record that corresponds to it (SI).
 
 \subsection{The evidence as a concept for pure states}\label{sec:C-pure}
 

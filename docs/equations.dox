@@ -1,7 +1,7 @@
 /**
 \page equations Equations of the manuscript
 
-Built on 2026-12-14 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
+Built on 2026-12-15 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
 A comment in the code refers to a label of the manuscript as `\eq{C-closure}`, `\sec{C-steps}`,
 `\fig{memory}` or `\si{concepts}`, and the number below is what the reader sees. When the manuscript
 changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.
@@ -35,35 +35,35 @@ Label `eq:L-samples` of `games_of_concepts.tex`, page 4, in *First-principles le
 \subsection sec_concepts Section 3
 Label `sec:concepts` of `games_of_concepts.tex`, page 5, in *Learning by concepts*.
 
+\subsection sec_C-game Section 3.1
+Label `sec:C-game` of `games_of_concepts.tex`, page 6, in *The game*.
+
 \subsection sec_C-triad Section 3.1
-Label `sec:C-triad` of `games_of_concepts.tex`, page 6, in *Concepts, implementation, and description*.
+Label `sec:C-triad` of `games_of_concepts.tex`, page 6, in *The game*.
+
+\subsection sec_C-hidden Section 3.1
+Label `sec:C-hidden` of `games_of_concepts.tex`, page 6, in *The game*.
 
 \subsection eq_C-sine Eq. (6)
-Label `eq:C-sine` of `games_of_concepts.tex`, page 6, in *Concepts, implementation, and description*.
-
-\subsection sec_C-hidden Section 3.2
-Label `sec:C-hidden` of `games_of_concepts.tex`, page 7, in *The hidden concepts of a record*.
+Label `eq:C-sine` of `games_of_concepts.tex`, page 6, in *The game*.
 
 \subsection eq_C-setting Eq. (7)
-Label `eq:C-setting` of `games_of_concepts.tex`, page 7, in *The hidden concepts of a record*.
-
-\subsection sec_C-game Section 3.3
-Label `sec:C-game` of `games_of_concepts.tex`, page 8, in *The self-consistent game of knowledge*.
+Label `eq:C-setting` of `games_of_concepts.tex`, page 6, in *The game*.
 
 \subsection eq_C-evidence Eq. (8)
-Label `eq:C-evidence` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+Label `eq:C-evidence` of `games_of_concepts.tex`, page 8, in *The game*.
 
 \subsection eq_C-F Eq. (9)
-Label `eq:C-F` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+Label `eq:C-F` of `games_of_concepts.tex`, page 8, in *The game*.
 
 \subsection eq_C-prediction Eq. (10)
-Label `eq:C-prediction` of `games_of_concepts.tex`, page 9, in *The self-consistent game of knowledge*.
+Label `eq:C-prediction` of `games_of_concepts.tex`, page 9, in *The game*.
 
-\subsection sec_C-pure Section 3.4
+\subsection sec_C-pure Section 3.2
 Label `sec:C-pure` of `games_of_concepts.tex`, page 9, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-operator Eq. (11)
-Label `eq:C-operator` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
+Label `eq:C-operator` of `games_of_concepts.tex`, page 9, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-ground Eq. (12)
 Label `eq:C-ground` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
@@ -75,7 +75,7 @@ Label `eq:C-hf` of `games_of_concepts.tex`, page 10, in *The evidence as a conce
 Label `eq:C-limit` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-action Eq. (15)
-Label `eq:C-action` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
+Label `eq:C-action` of `games_of_concepts.tex`, page 10, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-lax Eq. (16)
 Label `eq:C-lax` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
@@ -84,10 +84,10 @@ Label `eq:C-lax` of `games_of_concepts.tex`, page 11, in *The evidence as a conc
 Label `eq:C-solitons` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-hartree Eq. (18)
-Label `eq:C-hartree` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
+Label `eq:C-hartree` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-kp Eq. (19)
-Label `eq:C-kp` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
+Label `eq:C-kp` of `games_of_concepts.tex`, page 11, in *The evidence as a concept for pure states*.
 
 \subsection eq_C-packet Eq. (20)
 Label `eq:C-packet` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
@@ -95,38 +95,38 @@ Label `eq:C-packet` of `games_of_concepts.tex`, page 12, in *The evidence as a c
 \subsection eq_C-bound Eq. (21)
 Label `eq:C-bound` of `games_of_concepts.tex`, page 12, in *The evidence as a concept for pure states*.
 
-\subsection sec_C-steps Section 3.5
-Label `sec:C-steps` of `games_of_concepts.tex`, page 13, in *The game, step by step*.
+\subsection sec_C-steps Section 3.3
+Label `sec:C-steps` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
 
 \subsection eq_C-closure Eq. (22)
 Label `eq:C-closure` of `games_of_concepts.tex`, page 13, in *The game, step by step*.
 
-\subsection sec_C-text Section 3.6
-Label `sec:C-text` of `games_of_concepts.tex`, page 14, in *Text*.
+\subsection sec_C-text Section 3.4
+Label `sec:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection eq_C-text Eq. (23)
 Label `eq:C-text` of `games_of_concepts.tex`, page 14, in *Text*.
 
 \subsection eq_C-word Eq. (24)
-Label `eq:C-word` of `games_of_concepts.tex`, page 15, in *Text*.
+Label `eq:C-word` of `games_of_concepts.tex`, page 14, in *Text*.
 
 \subsection eq_C-pairs Eq. (25)
-Label `eq:C-pairs` of `games_of_concepts.tex`, page 15, in *Text*.
+Label `eq:C-pairs` of `games_of_concepts.tex`, page 14, in *Text*.
 
-\subsection sec_C-mixed Section 3.7
+\subsection sec_C-mixed Section 3.5
 Label `sec:C-mixed` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
 \subsection eq_G-rho Eq. (26)
 Label `eq:G-rho` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
 \subsection eq_G-gibbs Eq. (27)
-Label `eq:G-gibbs` of `games_of_concepts.tex`, page 16, in *Mixed states*.
+Label `eq:G-gibbs` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
 \subsection eq_G-kinds Eq. (28)
 Label `eq:G-kinds` of `games_of_concepts.tex`, page 16, in *Mixed states*.
 
 \subsection eq_G-parts Eq. (29)
-Label `eq:G-parts` of `games_of_concepts.tex`, page 17, in *Mixed states*.
+Label `eq:G-parts` of `games_of_concepts.tex`, page 16, in *Mixed states*.
 
 \section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 15 labels
 

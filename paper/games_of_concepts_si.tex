@@ -265,6 +265,10 @@ the matrices on the functions $1,x,y$; the constants of structure~\cite{hall2000
 \emph{Small steps.} A turn by $\theta$ and a shift by $a$, in the two orders, end a shift $2a\sin(\theta/2)$ apart: $0.026$ pixel for $1.5^\circ$ and one pixel, $11.3$ pixels for
 $90^\circ$ and 8 pixels; for two steps of size $\varepsilon$ the order changes a share $0.577\,\varepsilon$ of the step.
 \emph{A relation that is told.} $p_y=-[J,p_x]$.
+\emph{The invariant, and the letters that keep it} (script \texttt{check\_invariants\_ladder.py}). Among the operators of degree at most two in $p$ with constant coefficients, those
+that commute with every letter: with the two shifts alone, all six; with the turn added, two, the constant and $p_x^2+p_y^2$; with the dilation added, the constant alone, since
+$[p_x^2+p_y^2,\,x\,p_x+y\,p_y]=2(p_x^2+p_y^2)$. Among the six affine motions of the plane (two shifts, the turn, the dilation, two shears) the ones that commute with the Laplacian are
+the two shifts and the turn, and no other: the turn is the one letter that keeps the invariant of the shifts.
 \emph{Two orders.} Written with every $p$ to the left, $x^ap^b=\sum_k(-1)^k\binom ak\binom bk\,k!\;p^{b-k}x^{a-k}$: $x^2p^2=p^2x^2-4px+2$ and $(xp)^2=x^2p^2+xp=p^2x^2-3px+1$; there and
 back returns the table.
 \emph{Two choices of the basic concepts.} Three operators that are a mixture $M$ of $J$, $p_x$, $p_y$, with $M$ unknown and the two tables of constants known. Computed in both and

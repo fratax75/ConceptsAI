@@ -17,7 +17,7 @@ namespace conceptsai {
 /// its exponential, \f$e^{sQ}\mathbf x=\Psi(s,\mathbf x)\f$; on a function the flow acts as a whole, \f$e^{sQ}f(\mathbf x)=f(\Psi(s,\mathbf x))\f$,
 /// with no point of it singled out. In the code a generator is a `PolynomialOperator` of degree one in \f$p\f$: \f$p\f$ for the
 /// shift, \f$x\,p_y-y\,p_x\f$ for the turn (\sec{C-triad}, \eq{C-sine}). A record is moved by concepts, \f$\mathbf z_t=e^{s_kQ^k}\bar{\mathbf z}\f$
-/// (\eq{C-setting}); the amounts \f$s_k\f$ are the description, the frame.
+/// (\eq{C-setting}); the amounts \f$s_k\f$ are the frame, what the game finds for each sample.
 ///
 /// **A concept is a letter of an algebra.** Several generators close under the bracket, \f$[Q_k,Q_l]=f_{kl}{}^mQ_m\f$, and what the
 /// letters of an algebra share is its invariant, the Casimir, a polynomial in the letters that commutes with every one of them

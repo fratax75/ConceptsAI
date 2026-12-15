@@ -1,4 +1,4 @@
-# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-14, 18:30)
+# ConceptsAI: plan for the code, and where everything stands (2026-12-09; last addition 2026-12-15, 13:30)
 
 This file is the starting point for a new chat. **From 2026-12-12 everything is in the user's repository `fratax75/ConceptsAI` on GitHub:** the code, the theory
 notes (`docs/theory/`), and the paper's package (`paper/`: manuscript, SI, references, figures, notes, reading lists, check scripts, the Python prototype, the
@@ -329,3 +329,10 @@ each sentence. More steps, each one under control.
 - **12-14, 17:00 (user).** Eq. 9: one sum over teaching and practice, the teacher giving temporal continuity and no frame. The pheromone rule is the
   learning of the alphabet, on images and on text alike (working paper §10.10). **To assess at `Implementation`:** the game in the straightened
   coordinates of one concept at a time (active alignment, no memory) against a basis in which the generator is diagonal.
+- **12-15, 13:30 (user's analysis of 12:20, "one game").** Eq. 6 (the frame given: the input of the function is the position on the orbit) and Eq. 7 (the
+  frame hidden) are one equation in two situations, and the game carries the first into the second: order the samples in time, learn the step of the
+  frame and the held record from the outputs alone, predict by the flow. The game is the constant of the theory. 3.1 to 3.3 merged into one subsection
+  *The game* (all three labels kept on it); selections are the parts of a record, the mixed states; the invariant is what makes the game worth playing
+  (the orbit spans the sector of the Casimir; the counts 6, 2, 1 of the ladder in the SI, script `check_invariants_ladder.py`); "description" and
+  $Q_{\rm mat}$ out of the text, the frame is what is learned. Working paper §11, `equation_check.md` §45. **Code unchanged** but for the Doxygen wording;
+  `Concept::implementation()` kept for `Implementation`. **Next:** the user reads `Algebra`.

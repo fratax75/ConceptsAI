@@ -1,0 +1,31 @@
+1. The Casimir of the shifts that the turn keeps.
+   With the shifts alone every polynomial in p_x, p_y commutes with both letters (an abelian algebra): p_x^2, p_x p_y, p_y^2 are all invariant.
+   [p_x^2, J] g = 0: False
+   [p_x p_y, J] g = 0: False
+   [p_y^2, J] g = 0: False
+   [p_x^2 + p_y^2, J] g = 0: True
+   -> adding the turn, only the Laplacian survives: it is the Casimir of the motions of the plane, p_x^2 + p_y^2.
+2. The next letter is one that keeps the Casimir: the centralizer of the Laplacian in the affine motions of the plane.
+   [Laplacian, p_x] g = 0
+   [Laplacian, p_y] g = 0
+   [Laplacian, J] g = 0
+   [Laplacian, D] g = 2*Derivative(g(x, y), (x, 2)) + 2*Derivative(g(x, y), (y, 2))
+   [Laplacian, S1 = x p_y + y p_x] g = 4*Derivative(g(x, y), x, y)
+   [Laplacian, S2 = x p_x - y p_y] g = 2*Derivative(g(x, y), (x, 2)) - 2*Derivative(g(x, y), (y, 2))
+   -> commute: p_x, p_y, J (the turn is the only letter left that keeps it); the dilation rescales it ([Lap, D] = 2 Lap: the Casimir
+      demoted to an amount); the shears break it. After the shifts, the turn is the unique next game that keeps the Casimir.
+3. The harmonic oscillator is the Casimir of the translations with its value.
+   on the line, the shifts of time, generator p = d/dt: the Casimir p^2 at the value -omega^2 is the oscillator,
+   solutions of (p^2 + omega^2) F = 0: C1*sin(t*Abs(omega)) + C2*cos(omega*t)
+   on the plane, the Casimir p_x^2 + p_y^2 at the value -k^2 is the Helmholtz equation of waves: (Lap + 2 k^2) cos(kx)cos(ky) = 0  (two plane waves of wavenumber k along x and y)
+4. The Heisenberg algebra [1, x, p] on the line has no Casimir but its centre: p^2 + x^2 is not one.
+   [p, x] g = g: True
+   [p^2 + x^2, x] g = 2*Derivative(g(x), x)   (not zero: 2 p g)
+   [p^2 + x^2, p] g = -2*x*g(x)   (not zero: -2 x g)
+   -> the oscillator p^2 + x^2 is the invariant of the shifts of time (its own flow conserves it), not of the Heisenberg letters.
+5. The invariants that remain along the ladder, among the polynomials of degree <= 2 in p with constant coefficients.
+   shifts      invariants: 6, spanned by (1 1), (1 p_x), (1 p_y), (1 p_x^2), (1 p_x p_y), (1 p_y^2)
+   + turn      invariants: 2, spanned by (1 1), (1 p_x^2 + 1 p_y^2)
+   + dilation  invariants: 1, spanned by (1 1)
+   affine      invariants: 1, spanned by (1 1)
+   -> 6 (all), then 2 (1 and the Laplacian), then 1 (the constant): the Laplacian is what the turn keeps and the dilation demotes.

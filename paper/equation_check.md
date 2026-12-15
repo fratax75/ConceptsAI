@@ -3451,3 +3451,30 @@ on the evidence with $\mathbf F$. Listed here so that none is forgotten.
 **16:47 (user): teaching gives no frame.** Eq. 9 is one sum, $\sum_t\ln p(\mathbf z_t)$ over teaching and practice alike, with the sentence "what a
 teacher gives is temporal continuity, a sequence ordered so that each frame is near the one before and the concept shown is easy to follow, and the
 frame itself stays to be found." Archive `archive/games_of_concepts_before_teaching_term_2026-12-14.tex`.
+
+## 45. One game (2026-12-15, user's analysis of 12:20): 3.1 to 3.3 merged, Eqs. 6 and 7 reconciled
+
+Archive `archive/games_of_concepts_before_one_game_2026-12-15.tex`. **The point (user):** Eq. 6 has its data on $s$ (the input of the function is
+the position on the orbit) and Eq. 7 on the record with the frame hidden; the game carries the first into the second, and it is the game, not
+the concept, that is the constant of the theory. **Section 3, opening:** "The other way is to turn the problem into a game that is the same for
+every task. A theory of learning needs something that does not change from one task to the next, as the predictor has its field equation; here
+it is the game, and the game is played on orbits." **One subsection, *The game*** (`sec:C-game`, with `sec:C-triad` and `sec:C-hidden` as further
+labels on it): the sine of Section 2 with the samples ordered in time, Eq. 6 (two parts), "the second says what the stream is: one value, held
+at $y_0$, moved by the shift by the amount $s(t)=y(t)-y_0$, the frame"; the game stated ("find, from the outputs in time, the step of the frame
+and the value that is held; the input is never formed"); the teacher; prediction as the flow by the frame; "it is the same for every task: what
+changes is the concept that moves the held record, and what is learned is the frame". The concept in the sense of Lie (Olver, as in §44), "a
+differential operator, the same for every function of its orbit and in every representation"; the two reversible kinds by the adjoint (the
+selection kind removed). Eq. 7 with the frame hidden, the held record, Michelangelo, "the game is always the same", the parts of a record and
+the mixed and pure states ("This is what a label is. In what follows a record has one part."). The algebra paragraph (as in §44, "in every
+representation" for "implementation"), Chen's integrals shortened into it, the frame with the part as what a word reads (the word
+"description" removed from the subsection; it stays in 3.6 until rewritten). **The invariant paragraph extended:** "The invariant is what makes
+the game worth playing": the orbit a family of three parameters, the sector of the Laplacian at $-k^2$ every solution of Helmholtz, spanned by
+the orbit with sums; the counts of invariants 6, 2, 1 along shifts, turn, dilation (SI, new lines in S4 *The algebra of the concepts*, script
+`theory_figures/check_invariants_ladder.py`, a copy of `docs/theory/check_casimir_as_pheromone.py`), "a letter that keeps the invariant cuts the
+numbers that a held record has to carry, from two to one for the turn", "the algebra that plays the game with the least to hold is the smallest
+one that keeps its invariant". The languages paragraph unchanged. The two steps, the evidence (Eq. 9 as of 16:47 of 12-14), the bound, the
+count of concepts and Eq. 11 unchanged but for "description" → "frame" in Eq. 11's sentence. The old subsections *Concepts, implementation, and
+description* and *The hidden concepts of a record* no longer exist; the linear orthography and the tree of branches are reduced to the two
+sentences on Chen and on the parts. **Code:** `Concept::implementation()` kept (the matrix of a generator on a basis, for `Implementation`);
+the word "description" replaced by "frame" in the Doxygen comments; `\eq{C-response}` repointed in `test_setup.cpp` and the main page. 22 and
+16 pages; no undefined reference, no overfull box.

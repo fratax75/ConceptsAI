@@ -19,9 +19,10 @@ The manuscript separates three things (\sec{C-triad}), and the code has one clas
   obeys (\f$p^2+\omega^2\f$ for the sines of \eq{C-sine}); the invariant belongs to the algebra, not to the letter. This is the
   class `Concept`.
 - Its **implementation** \f$Q_{\mathrm{mat}}\f$ is the generator written in a representation, numbers: the matrix that turns the
-  values of a record on a lattice, or in a basis (\eq{C-response}); what symmetry discovery and a trained network keep.
+  values of a record on a lattice, or in a basis (\eq{C-setting}); made from the concept when needed, not what is kept.
   This is the class `Implementation`.
-- Its **description** is the frame \f$s_k(t)\f$: which function of the concept a sample is, and along a stream a path.
+- Its **frame** \f$s_k(t)\f$ is what the game finds for each sample: where on its orbit the sample is, and along a stream a
+  path; a few numbers in the place of the \f$M\f$ of a record, and what a word reads of it.
 - With several concepts there is the **algebra**, their grammar: the constants of structure
   \f$[Q_k,Q_l]=f_{kl}{}^m Q_m\f$, whether the set closes, the standard form of a string of concepts, what does
   not depend on the alphabet, and the map between two alphabets (the end of \sec{C-triad}). This is the class `Algebra`.
