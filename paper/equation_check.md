@@ -3560,3 +3560,14 @@ it. Made to play noughts and crosses against itself, the machine found that some
 declined to play"; "to us it leaves a lesson, taken as it stands"; paragraphs separated by blank lines in place of `\\`. Archive
 `archive/games_of_concepts_before_SI_pointers_2026-12-15.tex`, `_si_`. Left as the user wrote them: "a game that is the same for every task while learning the concepts behind the
 data"; the link to the law of Fig. 1 removed from Section 3's first paragraph.
+
+**17:31 (user): no channel index, Eq. 2 lean, the explanation to the core.** Archive `archive/games_of_concepts_before_no_channel_2026-12-15.tex`, `_si_`. The channel index
+$o$ dropped everywhere in Section 2 and in SI S1–S3: targets $F_n$, "one number each, $n=1,\dots,B$; a target of several channels is as many targets" (each with its own
+field, SI); $\mathbf F=(F_1,\dots,F_B)$ bold for the vector of targets (was $\mathsf F_o$); the predictor $P(\mathbf y)$. The SI's S1–S3 converted from the old $(\mathbf y(t),F_o(t))$,
+$\sum_t$, $\mathcal K_{tt'}$, $\mu_o(t)$, $r_o(t)$, $V_t$, $p_t$ to $(\mathbf y_n,F_n)$, $\sum_n$, $\mathcal K_{nn'}$, $\mu_n$, $r_n$, $V_n$, $p_B$. Eq. 1 of the main text written
+with $\mathcal D$ for the diffusion, $[\mathcal D+\lambda(-\nabla^2)^m]P=\sum_n\mu_n\delta(\mathbf y-\mathbf y_n)$, $P(\mathbf y_n)=F_n$, so that $\Sigma_{ab}$ and $\bar p$ appear in the SI only
+($\mathcal A=\mathcal D+\lambda(-\nabla^2)^m$ there); Eq. 2 reduced to $\hat\theta=\arg\max_\theta\ln p(\mathbf F|\theta)$, $\theta=(m,\lambda)$, the evidence's form in the SI. The
+explanation after the equations keeps only what they show: $P$, $\mathcal D$ (a diffusion measured on the fixed points: the density of the set and the size of the neighbourhood
+each stands for), $\lambda$ and $m$ with the reason for $m>N/2$, the $\mu_n$ set by the values, "the approach is self-consistent: ... the two constants are those that make the
+evidence largest ... and the fixed points fix them; the steps are in the SI", what is kept, linear and elliptic, a single solution; the Green's function and the covariance
+dropped from the text. The summation convention moved to Section 3 at Eq. 5, its first use. The stale $A_o$, $R^k$ of 3.7 stay for the library game. 21 and 15 pages; logs clean.

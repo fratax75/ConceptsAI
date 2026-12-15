@@ -81,7 +81,7 @@ Label `eq:C-solitons` of `games_of_concepts.tex`, page 10, in *Solving the game 
 Label `eq:C-hartree` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
 \subsection eq_C-kp Eq. (17)
-Label `eq:C-kp` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
+Label `eq:C-kp` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
 \subsection eq_C-packet Eq. (18)
 Label `eq:C-packet` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
@@ -96,7 +96,7 @@ Label `sec:C-steps` of `games_of_concepts.tex`, page 11, in *The game, step by s
 Label `eq:C-closure` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
 
 \subsection sec_C-text Section 3.3
-Label `sec:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
+Label `sec:C-text` of `games_of_concepts.tex`, page 12, in *Text*.
 
 \subsection eq_C-text Eq. (21)
 Label `eq:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
@@ -105,7 +105,7 @@ Label `eq:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
 Label `eq:C-word` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection eq_C-pairs Eq. (23)
-Label `eq:C-pairs` of `games_of_concepts.tex`, page 14, in *Text*.
+Label `eq:C-pairs` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection sec_C-mixed Section 3.4
 Label `sec:C-mixed` of `games_of_concepts.tex`, page 14, in *Mixed states*.
@@ -155,7 +155,7 @@ Label `si:law` of `games_of_concepts_si.tex`, page 4, in *The law of the samples
 Label `si:eq:modes` of `games_of_concepts_si.tex`, page 4, in *The derivation*.
 
 \subsection si_eq_tail Eq. (S14)
-Label `si:eq:tail` of `games_of_concepts_si.tex`, page 4, in *The derivation*.
+Label `si:eq:tail` of `games_of_concepts_si.tex`, page 5, in *The derivation*.
 
 \subsection si_oscillation Section S3
 Label `si:oscillation` of `games_of_concepts_si.tex`, page 5, in *The predictor as the interpolation of least oscillation*.
