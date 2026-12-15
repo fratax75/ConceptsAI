@@ -46,9 +46,10 @@
 \section{The predictor as a field}\label{si:predictor}
 
 This section derives the field equation and the evidence of Eqs.~\eqref{M-eq:L-field} and~\eqref{M-eq:L-theta} of the main text, in the order of the construction: the error of a predictor over the
-inputs, the fixed points and their clouds, the energy that the predictor minimises, the equation, the evidence, and the measure of the clouds. The predictor is $P(\mathbf y)$, the fixed
-points are $(\mathbf y_n,F_n)$, $n=1,\dots,B$, exact, one target each (a target of several channels is as many targets, each with its own field), and $\partial^a=\partial/\partial y_a$; a
-repeated index, once up and once down, is summed, and "sample" below is a fixed point.
+inputs, the fixed points and their clouds, the energy that the predictor minimises, the equation, the evidence, and the measure of the clouds. The predictor $\mathbf P(\mathbf y)$ has
+the channels of the targets $\mathsf F_n$, $n=1,\dots,B$, exact; each channel obeys the equations below on its own, with the same constants, and the evidence is the sum over the
+channels, so the derivation is written for one channel, $P(\mathbf y)$ and $F_n$, with $\mathsf F=(F_1,\dots,F_B)^\top$ the vector of its targets over the fixed points.
+$\partial^a=\partial/\partial y_a$; a repeated index, once up and once down, is summed, and "sample" below is a fixed point.
 
 \paragraph{The error and its force.} The mean error of a predictor over the distribution $p(\mathbf y)$ of the inputs, and its functional derivative, the force on the predictor at each input, are
 \begin{equation}\label{si:eq:L-error}
@@ -95,9 +96,9 @@ which is Eq.~\eqref{M-eq:L-field} of the main text: $\mathcal D$ a diffusion who
 samples, the smoothness term, and sources at the samples whose strengths the targets set. The operator $\mathcal A$ is symmetric and positive, with $E[P]=\frac12\int P\,\mathcal A\,P\,d\mathbf y$. With $G_{\mathcal A}$ its Green's function, $\mathcal A\,G_{\mathcal A}(\cdot,\mathbf y')=\delta(\cdot-\mathbf y')$, the
 predictor is the sum of the fields of its sources,
 \begin{equation}
-P(\mathbf y)=\sum_n\mu_n\,G_{\mathcal A}(\mathbf y,\mathbf y_n),\qquad \boldsymbol\mu=\mathcal K^{-1}\mathbf F,\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}),
+P(\mathbf y)=\sum_n\mu_n\,G_{\mathcal A}(\mathbf y,\mathbf y_n),\qquad \boldsymbol\mu=\mathcal K^{-1}\mathsf F,\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}),
 \end{equation}
-with $\mathbf F=(F_1,\dots,F_B)^\top$ the targets, the constraints fixing the strengths. Two quantities are left open, the degree $m$ and the strength $\lambda$ of the smoothness term,
+the constraints fixing the strengths. Two quantities are left open, the degree $m$ and the strength $\lambda$ of the smoothness term,
 $\theta=(m,\lambda)$. The descent of $E$ under the constraints is a diffusion with sources at the samples, of which the field equation is the stationary state.
 
 \paragraph{The evidence.} Before the targets are seen the predictor is a random function, with the prior of Boltzmann, $p(P)\propto\exp(-\beta E[P])$, a Gaussian measure on the fields of
@@ -108,11 +109,11 @@ zero mean and covariance $(\beta\mathcal A)^{-1}$: its value between two inputs 
 and at the samples the vector of the values of the field is Gaussian of covariance $\mathcal K/\beta$. The targets are these values, exactly, so that the targets with the field integrated out
 are Gaussian of zero mean and covariance $\mathcal K/\beta$,
 \begin{equation}
-\ln p(\mathbf F\,|\,\theta,\beta)=-\frac\beta2\,\mathbf F^\top\mathcal K^{-1}\mathbf F-\frac12\ln\det\mathcal K+\frac B2\ln\beta-\frac B2\ln2\pi .
+\ln p(\mathsf F\,|\,\theta,\beta)=-\frac\beta2\,\mathsf F^\top\mathcal K^{-1}\mathsf F-\frac12\ln\det\mathcal K+\frac B2\ln\beta-\frac B2\ln2\pi .
 \end{equation}
-The inverse temperature $\beta$ is the scale of the prior, and its maximum is in closed form, $\hat\beta=B/\mathbf F^\top\mathcal K^{-1}\mathbf F$; with it,
+The inverse temperature $\beta$ is the scale of the prior, and its maximum is in closed form, $\hat\beta=B/\mathsf F^\top\mathcal K^{-1}\mathsf F$; with it,
 \begin{equation}\label{si:eq:evidence}
-\ln p(\mathbf F\,|\,\theta)=-\frac B2\ln\big(\mathbf F^\top\mathcal K^{-1}\mathbf F\big)-\frac12\ln\det\mathcal K+\frac B2\Big(\ln\frac B{2\pi}-1\Big),\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}) ,
+\ln p(\mathsf F\,|\,\theta)=-\frac B2\ln\big(\mathsf F^\top\mathcal K^{-1}\mathsf F\big)-\frac12\ln\det\mathcal K+\frac B2\Big(\ln\frac B{2\pi}-1\Big),\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}) ,
 \end{equation}
 which is the evidence that Eq.~\eqref{M-eq:L-theta} of the main text maximises, with the constant written out (checked on a periodic case, script \texttt{check\_noise\_free\_predictor.py}: the field takes the targets to
 $10^{-11}$, has the least energy among twenty interpolants tried, and the profiled evidence equals the maximum over $\beta$ found numerically). Its maximum over $\lambda$ is where the derivative vanishes, with $\partial\mathcal K/\partial\lambda$ from the derivative of the

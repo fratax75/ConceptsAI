@@ -64,8 +64,8 @@ The question that Jordan and Mitchell set beside the applications is still open:
 \section{The complexity of learning}\label{sec:predictor}
 
 In the imitation game of Turing a machine is judged by how well its answers pass for those of a person~\cite{turing1950}. Taken as the definition of learning, which we do, it says
-that a learner is judged on a set of pairs, a question and the answer that passes: inputs $\mathbf y_n$ of $N$ components, the keys, and targets $F_n$, the values, one number
-each, $n=1,\dots,B$, exact, as if measured with no error; a target of several channels is as many targets. Whatever the learner is asked among them, it answers with the value: the pairs are its \textbf{fixed points}, and what it
+that a learner is judged on a set of pairs, a question and the answer that passes: inputs $\mathbf y_n$ of $N$ components, the keys, and targets $\mathbf F_n$ of $L$ channels, the
+values, $n=1,\dots,B$, exact, as if measured with no error. Whatever the learner is asked among them, it answers with the value: the pairs are its \textbf{fixed points}, and what it
 is judged on is what it returns away from them. Learning with a predictor is an imitation game, and the imitation is not a repetition: it is the making of a model held to its
 fixed points.
 
@@ -81,17 +81,17 @@ derivatives, the scale of the prior fixed by the evidence, and the Gaussian fiel
 priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
 From $B$ fixed points the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes its constants,
 \begin{equation}\label{eq:L-field}
-\Big[\mathcal D+\lambda\,(-\nabla^2)^m\Big]P(\mathbf y)=\sum_{n=1}^{B}\mu_n\,\delta(\mathbf y-\mathbf y_n),\qquad P(\mathbf y_n)=F_n,
+\Big[\mathcal D+\lambda\,(-\nabla^2)^m\Big]\mathbf P(\mathbf y)=\sum_{n=1}^{B}\boldsymbol\mu_n\,\delta(\mathbf y-\mathbf y_n),\qquad \mathbf P(\mathbf y_n)=\mathbf F_n,
 \end{equation}
 \begin{equation}\label{eq:L-theta}
-\hat\theta=\arg\max_{\theta}\ln p(\mathbf F\,|\,\theta),\qquad \theta=(m,\lambda).
+\hat\theta=\arg\max_{\theta}\ln p(\mathbf F_1,\dots,\mathbf F_B\,|\,\theta),\qquad \theta=(m,\lambda).
 \end{equation}
-$P(\mathbf y)$ is the predictor, the field. $\mathcal D$ is a diffusion whose coefficients are measured on the fixed points: the density of the set, and the size of the
+$\mathbf P(\mathbf y)$ is the predictor, a field with the channels of the targets, each obeying the equation on its own. $\mathcal D$ is a diffusion whose coefficients are measured on the fixed points: the density of the set, and the size of the
 neighbourhood that each fixed point stands for. $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the fixed points do not resolve: a point
 source has a finite field only if the energy of the derivatives has a degree $m>N/2$, which the diffusion gives for one component and not for more, and the orders beyond are
-supplied by the smoothness term, as in Bayesian field theory. The $\mu_n$ are the strengths of the sources, and the values at the fixed points set them. The approach is
-self-consistent: with $\mathbf F=(F_1,\dots,F_B)$ the targets, the two constants are those that make the evidence largest, the probability of the targets given the constants
-with the field integrated out, and the fixed points fix them; the steps are in the SI. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and two
+supplied by the smoothness term, as in Bayesian field theory. The $\boldsymbol\mu_n$ are the strengths of the sources, and the values at the fixed points set them. The approach is
+self-consistent: the two constants are those that make the evidence largest, the probability of the targets given the constants with the field integrated out, and the fixed
+points fix them; the steps are in the SI. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and two
 constants. The equation is linear in the field and elliptic, with sources at the fixed points, and it has a single solution.
 
 The field equation sets how many fixed points the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a

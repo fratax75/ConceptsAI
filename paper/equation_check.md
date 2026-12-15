@@ -3571,3 +3571,8 @@ explanation after the equations keeps only what they show: $P$, $\mathcal D$ (a 
 each stands for), $\lambda$ and $m$ with the reason for $m>N/2$, the $\mu_n$ set by the values, "the approach is self-consistent: ... the two constants are those that make the
 evidence largest ... and the fixed points fix them; the steps are in the SI", what is kept, linear and elliptic, a single solution; the Green's function and the covariance
 dropped from the text. The summation convention moved to Section 3 at Eq. 5, its first use. The stale $A_o$, $R^k$ of 3.7 stay for the library game. 21 and 15 pages; logs clean.
+
+**17:41 (user): the channels kept, as bold vectors per sample.** Targets $\mathbf F_n$ of $L$ channels; the predictor $\mathbf P(\mathbf y)$ "a field with the channels of the
+targets, each obeying the equation on its own"; Eq. 1 with $\mathbf P$, $\boldsymbol\mu_n$, $\mathbf F_n$; Eq. 2 the evidence of $\mathbf F_1,\dots,\mathbf F_B$. SI S1: the head says
+each channel obeys the equations on its own with the same constants and the evidence sums over the channels, so the derivation is written for one channel, $P$, $F_n$, with
+$\mathsf F=(F_1,\dots,F_B)^\top$ the vector over the fixed points (sans-serif, to keep bold for the channels). Archive `archive/games_of_concepts_before_bold_channels_2026-12-15.tex`, `_si_`.

@@ -349,3 +349,4 @@ each sentence. More steps, each one under control.
   stay uncited). Section 3 *The learner of the game of concepts*; records defined at Eq. 7; teaching and practice defined in the game. `equation_check.md` §47.
 - **12-15, 17:45 (user).** The SI pointed to by paragraph at each use (`\SIpar{key}`, labels on the S4 paragraphs), no pointer at a section's head; the introduction's first paragraph fixed; the user's revision of Section 3's opening kept. `equation_check.md` §47 (end).
 - **12-15, 18:10 (user).** No channel index: targets $F_n$, $\mathbf F$ bold; SI S1–S3 in the index $n$; Eq. 1 with $\mathcal D$, Eq. 2 the argmax alone; the explanation to the core, the reader focused on Eq. 3.
+- **12-15, 18:20 (user).** The channels kept: $\mathbf F_n$ bold per sample, $\mathbf P$ the field with the channels; the SI derives one channel with $\mathsf F$ the vector over the fixed points.

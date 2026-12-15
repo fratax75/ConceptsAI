@@ -60,7 +60,7 @@ Label `sec:C-pure` of `games_of_concepts.tex`, page 8, in *Solving the game for 
 Label `eq:C-operator` of `games_of_concepts.tex`, page 8, in *Solving the game for pure states*.
 
 \subsection eq_C-ground Eq. (10)
-Label `eq:C-ground` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
+Label `eq:C-ground` of `games_of_concepts.tex`, page 8, in *Solving the game for pure states*.
 
 \subsection eq_C-hf Eq. (11)
 Label `eq:C-hf` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
@@ -161,7 +161,7 @@ Label `si:eq:tail` of `games_of_concepts_si.tex`, page 5, in *The derivation*.
 Label `si:oscillation` of `games_of_concepts_si.tex`, page 5, in *The predictor as the interpolation of least oscillation*.
 
 \subsection si_concepts Section S4
-Label `si:concepts` of `games_of_concepts_si.tex`, page 5, in *Learning as a game of concepts*.
+Label `si:concepts` of `games_of_concepts_si.tex`, page 6, in *Learning as a game of concepts*.
 
 \subsection si_par_response Section S4
 Label `si:par:response` of `games_of_concepts_si.tex`, page 6, in *The form of the response*.
@@ -173,7 +173,7 @@ Label `si:par:algebra` of `games_of_concepts_si.tex`, page 6, in *The algebra of
 Label `si:par:path` of `games_of_concepts_si.tex`, page 7, in *The description of a path*.
 
 \subsection si_par_evidence Section S4
-Label `si:par:evidence` of `games_of_concepts_si.tex`, page 7, in *The evidence and its bound*.
+Label `si:par:evidence` of `games_of_concepts_si.tex`, page 8, in *The evidence and its bound*.
 
 \subsection si_eq_C-stationarity Eq. (S21)
 Label `si:eq:C-stationarity` of `games_of_concepts_si.tex`, page 8, in *The evidence and its bound*.
@@ -197,7 +197,7 @@ Label `si:par:steps` of `games_of_concepts_si.tex`, page 10, in *Small steps*.
 Label `si:par:action` of `games_of_concepts_si.tex`, page 10, in *The action*.
 
 \subsection si_par_bound Section S4
-Label `si:par:bound` of `games_of_concepts_si.tex`, page 10, in *The bound of a stream*.
+Label `si:par:bound` of `games_of_concepts_si.tex`, page 11, in *The bound of a stream*.
 
 \subsection si_par_one Section S4
 Label `si:par:one` of `games_of_concepts_si.tex`, page 11, in *One frame parameter*.
