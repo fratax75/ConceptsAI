@@ -2,15 +2,18 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
-\citation{zakai1969}
-\citation{kac1949}
-\citation{kpz1986}
-\citation{schrodinger1931}
-\citation{krajenbrink2021}
+\citation{wargames1983}
+\citation{jordan2015}
+\citation{lecun2015}
+\citation{wang2023}
+\citation{jordan2015}
+\citation{amodei2018}
+\citation{sevilla2022}
+\citation{moore1965}
+\citation{moore1975}
 \@writefile{toc}{\contentsline {section}{Notation}{2}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {1}The goal and the setting}{2}{section.1}\protected@file@percent }
-\newlabel{sec:goal}{{1}{2}{The goal and the setting}{section.1}{}}
-\newlabel{eq:observation}{{1}{2}{The goal and the setting}{equation.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:goal}{{1}{2}{Introduction}{section.1}{}}
 \citation{lee2021}
 \citation{haochen2021}
 \citation{bialek1996}
@@ -27,11 +30,12 @@
 \citation{mackay1992}
 \citation{lindgren2011}
 \citation{turing1950}
-\@writefile{toc}{\contentsline {section}{\numberline {2}First-principles learning from fixed points}{3}{section.2}\protected@file@percent }
-\newlabel{sec:predictor}{{2}{3}{First-principles learning from fixed points}{section.2}{}}
-\newlabel{eq:response}{{2}{3}{First-principles learning from fixed points}{equation.2.2}{}}
-\newlabel{eq:L-field}{{3}{3}{First-principles learning from fixed points}{equation.2.3}{}}
-\newlabel{eq:L-theta}{{4}{3}{First-principles learning from fixed points}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}The complexity of learning}{3}{section.2}\protected@file@percent }
+\newlabel{sec:predictor}{{2}{3}{The complexity of learning}{section.2}{}}
+\newlabel{eq:response}{{1}{3}{The complexity of learning}{equation.2.1}{}}
+\newlabel{eq:L-field}{{2}{3}{The complexity of learning}{equation.2.2}{}}
+\newlabel{eq:L-theta}{{3}{3}{The complexity of learning}{equation.2.3}{}}
+\newlabel{eq:L-samples}{{4}{3}{The complexity of learning}{equation.2.4}{}}
 \citation{yangbarron1999}
 \citation{kolmogorov1959}
 \citation{sharma2022}
@@ -47,7 +51,6 @@
 \citation{pope2021}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces What the law of the samples of a predictor, Eq.~\eqref  {eq:L-samples}, asks of the tasks of practice. (a) The exponents $\alpha $ of the learning curves of deep networks, error $\propto B^{-\alpha }$, measured in~\cite  {hestness2017}; bars, the factor $2^{1/\alpha }$ by which the samples must grow to halve the error; right-hand axis, the time that factor takes at one doubling of the memory every two years. (b) The complexity gained against time, one bit for each doubling of what is kept: at the doubling time of the number of parameters of language models, 4 to 8 months~\cite  {sevilla2022} (band), and at that of Moore's law, two years (line) (script \texttt  {make\_fig\_memory.py}).}}{4}{figure.1}\protected@file@percent }
 \newlabel{fig:memory}{{1}{4}{What the law of the samples of a predictor, Eq.~\eqref {eq:L-samples}, asks of the tasks of practice. (a) The exponents $\alpha $ of the learning curves of deep networks, error $\propto B^{-\alpha }$, measured in~\cite {hestness2017}; bars, the factor $2^{1/\alpha }$ by which the samples must grow to halve the error; right-hand axis, the time that factor takes at one doubling of the memory every two years. (b) The complexity gained against time, one bit for each doubling of what is kept: at the doubling time of the number of parameters of language models, 4 to 8 months~\cite {sevilla2022} (band), and at that of Moore's law, two years (line) (script \texttt {make\_fig\_memory.py})}{figure.1}{}}
-\newlabel{eq:L-samples}{{5}{4}{First-principles learning from fixed points}{equation.2.5}{}}
 \citation{moore1965}
 \citation{moore1975}
 \citation{amodei2018}
@@ -59,37 +62,41 @@
 \newlabel{sec:C-game}{{3}{5}{Learning as a game of concepts}{section.3}{}}
 \newlabel{sec:C-triad}{{3}{5}{Learning as a game of concepts}{section.3}{}}
 \newlabel{sec:C-hidden}{{3}{5}{Learning as a game of concepts}{section.3}{}}
+\citation{zakai1969}
+\citation{kac1949}
+\citation{kpz1986}
+\citation{schrodinger1931}
+\citation{krajenbrink2021}
 \citation{olver1993}
+\newlabel{eq:observation}{{5}{6}{Learning as a game of concepts}{equation.3.5}{}}
+\newlabel{eq:C-sine}{{6}{6}{Learning as a game of concepts}{equation.3.6}{}}
 \citation{varchi1549}
 \citation{olver1993}
 \citation{hall2000}
 \citation{chen1957}
 \citation{hall2000}
 \citation{chen1957}
-\newlabel{eq:C-sine}{{6}{6}{Learning as a game of concepts}{equation.3.6}{}}
-\newlabel{eq:C-setting}{{7}{6}{Learning as a game of concepts}{equation.3.7}{}}
+\newlabel{eq:C-setting}{{7}{7}{Learning as a game of concepts}{equation.3.7}{}}
 \citation{hall2000}
 \citation{harnad1990}
 \citation{friston2010}
 \citation{dayan1995}
 \citation{kullback1951}
-\citation{friston2010}
 \newlabel{eq:C-evidence}{{8}{8}{Learning as a game of concepts}{equation.3.8}{}}
 \newlabel{eq:C-F}{{9}{8}{Learning as a game of concepts}{equation.3.9}{}}
+\citation{friston2010}
 \citation{bayes1763}
 \citation{zakai1969}
 \citation{feynman1948}
 \citation{kac1949}
 \citation{parisi1990}
 \citation{mezardparisi1991}
-\citation{hellmann1937}
-\citation{feynman1939}
 \newlabel{eq:C-prediction}{{10}{9}{Learning as a game of concepts}{equation.3.10}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Solving the game for pure states}{9}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:C-pure}{{3.1}{9}{Solving the game for pure states}{subsection.3.1}{}}
 \newlabel{eq:C-operator}{{11}{9}{Solving the game for pure states}{equation.3.11}{}}
-\newlabel{eq:C-ground}{{12}{9}{Solving the game for pure states}{equation.3.12}{}}
-\newlabel{eq:C-hf}{{13}{9}{Solving the game for pure states}{equation.3.13}{}}
+\citation{hellmann1937}
+\citation{feynman1939}
 \citation{schrodinger1931}
 \citation{schrodinger1926}
 \citation{nelson1966}
@@ -99,55 +106,53 @@
 \citation{bornjordan1925}
 \citation{zambrini1986}
 \citation{aharonov1964}
+\newlabel{eq:C-ground}{{12}{10}{Solving the game for pure states}{equation.3.12}{}}
+\newlabel{eq:C-hf}{{13}{10}{Solving the game for pure states}{equation.3.13}{}}
+\newlabel{eq:C-limit}{{14}{10}{Solving the game for pure states}{equation.3.14}{}}
+\newlabel{eq:C-action}{{15}{10}{Solving the game for pure states}{equation.3.15}{}}
 \citation{lax1968}
 \citation{ggkm1967}
 \citation{korteweg1895}
 \citation{kay1956}
-\newlabel{eq:C-limit}{{14}{10}{Solving the game for pure states}{equation.3.14}{}}
-\newlabel{eq:C-action}{{15}{10}{Solving the game for pure states}{equation.3.15}{}}
-\newlabel{eq:C-lax}{{16}{10}{Solving the game for pure states}{equation.3.16}{}}
 \citation{manakov1976}
 \citation{taimanov2022}
 \citation{hartree1928}
 \citation{kadomtsev1970}
 \citation{boiti2011}
-\citation{epstein1961}
-\citation{hirschfelder1960}
+\newlabel{eq:C-lax}{{16}{11}{Solving the game for pure states}{equation.3.16}{}}
 \newlabel{eq:C-solitons}{{17}{11}{Solving the game for pure states}{equation.3.17}{}}
 \newlabel{eq:C-hartree}{{18}{11}{Solving the game for pure states}{equation.3.18}{}}
-\newlabel{eq:C-kp}{{19}{11}{Solving the game for pure states}{equation.3.19}{}}
-\newlabel{eq:C-packet}{{20}{11}{Solving the game for pure states}{equation.3.20}{}}
+\citation{epstein1961}
+\citation{hirschfelder1960}
 \citation{friston2010}
+\newlabel{eq:C-kp}{{19}{12}{Solving the game for pure states}{equation.3.19}{}}
+\newlabel{eq:C-packet}{{20}{12}{Solving the game for pure states}{equation.3.20}{}}
+\newlabel{eq:C-bound}{{21}{12}{Solving the game for pure states}{equation.3.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The game, step by step}{12}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:C-steps}{{3.2}{12}{The game, step by step}{subsection.3.2}{}}
 \citation{nishimori1981}
 \citation{iba1999}
 \citation{zdeborova2016}
 \citation{dempster1977}
 \citation{baum1970}
 \citation{neal1998}
-\newlabel{eq:C-bound}{{21}{12}{Solving the game for pure states}{equation.3.21}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The game, step by step}{12}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:C-steps}{{3.2}{12}{The game, step by step}{subsection.3.2}{}}
-\newlabel{eq:C-closure}{{22}{12}{The game, step by step}{equation.3.22}{}}
 \citation{zdeborova2016}
 \citation{vong2024}
 \citation{harnad1990}
 \citation{vong2024}
+\newlabel{eq:C-closure}{{22}{13}{The game, step by step}{equation.3.22}{}}
 \citation{arora2016}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Text}{13}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:C-text}{{3.3}{13}{Text}{subsection.3.3}{}}
-\newlabel{eq:C-text}{{23}{13}{Text}{equation.3.23}{}}
 \citation{vendler1957}
 \citation{gardenfors2012}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Text}{14}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:C-text}{{3.3}{14}{Text}{subsection.3.3}{}}
+\newlabel{eq:C-text}{{23}{14}{Text}{equation.3.23}{}}
+\newlabel{eq:C-word}{{24}{14}{Text}{equation.3.24}{}}
 \citation{kalman1960}
 \citation{arora2016}
 \citation{vonneumann1927}
 \citation{landau1927}
 \citation{aharonov1964}
-\newlabel{eq:C-word}{{24}{14}{Text}{equation.3.24}{}}
-\newlabel{eq:C-pairs}{{25}{14}{Text}{equation.3.25}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Mixed states}{14}{subsection.3.4}\protected@file@percent }
-\newlabel{sec:C-mixed}{{3.4}{14}{Mixed states}{subsection.3.4}{}}
-\newlabel{eq:G-rho}{{26}{14}{Mixed states}{equation.3.26}{}}
 \citation{mezardparisi1991}
 \citation{derridaspohn1988}
 \citation{alspach1972}
@@ -155,94 +160,102 @@
 \citation{halperin1966}
 \citation{zittartz1966}
 \citation{yaida2016}
+\newlabel{eq:C-pairs}{{25}{15}{Text}{equation.3.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Mixed states}{15}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:C-mixed}{{3.4}{15}{Mixed states}{subsection.3.4}{}}
+\newlabel{eq:G-rho}{{26}{15}{Mixed states}{equation.3.26}{}}
 \newlabel{eq:G-gibbs}{{27}{15}{Mixed states}{equation.3.27}{}}
 \newlabel{eq:G-kinds}{{28}{16}{Mixed states}{equation.3.28}{}}
 \newlabel{eq:G-parts}{{29}{16}{Mixed states}{equation.3.29}{}}
 \bibstyle{unsrt}
 \bibdata{references}
-\bibcite{zakai1969}{1}
-\bibcite{kac1949}{2}
-\bibcite{kpz1986}{3}
-\bibcite{schrodinger1931}{4}
-\bibcite{krajenbrink2021}{5}
-\bibcite{lee2021}{6}
-\bibcite{haochen2021}{7}
-\bibcite{bialek1996}{8}
-\bibcite{lemm1999}{9}
-\bibcite{lemm2003}{10}
-\bibcite{nemenman2002}{11}
-\bibcite{periwal1997}{12}
-\bibcite{ensslin2009}{13}
-\bibcite{ensslin2011}{14}
-\bibcite{nadler2009}{15}
-\bibcite{zhou2011}{16}
-\bibcite{bishop1995}{17}
-\bibcite{chapelle2001}{18}
-\bibcite{mackay1992}{19}
-\bibcite{lindgren2011}{20}
-\bibcite{turing1950}{21}
-\bibcite{yangbarron1999}{22}
-\bibcite{kolmogorov1959}{23}
-\bibcite{sharma2022}{24}
-\bibcite{bahri2024}{25}
-\bibcite{hestness2017}{26}
-\bibcite{sevilla2022}{27}
-\bibcite{spigler2020}{28}
-\bibcite{pope2021}{29}
-\bibcite{moore1965}{30}
-\bibcite{moore1975}{31}
-\bibcite{amodei2018}{32}
-\bibcite{vaswani2017}{33}
-\bibcite{geva2021}{34}
-\bibcite{olver1993}{35}
-\bibcite{varchi1549}{36}
-\bibcite{hall2000}{37}
-\bibcite{chen1957}{38}
-\bibcite{harnad1990}{39}
-\bibcite{friston2010}{40}
-\bibcite{dayan1995}{41}
-\bibcite{kullback1951}{42}
-\bibcite{bayes1763}{43}
-\bibcite{feynman1948}{44}
-\bibcite{parisi1990}{45}
-\bibcite{mezardparisi1991}{46}
-\bibcite{hellmann1937}{47}
-\bibcite{feynman1939}{48}
-\bibcite{schrodinger1926}{49}
-\bibcite{nelson1966}{50}
-\bibcite{zambrini1986}{51}
-\bibcite{born1926}{52}
-\bibcite{heisenberg1925}{53}
-\bibcite{bornjordan1925}{54}
-\bibcite{aharonov1964}{55}
-\bibcite{lax1968}{56}
-\bibcite{ggkm1967}{57}
-\bibcite{korteweg1895}{58}
-\bibcite{kay1956}{59}
-\bibcite{manakov1976}{60}
-\bibcite{taimanov2022}{61}
-\bibcite{hartree1928}{62}
-\bibcite{kadomtsev1970}{63}
-\bibcite{boiti2011}{64}
-\bibcite{epstein1961}{65}
-\bibcite{hirschfelder1960}{66}
-\bibcite{nishimori1981}{67}
-\bibcite{iba1999}{68}
-\bibcite{zdeborova2016}{69}
-\bibcite{dempster1977}{70}
-\bibcite{baum1970}{71}
-\bibcite{neal1998}{72}
-\bibcite{vong2024}{73}
-\bibcite{arora2016}{74}
-\bibcite{vendler1957}{75}
-\bibcite{gardenfors2012}{76}
-\bibcite{kalman1960}{77}
-\bibcite{vonneumann1927}{78}
-\bibcite{landau1927}{79}
-\bibcite{derridaspohn1988}{80}
-\bibcite{alspach1972}{81}
-\bibcite{bishop1998}{82}
-\bibcite{halperin1966}{83}
-\bibcite{zittartz1966}{84}
-\bibcite{yaida2016}{85}
-\gdef \@abspage@last{21}
+\bibcite{wargames1983}{1}
+\bibcite{jordan2015}{2}
+\bibcite{lecun2015}{3}
+\bibcite{wang2023}{4}
+\bibcite{amodei2018}{5}
+\bibcite{sevilla2022}{6}
+\bibcite{moore1965}{7}
+\bibcite{moore1975}{8}
+\bibcite{lee2021}{9}
+\bibcite{haochen2021}{10}
+\bibcite{bialek1996}{11}
+\bibcite{lemm1999}{12}
+\bibcite{lemm2003}{13}
+\bibcite{nemenman2002}{14}
+\bibcite{periwal1997}{15}
+\bibcite{ensslin2009}{16}
+\bibcite{ensslin2011}{17}
+\bibcite{nadler2009}{18}
+\bibcite{zhou2011}{19}
+\bibcite{bishop1995}{20}
+\bibcite{chapelle2001}{21}
+\bibcite{mackay1992}{22}
+\bibcite{lindgren2011}{23}
+\bibcite{turing1950}{24}
+\bibcite{yangbarron1999}{25}
+\bibcite{kolmogorov1959}{26}
+\bibcite{sharma2022}{27}
+\bibcite{bahri2024}{28}
+\bibcite{hestness2017}{29}
+\bibcite{spigler2020}{30}
+\bibcite{pope2021}{31}
+\bibcite{vaswani2017}{32}
+\bibcite{geva2021}{33}
+\bibcite{zakai1969}{34}
+\bibcite{kac1949}{35}
+\bibcite{kpz1986}{36}
+\bibcite{schrodinger1931}{37}
+\bibcite{krajenbrink2021}{38}
+\bibcite{olver1993}{39}
+\bibcite{varchi1549}{40}
+\bibcite{hall2000}{41}
+\bibcite{chen1957}{42}
+\bibcite{harnad1990}{43}
+\bibcite{friston2010}{44}
+\bibcite{dayan1995}{45}
+\bibcite{kullback1951}{46}
+\bibcite{bayes1763}{47}
+\bibcite{feynman1948}{48}
+\bibcite{parisi1990}{49}
+\bibcite{mezardparisi1991}{50}
+\bibcite{hellmann1937}{51}
+\bibcite{feynman1939}{52}
+\bibcite{schrodinger1926}{53}
+\bibcite{nelson1966}{54}
+\bibcite{zambrini1986}{55}
+\bibcite{born1926}{56}
+\bibcite{heisenberg1925}{57}
+\bibcite{bornjordan1925}{58}
+\bibcite{aharonov1964}{59}
+\bibcite{lax1968}{60}
+\bibcite{ggkm1967}{61}
+\bibcite{korteweg1895}{62}
+\bibcite{kay1956}{63}
+\bibcite{manakov1976}{64}
+\bibcite{taimanov2022}{65}
+\bibcite{hartree1928}{66}
+\bibcite{kadomtsev1970}{67}
+\bibcite{boiti2011}{68}
+\bibcite{epstein1961}{69}
+\bibcite{hirschfelder1960}{70}
+\bibcite{nishimori1981}{71}
+\bibcite{iba1999}{72}
+\bibcite{zdeborova2016}{73}
+\bibcite{dempster1977}{74}
+\bibcite{baum1970}{75}
+\bibcite{neal1998}{76}
+\bibcite{vong2024}{77}
+\bibcite{arora2016}{78}
+\bibcite{vendler1957}{79}
+\bibcite{gardenfors2012}{80}
+\bibcite{kalman1960}{81}
+\bibcite{vonneumann1927}{82}
+\bibcite{landau1927}{83}
+\bibcite{derridaspohn1988}{84}
+\bibcite{alspach1972}{85}
+\bibcite{bishop1998}{86}
+\bibcite{halperin1966}{87}
+\bibcite{zittartz1966}{88}
+\bibcite{yaida2016}{89}
+\gdef \@abspage@last{22}

@@ -237,3 +237,8 @@ and cited; 3.4 to 3.7 kept for the library game. `equation_check.md` §44; the w
 Eqs. 6 and 7 reconciled (the frame given, the frame hidden; the game carries one into the other); Section 3's opening says the game is the
 constant of the theory; 3.1 to 3.3 are one subsection, *The game*; selections are the parts of a record (mixed states); the invariant is what
 makes the game worth playing, with the counts 6, 2, 1 in the SI. `equation_check.md` §45; working paper §11.
+
+## 2g. The introduction (2026-12-15)
+
+The paper is now Introduction (WarGames; AI at the frontier with three reviews read in part; the means; the goal), *The complexity of learning*, *Learning as a game of
+concepts* with the setting inside it. The three reviews (jordan2015, lecun2015, wang2023) are to be read in full before submission. `equation_check.md` §46.

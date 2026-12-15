@@ -338,3 +338,6 @@ each sentence. More steps, each one under control.
   `Concept::implementation()` kept for `Implementation`. **Next:** the user reads `Algebra`.
 - **12-15, 13:50 (user).** Section 3 is *Learning as a game of concepts*, its body the game (no numbered subsection), 3.1 *Solving the game for pure states*;
   the anticipating paragraph dropped. **The user: the base is solid; he continues on `Algebra`; the code is next.**
+- **12-15, 14:40 (user).** The paper restructured: 1 *Introduction* (WarGames opening; AI at the frontier, three reviews read in part and marked to be read in full before
+  submission; the means; the goal), 2 *The complexity of learning* (positive pass: inclusive, "all of us"), 3 *Learning as a game of concepts* with the setting and Eq. 1
+  moved into it. `equation_check.md` §46. **Standing rule (user):** positive and inclusive; the complexity is everybody's, nobody is told they were wrong.

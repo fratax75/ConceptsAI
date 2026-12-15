@@ -3487,3 +3487,19 @@ the SI pointer; the subsection *The game* unnumbered, its text now the body of S
 the section); the game sentence made precise, "the step of the frame $s(t)$ from one sample to the next and the value $F(y_0)$ that is held; the
 input $y$ is never formed", the clause on the small step removed (to be set quantitatively in the game), the teacher "ordering the samples in small
 steps"; 3.1 is now *Solving the game for pure states* (`sec:C-pure`). Archive `archive/games_of_concepts_before_game_heading_2026-12-15.tex`. 21 pages.
+
+## 46. The introduction, and the three sections (2026-12-15, user's instruction of 13:12)
+
+Archives `archive/games_of_concepts_before_introduction_2026-12-15.tex`, `archive/references_before_introduction_2026-12-15.bib`. **Structure:** 1 *Introduction*;
+2 *The complexity of learning* (was *First-principles learning from fixed points*); 3 *Learning as a game of concepts*. **Introduction** (four paragraphs, no
+anticipation): the opening on *WarGames* (1983, Badham; facts verified on Wikipedia and recorded in the bib: the boy, the computer that takes the game for the real
+thing, tic-tac-toe against itself, every war drawn, the machine declines to play), "a game taught a machine what no one had been able to tell it; this work takes the
+lesson as it stands: learning is a game, and a theory of learning is the theory of that game"; AI at the frontier, with three reviews, Jordan and Mitchell 2015
+(Science), LeCun, Bengio and Hinton 2015 (Nature), Wang et al. 2023 (Nature), each READ IN PART on 12-15 (abstract and opening) with the note in the bib and *to
+be read in full before submission*; the question of Jordan and Mitchell taken as ours, "what are the laws that govern every learning system, a computer, a person
+or an organisation"; the means (amodei2018, sevilla2022, moore1965, moore1975 as in Section 2), "the field knows from its own history what it costs when the means
+fall behind the promise", "a question for all of us; and it is a question that can be answered from first principles"; the goal, as it was. **The setting** (teaching
+and practice, the records, Eq. 1, the background) and the paragraph "the problem has been met before" moved into Section 3 after its first paragraph, "the answer
+of this section is concepts"; Eq. 1 is used only there. **Section 2, positive pass:** "Practice has moved faster than that" for "The field has asked for more";
+"The difference has been made up by building larger machines, and the law says that it had to be"; "Two ways are then open to all of us"; in Section 3's first
+paragraph "it follows the law of Fig. 1" for "it cannot leave the law". Nothing else of Section 2 changed. 22 and 16 pages; no undefined reference or citation.

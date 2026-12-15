@@ -32,3 +32,10 @@ Additions go here; nothing goes into the manuscript from here without the readin
 3. The user's aim (12:33): the more of the tree rests on ideas that other fields already hold as unifying, the firmer it stands, and
    the more readers recognise the work of unification as theirs too. The picture to make precise, if it holds: one theory of learning
    that combines what humans and machines do best, as pieces of one puzzle placed correctly.
+
+## Added 2026-12-15: the introduction's citations
+
+| idea | in one line | how it enters | to read, status |
+|---|---|---|---|
+| **The field's own view of itself** | machine learning as the method of choice (Jordan and Mitchell 2015), deep learning (LeCun, Bengio, Hinton 2015), AI in science (Wang et al. 2023) | the Introduction; Jordan and Mitchell's second question, the laws that govern every learning system, is taken as ours | all three READ IN PART (abstract and opening, 12-15); **to be read in full before submission** |
+| **A game as the thing that teaches** | *WarGames* (1983): the machine learns from a game with no winner that the war has none | the opening of the Introduction | plot verified (Wikipedia, 12-15) |
