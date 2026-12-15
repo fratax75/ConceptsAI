@@ -3503,3 +3503,7 @@ and practice, the records, Eq. 1, the background) and the paragraph "the problem
 of this section is concepts"; Eq. 1 is used only there. **Section 2, positive pass:** "Practice has moved faster than that" for "The field has asked for more";
 "The difference has been made up by building larger machines, and the law says that it had to be"; "Two ways are then open to all of us"; in Section 3's first
 paragraph "it follows the law of Fig. 1" for "it cannot leave the law". Nothing else of Section 2 changed. 22 and 16 pages; no undefined reference or citation.
+
+**13:29 (user): the Notation section removed** (archive `archive/games_of_concepts_before_notation_cut_2026-12-15.tex`); its one convention that the text uses, the
+summation over a repeated index once up and once down, with bold for whole vectors and plain symbols with indices for components, stated after Eq. 3 at its first use;
+the scalar product over the samples and the ensemble average were defined there and used nowhere. 21 pages.

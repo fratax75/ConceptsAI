@@ -341,3 +341,4 @@ each sentence. More steps, each one under control.
 - **12-15, 14:40 (user).** The paper restructured: 1 *Introduction* (WarGames opening; AI at the frontier, three reviews read in part and marked to be read in full before
   submission; the means; the goal), 2 *The complexity of learning* (positive pass: inclusive, "all of us"), 3 *Learning as a game of concepts* with the setting and Eq. 1
   moved into it. `equation_check.md` §46. **Standing rule (user):** positive and inclusive; the complexity is everybody's, nobody is told they were wrong.
+- **12-15, 14:50 (user).** The Notation section removed; the summation convention stated at Eq. 3. **On the people (user):** the reviews cited are the critics of the field with questions we answer, the friends; those who boast improvements are kept out, to be competed against quantitatively later, and named to the editors as competing. **He goes to the code.**

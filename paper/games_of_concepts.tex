@@ -48,30 +48,6 @@
 \newpage
 
 %==========================================================================
-\section*{Notation}\addcontentsline{toc}{section}{Notation}
-
-Four kinds of index are used:
-\begin{center}
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Index & Range & Labels\\
-\midrule
-$t$ & $0\le t\le B$ (or $1,\dots,B$) & sample counter; never summed implicitly\\
-$i,j,k,l$ & $1,\dots,M$ & the records, and their dual readings\\
-$a,b,c,d$ & $1,\dots,N$ & the components of an input, and the concepts not yet known\\
-$o$ & $1,\dots,L$ & the channels of the response\\
-\bottomrule
-\end{tabular}
-\end{center}
-A repeated index, once up and once down, is summed (Einstein's convention). \textbf{Bold} symbols are whole vectors, without indices, and plain
-symbols with indices are their components: $\mathbf z$ has components $z_i$ and $\mathbf y$ has components $y_a$; products of vectors are written as contractions of their components, such as $a^iz_i$ for any coefficients $a^i$. Recorded quantities carry a lower index, $y_a$, $z_i$; their dual readings, the
-coefficients of the response and its derivatives an upper one; metrics and covariances have lower indices, their inverses upper ones. $B$ is the number of samples, or their duration when time is treated as continuous. The scalar product
-of two functions of the samples is the average of their product over the samples, $(f,h)=\frac1B\int_0^Bf(t)\,h(t)\dd t$ (a sum over the samples, divided by $B$, when they are counted one by one), and
-$\avg{\cdot}$ is the ensemble average over the distribution of the fields at one time, to which $(\cdot,\cdot)$ tends on a long record, by stationarity and ergodicity.
-
-%==========================================================================
-%==========================================================================
 \section{Introduction}\label{sec:goal}
 
 In 1983 a film, \emph{WarGames}, showed the world a few hours from a war that nobody had declared~\cite{wargames1983}. A boy had reached the computer of the North American air
@@ -118,7 +94,8 @@ its constants,
 \begin{equation}\label{eq:L-theta}
 \hat\theta=\arg\max_\theta\,\ln p(\mathsf F_o\,|\,\theta),\qquad \theta=(m,\lambda,\beta,s_o^2),
 \end{equation}
-with $\partial^a=\partial/\partial y_a$. A new input is a sample and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a sample stands, its \textbf{cloud}, measured on the samples, with
+with $\partial^a=\partial/\partial y_a$; a repeated index, once up and once down, is summed, and bold symbols are whole vectors, plain symbols with indices their components. A new
+input is a sample and a displacement from it, and $\Sigma_{ab}$ is the second moment of the displacements for which a sample stands, its \textbf{cloud}, measured on the samples, with
 $\bar p$ the samples smoothed by their clouds; $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the samples do not resolve; $\beta$ is the inverse temperature of the
 prior; and $\mathsf F_o=(F_o(1),\dots,F_o(B))^\top$ are the targets, whose probability with the field integrated out is the evidence. The four constants are those that make the evidence largest, and
 the data fix them. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and these four constants. The equation is linear in the field and elliptic. Its operator is a diffusion whose coefficients are measured on the samples, plus the smoothness term and a term
