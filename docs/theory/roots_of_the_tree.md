@@ -39,3 +39,10 @@ Additions go here; nothing goes into the manuscript from here without the readin
 |---|---|---|---|
 | **The field's own view of itself** | machine learning as the method of choice (Jordan and Mitchell 2015), deep learning (LeCun, Bengio, Hinton 2015), AI in science (Wang et al. 2023) | the Introduction; Jordan and Mitchell's second question, the laws that govern every learning system, is taken as ours | all three READ IN PART (abstract and opening, 12-15); **to be read in full before submission** |
 | **A game as the thing that teaches** | *WarGames* (1983): the machine learns from a game with no winner that the war has none | the opening of the Introduction | plot verified (Wikipedia, 12-15) |
+
+## Added 2026-12-15, evening: the path stated in the introduction
+
+| idea | in one line | how it enters | to read, status |
+|---|---|---|---|
+| **Self-organisation: simple local rules, coordinated groups** | one rule of alignment with the neighbours gives a flock (Vicsek 1995); a trace each ant leaves and follows gives the colony's shortest path (Goss et al. 1989) | the Introduction's path; the user's pheromone picture of the Casimir (working paper §10) | vicsek1995 read in part; goss1989 not read in the original (two pages, to read); Camazine et al. 2001, *Self-Organization in Biological Systems*, a candidate general reference, from memory |
+| **Simplicity as the principle (Gibbs 1881)** | the object of theoretical research is the point of view from which the subject appears in its greatest simplicity | the Introduction's last sentence; the whole programme | gibbs1881, wording from a secondary source citing Proc. Am. Acad. 16, 420; the original page to be checked |

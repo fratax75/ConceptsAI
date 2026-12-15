@@ -3576,3 +3576,17 @@ dropped from the text. The summation convention moved to Section 3 at Eq. 5, its
 targets, each obeying the equation on its own"; Eq. 1 with $\mathbf P$, $\boldsymbol\mu_n$, $\mathbf F_n$; Eq. 2 the evidence of $\mathbf F_1,\dots,\mathbf F_B$. SI S1: the head says
 each channel obeys the equations on its own with the same constants and the evidence sums over the channels, so the derivation is written for one channel, $P$, $F_n$, with
 $\mathsf F=(F_1,\dots,F_B)^\top$ the vector over the fixed points (sans-serif, to keep bold for the channels). Archive `archive/games_of_concepts_before_bold_channels_2026-12-15.tex`, `_si_`.
+
+## 48. The introduction's close: for us as well, and the path (2026-12-15, user's instruction of 18:41)
+
+Archive `archive/games_of_concepts_before_intro_path_2026-12-15.tex`, `archive/references_before_intro_path_2026-12-15.bib`. Two additions. (1) After the goal: "Such a theory
+serves the machines, and it serves us: a learning understood from first principles opens paths that we have not taken, and a scheme more efficient than our own would change
+how we understand and address complex problems. What is sought here is not artificial intelligence alone, but how learning can be done better, for us as well." (2) A last
+paragraph, the path: the theory of the brain as the minimisation of one quantity (friston2010, dayan1995, already cited in Section 3); the order in which children learn (vong2024,
+harnad1990, from 3.3); the lesson of nature, simple local rules and coordinated patterns of the group "with no law of the group stated anywhere": a flock from one rule of
+alignment (**vicsek1995**, read in part: abstract and opening), the shortest path of an ant colony from a trace each ant leaves and follows (**goss1989**, NOT read in the original,
+known from secondary descriptions; to be read, two pages); Gibbs on accepting the Rumford Medal (**gibbs1881**, Proceedings of the American Academy of Arts and Sciences 16, 420):
+"One of the principal objects of theoretical research in my department of knowledge is to find the point of view from which the subject appears in its greatest simplicity", the
+wording of the source that cites the page; variants in Mackay's dictionary ("the greatest simplicity", no "department of knowledge") and in a 1975 editorial ("in any department
+of knowledge"); the original page to be checked by the user (Google Books full view, not reachable from here). "This is what is attempted here." No anticipation of the sections.
+The 1881 text is public domain. 21 pages, logs clean.
