@@ -3507,3 +3507,13 @@ paragraph "it follows the law of Fig. 1" for "it cannot leave the law". Nothing 
 **13:29 (user): the Notation section removed** (archive `archive/games_of_concepts_before_notation_cut_2026-12-15.tex`); its one convention that the text uses, the
 summation over a repeated index once up and once down, with bold for whole vectors and plain symbols with indices for components, stated after Eq. 3 at its first use;
 the scalar product over the samples and the ensemble average were defined there and used nowhere. 22 pages (the table of contents still counts one).
+
+**13:50 (user): the setting to the opening of Section 2, trimmed; Section 3 straight to the game.** Archive
+`archive/games_of_concepts_before_setting_to_sec2_2026-12-15.tex`. Section 2 opens "The learning of practice today uses a predictor. It fixes the sequence of
+the records that are given as a pair of data ...", Eq. (1) the response, then the records and the sample counter, "A record is its true value and a background",
+Eq. (2) `eq:observation` (the two equations swap their numbers; labels unchanged), the $N$ ways, the two stages in one sentence, the label as a record a
+teacher's sequence singles out, the target as such a label or a pretext; dropped: "the embedding space", "nothing is assumed of the true record ... the answer of
+this section is concepts", the language of machine learning, and the paragraph "the problem has been met before" (filtering, Feynman–Kac, KPZ, Schrödinger, the
+nonlinear Schrödinger equation), parked for the end with its citations (kpz1986 and krajenbrink2021 now leave the text; zakai1969, kac1949 and schrodinger1931 stay
+cited in 3.1). Section 3's first paragraph goes straight to "Take the problem of Section 2". At Eq. 7: "A record $\mathbf z(t)$ is made by concepts ..." and the
+background defined there, "what the records hold besides: a process independent of the first, with nothing in it to be learned". 21 pages.

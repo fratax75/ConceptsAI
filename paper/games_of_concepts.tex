@@ -72,13 +72,22 @@ sustained as the scheme grows.
 %==========================================================================
 \section{The complexity of learning}\label{sec:predictor}
 
-The learning of practice today uses a \textbf{predictor}. It fixes the sequence of the records by the records themselves: a record is read as a pair, an input $\mathbf y$ of $N$
-components, the key, and a target of $L$ channels, the value, one number per channel and sample, each with an error $\eta_o$,
+The learning of practice today uses a \textbf{predictor}. It fixes the sequence of the records that are given as a pair of data, an input $\mathbf y$ of $N$ components, the key,
+and a target of $L$ channels, the value, one number per channel and sample, each with an error $\eta_o$,
 \begin{equation}\label{eq:response}
 F_o(t)=\tilde F_o(t)+\eta_o(t),\qquad o=1,\dots,L,
 \end{equation}
-with $\tilde F_o(t)$ the true value, and what is learned is the value from the key, $F_o(t)=F_o(\mathbf y(t))$. The target is a label, or a part of the data that a pretext game sets as
-target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the records. The predictor is a function
+with $\tilde F_o(t)$ the true value, and what is learned is the value from the key, $F_o(t)=F_o(\mathbf y(t))$. What is observed are the \textbf{records}, $M$ quantities $z_i(t)$ on a
+grid, such as the pixels of an image or the samples of a sound, with $t$ the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each other, as along
+a recording, $t$ is also their time. A record is its true value and a background,
+\begin{equation}\label{eq:observation}
+z_i(t)=\tilde z_i(t)+e_i(t),
+\end{equation}
+the first changing from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed, the second a process independent of the first. Following the human
+experience, the learning of one task is taken in two stages: \textbf{teaching}, a stream of records whose sequence a teacher fixes, one thing done at a time, slowly and again, and
+\textbf{practice}, a stream that the learner orders itself or leaves as it comes, each record following the one before; teaching comes first and is much shorter than practice. A label
+is a part of a record that a teacher's sequence singles out, and it is a record as the others are. The target of the predictor is such a label, or a part of the data that a pretext
+game sets as target, a masked part of a record or the record that follows~\cite{lee2021,haochen2021}; the input is what a model has made of the records. The predictor is a function
 $P_o(\mathbf y)$ that returns the target, and it is what the two have in common. The samples enter it as points at which it is held to its targets, its \textbf{fixed points}, and this
 section studies learning from fixed points from first principles, without an architecture chosen or a parameter trained, to know what it requires in the end and from there how to
 extend it.
@@ -173,29 +182,6 @@ whatever it is given to learn, the concept is the same and the fixed points have
 theory of learning needs something that does not change from one task to the next, as the predictor has its field equation, and here it is the game. The steps behind the equations
 of this section are in the \SIsec{si:concepts}.
 
-Following the human experience, the learning of one task is taken in two stages, \textbf{teaching} and \textbf{practice}. What is observed are the \textbf{records}, $M$ quantities
-$z_i(t)$ on a grid, such as the pixels of an image or the samples of a sound, and $t$ is the \textbf{sample counter}: each value of $t$ is one sample, and when the samples follow each
-other, as along a recording, $t$ is also their time. Teaching is what a parent does with a child: a stream of records whose sequence the teacher fixes, one thing done at a time, slowly
-and again, from which the learner takes what is done and how. Practice is what exercises are to a person: a stream of records that the learner orders itself, or leaves as it comes,
-continuous in time, each record following the one before. Teaching comes first and is much shorter than practice, as experience has it. There are no labels: a label is a part of a
-record that a teacher's sequence singles out, and it is a record as the others are. In the language of machine learning and statistics, the records are the observations; the targets
-of a model are records that a sequence singles out.
-
-The setting is what a record contains. The records live in a space of their own, the \textbf{embedding space}, and
-\begin{equation}\label{eq:observation}
-z_i(t)=\tilde z_i(t)+e_i(t).
-\end{equation}
-The first term, $\tilde z_i(t)$, is the true value of the record. It changes from one sample to the next in a number $N$ of ways, with $M\gg N$, which are not observed. The second,
-$e_i(t)$, is the \textbf{background},
-what the records hold besides: a process independent of the first, with nothing in it to be learned. Nothing is assumed of the true record. What it is made of is what the theory has to
-find, and the answer of this section is concepts: the $N$ ways are the positions of the sample along them.
-
-The problem has been met before, under other names. To follow, through records that each tell little, something that persists from one record to the next is the problem of
-filtering~\cite{zakai1969}. Summed over the histories of what persists, it is the sum over paths of Feynman and Kac~\cite{kac1949}, the partition function of a polymer in a random medium
-and the growth of a surface~\cite{kpz1986}, and the diffusion that Schr\"odinger set beside the wave function~\cite{schrodinger1931}; and when the weight of the histories is itself the most
-probable one, it is the nonlinear Schr\"odinger equation with its solitons~\cite{krajenbrink2021}. These are one structure, a variable that persists and a weight on each of its histories,
-and each of these fields has developed a part of its mathematics. This work brings those parts together.
-
 Take the problem of Section~\ref{sec:predictor}: a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it
 by keeping the points. The game begins by ordering the samples in time, so that the input moves continuously, $y(t)$, and the outputs make a stream, $F(y(t))$. The same function
 obeys an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
@@ -219,13 +205,14 @@ to make the stream: a \textbf{unitary concept} changes nothing of what the recor
 and the turns of an image; an \textbf{invertible concept} changes the background and leaves the hidden concepts of the record as they are, as a gain and a dilation. Both are read
 from the adjoint of the generator.
 
-A record is made by concepts that act on a record that is held, and the frame is hidden. With $Q^k$ the generators of the concepts that a learner knows, acting on the record,
+A record $\mathbf z(t)$ is made by concepts that act on a record that is held, and the frame is hidden. With $Q^k$ the generators of the concepts that a learner knows, acting on the record,
 $s_k(t)$ their frame for sample $t$, and $\tilde Q^a$ the generators of the concepts that it does not know yet, Eq.~\eqref{eq:observation} is
 \begin{equation}\label{eq:C-setting}
 z_i(t)=\big(e^{s_k(t)Q^k}\big)_i{}^j\,\bar z_j(t)+e_i(t),\qquad
 \bar z_j(t)=\big(e^{\tilde s_a(t)\tilde Q^a}\big)_j{}^{j'}\,\bar z^{\,0}_{j'} ,
 \end{equation}
-with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the background. The second says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
+with $\bar z_j$ the record in a reference frame, the known concepts undone, and $e_i$ the \textbf{background}, what the records hold besides: a process independent of the first, with
+nothing in it to be learned. The second says what the $N$ ways of Eq.~\eqref{eq:observation} are: the
 frame of the sample in the concepts that are not known yet, $\tilde s_a(t)$, one number for each of them and each sample, and fewer of them are left as concepts are learned.
 $\bar{\mathbf z}^0$ is the record with all these concepts undone, and it does not depend on the sample: a \textbf{record that is held}. For a camera that moves in front of a still
 scene it is the scene, of which each record is a window. The concepts of a record are hidden in it, and to learn is to bring them out. The view is Michelangelo's, from whom we
