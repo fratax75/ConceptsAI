@@ -189,7 +189,7 @@ the field and smoothness terms together.
 This section gives the steps behind the equations of Section~\ref{M-sec:concepts} of the main text, in their order, and the numbers quoted there. Each script is in the folder
 \texttt{theory\_figures} with the file of its results.
 
-\paragraph{The form of the response.} For the sine, the generator on the pair $(F,F')$ is the matrix $R$ with rows $(0,1)$ and $(-\omega^2,0)$, and $R^2=-\omega^2$, so that
+\paragraph{The form of the response.}\label{si:par:response} For the sine, the generator on the pair $(F,F')$ is the matrix $R$ with rows $(0,1)$ and $(-\omega^2,0)$, and $R^2=-\omega^2$, so that
 \begin{equation}
 e^{sR}=\cos\omega s+\frac{\sin\omega s}{\omega}\,R,\qquad F(y_0+s)=F(y_0)\cos\omega s+\frac{F'(y_0)}{\omega}\,\sin\omega s ,
 \end{equation}
@@ -203,7 +203,7 @@ the matrix $R$ that lowers the index of $n+1$ channels by one, $R_{j,j+1}=1$ and
 any polynomial of degree $n$; with several positions the generators are the commuting matrices that lower the degree in each. A continuous function on a bounded closed region is the
 uniform limit of polynomials, the theorem of Weierstrass~\cite{weierstrass1885}, and so of the exponential form $e^{s_kQ^k}$ of Eq.~\eqref{M-eq:C-setting} with $n$ growing.
 
-\paragraph{The algebra of the concepts.} {\sloppy Scripts \texttt{check\_polynomial\_concepts.py} and \texttt{check\_grammar\_maps.py}.\par} With $p=d/dx$ and $[p,x]=1$, an operator
+\paragraph{The algebra of the concepts.}\label{si:par:algebra} {\sloppy Scripts \texttt{check\_polynomial\_concepts.py} and \texttt{check\_grammar\_maps.py}.\par} With $p=d/dx$ and $[p,x]=1$, an operator
 built from $x$ and $p$ is kept as the table of the coefficients $c_{ab}$ of $\sum_{ab}c_{ab}\,x^ap^b$, and the product of two tables follows from the rule of Leibniz,
 $p^bx^c=\sum_k\binom bk\frac{c!}{(c-k)!}\,x^{c-k}p^{b-k}$: $[p^2,x^2]=4xp+2$ and $[p^3,x^3]=9x^2p^2+18xp+6$, the second also on a function.
 \emph{The constants.} For the plane, with $J=x\,p_y-y\,p_x$: $[J,p_x]=-p_y$, $[J,p_y]=p_x$, $[p_x,p_y]=0$, on a function, from the $3\times3$ matrices on the points $(x,y,1)$, and from
@@ -232,7 +232,7 @@ $6.5629621414$.
 \emph{The test.} The dimension of the algebra that the operators of the words generate under the commutator, after one to five rounds: $3,4,4,4,4$ for
 $X_w=Dp^2-\frac12cs^2+u_ws$ and three words; $3,4,5,6,7$ with $-s^3/10$ added; for two random $6\times6$ matrices, $3,5,8,14,23,36,36$ after one to seven rounds.
 
-\paragraph{The description of a path.} Let the frame move by steps $d\mathbf s(t)$ that compose in order: the record of a stream is carried by $g(t)$, with
+\paragraph{The description of a path.}\label{si:par:path} Let the frame move by steps $d\mathbf s(t)$ that compose in order: the record of a stream is carried by $g(t)$, with
 $g(t+dt)=g(t)\,(1+ds_k\,Q^k)$ and $g=1$ at the start, so that $dg/dt=g\,\dot s_kQ^k$. Solved by iteration,
 \begin{equation}
 g=1+\sum_{p\ge1}\ \sum_{k_1\dots k_p}S_{k_1\dots k_p}\;Q^{k_1}\cdots Q^{k_p},\qquad
@@ -262,7 +262,7 @@ size one, $\mathbf s(t)=(0.9\sin2.1t,\ 0.7t^2,\ 0.8(1-\cos1.7t))$ for $0\le t\le
 $1.3\times10^{-3}$ and $2.6\times10^{-4}$ for up to $1,\dots,8$ letters; (i) and (ii) hold to $10^{-16}$; the coordinates of the logarithm are $(0.705,0.306,1.122)$, the sums of
 the steps $(0.777,0.700,0.903)$, and with the areas and the commutators $(0.749,0.357,1.181)$.
 
-\paragraph{The evidence and its bound.} By Eq.~\eqref{M-eq:C-setting}, with $p_e$ the density of the background, $p_\eta$ that of the error of the response, $\bar p$ that of the
+\paragraph{The evidence and its bound.}\label{si:par:evidence} By Eq.~\eqref{M-eq:C-setting}, with $p_e$ the density of the background, $p_\eta$ that of the error of the response, $\bar p$ that of the
 records in the reference frame and $p(\mathbf s)$ the prior of the frame,
 \begin{equation}
 p(\mathbf z,\mathbf F,\bar{\mathbf z},\mathbf s)=p_e\big(\mathbf z-e^{s_kQ^k}\bar{\mathbf z}\big)\;p_\eta\big(\mathbf F-e^{s_kR^k}\bar{\mathbf z}\big)\;\bar p(\bar{\mathbf z})\;p(\mathbf s),\qquad
@@ -294,7 +294,7 @@ that are related by the gauge give the same density: for instance $Q^k\to A^k{}_
 with it a change of the scale of a frame, or of its sign. The generators $Q$ and $-Q$ are then both at the maximum, and their mean, no generator, is not when the records have the concept. Maxima that the gauge does
 not relate are met as well; the loop is started from the closed forms of the main text, and annealed, the step $D$ lowered in stages, where a start is far from the maximum.
 
-\paragraph{The number of concepts.} Near its maximum $L[\theta]=L[\hat\theta]-\frac12(\theta-\hat\theta)^{\!\top}H(\theta-\hat\theta)$, with $H=BJ$ for $B$ samples and $J$ the
+\paragraph{The number of concepts.}\label{si:par:number} Near its maximum $L[\theta]=L[\hat\theta]-\frac12(\theta-\hat\theta)^{\!\top}H(\theta-\hat\theta)$, with $H=BJ$ for $B$ samples and $J$ the
 information of one sample, and the integral of a Gaussian gives, for $d$ unknowns,
 \begin{equation}
 L_n=\ln\int d\theta\,p(\theta)\,e^{L[\theta]}=L[\hat\theta]-\frac d2\ln B+\ln p(\hat\theta)+\frac d2\ln2\pi-\frac12\ln\det J+\dots,
@@ -305,12 +305,12 @@ $B=10^2,\dots,10^6$, $L_n-(L[\hat\theta]-\frac d2\ln B)$ is $-3.12$, $-3.40$, $-
 unknowns and $B=400$, learners with $n=1,\dots,5$ unknowns have best evidences $L[\hat\theta]$ of $-40.7$, $0$, $+0.5$, $+1.1$, $+1.3$ relative to $n=2$, always rising, and
 integrated evidences $L_n$ of $-36.7$, $0$, $-3.6$, $-7.1$, $-11.0$, largest at the true number; $\frac12\ln B=3.0$.
 
-\paragraph{The answer to a new record.} With the concepts known, the density of the response of a new record is
+\paragraph{The answer to a new record.}\label{si:par:answer} With the concepts known, the density of the response of a new record is
 $p(\mathbf F\,|\,\mathbf z)=\int d\mathbf s\int d\bar{\mathbf z}\;p(\bar{\mathbf z},\mathbf s\,|\,\mathbf z)\;p_\eta\big(\mathbf F-e^{s_kR^k}\bar{\mathbf z}\big)$, and for an error
 of zero mean Eq.~\eqref{M-eq:C-prediction} is its mean, the answer of least mean square error. Read the other way, the same joint probability gives
 $p(\bar{\mathbf z},\mathbf s\,|\,\mathbf F)$, and from it the records that go with a response.
 
-\paragraph{The operator of the evidence.} With $\pi_t(\mathbf s)=p(\mathbf z_{1:t},\mathbf s_t=\mathbf s)$, the rule of the product,
+\paragraph{The operator of the evidence.}\label{si:par:operator} With $\pi_t(\mathbf s)=p(\mathbf z_{1:t},\mathbf s_t=\mathbf s)$, the rule of the product,
 $p(A,B,C)=p(A\,|\,B,C)\,p(B\,|\,C)\,p(C)$ with $A=\mathbf z_{t+1}$, $B=\mathbf s_{t+1}$ and $C=(\mathbf s_t,\mathbf z_{1:t})$, summed over $\mathbf s_t$, is
 \begin{equation}
 \begin{gathered}
@@ -330,7 +330,7 @@ $\avg{\beta_t|\pi_t}=\avg{\mathcal T_{t+1}^\dagger\beta_{t+1}|\pi_t}=\avg{\beta_
 $\int\pi_T\,d\mathbf s=p(\mathbf z_{1:T})$. Since $p(\mathbf z_{1:T},\mathbf s_t)=p(\mathbf z_{1:t},\mathbf s_t)\,p(\mathbf z_{t+1:T}\,|\,\mathbf s_t)$, the posterior of the frame given
 all the records is $\pi_t\beta_t/p(\mathbf z_{1:T})$.
 
-\paragraph{A record that is held.} With $\ell$ the same at every sample, let $\varphi_t=e^{-\ell/2}\pi_t$. Then
+\paragraph{A record that is held.}\label{si:par:held} With $\ell$ the same at every sample, let $\varphi_t=e^{-\ell/2}\pi_t$. Then
 $\varphi_{t+1}=e^{-\ell/2}\,e^{\ell}e^{D^{kl}p_kp_l}\,e^{\ell/2}\varphi_t=\mathcal S\varphi_t$. The kernel of $\mathcal S$ is
 $e^{\ell(\mathbf s')/2}\,p_\xi(\mathbf s'-\mathbf s)\,e^{\ell(\mathbf s)/2}$, symmetric in its two frames and positive, so that $\mathcal S$ is its own adjoint and, for frames in a
 bounded region, its largest eigenvalue is simple with an eigenfunction of one sign, the theorem of Perron and Frobenius~\cite{perron1907,frobenius1912}, in the form of Jentzsch for kernels~\cite{jentzsch1912}. Then
@@ -351,7 +351,7 @@ Script \texttt{check\_exact\_operator.py}, a ring of 200 pixels and 400 samples 
 by sample, forwards and backwards, by $3\times10^{-6}$, $10^{-15}$ and $10^{-15}$ in total variation for $(D,\gamma)=(0.5,0.05)$, $(2,0.2)$ and $(8,1)$, and the evidence for each sample
 agrees to five digits, $0.08457$, $0.34655$ and $2.14684$.
 
-\paragraph{Small steps.} For two operators,
+\paragraph{Small steps.}\label{si:par:steps} For two operators,
 \begin{equation}
 \ln\big(e^{X/2}\,e^{Y}\,e^{X/2}\big)=X+Y-\tfrac1{24}\big[X,[X,Y]\big]+\tfrac1{12}\big[Y,[Y,X]\big]+\dots,
 \end{equation}
@@ -364,7 +364,7 @@ $t+1$ in $\mathcal L$: with $\tau=t$ the number of the sample, taken as a contin
 $i\hbar\,\partial_t\Psi=-\frac{\hbar^2}{2m}\nabla^2\Psi+V\Psi$; with $t=-i\tau$, $\hbar=1$, $1/m=2D$ and $V=-\ell$ it is $\partial_\tau\Psi=D\nabla^2\Psi+\ell\,\Psi$. For a point of
 amplitude $A$ at the place $s$ in a white Gaussian background of variance $v$, $\ln p(\mathbf z\,|\,s)=-|\mathbf z-A\,\mathbf e_s|^2/2v$ up to a constant, which is $A\,z(s)/v$ plus terms that do not depend on $s$: $\gamma=A/v$, and $\zeta$ is the record read at the place of the frame.
 
-\paragraph{The action.} $\mathcal A=\int d\tau\int d\mathbf s\;\beta\,(\partial_\tau-\mathcal L)\,\pi$. Its change under a change of $\beta$ is $\int\!\!\int\delta\beta\,(\partial_\tau-\mathcal L)\pi$,
+\paragraph{The action.}\label{si:par:action} $\mathcal A=\int d\tau\int d\mathbf s\;\beta\,(\partial_\tau-\mathcal L)\,\pi$. Its change under a change of $\beta$ is $\int\!\!\int\delta\beta\,(\partial_\tau-\mathcal L)\pi$,
 which vanishes for every $\delta\beta$ when $\partial_\tau\pi=\mathcal L\pi$. Its change under a change of $\pi$ that vanishes at the two ends is, by parts in $\tau$ and with $\mathcal L$
 its own adjoint, $\int\!\!\int\delta\pi\,(-\partial_\tau-\mathcal L)\beta$, which vanishes when $-\partial_\tau\beta=\mathcal L\beta$. For an operator $M$ that does not depend on $\tau$,
 \begin{equation}
@@ -387,7 +387,7 @@ left of $\mathcal T$, which is its own adjoint in the metric $e^{-\ell}$, $\math
 and to $5\times10^{-6}$ of $1.8$; for the record $1.5\,e^{-(s-c(\tau))^2/2w^2}$ with $w=1.3$ and $c(\tau)=2\sin0.9\tau+0.5\tau$, at $\tau=1.5$, $3$ and $4.5$, $d\avg{s}/d\tau$ and
 $\avg{[s,\mathcal L]}=-2D\avg{\sigma'}$ are $0.20240$ and $0.20237$, $-0.28122$ and $-0.28116$, $-0.22407$ and $-0.22404$.
 
-\paragraph{The bound of a stream.} Let $q$ be the law of the paths of $d\mathbf s=\mathbf u\,d\tau+$ a step of covariance $2D\,d\tau$, started from $\psi^2$ at $\tau=0$, and $P_0$ that
+\paragraph{The bound of a stream.}\label{si:par:bound} Let $q$ be the law of the paths of $d\mathbf s=\mathbf u\,d\tau+$ a step of covariance $2D\,d\tau$, started from $\psi^2$ at $\tau=0$, and $P_0$ that
 of the walk, with no drift and started from $\pi_0$. The first of Eqs.~\eqref{M-eq:C-F} for the whole path is
 $\ln p(\mathbf z_{1:T})\ge\int d\tau\avg{\ell}-\mathrm{KL}(q\|P_0)$, and for two diffusions of the same step the divergence is that of their starts plus the time integral of
 $\frac14\avg{u_k(D^{-1})_{kl}u_l}$. With $\rho=\psi^2$ the density of $q$ at $\tau$, $\partial_\tau\rho=-\partial_k(u_k\rho)+D^{kl}\partial_k\partial_l\rho=-\partial_k(v_k\rho)$ with
@@ -404,7 +404,7 @@ record that is held and a density that does not move, the bracket is $\avg{\ell}
 with $T$. Script \texttt{check\_packet\_stream.py}, the moving record of the paragraph on the action, $0\le\tau\le6$, a prior of variance 9: $\ln p=5.1018$; the bound at the pair of
 the stream $5.1027$, the same up to the grid; the largest value of the bound over Gaussian packets $5.033$, less by $1.35\%$, where the equations of the Gaussian packet hold.
 
-\paragraph{One frame parameter.} If $\mathcal S\psi=e^{\lambda}\psi$ then $\mathcal S(a)\,e^{aM}\psi=e^{aM}\mathcal S\psi=e^{\lambda}\,e^{aM}\psi$: $\mathcal S(a)$ has the eigenvalues of
+\paragraph{One frame parameter.}\label{si:par:one} If $\mathcal S\psi=e^{\lambda}\psi$ then $\mathcal S(a)\,e^{aM}\psi=e^{aM}\mathcal S\psi=e^{\lambda}\,e^{aM}\psi$: $\mathcal S(a)$ has the eigenvalues of
 $\mathcal S$, and $d\mathcal S/da=M\mathcal S(a)-\mathcal S(a)M$. With $M=p$, $\mathcal S(a)$ is $\mathcal S$ with $\ell(s+a)$ in the place of $\ell(s)$. In the limit of
 Eq.~\eqref{M-eq:C-limit} the same holds for $\mathcal L$, and the change of $\mathcal L$ is a change of the record alone when $[M,\mathcal L]$ is a function of the frame:
 $\partial\ell/\partial a=[M,\mathcal L]$. With $q=\ell/D$ and $M=4p^3+3(qp+pq)=4p^3+6qp+3q'$,
@@ -428,7 +428,7 @@ Script \texttt{check\_isospectral\_flows.py}: $[M,\mathcal L]$ equals $D(q'''+6q
 and $0$ the eigenvalues of $\mathcal L$ are $1.000000$ and $0.360000$, the first of Eqs.~\eqref{M-eq:C-solitons} holds to $2\times10^{-13}$, and the flow of the third of
 Eqs.~\eqref{M-eq:C-lax} moves the places at the speeds $4\kappa_n^2$, $4.00000$ and $1.44000$, and nothing else.
 
-\paragraph{Several frame parameters.} For $M=v_m(\mathbf s)\,p_m$,
+\paragraph{Several frame parameters.}\label{si:par:several} For $M=v_m(\mathbf s)\,p_m$,
 \begin{equation}
 \big[v_mp_m,\,D^{kl}p_kp_l\big]=-2D^{kl}(\partial_kv_m)\,p_lp_m-D^{kl}(\partial_k\partial_lv_m)\,p_m ,
 \end{equation}
@@ -436,7 +436,7 @@ with no term of the second order when $D^{kl}\partial_kv_m+D^{km}\partial_kv_l=0
 $[M,\mathcal L]=v_m\partial_m\ell$, the record moved. That no operator of higher order moves a general record of two frame parameters with its eigenvalues kept we take
 from~\cite{manakov1976,taimanov2022} and have not checked ourselves.
 
-\paragraph{The packet: its profiles.} With $\pi=\prod_a\pi_a$, $\beta=\prod_a\beta_a$, $n_a=\langle\beta_a|\pi_a\rangle$ and the step $D_a$ along each coordinate,
+\paragraph{The packet: its profiles.}\label{si:par:profiles} With $\pi=\prod_a\pi_a$, $\beta=\prod_a\beta_a$, $n_a=\langle\beta_a|\pi_a\rangle$ and the step $D_a$ along each coordinate,
 \begin{equation}
 \mathcal A=\int d\tau\,\Big[\sum_a\langle\beta_a|\partial_\tau-D_ap_a^2|\pi_a\rangle\prod_{b\ne a}n_b-\int\ell\,\prod_a\beta_a\pi_a\,d\mathbf u\Big] .
 \end{equation}
@@ -458,7 +458,7 @@ a soliton of height $D(\kappa_1-\kappa_2)^2/2$ at the velocity $-D(\kappa_1+\kap
 with $\kappa=(-0.6,0.9)$ one structure of height $0.787$ at the velocity $-0.21$, the centre of the posterior with it; with $\kappa=(-0.9,0.1,0.8)$ two structures at $\tau=-6$, of
 heights $0.356$ and $0.172$, and one at $\tau=6$, of height $0.986$.
 
-\paragraph{The packet: its frame.} A map $\mu$ of the frame has a generator $M_\mu=v^\mu_k(\mathbf s)\,p_k$ and an amount $a_\mu$, and carries a function as
+\paragraph{The packet: its frame.}\label{si:par:frame} A map $\mu$ of the frame has a generator $M_\mu=v^\mu_k(\mathbf s)\,p_k$ and an amount $a_\mu$, and carries a function as
 $(e^{a_\mu M_\mu}\Phi)(\mathbf s)=\Phi(\mathbf u(\mathbf s))$, with $\mathbf u$ the point reached from $\mathbf s$ along the field $\mathbf v^\mu$ in the time $a_\mu$:
 $\mathbf u=\mathbf s+a\,\mathbf e_k$ for the shift $M=p_k$, and $\mathbf u=\mathbf m+e^{aE}(\mathbf s-\mathbf m)$ for the linear map $M=(s-m)_kp_l$, with $E$ the matrix whose
 only entry is $E_{lk}=1$. The frame coordinates of the packet are the $\mathbf u(\mathbf s)$ of its maps applied one after the other. Under $\pi\to(1+\epsilon M)\pi$ the action changes by $\int\epsilon\,[\langle\beta|(\partial_\tau-\mathcal L)M|\pi\rangle-\frac{d}{d\tau}\langle\beta|M|\pi\rangle]\,d\tau$
@@ -476,7 +476,7 @@ $\avg{\psi_0|[M,\mathcal L]|\psi_0}=\lambda_0\avg{\psi_0|M-M|\psi_0}=0$. Scripts
 $161^2$, a Gaussian structure of widths $1$ and $2.5$ turned by $0.6$ radians, $34$ degrees: $\lambda_0=1.14754$; the product in the axes of the frame $1.10630$, less by $3.6\%$; the
 product in the axes of the packet $1.14688$, less by $0.06\%$.
 
-\paragraph{The closure.} With the posteriors held, the part of $\mathcal F$ that holds $p_e$, $p_\xi$ and $\bar{\mathbf z}^0$ is
+\paragraph{The closure.}\label{si:par:closure} With the posteriors held, the part of $\mathcal F$ that holds $p_e$, $p_\xi$ and $\bar{\mathbf z}^0$ is
 \begin{equation}
 \sum_{t,i}\Big\langle\ln p_e\big(\big[\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}^0\big]_i\big)\Big\rangle_t+\sum_t\Big\langle\ln p_\xi(\mathbf s'-\mathbf s)\Big\rangle_{t,t+1} .
 \end{equation}
@@ -488,7 +488,7 @@ $\sum_t\avg{e^{-s_kQ^k}\mathbf z_t}_t=T\,\bar{\mathbf z}^0$. For the condition o
 in the first of Eqs.~\eqref{M-eq:C-closure}, the first of these means is the true $p_e(e)$. The loop has been run on rings of one frame parameter and on images of two and three, with several
 structures, backgrounds that are not Gaussian, and records that do not follow each other, and on a photograph and a video; the video follows.
 
-\paragraph{What the known concepts leave.} {\sloppy The 36 frames of \emph{realshort.mp4} of the test images of imageio, a camera held by hand looking at a still scene, the records
+\paragraph{What the known concepts leave.}\label{si:par:leave} {\sloppy The 36 frames of \emph{realshort.mp4} of the test images of imageio, a camera held by hand looking at a still scene, the records
 the central $160\times224$ pixels, smoothed over 3 pixels (scripts \texttt{check\_context\_as\_frames.py}, \texttt{check\_loop\_video.py} and \texttt{check\_loop\_video\_rot.py}). If
 $\mathbf z_{t+1}=e^{a_\mu R^\mu}\mathbf z_t$ with small amounts, $\mathbf z_{t+1}-\mathbf z_t=\sum_\mu a_\mu R^\mu\mathbf z_t$ to the first order, and the amounts are fitted by least
 squares for each pair of consecutive records. The mean square of what is left, as a part of that of the change: the two shifts, $15.0\%$; with the rotation, $5.0\%$; with the
@@ -497,7 +497,7 @@ $100$ to $1.5$ times its value, $\ln p=1334558$ and the scene is smeared in circ
 grid of $1.5$ degrees from $-21$ to $21$, $\ln p=2294972$, higher by $9.6\times10^5$, $\sigma=0.035$, and the turn found along the records is $19.5$ degrees over the clip, against $18.7$
 summed from the least squares above.}
 
-\paragraph{Text.} {\sloppy Scripts \texttt{check\_text\_operator.py} and \texttt{check\_text\_field.py}: one coordinate of the frame, three words with vectors $-1$, $0.2$ and $1.3$,
+\paragraph{Text.}\label{si:par:text} {\sloppy Scripts \texttt{check\_text\_operator.py} and \texttt{check\_text\_field.py}: one coordinate of the frame, three words with vectors $-1$, $0.2$ and $1.3$,
 $\boldsymbol\phi=s$, a step $D=0.02$.\par} \emph{The operator.} With a word told at each sample, the factor of the sample in the evidence is the product of the two of
 Eq.~\eqref{M-eq:C-text}, and the operator of Eq.~\eqref{M-eq:C-operator} is $\mathcal T_t=e^{\ell(\mathbf z_t,\mathbf s)+\ell_{w_t}}e^{D^{kl}p_kp_l}$; summed over the words, $e^{\ell_w}$
 gives one. For small steps the operator of a word alone is $e^{X_w}$ with $X_w=D^{kl}p_kp_l+\ell_w$, and for $\boldsymbol\phi=\mathbf s$
@@ -510,7 +510,7 @@ covariance of the walk from a start of variance $S_0$, and $C$ acts at each samp
 $G_{t,t+k}/G_{tt}=\rho^k$ ($0.8274$, $0.6846$, $0.4687$, $0.2197$ for $k=1,2,4,8$, both ways), with $\rho=e^{-\sqrt{2DC}}$ to the leading order: the frame remembers $1/\sqrt{2DC}$ words,
 $5.3$ here. The mean and the variance of the frame along the text are those of the recursion of Kalman~\cite{kalman1960}, to $2\times10^{-16}$.
 
-\paragraph{Mixed states.} {\sloppy Script \texttt{check\_density\_operator.py}, one frame parameter on a ring of 96 frames. A stream of 14 records: with $\rho_t$ of
+\paragraph{Mixed states.}\label{si:par:mixed} {\sloppy Script \texttt{check\_density\_operator.py}, one frame parameter on a ring of 96 frames. A stream of 14 records: with $\rho_t$ of
 Eq.~\eqref{M-eq:G-rho}, $\mathrm{Tr}\,\rho_t=1$, $\rho_t^2=\rho_t$, the diagonal equal to the posterior of the frame and $\rho_{t+1}\mathcal T_{t+1}=\mathcal T_{t+1}\rho_t$, all to $10^{-14}$;
 the derivative of the logarithm of the evidence in $\gamma$ is $57.518661$ by differences and $\sum_t\mathrm{Tr}\,(\rho_t\,\partial_\gamma\ell_t)=57.518661$. A record held, two
 structures of heights $1$ and $0.9$: the weights on the two from the diagonal of $\rho_T$ of Eq.~\eqref{M-eq:G-gibbs} against $e^{\lambda_\alpha T}/\sum$ are $0.8535$, $0.1465$ against

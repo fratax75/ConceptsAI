@@ -347,3 +347,4 @@ each sentence. More steps, each one under control.
   equation and the evidence with exact targets (sources with strengths set by the fixed points; the scale of the prior profiled in closed form; unknowns $m$, $\lambda$), checked
   by `theory_figures/check_noise_free_predictor.py`; the law of the samples unchanged; the observed exponents; two ways open. Simulations out of the text and the SI (scripts
   stay uncited). Section 3 *The learner of the game of concepts*; records defined at Eq. 7; teaching and practice defined in the game. `equation_check.md` §47.
+- **12-15, 17:45 (user).** The SI pointed to by paragraph at each use (`\SIpar{key}`, labels on the S4 paragraphs), no pointer at a section's head; the introduction's first paragraph fixed; the user's revision of Section 3's opening kept. `equation_check.md` §47 (end).

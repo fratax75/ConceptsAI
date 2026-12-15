@@ -3550,3 +3550,13 @@ the filter sentence rewritten as the weight of $E$ on a wavevector. The simulati
 defined in the game paragraph (they had been in Section 2); "the value that is held" for "the held record" before Eq. 7, and the kinds without the word record; at Eq. 7:
 "Temporal continuity is expressed in the game as a set of time-varying records, $\mathbf z(t)$, $M$ quantities on a grid ..., with $t$ the sample counter"; "The second says what
 changes from one sample to the next once the known concepts are undone" (Eq. observation no longer exists). 21 and 15 pages; no undefined reference; no overfull box.
+
+**17:16 (user): the SI pointed to at each use.** The 27 "(SI)" of Section 3 replaced by pointers to the SI paragraph each rests on, by name (`\SIpar{key}`, with
+`\label{si:par:key}` on the nineteen paragraphs of S4; the `\nameref` of xr-hyper renders the name): the algebra of the concepts (3), the description of a path, the evidence and
+its bound (2), the number of concepts, the answer to a new record, the operator of the evidence, a record that is held (2), small steps, one frame parameter (2), the packet: its
+profiles, the packet: its frame (2), the bound of a stream (2), the closure, what the known concepts leave (2), text (2), mixed states (3). No pointer at the head of a section; the
+rule in `writing rules.md` updated. **The introduction** (the user's revision of 17:00 with the three fixes agreed): the machine takes the game for the real thing; "A game saved
+it. Made to play noughts and crosses against itself, the machine found that some games have no winner; it played every war it could devise, found no winner in any of them, and
+declined to play"; "to us it leaves a lesson, taken as it stands"; paragraphs separated by blank lines in place of `\\`. Archive
+`archive/games_of_concepts_before_SI_pointers_2026-12-15.tex`, `_si_`. Left as the user wrote them: "a game that is the same for every task while learning the concepts behind the
+data"; the link to the law of Fig. 1 removed from Section 3's first paragraph.

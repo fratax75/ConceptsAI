@@ -1,6 +1,6 @@
 # Writing rules — "Conceptual learning and its learner via nonlinear games of knowledge"
 
-Kept up to date. Last change: 2026-12-07 (the new title; Section 3 in subsections only; the three kinds of concept; one pointer to the SI for a section).
+Kept up to date. Last change: 2026-12-15 (the SI pointed to by paragraph at each use; the sections Introduction, The complexity of learning, The learner of the game of concepts).
 
 ## 1. How the work is conducted
 
@@ -27,7 +27,7 @@ Kept up to date. Last change: 2026-12-07 (the new title; Section 3 in subsection
 - Derivations go to the SI, one SI section for each section of the main text, cited in order.
 - **Section 3 has subsections only**, no paragraph heads (user, 2026-12-07): a new move is opened by its first sentence. The minimum number of equations: several statements that
   belong together go in one numbered equation, and what can be said inline is inline.
-- One pointer to the SI section at the head of a section; after that "(SI)".
+- Each use of the SI points to the paragraph that supports it, by name: `(\SIpar{key})` renders "(SI, *The name of the paragraph*)"; the paragraphs of the SI carry `\label{si:par:key}`. A whole SI section is pointed to with `\SIsec{label}` where an equation rests on all of it (Section 2). No pointer at the head of a section.
 - The paper will be shortened considerably once the theory is complete: only what is needed stays.
 
 ### Words

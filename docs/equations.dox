@@ -96,7 +96,7 @@ Label `sec:C-steps` of `games_of_concepts.tex`, page 11, in *The game, step by s
 Label `eq:C-closure` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
 
 \subsection sec_C-text Section 3.3
-Label `sec:C-text` of `games_of_concepts.tex`, page 12, in *Text*.
+Label `sec:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection eq_C-text Eq. (21)
 Label `eq:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
@@ -105,7 +105,7 @@ Label `eq:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
 Label `eq:C-word` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection eq_C-pairs Eq. (23)
-Label `eq:C-pairs` of `games_of_concepts.tex`, page 13, in *Text*.
+Label `eq:C-pairs` of `games_of_concepts.tex`, page 14, in *Text*.
 
 \subsection sec_C-mixed Section 3.4
 Label `sec:C-mixed` of `games_of_concepts.tex`, page 14, in *Mixed states*.
@@ -122,7 +122,7 @@ Label `eq:G-kinds` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 \subsection eq_G-parts Eq. (27)
 Label `eq:G-parts` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
-\section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 14 labels
+\section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 33 labels
 
 \subsection si_predictor Section S1
 Label `si:predictor` of `games_of_concepts_si.tex`, page 2, in *The predictor as a field*.
@@ -163,7 +163,64 @@ Label `si:oscillation` of `games_of_concepts_si.tex`, page 5, in *The predictor 
 \subsection si_concepts Section S4
 Label `si:concepts` of `games_of_concepts_si.tex`, page 5, in *Learning as a game of concepts*.
 
+\subsection si_par_response Section S4
+Label `si:par:response` of `games_of_concepts_si.tex`, page 6, in *The form of the response*.
+
+\subsection si_par_algebra Section S4
+Label `si:par:algebra` of `games_of_concepts_si.tex`, page 6, in *The algebra of the concepts*.
+
+\subsection si_par_path Section S4
+Label `si:par:path` of `games_of_concepts_si.tex`, page 7, in *The description of a path*.
+
+\subsection si_par_evidence Section S4
+Label `si:par:evidence` of `games_of_concepts_si.tex`, page 7, in *The evidence and its bound*.
+
 \subsection si_eq_C-stationarity Eq. (S21)
 Label `si:eq:C-stationarity` of `games_of_concepts_si.tex`, page 8, in *The evidence and its bound*.
+
+\subsection si_par_number Section S4
+Label `si:par:number` of `games_of_concepts_si.tex`, page 8, in *The number of concepts*.
+
+\subsection si_par_answer Section S4
+Label `si:par:answer` of `games_of_concepts_si.tex`, page 9, in *The answer to a new record*.
+
+\subsection si_par_operator Section S4
+Label `si:par:operator` of `games_of_concepts_si.tex`, page 9, in *The operator of the evidence*.
+
+\subsection si_par_held Section S4
+Label `si:par:held` of `games_of_concepts_si.tex`, page 9, in *A record that is held*.
+
+\subsection si_par_steps Section S4
+Label `si:par:steps` of `games_of_concepts_si.tex`, page 10, in *Small steps*.
+
+\subsection si_par_action Section S4
+Label `si:par:action` of `games_of_concepts_si.tex`, page 10, in *The action*.
+
+\subsection si_par_bound Section S4
+Label `si:par:bound` of `games_of_concepts_si.tex`, page 10, in *The bound of a stream*.
+
+\subsection si_par_one Section S4
+Label `si:par:one` of `games_of_concepts_si.tex`, page 11, in *One frame parameter*.
+
+\subsection si_par_several Section S4
+Label `si:par:several` of `games_of_concepts_si.tex`, page 11, in *Several frame parameters*.
+
+\subsection si_par_profiles Section S4
+Label `si:par:profiles` of `games_of_concepts_si.tex`, page 12, in *The packet: its profiles*.
+
+\subsection si_par_frame Section S4
+Label `si:par:frame` of `games_of_concepts_si.tex`, page 12, in *The packet: its frame*.
+
+\subsection si_par_closure Section S4
+Label `si:par:closure` of `games_of_concepts_si.tex`, page 13, in *The closure*.
+
+\subsection si_par_leave Section S4
+Label `si:par:leave` of `games_of_concepts_si.tex`, page 13, in *What the known concepts leave*.
+
+\subsection si_par_text Section S4
+Label `si:par:text` of `games_of_concepts_si.tex`, page 13, in *Text*.
+
+\subsection si_par_mixed Section S4
+Label `si:par:mixed` of `games_of_concepts_si.tex`, page 13, in *Mixed states*.
 
 */
