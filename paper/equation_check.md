@@ -3478,3 +3478,12 @@ description* and *The hidden concepts of a record* no longer exist; the linear o
 sentences on Chen and on the parts. **Code:** `Concept::implementation()` kept (the matrix of a generator on a basis, for `Implementation`);
 the word "description" replaced by "frame" in the Doxygen comments; `\eq{C-response}` repointed in `test_setup.cpp` and the main page. 22 and
 16 pages; no undefined reference, no overfull box.
+
+**12:49 (user): the heading.** Section 3 renamed *Learning as a game of concepts* (the SI's S4 likewise); the paragraph that anticipated the game
+("The other way is to turn the problem into a game ... We call it learning by concepts. Its data are the streams ...") dropped, with its one
+needed sentence kept at the end of the first paragraph ("The other way is to turn the problem into a game that is the same for every task: a theory
+of learning needs something that does not change from one task to the next, as the predictor has its field equation, and here it is the game") and
+the SI pointer; the subsection *The game* unnumbered, its text now the body of Section 3 (the labels `sec:C-game`, `sec:C-triad`, `sec:C-hidden` on
+the section); the game sentence made precise, "the step of the frame $s(t)$ from one sample to the next and the value $F(y_0)$ that is held; the
+input $y$ is never formed", the clause on the small step removed (to be set quantitatively in the game), the teacher "ordering the samples in small
+steps"; 3.1 is now *Solving the game for pure states* (`sec:C-pure`). Archive `archive/games_of_concepts_before_game_heading_2026-12-15.tex`. 21 pages.

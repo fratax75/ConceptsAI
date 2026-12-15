@@ -336,3 +336,5 @@ each sentence. More steps, each one under control.
   (the orbit spans the sector of the Casimir; the counts 6, 2, 1 of the ladder in the SI, script `check_invariants_ladder.py`); "description" and
   $Q_{\rm mat}$ out of the text, the frame is what is learned. Working paper §11, `equation_check.md` §45. **Code unchanged** but for the Doxygen wording;
   `Concept::implementation()` kept for `Implementation`. **Next:** the user reads `Algebra`.
+- **12-15, 13:50 (user).** Section 3 is *Learning as a game of concepts*, its body the game (no numbered subsection), 3.1 *Solving the game for pure states*;
+  the anticipating paragraph dropped. **The user: the base is solid; he continues on `Algebra`; the code is next.**
