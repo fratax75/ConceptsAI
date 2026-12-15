@@ -351,3 +351,8 @@ each sentence. More steps, each one under control.
 - **12-15, 18:10 (user).** No channel index: targets $F_n$, $\mathbf F$ bold; SI S1–S3 in the index $n$; Eq. 1 with $\mathcal D$, Eq. 2 the argmax alone; the explanation to the core, the reader focused on Eq. 3.
 - **12-15, 18:20 (user).** The channels kept: $\mathbf F_n$ bold per sample, $\mathbf P$ the field with the channels; the SI derives one channel with $\mathsf F$ the vector over the fixed points.
 - **12-15, 19:10 (user, 18:41).** The introduction's close: the theory serves us as well as the machines; the path (the brain, the children, nature's self-organisation, Gibbs's simplicity). Three references added (vicsek1995 read in part; goss1989 to read in the original; gibbs1881's wording to check on the original page). `equation_check.md` §48. **Text closed for the day; the user goes to the code tomorrow.**
+- **12-15, 20:30 (user, 20:07).** Section 2 to its core: the law of the samples needs only the count of modes against fixed points and the tail of the spectrum, so the field
+  equation and the evidence (old Eqs. 1–2) are out of the main text, and SI S1 (the predictor as a field) and S3 (least oscillation) are out of the SI; the law is **Eq. 1**,
+  Section 3's equations shift by two (labels unchanged). The attainment of the bound cited to kernel regression (spigler2020); the Bayesian-field base cited at Section 3's
+  opening, where it is taken; nadler2009, zhou2011, bishop1995, chapelle2001 no longer cited (in the bib). `check_noise_free_predictor.py` stays uncited. `equation_check.md`
+  §49. **References (user):** not to be read now; one item before submission, when the introduction is sharpened; the bib's reading notes are the record.

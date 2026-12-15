@@ -3590,3 +3590,26 @@ known from secondary descriptions; to be read, two pages); Gibbs on accepting th
 wording of the source that cites the page; variants in Mackay's dictionary ("the greatest simplicity", no "department of knowledge") and in a 1975 editorial ("in any department
 of knowledge"); the original page to be checked by the user (Google Books full view, not reachable from here). "This is what is attempted here." No anticipation of the sections.
 The 1881 text is public domain. 21 pages, logs clean.
+
+## 49. Section 2 to its core: the field equation and the evidence out (2026-12-15, user's question of 20:07)
+
+Archive `archive/games_of_concepts_before_section2_core_2026-12-15.tex`, `archive/games_of_concepts_si_before_section2_core_2026-12-15.tex`. The user's
+principle: Section 2 exists to reach the law of the samples and state its limits; keep of Eqs. 1–2 the minimum that the law needs and cut the rest, in the main text and in
+the SI (Fermat: the shortest path to the point). **What the law needs.** Its derivation (SI, *The law of the samples*) is a count and a tail: $B$ fixed points resolve the
+modes of the target up to $k_c$, in number proportional to $B$ ($B\propto V_N(Lk_c/2\pi)^N$), and the error is the variance of a target of smoothness $\nu$ beyond $k_c$
+($\varepsilon/\sigma_F^2=A(k_c\ell)^{-2\nu}$, the Matérn tail); eliminating $k_c$ gives the law. Neither the field equation nor the evidence enters: they built one predictor
+that attains the law, which the text never solves. The lower-bound reading (no function of $B$ fixed points does better, yangbarron1999; the memory, kolmogorov1959) does
+not use them either, and the attainment is now cited to kernel regression with a kernel as smooth as the target (spigler2020, verified: ridgeless kernel regression on a
+Matérn-like teacher has the exponent $2\nu/N$ when the student kernel is at least as smooth). **Cut.** Main text: the first-principles paragraph, Eqs. 1–2 (labels
+`eq:L-field`, `eq:L-theta`) and their explanation, replaced by one paragraph (the most favourable case: exact targets, no form chosen in advance; "what is left is a count";
+"$B$ values cannot tell apart more than $B$ modes"); the law is now **Eq. 1** and the equations of Section 3 shift by two (labels unchanged, `docs/equations.dox`
+regenerated). SI: S1 *The predictor as a field* (the error and its force, the clouds, the second order, the energy, the field equation with multipliers, the evidence profiled
+over $\beta$, the Voronoi measure of the clouds) and S3 *The predictor as the interpolation of least oscillation* removed; the SI is S1 *The law of the samples* (with "sample"
+for a fixed point) and S2 *Learning as a game of concepts*. `theory_figures/check_noise_free_predictor.py` and its results stay in the package, uncited, as the simulation
+scripts do. **What was adapted.** Section 3's opening: "A predictor that reaches the law of Section 2 can be read in another way ... the interpolation that oscillates the
+least: a field with a prior on its derivatives, as in Bayesian and information field theory, the Gaussian fields of the Matérn family among the priors" with the base cited
+there, where it is taken (mackay1992, bialek1996, periwal1997, lemm1999, nemenman2002, lemm2003, ensslin2009, ensslin2011, lindgren2011); "A predictor learns it by keeping
+the points"; in 3.1, "the predictor of Section 2 is linear in the targets it keeps" (the kernel interpolant is linear in the values). **No longer cited** (they stay in the
+bib): nadler2009, zhou2011, bishop1995, chapelle2001, the base of the clouds and of the degree $m>N/2$, which went with the field term; to return with the predictor if it
+returns. **The user, same message:** the references are not to be read now; the reading in full is one item before submission, when the introduction is sharpened; the
+reading status in the bib comments stays as the record. 20 + 12 pages, 0 undefined references, 0 overfull boxes.

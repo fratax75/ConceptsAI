@@ -83,30 +83,11 @@ points in a wider sense, and what it returns away from them is an interpolation 
 a transformer they can be named: its feed-forward layers hold pairs of a key and a value, a pattern of the input and the step it asks for, stored one by one and read by a gate that
 interpolates between them~\cite{geva2021}; the attention of a head reads the context in the same way~\cite{vaswani2017}.
 
-This section studies learning from fixed points from first principles, in the most favourable case, exact targets and no architecture chosen, to know what it requires in the end. The
-predictor is not given a form with coefficients to adjust, which would fix in advance how it behaves between the fixed points. It is defined as a field, the solution of an equation
-on the space of the input whose sources are the fixed points. The mathematics is that of Bayesian and information field theory, a prediction as a field with a Boltzmann prior on its
-derivatives, the scale of the prior fixed by the evidence, and the Gaussian fields of the Mat\'ern family as
-priors~\cite{bialek1996,lemm1999,lemm2003,nemenman2002,periwal1997,ensslin2009,ensslin2011,nadler2009,zhou2011,bishop1995,chapelle2001,mackay1992,lindgren2011}.
-From $B$ fixed points the derivation (\SIsec{si:predictor}) gives the \textbf{field equation} and the evidence that fixes its constants,
-\begin{equation}\label{eq:L-field}
-\Big[\mathcal D+\lambda\,(-\nabla^2)^m\Big]\mathbf P(\mathbf y)=\sum_{n=1}^{B}\boldsymbol\mu_n\,\delta(\mathbf y-\mathbf y_n),\qquad \mathbf P(\mathbf y_n)=\mathbf F_n,
-\end{equation}
-\begin{equation}\label{eq:L-theta}
-\hat\theta=\arg\max_{\theta}\ln p(\mathbf F_1,\dots,\mathbf F_B\,|\,\theta),\qquad \theta=(m,\lambda).
-\end{equation}
-$\mathbf P(\mathbf y)$ is the predictor, a field with the channels of the targets, each obeying the equation on its own. $\mathcal D$ is a diffusion whose coefficients are measured on the fixed points: the density of the set, and the size of the
-neighbourhood that each fixed point stands for. $\lambda$ and $m$ are the strength and the degree of a smoothness term, for what the fixed points do not resolve: a point
-source has a finite field only if the energy of the derivatives has a degree $m>N/2$, which the diffusion gives for one component and not for more, and the orders beyond are
-supplied by the smoothness term, as in Bayesian field theory. The $\boldsymbol\mu_n$ are the strengths of the sources, and the values at the fixed points set them. The approach is
-self-consistent: the two constants are those that make the evidence largest, the probability of the targets given the constants with the field integrated out, and the fixed
-points fix them; the steps are in the SI. What the predictor keeps is then the $B$ fixed points, $N+1$ numbers each, and two
-constants. The equation is linear in the field and elliptic, with sources at the fixed points, and it has a single solution.
-
-The field equation sets how many fixed points the predictor needs, for a target of a given smoothness, whatever method solves it. A predictor resolves the variations of the target up to a
-wavenumber $k_c$, in number proportional to the fixed points it keeps, and its error is the variance of the target in the variations beyond. With $L$ the size of the input,
-$\sigma_F^2$ the variance of the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its derivatives, the two statements are
-$B\propto V_N(Lk_c/2\pi)^N$ and $\varepsilon/\sigma_F^2=A\,(k_c\ell)^{-2\nu}$, and for a mean error $\varepsilon$ on new inputs (\SIsec{si:law})
+This section asks what learning from fixed points requires in the end, in the most favourable case: the targets exact, and no form chosen in advance for the learner, which
+would fix how it behaves between the fixed points before they are seen. What is left is a count. A learner resolves the variations of the target up to a wavenumber $k_c$, in
+number proportional to the fixed points it keeps, since $B$ values cannot tell apart more than $B$ modes, and its error is the variance of the target in the variations beyond. With
+$L$ the size of the input, $\sigma_F^2$ the variance of the target, $\ell$ its correlation length, the length over which it varies, and $\nu$ its smoothness, the order of its
+derivatives, the two statements are $B\propto V_N(Lk_c/2\pi)^N$ and $\varepsilon/\sigma_F^2=A\,(k_c\ell)^{-2\nu}$, and for a mean error $\varepsilon$ on new inputs (\SIsec{si:law})
 \begin{equation}\label{eq:L-samples}
 B\simeq2^{\Sigma(\varepsilon)\,N},\qquad \Sigma(\varepsilon)=\log_2\frac{L}{2\pi\ell}+\frac1{2\nu}\log_2\frac{A\,\sigma_F^2}{\varepsilon}+\frac1N\log_2V_N ,
 \end{equation}
@@ -115,8 +96,8 @@ $\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the 
 parameter of the task enters through this one number per component.
 
 Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built from the smoothness of the target and the distances between the fixed points alone: for a
-target known by its smoothness no function of $B$ fixed points has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the field with the prior of the target reaches it, so
-that its fixed points are the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this
+target known by its smoothness no function of $B$ fixed points has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and kernel regression with a kernel as smooth as the
+target reaches it~\cite{spigler2020}, so that the fixed points of Eq.~\eqref{eq:L-samples} are the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this
 class to the accuracy $\varepsilon$, its entropy, which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and a lower bound. In deep networks
 and foundation models the same exponent, with the same dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of
 samples~\cite{sharma2022,bahri2024}, as if the parameters carried the information of fixed points.
@@ -150,12 +131,15 @@ with the development of our technology.
 %==========================================================================
 \section{The learner of the game of concepts}\label{sec:concepts}\label{sec:C-game}\label{sec:C-triad}\label{sec:C-hidden}
 
-The predictor of Eq.~\eqref{eq:L-field} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least energy of its derivatives: the
-interpolation that oscillates the least (\SIsec{si:oscillation}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A
-learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. The other way is to turn the problem into a game that is the same for every task while learning the concepts behind the data.
+A predictor that reaches the law of Section~\ref{sec:predictor} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least
+energy of its derivatives, the interpolation that oscillates the least: a field with a prior on its derivatives, as in Bayesian and information field theory, the Gaussian fields of
+the Mat\'ern family among the priors~\cite{mackay1992,bialek1996,periwal1997,lemm1999,nemenman2002,lemm2003,ensslin2009,ensslin2011,lindgren2011}. Its differential operator is one
+rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A learner of this kind has one
+\textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. The other way is to turn the problem into a game that is the same for every task
+while learning the concepts behind the data.
 
-Take the problem of Section~\ref{sec:predictor}: a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it
-by keeping the points. The game begins by ordering the samples in time, so that the input moves continuously, $y(t)$, and the outputs make a stream, $F(y(t))$. The same function
+Take the problem of Section~\ref{sec:predictor} at its simplest: a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. A predictor
+learns it by keeping the points. The game begins by ordering the samples in time, so that the input moves continuously, $y(t)$, and the outputs make a stream, $F(y(t))$. The same function
 obeys an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
 \begin{equation}\label{eq:C-sine}
 \big(p^2+\omega^2\big)F=0,\qquad F(y_0+s)=e^{sp}F(y_0)=a\cos\omega s+b\sin\omega s ,
@@ -310,7 +294,7 @@ all the records, those before and those after. The evidence changes with any unk
 the average over the posterior of the derivative of the logarithm of the probability, the theorem of Hellmann and Feynman~\cite{hellmann1937,feynman1939} (\SIpar{held}); along a stream the posterior of each
 sample, $\pi_t\beta_t/p(\mathbf z_{1:T})$, stands in the place of $\psi_0^2$. This is how the variational free energy is made smallest. Eq.~\eqref{eq:C-F} says what is minimised,
 exactly and from first principles, and Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf} how: the posterior from the operator of the evidence, and the unknowns from the posterior, by turns. The equation for the
-posterior is linear, and the record that enters it is made from its solution: the game is nonlinear, where the predictor of Section~\ref{sec:predictor} obeys one linear equation.
+posterior is linear, and the record that enters it is made from its solution: the game is nonlinear, where the predictor of Section~\ref{sec:predictor} is linear in the targets it keeps.
 
 The third of Eqs.~\eqref{eq:C-ground} is a product of the solution that runs forwards and the one that runs backwards, the structure that Schr\"odinger found for a diffusion and set
 beside the wave function~\cite{schrodinger1931}. In the limit of small steps it is a wave function. Let the learner take little from each record, $\ell=\gamma\,\zeta$, with $\gamma$ a small number and

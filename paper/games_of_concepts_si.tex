@@ -43,106 +43,9 @@
 \tableofcontents
 \newpage
 
-\section{The predictor as a field}\label{si:predictor}
-
-This section derives the field equation and the evidence of Eqs.~\eqref{M-eq:L-field} and~\eqref{M-eq:L-theta} of the main text, in the order of the construction: the error of a predictor over the
-inputs, the fixed points and their clouds, the energy that the predictor minimises, the equation, the evidence, and the measure of the clouds. The predictor $\mathbf P(\mathbf y)$ has
-the channels of the targets $\mathsf F_n$, $n=1,\dots,B$, exact; each channel obeys the equations below on its own, with the same constants, and the evidence is the sum over the
-channels, so the derivation is written for one channel, $P(\mathbf y)$ and $F_n$, with $\mathsf F=(F_1,\dots,F_B)^\top$ the vector of its targets over the fixed points.
-$\partial^a=\partial/\partial y_a$; a repeated index, once up and once down, is summed, and "sample" below is a fixed point.
-
-\paragraph{The error and its force.} The mean error of a predictor over the distribution $p(\mathbf y)$ of the inputs, and its functional derivative, the force on the predictor at each input, are
-\begin{equation}\label{si:eq:L-error}
-\avg{\mathcal E}[P]=\tfrac12\int p(\mathbf y)\,\big(F(\mathbf y)-P(\mathbf y)\big)^2d\mathbf y,\qquad \frac{\delta\avg{\mathcal E}}{\delta P(\mathbf y)}=-p(\mathbf y)\,\big(F(\mathbf y)-P(\mathbf y)\big) :
-\end{equation}
-the force vanishes only where the predictor equals the target, and nothing couples one input to another. With the true distribution and the true target the problem would be solved point by point.
-
-\paragraph{The samples and their clouds.} A set of samples gives the distribution of the inputs only at the samples. A new input is a sample and a displacement from it, $\mathbf y=\mathbf y_n+\boldsymbol\xi$, and the distribution of the
-displacements, $p_\xi(\boldsymbol\xi\,|\,\mathbf y_n)$, is the \textbf{cloud} of new inputs for which the sample stands. The distribution of the inputs that the samples give is the convolution
-\begin{equation}\label{si:eq:L-record}
-p_B(\mathbf y)=\frac1B\sum_{n}\delta(\mathbf y-\mathbf y_n),\qquad \bar p(\mathbf y)=\frac1B\sum_np_\xi(\mathbf y-\mathbf y_n\,|\,\mathbf y_n) ,
-\end{equation}
-each sample with the same weight, the distribution of greatest entropy on the points observed; $\bar p$ tends to $p$ as the samples fill the space and the clouds shrink.
-
-\paragraph{The error to the second order in the displacement.} In the cloud of sample $n$ the target is the one of the sample, $F_n$, and the predictor is expanded about the sample,
-$P(\mathbf y_n+\boldsymbol\xi)=P+\xi_a\partial^aP+\frac12\xi_a\xi_b\partial^a\partial^bP+\dots$, all at $\mathbf y_n$. With $r_n=F_n-P(\mathbf y_n)$ the residual at the sample,
-\begin{equation}
-\big(F_n-P(\mathbf y_n+\boldsymbol\xi)\big)^2=r_n^2-2\,r_n\,\xi_a\partial^aP+\xi_a\xi_b\,\partial^aP\,\partial^bP-r_n\,\xi_a\xi_b\,\partial^a\partial^bP+O(\xi^3),
-\end{equation}
-and averaged over a cloud of zero mean and second moment $\Sigma_{ab}(\mathbf y_n)=\avg{\xi_a\xi_b}$, and over the samples,
-\begin{equation}\label{si:eq:L-cloud}
-\tfrac12\int\bar p\,\big(F-P\big)^2d\mathbf y\simeq\frac1B\sum_n\Big(\tfrac12\,r_n^2+\tfrac12\,\Sigma_{ab}\,\partial^aP\,\partial^bP-\tfrac12\,r_n\,\Sigma_{ab}\,\partial^a\partial^bP\Big).
-\end{equation}
-The first term is the error at the samples. The second is the energy of the gradient of the predictor measured by the clouds, and couples each input to its neighbours; written over the inputs it is
-$\frac12\int\bar p\,\Sigma_{ab}\,\partial^aP\,\partial^bP\,d\mathbf y$, with $\bar p\,\Sigma_{ab}(\mathbf y)=\frac1B\sum_np_\xi(\mathbf y-\mathbf y_n\,|\,\mathbf y_n)\,\Sigma_{ab}(\mathbf y_n)$. The third, a residual times a curvature, is neglected as the predictor fits the samples. The
-second moment of the cloud is the one property of it that enters.
-
-\paragraph{The energy.} The expansion cannot be carried beyond the second order, since the terms beyond do not give an energy bounded below. A point source, on the other hand, has a finite field only
-if the energy holds derivatives of a \textbf{degree} $m>N/2$, which the second order gives for one component and not for more. The orders beyond are supplied, as in Bayesian field theory, by a term of
-degree $m$ and strength $\lambda$, the energy of the Gaussian fields of the polyharmonic and Mat\'ern families. The predictor minimises
-\begin{equation}\label{si:eq:L-potential}
-U[P]=\int\Big(\tfrac12\,p_B\,\big(F-P\big)^2+\tfrac12\,\bar p\,\Sigma_{ab}\,\partial^aP\,\partial^bP\Big)\,d\mathbf y+\frac\lambda2\int\big|\nabla^mP\big|^2\,d\mathbf y :
-\end{equation}
-the error at the samples; the \textbf{field term}, which varies with the density of the samples; and the \textbf{smoothness term}, which describes the target, whose smoothness does not depend on where
-the samples fall.
-
-\paragraph{The field equation.} The targets are exact, so that the error term of $U$ vanishes at the minimum: the predictor minimises $E[P]$, the field and smoothness terms of
-Eq.~\eqref{si:eq:L-potential}, among the functions that take the targets at the samples, $P(\mathbf y_n)=F_n$. With a multiplier $\mu_n$ for each of the $B$ constraints the
-functional derivative, the gradient terms integrated by parts, gives
-\begin{equation}\label{si:eq:L-motion}
-\mathcal A\,P=\sum_n\mu_n\,\delta(\mathbf y-\mathbf y_n),\qquad \mathcal A=\mathcal D+\lambda(-\nabla^2)^m,\qquad \mathcal D=-\partial^a\big(\bar p\,\Sigma_{ab}\,\partial^b\,\cdot\,\big),\qquad P(\mathbf y_n)=F_n,
-\end{equation}
-which is Eq.~\eqref{M-eq:L-field} of the main text: $\mathcal D$ a diffusion whose coefficients, the density $\bar p$ and the second moment $\Sigma_{ab}$ of the clouds, are measured on the
-samples, the smoothness term, and sources at the samples whose strengths the targets set. The operator $\mathcal A$ is symmetric and positive, with $E[P]=\frac12\int P\,\mathcal A\,P\,d\mathbf y$. With $G_{\mathcal A}$ its Green's function, $\mathcal A\,G_{\mathcal A}(\cdot,\mathbf y')=\delta(\cdot-\mathbf y')$, the
-predictor is the sum of the fields of its sources,
-\begin{equation}
-P(\mathbf y)=\sum_n\mu_n\,G_{\mathcal A}(\mathbf y,\mathbf y_n),\qquad \boldsymbol\mu=\mathcal K^{-1}\mathsf F,\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}),
-\end{equation}
-the constraints fixing the strengths. Two quantities are left open, the degree $m$ and the strength $\lambda$ of the smoothness term,
-$\theta=(m,\lambda)$. The descent of $E$ under the constraints is a diffusion with sources at the samples, of which the field equation is the stationary state.
-
-\paragraph{The evidence.} Before the targets are seen the predictor is a random function, with the prior of Boltzmann, $p(P)\propto\exp(-\beta E[P])$, a Gaussian measure on the fields of
-zero mean and covariance $(\beta\mathcal A)^{-1}$: its value between two inputs is the Green's function of $\mathcal A$ over $\beta$,
-\begin{equation}
-\big\langle P(\mathbf y)\,P(\mathbf y')\big\rangle_\theta=\frac1\beta\,G_{\mathcal A}(\mathbf y,\mathbf y'),
-\end{equation}
-and at the samples the vector of the values of the field is Gaussian of covariance $\mathcal K/\beta$. The targets are these values, exactly, so that the targets with the field integrated out
-are Gaussian of zero mean and covariance $\mathcal K/\beta$,
-\begin{equation}
-\ln p(\mathsf F\,|\,\theta,\beta)=-\frac\beta2\,\mathsf F^\top\mathcal K^{-1}\mathsf F-\frac12\ln\det\mathcal K+\frac B2\ln\beta-\frac B2\ln2\pi .
-\end{equation}
-The inverse temperature $\beta$ is the scale of the prior, and its maximum is in closed form, $\hat\beta=B/\mathsf F^\top\mathcal K^{-1}\mathsf F$; with it,
-\begin{equation}\label{si:eq:evidence}
-\ln p(\mathsf F\,|\,\theta)=-\frac B2\ln\big(\mathsf F^\top\mathcal K^{-1}\mathsf F\big)-\frac12\ln\det\mathcal K+\frac B2\Big(\ln\frac B{2\pi}-1\Big),\qquad \mathcal K_{nn'}=G_{\mathcal A}(\mathbf y_n,\mathbf y_{n'}) ,
-\end{equation}
-which is the evidence that Eq.~\eqref{M-eq:L-theta} of the main text maximises, with the constant written out (checked on a periodic case, script \texttt{check\_noise\_free\_predictor.py}: the field takes the targets to
-$10^{-11}$, has the least energy among twenty interpolants tried, and the profiled evidence equals the maximum over $\beta$ found numerically). Its maximum over $\lambda$ is where the derivative vanishes, with $\partial\mathcal K/\partial\lambda$ from the derivative of the
-Green's function of $\mathcal A$; the degree, an integer, is searched over its values.
-
-The first term of the logarithm measures the fit of the targets; the second, $-\frac12\ln\det\mathcal K$, penalises the volume of the targets that the prior allows, an Occam factor~\cite{mackay1992}: a prior too stiff cannot produce the
-targets, a prior too loose spreads its probability over too many sets of targets.
-
-\paragraph{Measuring the clouds.} A single sample cannot measure its own cloud: the cloud is the neighbourhood that the sample stands for, and its moments belong to the set of samples around the sample. The most direct reading is the
-set of inputs closer to it than to any other sample, its Voronoi cell $V_n$, which the set of samples assigns to it with no free parameter, and whose moments about the sample are
-\begin{equation}\label{si:eq:voronoi}
-\Sigma_{ab}(\mathbf y_n)=\frac{\int_{V_n}\xi_a\xi_b\,d\boldsymbol\xi}{\int_{V_n}d\boldsymbol\xi},\qquad \avg{\xi_a}_n=\frac{\int_{V_n}\xi_a\,d\boldsymbol\xi}{\int_{V_n}d\boldsymbol\xi} .
-\end{equation}
-At the edges of the data the cell is open on one side, and is closed by the support of the inputs.
-
-The cloud is fixed by the same unbiased guess as the equal weights of the samples, made at each sample: the distribution of greatest entropy among those with the moments that
-the expansion keeps, their values those of the cell. At the second order these are the mean and the second moment, and the cloud is the Gaussian with that moment, $p_\xi(\boldsymbol\xi\,|\,\mathbf y_n)\propto\exp\big(-\frac12\big(\Sigma^{-1}(\mathbf y_n)\big)^{ab}\xi_a\xi_b\big)$,
-which assumes nothing beyond it, and whose width changes from sample to sample as the measured moment does. Carried to higher orders, the cloud of greatest entropy with given moments is a Gibbs distribution,
-$p_\xi(\boldsymbol\xi\,|\,\mathbf y_n)\propto\exp\big(-\sum_k\theta_k(\mathbf y_n)\,m_k(\boldsymbol\xi)\big)$, with $m_k$ the moments kept and $\theta_k(\mathbf y_n)$ the multipliers that fix their values at the sample, so that the procedure is unbiased at every order;
-here it stops at the second, the higher orders being supplied by the smoothness term.
-
-The second moment of the field term at an input $\mathbf y$ is that of the clouds near it, each weighted by how much it contributes there to the distribution of the input,
-$\bar p\,\Sigma_{ab}(\mathbf y)=\frac1B\sum_np_\xi(\mathbf y-\mathbf y_n\,|\,\mathbf y_n)\,\Sigma_{ab}(\mathbf y_n)$. It is of the order of the square of the distance between neighbouring samples, and so varies over the input as $(B\,p)^{-2/N}$, and may differ
-between directions; the field term vanishes as the set of samples grows, and is weighted by $\bar p\,\Sigma\propto p^{\,1-2/N}B^{-2/N}$: for one component the field is held more rigidly where the samples are sparse, for two the
-weight is the same everywhere, and for more the dense regions dominate.
-
 \section{The law of the samples}\label{si:law}
 
-This section derives Eq.~\eqref{M-eq:L-samples} of the main text and gives the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
+This section derives Eq.~\eqref{M-eq:L-samples} of the main text, with ``sample'' for a fixed point, and gives the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
 
 \paragraph{The derivation.} A predictor that keeps $B$ samples resolves the Fourier modes of the target up to a wavenumber $k_c$. The modes of wavenumber below $k_c$ in an input of size $L$ in $N$
 dimensions are $V_N(Lk_c/2\pi)^N$ in number, with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball, and the samples kept are in proportion to them,
@@ -167,23 +70,6 @@ samples takes $2^N$ times more of them.
 \paragraph{The published exponents.} The exponents of the learning curves of deep networks, error $\propto B^{-\alpha}$, in Table~1 of~\cite{hestness2017}: translation $0.128$; language models of words $0.066$
 and of characters $0.094$; classification of images, error of the first choice, $0.309$; recognition of speech $0.299$. To halve the error the samples must grow by $2^{1/\alpha}$: 225, 36000, 1600, 9 and 10.
 At one doubling of the memory every two years that takes $2/\alpha$ years: 16, 30, 21, $6.5$ and $6.7$. Neither number uses a constant of the law, nor an assumption on the task.
-
-\section{The predictor as the interpolation of least oscillation}\label{si:oscillation}
-
-This section shows the statement that opens Section~\ref{M-sec:concepts} of the main text: the predictor is, among the functions that take the targets at the fixed points, the one that oscillates
-the least.
-
-\paragraph{The statement.} By Eq.~\eqref{si:eq:L-motion} the predictor minimises $E[P]$, the energy of its derivatives, the field and the smoothness terms of
-Eq.~\eqref{si:eq:L-potential}, among the functions that take the targets at the fixed points, $P(\mathbf y_n)=F_n$: it is the function of least energy of its derivatives among those that
-pass through them. The operator of the field equation is the derivative of $E$, and it holds nothing of the task: the task is in the fixed points alone.
-
-\paragraph{Between the fixed points.} With the field term alone, $\lambda=0$, the field equation between the samples has no source, $\partial^a\big(\bar p\,\Sigma_{ab}\partial^bP\big)=0$, whose solutions have no
-maximum and no minimum inside a region free of sources, the principle of the maximum: every extremum of the field lies at a sample, and for one component the field runs monotonically from one sample to the next,
-along the broken line through them for uniform clouds. For a uniform distribution of the inputs and the same cloud for every sample, $\Sigma_{ab}=\sigma^2\delta_{ab}$, the energy $E$ weighs a component of wavevector $\mathbf k$ of the field by
-$\sigma^2k^2+\lambda'k^{2m}$, with $\lambda'=\lambda/p_0$, $p_0$ the uniform density of the inputs: the wavelengths longer than the cloud are cheap, and the shorter ones cost as $(\sigma k)^2$ by the field term and
-faster by the smoothness term, so that the field does not oscillate on the scales that the set of fixed points does not resolve. With the smoothness term the principle of the maximum no longer holds, and the field may overshoot the samples
-slightly between them, as the cubic spline, the function of least energy of its second derivatives, does; the field is then, among all the functions that take given values at the samples, the one of least energy of
-the field and smoothness terms together.
 
 \section{Learning as a game of concepts}\label{si:concepts}
 
