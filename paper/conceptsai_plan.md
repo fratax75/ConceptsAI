@@ -356,3 +356,7 @@ each sentence. More steps, each one under control.
   Section 3's equations shift by two (labels unchanged). The attainment of the bound cited to kernel regression (spigler2020); the Bayesian-field base cited at Section 3's
   opening, where it is taken; nadler2009, zhou2011, bishop1995, chapelle2001 no longer cited (in the bib). `check_noise_free_predictor.py` stays uncited. `equation_check.md`
   §49. **References (user):** not to be read now; one item before submission, when the introduction is sharpened; the bib's reading notes are the record.
+- **12-15, 20:50 (user, 20:21).** The attainment of the law shown in the SI by the same count (samples on a grid fix the aliased sums; the least-energy interpolant of order
+  $m$ shares each sum among the aliases as $|k|^{-2m}$; error = tail left out + tail folded in + the share given away, of the order of the tail when $2m\ge\nu$): paragraph
+  *The interpolation of least oscillation*, script `check_least_oscillation.py` (error/tail 1.6–1.8 constant, 2.00 band-limited; $m<\nu/2$ fails). Section 3's opening and
+  Section 2's attainment point to it; the nine field-theory citations dropped (parked as leaves, `roots_of_the_tree.md`). `equation_check.md` §50.

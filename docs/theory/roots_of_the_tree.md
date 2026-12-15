@@ -46,3 +46,12 @@ Additions go here; nothing goes into the manuscript from here without the readin
 |---|---|---|---|
 | **Self-organisation: simple local rules, coordinated groups** | one rule of alignment with the neighbours gives a flock (Vicsek 1995); a trace each ant leaves and follows gives the colony's shortest path (Goss et al. 1989) | the Introduction's path; the user's pheromone picture of the Casimir (working paper §10) | vicsek1995 read in part; goss1989 not read in the original (two pages, to read); Camazine et al. 2001, *Self-Organization in Biological Systems*, a candidate general reference, from memory |
 | **Simplicity as the principle (Gibbs 1881)** | the object of theoretical research is the point of view from which the subject appears in its greatest simplicity | the Introduction's last sentence; the whole programme | gibbs1881, wording from a secondary source citing Proc. Am. Acad. 16, 420; the original page to be checked |
+
+## Parked as leaves, 2026-12-15 (evening): the predictors that reach the law
+
+With the field equation out of the manuscript (`equation_check.md` §49–50) the law of the samples rests on the count of modes and the tail of the spectrum, and the SI shows
+by the same count that the interpolation of least oscillation reaches it. Nothing is taken from the predictor literature any more, so it moves from the base to the leaves, to be
+cited at the end, politely, as the predictors of practice that reach the law: splines, kernel methods and Gaussian processes (the least-oscillation interpolants), their Bayesian
+form (mackay1992, the evidence; bialek1996, periwal1997, nemenman2002, lemm1999, lemm2003, Bayesian field theory; ensslin2009, ensslin2011, information field theory;
+lindgren2011, Matérn fields), and the base of the field term that went with it (bishop1995, chapelle2001, nadler2009, zhou2011). All in the bib, all read (verified). The
+sampling theorem is used as common knowledge.

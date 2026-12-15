@@ -96,8 +96,8 @@ $\Sigma(\varepsilon)$ is the \textbf{complexity}, the bits per component at the 
 parameter of the task enters through this one number per component.
 
 Eq.~\eqref{eq:L-samples} binds every learner that works through fixed points. It is built from the smoothness of the target and the distances between the fixed points alone: for a
-target known by its smoothness no function of $B$ fixed points has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and kernel regression with a kernel as smooth as the
-target reaches it~\cite{spigler2020}, so that the fixed points of Eq.~\eqref{eq:L-samples} are the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this
+target known by its smoothness no function of $B$ fixed points has a smaller error than $B^{-2\nu/N}$~\cite{yangbarron1999}, and the interpolation of least oscillation reaches it
+(\SIpar{least}), so that the fixed points of Eq.~\eqref{eq:L-samples} are the fewest that any predictor needs. The same holds for the memory: whatever keeps a predictor holds at least the least description of a function of this
 class to the accuracy $\varepsilon$, its entropy, which is of the same order~\cite{kolmogorov1959}. The law of the samples is a law of the memory, and a lower bound. In deep networks
 and foundation models the same exponent, with the same dependence on the dimension of the data, is found when the number of parameters is varied in place of the number of
 samples~\cite{sharma2022,bahri2024}, as if the parameters carried the information of fixed points.
@@ -131,10 +131,9 @@ with the development of our technology.
 %==========================================================================
 \section{The learner of the game of concepts}\label{sec:concepts}\label{sec:C-game}\label{sec:C-triad}\label{sec:C-hidden}
 
-A predictor that reaches the law of Section~\ref{sec:predictor} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least
-energy of its derivatives, the interpolation that oscillates the least: a field with a prior on its derivatives, as in Bayesian and information field theory, the Gaussian fields of
-the Mat\'ern family among the priors~\cite{mackay1992,bialek1996,periwal1997,lemm1999,nemenman2002,lemm2003,ensslin2009,ensslin2011,lindgren2011}. Its differential operator is one
-rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A learner of this kind has one
+The law of Section~\ref{sec:predictor} can be read in another way. Among all the functions that take the targets at the fixed points, it is reached by the one of least energy of
+its derivatives, the interpolation that oscillates the least (\SIpar{least}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed
+points allow, and all that belongs to a task is in the fixed points. A learner of this kind has one
 \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. The other way is to turn the problem into a game that is the same for every task
 while learning the concepts behind the data.
 

@@ -45,7 +45,8 @@
 
 \section{The law of the samples}\label{si:law}
 
-This section derives Eq.~\eqref{M-eq:L-samples} of the main text, with ``sample'' for a fixed point, and gives the reading of the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
+This section derives Eq.~\eqref{M-eq:L-samples} of the main text, with ``sample'' for a fixed point, shows that the interpolation of least oscillation reaches it, and gives the reading of
+the published exponents of Fig.~\ref{M-fig:memory}a of the main text.
 
 \paragraph{The derivation.} A predictor that keeps $B$ samples resolves the Fourier modes of the target up to a wavenumber $k_c$. The modes of wavenumber below $k_c$ in an input of size $L$ in $N$
 dimensions are $V_N(Lk_c/2\pi)^N$ in number, with $V_N=\pi^{N/2}/\Gamma(N/2+1)$ the volume of the unit ball, and the samples kept are in proportion to them,
@@ -66,6 +67,28 @@ B\propto V_N\Big(\frac{L}{2\pi\ell}\Big)^N\Big(\frac{A\,\sigma_F^2}{\varepsilon}
 \end{equation}
 which is Eq.~\eqref{M-eq:L-samples}. The error falls with the samples as $B^{-2\nu/N}$, the exponent of the learning curves of kernel methods~\cite{spigler2020}, and halving the distance between the
 samples takes $2^N$ times more of them.
+
+\paragraph{The interpolation of least oscillation.}\label{si:par:least} The law is reached by one rule that holds nothing of the task. Let the samples be the $B=(L/h)^N$ points of a grid of
+spacing $h$ in the box, and the target be expanded in the modes of the box, $F(\mathbf y)=\sum_{\mathbf k}\hat F_{\mathbf k}\,e^{i\mathbf k\cdot\mathbf y}$. On the grid a mode and its aliases
+$\mathbf k+2\pi\boldsymbol\ell/h$, $\boldsymbol\ell$ a vector of integers, take the same values, so that the samples fix the aliased sums,
+\begin{equation}\label{si:eq:alias}
+s_{\mathbf k}=\sum_{\boldsymbol\ell}\hat F_{\mathbf k+2\pi\boldsymbol\ell/h},\qquad |k_i|\le\pi/h ,
+\end{equation}
+one for each mode of the cell of Nyquist, $B$ numbers: this is the count of Eq.~\eqref{si:eq:modes}, with the cube of the cell in place of the ball, which changes the constant and not the
+power. Among the functions that take the targets at the samples, the one of least energy of its derivatives of order $m$, $E_m[P]=\int|\nabla^mP|^2d\mathbf y=\sum_{\mathbf k}|\mathbf k|^{2m}|\hat P_{\mathbf k}|^2$,
+is found with a multiplier for each sum, and gives each alias a share of its sum,
+\begin{equation}\label{si:eq:share}
+\hat P_{\mathbf k+2\pi\boldsymbol\ell/h}=s_{\mathbf k}\;\frac{|\mathbf k+2\pi\boldsymbol\ell/h|^{-2m}}{\sum_{\boldsymbol\ell'}|\mathbf k+2\pi\boldsymbol\ell'/h|^{-2m}} ,
+\end{equation}
+almost all of it to the mode of the cell, the rest falling as $(h|\mathbf k|/2\pi)^{2m}$ away from the edge of the cell. Its equation, the derivative of the energy under the constraints, is
+$(-\nabla^2)^mP=\sum_n\mu_n\,\delta(\mathbf y-\mathbf y_n)$ with $P(\mathbf y_n)=F_n$: one differential operator for every task, with sources at the samples, whose strengths the targets set. The error,
+$\int(P-F)^2d\mathbf y=\sum_{\mathbf k}|\hat P_{\mathbf k}-\hat F_{\mathbf k}|^2$, has three parts: beyond the cell, the tail of the target, Eq.~\eqref{si:eq:tail}, which the interpolation leaves out; in the
+cell, the tail folded in by the sums, of the same size; and the share of the modes of the cell given to their aliases, $\sum_{\mathbf k}S(\mathbf k)\,(h|\mathbf k|/2\pi)^{4m}$, which is of the order of the
+tail when $2m\ge\nu$, and falls as $B^{-4m/N}$, more slowly, when it is not. The interpolation of least oscillation reaches the law when the order of its derivatives is at least half the smoothness of
+the target, with a constant in place of the $\propto$; as $m\to\infty$ it is the band-limited interpolation, whose error is twice the tail. Checked in one dimension, script
+\texttt{check\_least\_oscillation.py}: a target of the Mat\'ern family drawn at random, $B$ from 16 to 512; for $\nu=1.5$ and $2.5$ with $m=2$ and $4$ the error is $1.6$ to $1.8$ times the tail and
+falls with the same exponent as the tail over the range ($2.9$ and $4.7$ between $B=64$ and $512$, against $2\nu=3$ and $5$ for $k_c\ell\to\infty$); as $m\to\infty$ it is $2.00$ times the tail; for
+$\nu=2.5$ and $m=1$, below $\nu/2$, the ratio grows with $B$ and the exponent is $3.6$.
 
 \paragraph{The published exponents.} The exponents of the learning curves of deep networks, error $\propto B^{-\alpha}$, in Table~1 of~\cite{hestness2017}: translation $0.128$; language models of words $0.066$
 and of characters $0.094$; classification of images, error of the first choice, $0.309$; recognition of speech $0.299$. To halve the error the samples must grow by $2^{1/\alpha}$: 225, 36000, 1600, 9 and 10.

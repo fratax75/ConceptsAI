@@ -3613,3 +3613,30 @@ the points"; in 3.1, "the predictor of Section 2 is linear in the targets it kee
 bib): nadler2009, zhou2011, bishop1995, chapelle2001, the base of the clouds and of the degree $m>N/2$, which went with the field term; to return with the predictor if it
 returns. **The user, same message:** the references are not to be read now; the reading in full is one item before submission, when the introduction is sharpened; the
 reading status in the bib comments stays as the record. 20 + 12 pages, 0 undefined references, 0 overfull boxes.
+
+## 50. The interpolation of least oscillation reaches the law: shown in the SI, the citations dropped (2026-12-15, user's question of 20:21)
+
+Archive `archive/games_of_concepts_before_least_oscillation_2026-12-15.tex`, `archive/games_of_concepts_si_before_least_oscillation_2026-12-15.tex`. The user: Eq. 1 is
+original, so no paper states that the interpolation of least oscillation reaches it; it must be shown, in the SI, and the citations at Section 3's opening dropped but for those
+the derivation uses. The nuance stated to him: the exponent $2\nu/N$ is classical (yangbarron1999 for the bound, spigler2020 for kernels, both kept where they are used); the law
+as bits per component with its constants, and the statement that the least-oscillation interpolation reaches *it*, are ours. **The derivation (SI, S1, paragraph *The
+interpolation of least oscillation*, label `si:par:least`).** Samples on a grid of spacing $h$, $B=(L/h)^N$; a mode and its aliases $\mathbf k+2\pi\boldsymbol\ell/h$ take
+the same values on the grid, so the samples fix the aliased sums (Eq. S5), one per mode of the Nyquist cell, $B$ numbers: the count of Eq. S1 with the cube for the ball
+(constant, not power). The interpolant of least energy of its derivatives of order $m$, $\sum|\mathbf k|^{2m}|\hat P_{\mathbf k}|^2$, under the $B$ constraints (one multiplier
+each) gives each alias the share $|\mathbf k+2\pi\boldsymbol\ell/h|^{-2m}/\sum_{\ell'}|\dots|^{-2m}$ of the sum (Eq. S6); its Euler–Lagrange equation is
+$(-\nabla^2)^mP=\sum_n\mu_n\delta(\mathbf y-\mathbf y_n)$ with $P(\mathbf y_n)=F_n$, the lean remnant of old Eq. 1 (one operator for every task, sources at the samples). The
+error in three parts: the tail left out beyond the cell (Eq. S3); the tail folded into the cell by the sums (same size in expectation, independent modes); the share of the
+cell's modes given to the aliases, $\sum_{\mathbf k}S(\mathbf k)(h|\mathbf k|/2\pi)^{4m}\sim h^{4m}\int^{k_c}k^{4m}S(k)k^{N-1}dk$: of the order of the tail $k_c^{-2\nu}$ when
+$4m\ge2\nu$, and $\propto h^{4m}\propto B^{-4m/N}$ (slower) when $4m<2\nu$. Hence: the least-oscillation interpolation of order $m$ reaches the law when $2m\ge\nu$, with a
+constant in place of the $\propto$; $m\to\infty$ is the band-limited interpolation, error $=2\times$ tail. This is Spigler's condition on the kernel ($\beta=\min(\alpha_t-d,2\alpha_s)/d$
+with $\alpha_t=2\nu+N$, $\alpha_s=2m$) in our terms. **Script** `theory_figures/check_least_oscillation.py` (1D, periodic box, Matérn target drawn at random, $\ell=0.02$, modes
+$|j|\le8192$, 20 draws per $B$; the interpolant by the share formula exactly; error and tail by Parseval): $\nu=1.5,2.5$ with $m=2,4$: error/tail $1.6$–$1.8$, constant in $B$ from
+16 to 512, exponent of the error = exponent of the tail over $B=64$–$512$ ($2.9$, $4.7$; the asymptote $2\nu$ needs $k_c\ell\gg1$, Eq. S3's own condition); $m\to\infty$:
+error/tail $=2.00$ to three figures from $B=128$; $\nu=2.5$, $m=1<\nu/2$: ratio $2.6\to28.6$, exponent $3.6$ (toward $4m=4$). Results in
+`check_least_oscillation_results.txt`. **Main text.** Section 2: "and the interpolation of least oscillation reaches it (SI, *The interpolation of least oscillation*)" in place
+of the kernel-regression citation (spigler2020 stays cited for the exponents inversely proportional to the dimension, and in the SI). Section 3's opening: "The law of
+Section 2 can be read in another way. Among all the functions that take the targets at the fixed points, it is reached by the one of least energy of its derivatives, the
+interpolation that oscillates the least (SI, ...). Its differential operator is one rule, ..." — no citation. **Not cited any more** (all stay in the bib, parked as leaves for
+the end, with the splines, kernels and Gaussian processes as the least-oscillation interpolants of practice): mackay1992, bialek1996, periwal1997, lemm1999, nemenman2002,
+lemm2003, ensslin2009, ensslin2011, lindgren2011 (and from §49: nadler2009, zhou2011, bishop1995, chapelle2001). The sampling theorem is used as common knowledge, uncited.
+20 + 12 pages, 0 undefined references, 0 overfull boxes.
