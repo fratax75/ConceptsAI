@@ -3506,4 +3506,4 @@ paragraph "it follows the law of Fig. 1" for "it cannot leave the law". Nothing 
 
 **13:29 (user): the Notation section removed** (archive `archive/games_of_concepts_before_notation_cut_2026-12-15.tex`); its one convention that the text uses, the
 summation over a repeated index once up and once down, with bold for whole vectors and plain symbols with indices for components, stated after Eq. 3 at its first use;
-the scalar product over the samples and the ensemble average were defined there and used nowhere. 21 pages.
+the scalar product over the samples and the ensemble average were defined there and used nowhere. 22 pages (the table of contents still counts one).
