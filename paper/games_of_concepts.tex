@@ -156,11 +156,7 @@ with the development of our technology.
 
 The predictor of Eq.~\eqref{eq:L-field} can be read in another way. Among all the functions that take the targets at the fixed points, it is the one of least energy of its derivatives: the
 interpolation that oscillates the least (\SIsec{si:oscillation}). Its differential operator is one rule, the same for every task, to oscillate as little as the fixed points allow, and all that belongs to a task is in the fixed points. A
-learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. This is why it follows the law of Fig.~\ref{fig:memory}:
-whatever it is given to learn, the concept is the same and the fixed points have to be kept. The other way is to turn the problem into a game that is the same for every task: a
-theory of learning needs something that does not change from one task to the next, as the predictor has its field equation, and here it is the game. The steps behind the equations
-of this section are in the \SIsec{si:concepts}.
-
+learner of this kind has one \textbf{concept}, chosen before the data are seen, and it learns the data behind the concept. The other way is to turn the problem into a game that is the same for every task while learning the concepts behind the data.\\ 
 Take the problem of Section~\ref{sec:predictor}: a function of one variable known at a set of points, a sine of unknown frequency, amplitude and phase. Eq.~\eqref{eq:L-field} learns it
 by keeping the points. The game begins by ordering the samples in time, so that the input moves continuously, $y(t)$, and the outputs make a stream, $F(y(t))$. The same function
 obeys an equation with no source, built from $p=d/dy$, the generator of the shifts, $e^{sp}F(y)=F(y+s)$:
