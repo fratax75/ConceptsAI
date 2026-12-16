@@ -360,3 +360,8 @@ each sentence. More steps, each one under control.
   $m$ shares each sum among the aliases as $|k|^{-2m}$; error = tail left out + tail folded in + the share given away, of the order of the tail when $2m\ge\nu$): paragraph
   *The interpolation of least oscillation*, script `check_least_oscillation.py` (error/tail 1.6–1.8 constant, 2.00 band-limited; $m<\nu/2$ fails). Section 3's opening and
   Section 2's attainment point to it; the nine field-theory citations dropped (parked as leaves, `roots_of_the_tree.md`). `equation_check.md` §50.
+- **12-16, 16:30 (user's commit `105acaa`, his message of 15:40).** Introduction streamlined by the user, with a last paragraph drafting the results (tests to come from the
+  code; a red note in the PDF marks the place). His `<...>` resolved with sources read in part: jumper2021 and silver2016 (examples), thompson2020 and villalobos2024
+  (the limits, friends), grace2024 (faster than expected), topol2019, rolnick2022, degrave2022 (the problems the field has set itself); the theories cited to the base of
+  Section 3, the theory of filtering added. Precision edits to his sentences listed in `equation_check.md` §51. No handover update (his instruction). Next: iterate on the
+  intro today; back to the code tomorrow (the user on `Algebra`).

@@ -3640,3 +3640,26 @@ interpolation that oscillates the least (SI, ...). Its differential operator is 
 the end, with the splines, kernels and Gaussian processes as the least-oscillation interpolants of practice): mackay1992, bialek1996, periwal1997, lemm1999, nemenman2002,
 lemm2003, ensslin2009, ensslin2011, lindgren2011 (and from §49: nadler2009, zhou2011, bishop1995, chapelle2001). The sampling theorem is used as common knowledge, uncited.
 20 + 12 pages, 0 undefined references, 0 overfull boxes.
+
+## 51. The introduction revised by the user, with a draft of the results; his `<...>` resolved (2026-12-16)
+
+Archive `archive/games_of_concepts_before_intro_results_2026-12-16.tex`, `archive/references_before_intro_results_2026-12-16.bib`. The user's commit `105acaa` streamlined
+the introduction and added a last paragraph on what the theory gives (a draft of ideas, to sharpen later; the tests to be added when the code gives them). His comments in
+`<...>`, and what was done: (1) *examples of problems that resisted every other attempt*: the structure of a protein from its sequence, open for more than fifty years (jumper2021),
+and the game of Go, won a decade before expected (silver2016), both read in part. (2) *a big paper on the barrier*: the sentence "rapidly hitting a barrier that might block
+further development" replaced by two facts from those who measure the trend, thompson2020 (progress along the present lines becoming economically, technically and
+environmentally unsustainable) and villalobos2024 (the public human text used up around 2028); both friends. (3) *the complex problems the field is expected to tackle*: the
+diagnosis and treatment of disease (topol2019), the mitigation of and adaptation to the change of the climate (rolnick2022), the control of a fusion plasma (degrave2022).
+(4) *the theories and their citations*: his list is accurate for Section 3 as it stands, and each is cited to the base already cited there: solitons and inverse scattering
+(ggkm1967, lax1968), statistical field theory and information (feynman1948, kullback1951), Lie (olver1993, hall2000), quantum mechanics (schrodinger1926, vonneumann1927),
+spin glasses and directed polymers (mezardparisi1991, derridaspohn1988); added, as the one theory the text uses and the list had not: the theory of filtering (kalman1960,
+zakai1969). (5) *the tests*: kept as a red note in the PDF, his words. **Precision edits to his sentences** (meaning kept): "with an ability often difficult to distinguish
+against humans" (wang2023 does not say it) → "interprets data that no one could read before"; "often surpassed many of the existing predictions" given its source, grace2024
+(the even-odds date for machines outperforming humans in every task moved thirteen years closer between the 2022 and 2023 surveys); "training resources" → "the compute of
+the largest trainings" (amodei2018's quantity); "within a field model self-consistently formed by the data with no parameters to be chosen by the user or optimised over" →
+"within a model that the data form self-consistently: nothing is chosen by hand, and the evidence of the stream selects the model itself, the number of its concepts
+included" (Section 3, the comparison of models by their evidence); "provides the mathematical foundation to existing positions in neuroscience" → "meets the theory of the
+brain ... the game makes the same quantity smallest, and its two parts, accuracy and complexity, come out in closed form" (Section 3.1, the bound in the form of
+accuracy and complexity); "specific persistent objects that pervade our senses" → Harnad's invariant features picked out by the senses, and Vong's first year; "with the idea
+of increasing these invariants over time" → "learning is the growth of the alphabet by letters that keep them, each cutting what a record has to carry" (Section 3: the
+alphabet grows, the invariants are kept and cut what is held; their number falls, 6, 2, 1). 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.

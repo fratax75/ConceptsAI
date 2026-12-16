@@ -55,3 +55,13 @@ cited at the end, politely, as the predictors of practice that reach the law: sp
 form (mackay1992, the evidence; bialek1996, periwal1997, nemenman2002, lemm1999, lemm2003, Bayesian field theory; ensslin2009, ensslin2011, information field theory;
 lindgren2011, Matérn fields), and the base of the field term that went with it (bishop1995, chapelle2001, nadler2009, zhou2011). All in the bib, all read (verified). The
 sampling theorem is used as common knowledge.
+
+## Added 2026-12-16: the introduction's examples, limits and problems
+
+| Idea | Source | Where used | Reading |
+|---|---|---|---|
+| Problems that resisted every other attempt | protein structure from sequence (Jumper et al. 2021); Go (Silver et al. 2016) | Introduction, second paragraph | both read in part (abstracts) |
+| Faster than the field expected | Grace et al. 2024/2025, the survey of 2,778 authors: the even-odds date moved 13 years closer in one year | Introduction | read in part |
+| The limits of the present trend (friends) | Thompson et al. 2020, compute; Villalobos et al. 2024, the stock of human text | Introduction | read in part |
+| The problems the field has set itself | medicine (Topol 2019); climate (Rolnick et al. 2022); fusion (Degrave et al. 2022) | Introduction, third paragraph | read in part |
+| The theories brought together | the base already cited in Section 3, plus the theory of filtering (Kalman 1960, Zakai 1969) | Introduction, last paragraph | as in the bib |
