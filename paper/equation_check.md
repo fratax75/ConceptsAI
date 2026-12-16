@@ -3677,3 +3677,18 @@ and of when a teacher's sequence helps, would say why, and how to do better." Bo
 being told is the teaching/practice distinction of Section 3 (a teacher gives a sequence, the learner practises alone). **Grammar:** "resisted earlier attempt" → "attempts";
 "booming the request of the means to pace with the results" → "and the demand for the means has grown to keep pace with them"; "and expressed its two parts" → "expresses".
 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.
+
+## 53. The introduction, the user's third pass; the teaching point in three fields (2026-12-16, 18:29)
+
+Archive `archive/games_of_concepts_before_intro_fields_2026-12-16.tex`. The user's commit `07fee2a` ("opens to paths", "to mention a few examples", "everything furnished by
+the evidence of the stream", "these features have a name") merged the two classroom facts into one sentence and asked whether the results are only in science, engineering and
+mathematics, and for one or two more fields if there are. **Answer:** "science, engineering and mathematics" is the title of the meta-analysis (STEM undergraduate courses:
+biology, chemistry, computer science, engineering, geology, mathematics, physics, psychology); two more fields added, each with its number: the learning of a language
+(karpicke2008, Science: Swahili--English pairs, about 80\% recalled a week later with repeated retrieval against about a third with repeated study; roediger2006 kept with
+it as the first, on prose passages) and the training of physicians (larsen2009, Medical Education: residents, 39\% against 26\% more than six months later, "half as much
+again"). The sentence now: "How we learn has a measured effect. Across 225 studies in science, engineering and mathematics, students who worked in class rather than listened
+scored half a standard deviation higher, and lecturing doubled the odds of failing; in the learning of a language, retrieving the words rather than studying them again raised
+the words recalled a week later from a third to four fifths; and in the training of physicians, residents tested repeatedly on what they had been taught retained half as much
+again six months later as those who studied it again. A theory of what the practice does, and of when a teacher's sequence helps, would say how to improve on these findings
+consistently." His "understanding the modality of learning has a dramatic impact" made factual (the studies measure the mode of practice, not its understanding); "Recent"
+dropped (2006–2014); the comma splice before "A theory" closed; "opens to paths" → "opens paths". 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.

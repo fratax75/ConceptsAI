@@ -66,3 +66,4 @@ sampling theorem is used as common knowledge.
 | The problems the field has set itself | medicine (Topol 2019); climate (Rolnick et al. 2022); fusion (Degrave et al. 2022) | Introduction, third paragraph | read in part |
 | The theories brought together | the base already cited in Section 3, plus the theory of filtering (Kalman 1960, Zakai 1969) | Introduction, last paragraph | as in the bib |
 | Practice over being told, in the classroom | Freeman et al. 2014 (225 studies: +0.47 SD, failure odds doubled under lecturing); Roediger & Karpicke 2006 (retrieval retains longer than restudy) | Introduction, third paragraph, "how we teach ourselves" | read in part |
+| The same in two more fields | Karpicke & Roediger 2008 (a language: 80% vs a third a week later); Larsen, Butler & Roediger 2009 (residents: 39% vs 26% at six months) | Introduction, third paragraph | read in part |
