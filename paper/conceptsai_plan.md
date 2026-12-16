@@ -371,3 +371,4 @@ each sentence. More steps, each one under control.
   larsen2009 read in part). `equation_check.md` §53. The text is closed for the day; back to the code next (the user on `Algebra`).
 - **12-16, 20:45 (user's commit `42d3165`).** Last pass of the day on the introduction; one dangling "to" removed. `equation_check.md` §54. Text closed; the code
   tomorrow.
+- **12-16, 20:50 (user's commit `72f51e5`).** Final pass on the introduction; two spellings kept British for consistency. `equation_check.md` §55. Closed for the day.
