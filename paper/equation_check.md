@@ -3692,3 +3692,10 @@ the words recalled a week later from a third to four fifths; and in the training
 again six months later as those who studied it again. A theory of what the practice does, and of when a teacher's sequence helps, would say how to improve on these findings
 consistently." His "understanding the modality of learning has a dramatic impact" made factual (the studies measure the mode of practice, not its understanding); "Recent"
 dropped (2006–2014); the comma splice before "A theory" closed; "opens to paths" → "opens paths". 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.
+
+## 54. The introduction closed for the day (2026-12-16, 20:35)
+
+Archive `archive/games_of_concepts_before_intro_close_2026-12-16.tex`. The user's last pass (commit `42d3165`): "conveys a lesson", "a question whose implications reach
+beyond", "with measurable effects", "progressively more abstract", "a precise name", "letters are concepts". One dangling "to" left from the earlier fix ("opens paths ..., and
+to schemes") removed. The introduction stands at four paragraphs, with the red note for the tests at the end. 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.
+Next: the code (`Algebra`, then the library game and `centralizer()`).

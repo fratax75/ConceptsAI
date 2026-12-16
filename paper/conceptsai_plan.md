@@ -369,3 +369,5 @@ each sentence. More steps, each one under control.
   read in part); three grammar fixes. `equation_check.md` §52.
 - **12-16, 18:50 (user's commit `07fee2a`).** Third pass by the user; the teaching point now in three fields (STEM classrooms, a language, physicians; karpicke2008,
   larsen2009 read in part). `equation_check.md` §53. The text is closed for the day; back to the code next (the user on `Algebra`).
+- **12-16, 20:45 (user's commit `42d3165`).** Last pass of the day on the introduction; one dangling "to" removed. `equation_check.md` §54. Text closed; the code
+  tomorrow.
