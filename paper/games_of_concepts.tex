@@ -51,28 +51,28 @@
 %==========================================================================
 \section{Introduction}\label{sec:goal}
 
-In 1983 a movie~\cite{wargames1983} showed the world a few hours from a war that nobody had declared: a boy hacked into the computer of the North American air
-defence and started what he took for a game; the machine took it for real, and no one could stop it. A game saved it. The computer, made to play noughts and crosses against itself,
-learned that some games have no winner, and by playing every war it could devise it found no winner in any of them, and declined to play. To a machine, a game explained what no one
+In 1983, a movie~\cite{wargames1983} showed the world a few hours from a war that nobody had declared: a boy hacked into the computer of the North American air
+defense and started what he took for a game; the machine took it for real, and no one could stop it. A game saved it. The computer, made to play noughts and crosses against itself,
+learned that some games have no winner, and by playing every war it could devise it never found a winner, thus declining to play. To a machine, a game explained what no one
 had been able to communicate; to us it conveys a lesson: learning could be a game, and a theory of learning is the theory of that game.
 
 Artificial intelligence is today at the frontier of research, and its applications reach into a wide range of fields, from vision to speech, language and control~\cite{jordan2015}.
 Deep networks learn representations of their data at several levels of abstraction, and with them have solved problems that had resisted earlier attempts~\cite{lecun2015}, such as the
 structure of a protein from its sequence, open for more than fifty years~\cite{jumper2021}, and the game of Go, won against a professional player a decade before it was
-expected~\cite{silver2016}. The latest generation of models generates hypotheses, designs experiments and interprets data in ways unexplored before~\cite{wang2023}. These
-results came faster than the field itself expected~\cite{grace2024}, and the demand for the means has grown to keep pace with them. The compute of the largest trainings doubled every 3.4 months between 2012 and
+expected~\cite{silver2016}. The latest generation of models generates hypotheses, designs experiments, and interprets data in ways unexplored before~\cite{wang2023}. These
+results came faster than the field itself expected~\cite{grace2024}, and the demand for the means has grown to keep pace with them. The compute of the largest training runs doubled every 3.4 months between 2012 and
 2018~\cite{amodei2018}, and the parameters of the models of language double every four to eight months~\cite{sevilla2022}, against a memory of the machines that doubles every two
-years~\cite{moore1965,moore1975}. The difference has been met by building larger machines, and those who measure the trend find its limits: progress along the present lines is
+years~\cite{moore1965,moore1975}. The difference has been met by building larger machines. Those who measure the trend find its limits: progress along the present lines is
 becoming economically, technically and environmentally unsustainable~\cite{thompson2020}, and the public text written by humans, on which the models of language are trained, is
 expected to be used up before the end of the decade~\cite{villalobos2024}.
 
 Jordan and Mitchell set beside the applications a question that is still open: what are the laws that govern every learning system, a computer, a person or an
-organisation~\cite{jordan2015}. What learning requires, for humans and machines alike, and whether its price can be sustained by our society, is a question whose
+organisation~\cite{jordan2015}. What learning requires, for humans and machines alike, and whether our society can sustain its price, is a question whose
 implications reach beyond the field of artificial intelligence. A learning understood from fundamental principles opens paths we have not yet taken, and schemes that could be more efficient
 than our own, changing how we address complex problems that the field has set itself, including the diagnosis and the treatment of disease~\cite{topol2019}, the
 mitigation of the change of the climate and the adaptation to it~\cite{rolnick2022}, and the control of a fusion plasma for sustainable, clean energy~\cite{degrave2022}, to mention a few examples. A learner of this kind also bears on how we teach ourselves with measurable effects. Across 225 studies in science, engineering and mathematics, students who
 worked in class rather than listened scored half a standard deviation higher, and lecturing doubled the odds of failing~\cite{freeman2014}; in the learning of a language,
-retrieving the words rather than studying them again raised the words recalled a week later from a third to four fifths~\cite{roediger2006,karpicke2008}; and in the training
+retrieving the words rather than studying them again raised the words recalled a week later from a third to four fifths~\cite{roediger2006,karpicke2008}. In the training
 of physicians, residents tested repeatedly on what they had been taught retained half as much again six months later as those who studied it again~\cite{larsen2009}. A theory
 of what the practice does, and of when a teacher's sequence helps, would say how to improve on these findings consistently.
 
@@ -83,9 +83,9 @@ symmetries of differential equations~\cite{olver1993,hall2000}, the representati
 filtering~\cite{kalman1960,zakai1969}, and the mathematics of spin glasses and of directed polymers~\cite{mezardparisi1991,derridaspohn1988}. What emerges gives
 these fields a common ground: one game, played from the moment a person is born, first with toys and then with concepts progressively more abstract. The game follows always the same
 rules, and all it requires is a stream of data continuous in time, with no further information about it. Playing it, a learner finds the concepts behind the data, within a field model
-formed self-consistently with nothing chosen by hand and everything furnished by the evidence of the stream. A teacher can make the game easier to solve the first time, by preparing one or more training sequences, and the learner then practises alone. The learner of concepts meets the theory of the brain, in which perception and learning make one quantity smallest, the surprise of what is sensed~\cite{friston2010,dayan1995}, and expresses its two parts, accuracy and complexity, in closed form. It meets the account of how children learn in their first year, looking and listening for months before they speak and
+formed self-consistently with nothing chosen by hand and everything furnished by the evidence of the stream. A teacher can make the game easier to solve the first time by preparing one or more training sequences, and the learner then practices on their own. The learner of concepts meets the theory of the brain, in which perception and learning make one quantity smallest, the surprise of what is sensed~\cite{friston2010,dayan1995}, and expresses its two parts, accuracy and complexity, in closed form. It meets the account of how children learn in their first year, looking and listening for months before they speak and
 linking the words that they hear to what they see~\cite{vong2024}, and Harnad's principle that symbols take their meaning from the invariant features that the senses pick out of
-objects and events~\cite{harnad1990}. In the learner of concepts these features have a precise name: they are the invariants of an algebra whose letters are concepts, and learning
+objects and events~\cite{harnad1990}. In the learner of concepts, these features have a precise name: they are the invariants of an algebra whose letters are concepts, and learning
 is the growth of the alphabet by letters that keep them within an overall idea of simplicity: using the minimum number of concepts possible.
 \textcolor{red}{[Tests: to be developed later. Until here the text builds up for the reader what is new, without details; here the details come, with the levels of performance
 that the results reach, so that novelty is shown on data and experiment and not argued. Kept for later.]}
