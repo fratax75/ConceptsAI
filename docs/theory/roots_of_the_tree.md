@@ -65,3 +65,4 @@ sampling theorem is used as common knowledge.
 | The limits of the present trend (friends) | Thompson et al. 2020, compute; Villalobos et al. 2024, the stock of human text | Introduction | read in part |
 | The problems the field has set itself | medicine (Topol 2019); climate (Rolnick et al. 2022); fusion (Degrave et al. 2022) | Introduction, third paragraph | read in part |
 | The theories brought together | the base already cited in Section 3, plus the theory of filtering (Kalman 1960, Zakai 1969) | Introduction, last paragraph | as in the bib |
+| Practice over being told, in the classroom | Freeman et al. 2014 (225 studies: +0.47 SD, failure odds doubled under lecturing); Roediger & Karpicke 2006 (retrieval retains longer than restudy) | Introduction, third paragraph, "how we teach ourselves" | read in part |

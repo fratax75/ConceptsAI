@@ -3663,3 +3663,17 @@ brain ... the game makes the same quantity smallest, and its two parts, accuracy
 accuracy and complexity); "specific persistent objects that pervade our senses" → Harnad's invariant features picked out by the senses, and Vong's first year; "with the idea
 of increasing these invariants over time" → "learning is the growth of the alphabet by letters that keep them, each cutting what a record has to carry" (Section 3: the
 alphabet grows, the invariants are kept and cut what is held; their number falls, 6, 2, 1). 21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.
+
+## 52. The introduction, the user's second pass; teaching ourselves (2026-12-16, 16:22)
+
+Archive `archive/games_of_concepts_before_intro_teaching_2026-12-16.tex`. The user's commit `223d94c` streamlined further (the movie's title into the citation; "in ways
+unexplored before"; the Grace numbers into the bib; "fundamental principles"; "field model formed self-consistently with nothing chosen by hand"; the closing "within an
+overall idea of simplicity: using the minimum number of concepts possible", which is Section 3's least number of concepts by the evidence) and added "A learner of this kind
+can also reshape our present practices of teaching to humans" with a request for data. **Done:** the sentence became "A learner of this kind also bears on how we teach
+ourselves. The data of the classroom favour the practices in which the student plays over those in which the student is told: across 225 studies in science, engineering and
+mathematics, active learning raised the scores by half a standard deviation, and lecturing doubled the odds of failing (freeman2014: 0.47 SD, odds ratio 1.95); and retrieving
+what was learned retains it longer than studying it again, even though studying again raises the confidence of the student (roediger2006). A theory of what the practice does,
+and of when a teacher's sequence helps, would say why, and how to do better." Both read in part (abstracts and results), bib notes. The link to the game: practice against
+being told is the teaching/practice distinction of Section 3 (a teacher gives a sequence, the learner practises alone). **Grammar:** "resisted earlier attempt" → "attempts";
+"booming the request of the means to pace with the results" → "and the demand for the means has grown to keep pace with them"; "and expressed its two parts" → "expresses".
+21 + 12 pages, 0 undefined, 0 overfull, BibTeX 0 warnings.

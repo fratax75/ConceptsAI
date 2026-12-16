@@ -365,3 +365,5 @@ each sentence. More steps, each one under control.
   (the limits, friends), grace2024 (faster than expected), topol2019, rolnick2022, degrave2022 (the problems the field has set itself); the theories cited to the base of
   Section 3, the theory of filtering added. Precision edits to his sentences listed in `equation_check.md` §51. No handover update (his instruction). Next: iterate on the
   intro today; back to the code tomorrow (the user on `Algebra`).
+- **12-16, 16:45 (user's commit `223d94c`).** Second pass by the user; his new note on teaching humans answered with the data of the classroom (freeman2014, roediger2006,
+  read in part); three grammar fixes. `equation_check.md` §52.

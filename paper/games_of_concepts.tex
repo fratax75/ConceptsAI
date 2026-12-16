@@ -57,10 +57,10 @@ learned that some games have no winner, and by playing every war it could devise
 had been able to communicate; to us it communicates a lesson: learning could be a game, and a theory of learning is the theory of that game.
 
 Artificial intelligence is today at the frontier of research, and its applications reach into a wide range of fields, from vision to speech, language and control~\cite{jordan2015}.
-Deep networks learn representations of their data at several levels of abstraction, and with them have solved problems that had resisted earlier attempt~\cite{lecun2015}, such as the
+Deep networks learn representations of their data at several levels of abstraction, and with them have solved problems that had resisted earlier attempts~\cite{lecun2015}, such as the
 structure of a protein from its sequence, open for more than fifty years~\cite{jumper2021}, and the game of Go, won against a professional player a decade before it was
 expected~\cite{silver2016}. The latest generation of models generates hypotheses, designs experiments and interprets data in ways unexplored before~\cite{wang2023}. These
-results came faster than the field itself expected~\cite{grace2024}, booming the request of the means to pace with the results. The compute of the largest trainings doubled every 3.4 months between 2012 and
+results came faster than the field itself expected~\cite{grace2024}, and the demand for the means has grown to keep pace with them. The compute of the largest trainings doubled every 3.4 months between 2012 and
 2018~\cite{amodei2018}, and the parameters of the models of language double every four to eight months~\cite{sevilla2022}, against a memory of the machines that doubles every two
 years~\cite{moore1965,moore1975}. The difference has been met by building larger machines, and those who measure the trend find its limits: progress along the present lines is
 becoming economically, technically and environmentally unsustainable~\cite{thompson2020}, and the public text written by humans, on which the models of language are trained, is
@@ -70,7 +70,11 @@ Jordan and Mitchell set beside the applications a question that is still open: w
 organisation~\cite{jordan2015}. What learning requires, for humans and machines alike, and whether its price can be sustained by our society, is a question for all of us, and its
 implications reach beyond the field of artificial intelligence. A learning understood from fundamental principles could open paths that we have not taken, with schemes more efficient
 than our own, and change how we understand and address the complex problems that the field has set itself, including the diagnosis and the treatment of disease~\cite{topol2019}, the
-mitigation of the change of the climate and the adaptation to it~\cite{rolnick2022}, and the control of a fusion plasma for sustainable, clean energy~\cite{degrave2022}. A learner of this kind can also reshape our present practices of teaching to humans <can we find something to say along this lines that maybe is backed up by some data? The idea is that if we understand how we learn, we can improve also how we train us as humans and do better>
+mitigation of the change of the climate and the adaptation to it~\cite{rolnick2022}, and the control of a fusion plasma for sustainable, clean energy~\cite{degrave2022}. A learner of this kind also bears on how we teach ourselves. The data of the classroom favour the
+practices in which the student plays over those in which the student is told: across 225 studies in science, engineering and mathematics, active learning raised the scores by
+half a standard deviation, and lecturing doubled the odds of failing~\cite{freeman2014}; and retrieving what was learned retains it longer than studying it again, even though
+studying again raises the confidence of the student~\cite{roediger2006}. A theory of what the practice does, and of when a teacher's sequence helps, would say why, and how to
+do better.
 
 In this paper we investigate these questions from first principles, with a theory of learning that builds on itself and its implementation: a scheme in which what has been learned
 is used to learn what is more complex, at a cost that can be sustained as the scheme grows. To this end we bring together, and generalise, the theory of solitons and the inverse
@@ -79,7 +83,7 @@ symmetries of differential equations~\cite{olver1993,hall2000}, the representati
 filtering~\cite{kalman1960,zakai1969}, and the mathematics of spin glasses and of directed polymers~\cite{mezardparisi1991,derridaspohn1988}. What emerges gives
 these fields a common ground: one game, played from the moment a person is born, first with toys and then with concepts more and more abstract. The game follows always the same
 rules, and all it requires is a stream of data continuous in time, with no further information about it. Playing it, a learner finds the concepts behind the data, within a field model
-formed self-consistently with nothing chosen by hand. A teacher can make the game easier to solve the first time, by preparing one or more training sequences, and the learner then practises alone. The learner of concepts meets the theory of the brain, in which perception and learning make one quantity smallest, the surprise of what is sensed~\cite{friston2010,dayan1995}, and expressed its two parts, accuracy and complexity, in closed form. It meets the account of how children learn in their first year, looking and listening for months before they speak and
+formed self-consistently with nothing chosen by hand. A teacher can make the game easier to solve the first time, by preparing one or more training sequences, and the learner then practises alone. The learner of concepts meets the theory of the brain, in which perception and learning make one quantity smallest, the surprise of what is sensed~\cite{friston2010,dayan1995}, and expresses its two parts, accuracy and complexity, in closed form. It meets the account of how children learn in their first year, looking and listening for months before they speak and
 linking the words that they hear to what they see~\cite{vong2024}, and Harnad's principle that symbols take their meaning from the invariant features that the senses pick out of
 objects and events~\cite{harnad1990}. In the learner of concepts these invariants have a name: they are the invariants of an algebra whose letters are the concepts, and learning
 is the growth of the alphabet by letters that keep them within an overall idea of simplicity: using the minimum number of concepts possible.
