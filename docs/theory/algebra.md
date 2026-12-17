@@ -535,6 +535,39 @@ eigenvalue relation; **script B**: $\mathcal L_5$ and the normal form at second 
 the expansion in $\gamma$ is not the one that keeps integrability (the position of Calogero and Eckhaus is about rescalings, and the right rescaling
 may couple $\gamma$ and the step), or the game at finite step is integrable only to order $\gamma^2$; either is a result for the paper.
 
+**Results of script A (`check_higher_orders.py`, 12-17).** (1) The symmetric BCH to order 5 on free symbols: order 2 and order 4 vanish, and the
+order-3 term is $\tfrac1{12}[B,[B,A]]-\tfrac1{24}[A,[A,B]]$ exactly. (2) With $A=\zeta$, $B=bp^2$:
+$\mathcal L_3=\tfrac{b^2}{3}\,p\,\zeta''\,p+\tfrac{b}{12}\big(b\,\zeta''''-\zeta'^2\big)$, a Sturm–Liouville operator, as expected: **the game at finite
+step is integrable to order $\gamma^2$** (Liouville transformation, then KdV). (3) $\mathcal L_5$ has degree four in $p$, with the coefficient of $p^4$
+equal to $-\tfrac{b^4}{45}\zeta''''$: at order $\gamma^4$ the operator is no longer of second order. (4) On a one-soliton record,
+$\zeta=2\kappa^2\,\mathrm{sech}^2\kappa s$, $b=1$, the largest eigenvalue of $\log\mathcal S/\gamma$ on a spectral grid differs from that of $p^2+\zeta$
+by $+1.6\times10^{-4}$ at $\gamma=0.04$, with the ratio $3.99$, $3.95$, $3.83$ when $\gamma$ doubles ($O(\gamma^2)$), and from that of
+$p^2+\zeta+\gamma^2\mathcal L_3$ by $-1.1\times10^{-6}$, with the ratios $15.98$, $15.98$, $16.36$ ($O(\gamma^4)$). (5) The first correction to the
+evidence of a record without reflection, by first-order perturbation theory with $\psi_0=\mathrm{sech}\,\kappa s$:
+$$\lambda_0=\kappa^2+\frac{32}{315}\,\gamma^2\kappa^6+O(\gamma^4),\qquad\text{i.e.}\quad \ln\Lambda_0=D\kappa^2\Big(1+\tfrac{32}{315}(D\kappa^2)^2\Big)+O(D^5)$$
+with $D=\gamma b$; numerically $0.1015$ against $32/315=0.1016$. This is the user's "same soliton, different eigenvalue evolution", with the number.
+
+**Script B, made precise by A.** $\log\mathcal S$ is symmetric (so is $\mathcal S$), hence each $\mathcal L_{2k+1}$ is symmetric, and a symmetric
+operator of degree four has the form $p^2fp^2+pgp+h$, so that its $p^3$ coefficient is $2f'$. The question "is the game integrable at order
+$\gamma^4$" is then: is there a *local* near-identity conjugation $e^{\gamma^4W}$, $W$ a differential operator whose coefficients are differential
+polynomials in $\zeta$, that brings $\mathcal L+\gamma^2\mathcal L_3+\gamma^4\mathcal L_5$ back to degree two, after which the Liouville transformation
+gives a Schrödinger operator and the isospectral flows are the KdV hierarchy in the transformed variables (a near-identity local transformation to the
+hierarchy is the normal form of Kodama; an obstruction is a coefficient that is not a total derivative, tested by the Euler operator). The conditions
+fall degree by degree: at degree 4, $2w_3'=-c_4$ with $c_4=-\tfrac{b^4}{45}\zeta''''$, a total derivative; at degree 3, $c_3-w_3''-2w_2'=0$ with
+$c_3=2c_4'$ by symmetry, again a total derivative; so **no obstruction at $\gamma^4$ is expected**, and the first place where one can appear is
+$\gamma^6$ (the operator of degree six, with the conjugation by $W$ acting on $\mathcal L_3$). Script B: the BCH to order 7, the reduction at $\gamma^4$
+and at $\gamma^6$, the Euler-operator test at each degree.
+
+**Results of script C (`check_field_equation_1d.py`, 12-17).** A held record (a bump) on a periodic lattice of 64 sites, seen through a frame that
+walks with the lattice kernel $K_D(\Delta)\propto e^{-\Delta^2/4D}$, $D_{\rm true}=1$, in a white background of variance $0.25$, 400 samples; the
+evidence by the forward recursion on the 64 frame states, exactly. (1) Hellmann–Feynman along the stream holds to six figures: $d\ln p/dD$ as the
+posterior average of $\partial\ln K_D/\partial D$ over the pair marginals equals the finite difference of the evidence ($+94.9077$ against $+94.9081$ at
+$D=0.5$, $-30.0619$ against $-30.0619$ at $D=2$). (2) At the maximiser $\hat D=0.9125$, $\langle\Delta^2\rangle_{\rm posterior}=1.8249=\langle\Delta^2\rangle_{K_{\hat D}}$:
+the mean square step of the posterior equals that of the kernel itself. This is the weak field equation of the one-parameter law: **the stress of the
+posterior sources the coefficient of $p^2$, balanced by the kernel's own term**, the normalisation of the diffusion, which is the complexity of the law.
+(3) $\hat D=0.91$ against $D_{\rm true}=1$; the realised walk had mean square step $1.93$ (against $2.0$ expected), and the posterior holds the frame at the
+true site with probability $0.40$ on average; the gap between $\hat D$ and $D_{\rm true}$ is the finite stream.
+
 ### 11.3 For the code
 
 - `Algebra::symmetries(const PolynomialOperator& law, int degree, bool weak=false)`: the Lie algebra of the first-order operators with polynomial

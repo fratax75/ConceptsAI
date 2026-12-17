@@ -393,3 +393,8 @@ each sentence. More steps, each one under control.
   quadratic Casimir of the motions is the metric and its value the mass, Wigner; the letters derive from the law by its symmetries, Killing; Eq. 9 is the
   weak form of a field equation, the stress of the posterior sourcing the law; conjecture: a master equation with one constant). Items placed by class in
   §3a. Next, on the user's word: script A (order $\gamma^2$ of Eq. 10), then B, then `Algebra::symmetries()`.
+- **12-17, 13:30.** Scripts A and C run (`docs/theory/`): A, the orders of Eq. 10: BCH verified, $\mathcal L_3$ Sturm–Liouville (integrable at
+  $\gamma^2$), $\mathcal L_5$ of degree four, the evidence of a soliton $\lambda_0=\kappa^2+\tfrac{32}{315}\gamma^2\kappa^6$ (numerically 0.1015 vs
+  0.1016; orders 4 and 16 confirmed); C, the weak field equation: at the maximiser of the evidence $\langle\Delta^2\rangle_{\rm post}=\langle\Delta^2\rangle_K$
+  (1.8249 = 1.8249), Hellmann–Feynman along the stream to six figures. Results in `algebra.md` §11.2. Next: script B (the reduction at $\gamma^4$ and
+  $\gamma^6$ by a local conjugation, the Euler-operator test), then `Algebra::symmetries()`.

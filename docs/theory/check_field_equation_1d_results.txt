@@ -1,0 +1,16 @@
+N = 64 sites, T = 400 samples, background variance v = 0.25, D_true = 1.0
+
+   D        ln p(z|D)      d ln p/dD (HF)   finite diff      <Delta^2>_post   <Delta^2>_K
+   0.50    -18715.0366       +94.9077       +94.9081         1.2379         1.0000
+   0.70    -18703.5481       +29.7936       +29.7937         1.5464         1.4000
+   0.85    -18700.9838        +6.5513        +6.5514         1.7475         1.7000
+   1.00    -18701.1152        -7.1757        -7.1757         1.9281         2.0000
+   1.15    -18702.8807       -15.7194       -15.7194         2.0916         2.3000
+   1.30    -18705.6800       -21.2123       -21.2123         2.2406         2.6000
+   1.60    -18713.0603       -27.1640       -27.1640         2.5029         3.2000
+   2.00    -18724.6271       -30.0619       -30.0619         2.7945         4.0000
+
+D_hat (max of the evidence) = 0.9125;  D_true = 1.0;  mean square of the true steps = 1.9323
+at D_hat: <Delta^2>_post = 1.8249   <Delta^2>_K = 1.8249   (equal: the weak field equation)
+          d ln p / dD = -1.69e-05   (zero at the maximiser)
+the posterior puts the frame at the true site with probability 0.401 on average
