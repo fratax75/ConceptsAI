@@ -423,3 +423,6 @@ each sentence. More steps, each one under control.
   orders beyond the small step, Eqs. 13–14; the exact records at finite step; the bound in 1D); the earlier formulation parked in a last section; the SI
   paragraph *The orders of the small step* with the numbers of scripts A, B, D (copied to `theory_figures/`). `equation_check.md` §56. Next, on the user's
   word: his pass on the new 3.1; then `Algebra::symmetries()` (the letters from the law) and the field equation in the algebra.
+- **12-17, 16:10 (user, 15:00).** The prior of the record as a Gibbs density in its invariants: the count checked (`check_record_invariants.py`: power sums
+  of the $\kappa$'s, $N$ independent for $N$ structures, the places carry none); a red note at the closure of 3.2 to develop it with the game; `algebra.md` §11.4.
+  The closure of 3.2 already estimates $p_\xi$ and $p_e$ nonparametrically.

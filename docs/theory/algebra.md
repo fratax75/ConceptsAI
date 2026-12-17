@@ -631,3 +631,18 @@ with Bloch boundary conditions, left for when the turn's game is coded.
   "bases rather than coordinates"). Periodic letters (turns) as the game on a circle.
 - The solver of the game (`Game`/`Closure`): a second-order method, trust region, with the gradient exact from Eq. 9 (Hellmann–Feynman) and the
   Hessian by autograd through the eigen-solve or by second-order perturbation; the unknowns are few, so this is cheap (the user, 12-17).
+
+### 11.4 The prior of the record as a Gibbs density in its invariants (the user, 12-17, 15:00)
+
+The user's point: if the prior of the held record is constrained by the invariants of the hierarchy, the unbiased guess makes it a Gibbs density in them, and the
+integral over the record is no longer a functional integral but an integral over a few numbers, with the record in closed form: discrete, analytic, no numerical
+error. **The count.** On the records without reflection the invariants are not independent: every one is a power sum of the $\kappa_n$, $I_1=\int u=4\sum\kappa_n$,
+$I_2=\int u^2=\frac{16}3\sum\kappa_n^3$, $I_3=\int(u^3-u'^2/2)=\frac{32}5\sum\kappa_n^5$ ($u=\ell/D$), so a record with $N$ structures has $N$ independent invariants,
+which determine the $\kappa_n$, and the places carry none. Script `check_record_invariants.py`: two solitons, $\kappa=1,0.6$, overlapping or eleven widths apart, the
+three invariants equal the power sums to six figures in both cases; from $I_1,I_2$ the $\kappa$'s come back exactly and $I_3$ is then fixed. **So:** the unbiased
+density of such records given the expected invariants is uniform in the places and $\propto\exp(-\sum_n\beta_nP_n(\kappa))$ in the power sums, $N$ multipliers for
+$N$ structures, and the integral over the held record in $\ell$ of Eq. 7 is an integral over $2N$ numbers. Noted in red at the closure of 3.2, to be developed with
+the game. (Aside: the Gibbs measure of KdV in the literature, $e^{-\beta I_3}$ on functions, is the case without the restriction to reflectionless records; here the
+restriction is the user's principle, the record that learns is without reflection, the rest is background.) The closure of 3.2 already estimates the step density
+$p_\xi$ and the background $p_e$ nonparametrically (Eq. 16, "with nothing assumed of the form of the two densities"), which answers the question of 14:37 on the
+step: the whole shape is estimated; the Gaussian is the special case.

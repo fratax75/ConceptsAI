@@ -1,0 +1,5 @@
+two solitons, kappa = [1.0, 0.6], places = [0.0, 0.0]: max u = 1.5070
+   I1 = 6.400000  (4 sum k      = 6.400000);  I2 = 6.485333  (16/3 sum k^3 = 6.485333);  I3 = 6.897664  (32/5 sum k^5 = 6.897664)
+two solitons, kappa = [1.0, 0.6], places = [-6.0, 5.0]: max u = 2.0000
+   I1 = 6.400000  (4 sum k      = 6.400000);  I2 = 6.485333  (16/3 sum k^3 = 6.485333);  I3 = 6.897665  (32/5 sum k^5 = 6.897664)
+   from I1 and I2 alone: kappa = [1.  0.6]  (true [1.0, 0.6]); then I3 is fixed: 32/5 sum k^5 = 6.897664 (measured 6.897665)
