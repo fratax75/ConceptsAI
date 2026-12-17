@@ -466,3 +466,87 @@ to be run before any of it is used).
 **Names quoted from memory in this section, to check:** Weyl, Moyal (the star product; the standard ordering); Cahill and
 Glauber 1969; Bogoliubov; the DVR (Light and co-authors; Colbert and Miller 1992; Marston and Balint-Kurti 1989); Feit,
 Fleck and Steiger 1982; Allen et al. 1992; Wigner, Eckart; Clebsch, Gordan; Balian, Low; Olshausen and Field 1996; Gabor 1946.
+
+## 11. From the user, 2026-12-17: the game in straightened coordinates, and the algebra derived from its invariants
+
+**The user's two points.** (1) By Olver's Prop. 1.29 every reversible concept is a shift in its own coordinate; the game should then be solved in that
+coordinate, where the 1D solution of Section 3.1 is exact, at the price of steps that are no longer small; the higher orders of Eq. 10 (the small-step
+expansion, `eq:C-limit`) should then come out integrable, by the position of Calogero and Eckhaus on multiscale expansions, as the higher flows of the KdV
+hierarchy; and the maximisation of the evidence (Eq. 9, `eq:C-hf`) can use a second-order method, the unknowns being few. (2) In the straightened
+coordinate every concept is the same straight motion, as a free fall is a geodesic; the algebras differ by their invariants; so the algebra should be
+*derivable* from its Casimirs, and the invariants are what the senses pick up (Harnad), as we feel the curvature and call it gravity; perhaps a master
+equation, as Einstein's, gives the laws of every algebra from one quantity. Claude's reaction, separating what is a theorem from what is a conjecture.
+
+### 11.1 What is a theorem
+
+**(a) One letter at a time: the pure-state game is always the 1D game.** Prop. 1.29 is a change of coordinates for one non-vanishing vector field: in
+it the letter is $\partial_1$ and the pure-state game of 3.1, with one generator and one $s$, is the 1D game in that coordinate, solved exactly. The step
+stays small there: a small turn is a small step in the angle. The theorem is not a flattening of a grid into an index (that is not a coordinate change of
+the plane, and the straightened coordinate of $p_x$ is $x$ itself). What becomes finite is the *change of chart* between two letters that do not
+commute: commuting letters are shifts in common coordinates at once, non-commuting ones are not, and that obstruction is the algebra
+(`lie_primer.md` §5). The topology of the orbits survives the straightening: a turn is a shift on a circle, so its 1D game is the game on a periodic
+coordinate, where the potentials without reflection are the finite-gap potentials of the periodic KdV (Novikov, Its and Matveev, Dubrovin; not read), not
+the solitons of the line; the dilation is a shift in $\ln r$. The Casimir value of a turn, $k^2$, is tied to the period.
+
+**(b) The algebra is the curvature of the family of charts.** The commutator is the defect of the parallelogram of two flows,
+$e^{\epsilon X}e^{\delta Y}e^{-\epsilon X}e^{-\delta Y}=e^{\epsilon\delta[X,Y]+\dots}$; the curvature of a connection is the same defect for parallel
+transport. The KdV of 3.1 has its own form of this: the equation of Lax is a *zero-curvature* condition, $U_t-V_x+[U,V]=0$ (Zakharov–Shabat, AKNS), with
+the pair $U,V$ in a Lie algebra, $\mathfrak{sl}(2)$ for KdV; and Drinfeld and Sokolov build a KdV-type hierarchy from every affine Kac–Moody algebra
+(1985; not read). So the integrable game and the algebra of letters already speak one language, flat connections with values in a Lie algebra.
+
+**(c) The quadratic Casimir of the algebra of motions is the metric, and its value the mass.** For $e(2)=\{p_x,p_y,J\}$ the Casimir is
+$p_x^2+p_y^2=g^{ab}p_ap_b$ with $g$ the flat metric; for the Poincaré algebra it is $p^2=m^2$. "The law is the Casimir with a value"
+(`generators_and_laws.md`) is then the Helmholtz or Klein–Gordon equation, and the value is the mass. This has a name: Wigner's classification
+(wigner1939, read in part), a particle is the irreducible representation labelled by the Casimirs, mass and spin. "The invariants give the meaning to
+motions that are otherwise all the same" is exactly that statement.
+
+**(d) The letters derived from the law.** The symmetries of a differential operator $L$, the first-order $X$ with $[X,L]=0$ (or $[X,L]=c(x)L$, the weak
+case), form a Lie algebra found by linear *determining equations* (Olver, Ch. 2; §1.3 read, Ch. 2 not yet). For a quadratic law $L=g^{ab}(x)p_ap_b$ the
+condition on $X=\xi^ap_a$ is Killing's equation, and the algebra is the isometry algebra of $g$: $\dim\le n(n+1)/2$, with equality only for constant
+curvature (flat: $e(n)$; the sphere: $\mathfrak{so}(n+1)$; the hyperbolic plane: $\mathfrak{sl}(2,\mathbb R)$). So the chain *data → law (Prony's
+minimal polynomial with its value, normalised) → letters (the symmetries of the law)* derives the algebra instead of assuming it; the a posteriori
+is gone. The enumeration the user asks for exists for the plane: Lie's classification of the finite-dimensional algebras of vector fields in two
+variables, completed for the real plane by González-López, Kamran and Olver (1992; not read): the algebras of concepts in 2D are a finite list.
+
+**(e) Einstein's further step, and where the game already has it.** In relativity the metric is not given but sourced: the stationarity of the action
+in $g^{ab}$ gives $G_{ab}=8\pi G\,T_{ab}$. In the game the coefficients of the law are unknowns $\theta$ of $\ell$ and of $D^{kl}$, and Eq. 9 is their
+equation: $\partial\lambda_0/\partial\theta=\langle\psi_0|\partial\ell/\partial\theta|\psi_0\rangle$; for the coefficients of a quadratic law,
+$\partial\lambda_0/\partial D^{kl}=\langle\psi_0|p_kp_l|\psi_0\rangle$, the *stress of the posterior* sources the law as $T_{ab}$ sources the
+metric, and the stationarity of the evidence in its accuracy–complexity form (Eq. 5) balances that stress against the complexity term, which stands
+where the geometry's own term stands. This is the weak form, parameter by parameter, and it is a theorem of the game. The user's conjecture is the strong
+form: one master equation with one constant for the laws of every algebra, and the same for the games that need memory (text). To be formulated, not
+assumed; the first test is in 11.3.
+
+### 11.2 The higher orders of Eq. 10, and the test of integrability
+
+Eq. 10 is the symmetric product $\mathcal S=e^{\gamma\zeta/2}e^{\gamma bp^2}e^{\gamma\zeta/2}$, and its logarithm has odd orders only:
+$\log\mathcal S=\gamma\,\mathcal L_b+\gamma^3\mathcal L_3+\gamma^5\mathcal L_5+\dots$ with $\mathcal L_b=bp^2+\zeta$. From the symmetric
+Baker–Campbell–Hausdorff formula (to be verified by the script below), $\mathcal L_3=\tfrac{b^2}{3}\,p\,\zeta''\,p+\tfrac{b^2}{12}\zeta''''-\tfrac{b}{12}\zeta'^2$:
+a Sturm–Liouville operator, $p\,f\,p+g$ with $f=b+\gamma^2\tfrac{b^2}{3}\zeta''$. Every such operator is carried to a Schrödinger operator by the
+Liouville transformation (a change of variable $dy=ds/\sqrt f$ and a gauge), whose isospectral flows are the KdV hierarchy in $y$: **at order $\gamma^2$
+the game is integrable exactly**, the record without reflection is the soliton in the Liouville coordinate, distorted in $s$ by a known change of
+variable, and the relation between its $\kappa_n$ and the evidence changes. This is the user's expectation, with the mechanism. At order $\gamma^4$ the
+nested commutators $[bp^2,[bp^2,[bp^2,[bp^2,\zeta]]]]$ bring terms of degree four in $p$: the operator is no longer of second order, and whether its
+isospectral flows stay a hierarchy with the record alone evolving is the question of *asymptotic integrability*: a first-order perturbation of KdV can
+always be normalised into the hierarchy, and the obstructions appear at second order (Kodama 1985; Kodama and Mikhailov 1996; not read), which here is
+$\gamma^4$. The test the user proposes is then well posed, and it is the test of Calogero and Eckhaus (calogeroeckhaus1987, not read) applied to the
+operator of the evidence: **script A** (symbolic, `sympy`): $\mathcal L_3$ and the Liouville reduction, the corrected soliton and the corrected
+eigenvalue relation; **script B**: $\mathcal L_5$ and the normal form at second order: integrable, or an obstruction. If an obstruction appears, either
+the expansion in $\gamma$ is not the one that keeps integrability (the position of Calogero and Eckhaus is about rescalings, and the right rescaling
+may couple $\gamma$ and the step), or the game at finite step is integrable only to order $\gamma^2$; either is a result for the paper.
+
+### 11.3 For the code
+
+- `Algebra::symmetries(const PolynomialOperator& law, int degree, bool weak=false)`: the Lie algebra of the first-order operators with polynomial
+  coefficients up to `degree` that commute with the law (weak: $[X,L]=cL$, $c$ a polynomial): the null space of a linear map on the coefficients
+  (`torch::linalg`), returned as `Concept`s, then closed and checked by the existing `close()`, `invariants()`. The letters from the Casimir. Test
+  ladder: $\Delta$ in 2D $\to\{p_x,p_y,J\}$ (weak: $+D$ and the two special conformal fields, the polynomial degree bounding the infinite conformal
+  algebra of the plane); the Helmholtz law $\Delta+k^2\to e(2)$ only; the Laplacian of the sphere $\to\mathfrak{so}(3)$; a quadratic law with
+  variable coefficients $\to$ its Killing fields, counted against $n(n+1)/2$. This is the first new method of `Algebra` after the user's review.
+- The one-parameter "field equation" test (11.1e): the 1D game of 3.1 with $D$ unknown; the stationary $D$ of the evidence in its
+  accuracy–complexity form; check $\langle p^2\rangle_{\rm posterior}$ against the gradient of the complexity term. A script before a class.
+- `Implementation`: the straightened chart of a letter as the natural grid of its pure-state game (the flow box), the change of chart between letters
+  as a finite map; one exact 1D solution reused for every letter, the differences in the functions that map the chart to the lattice (the user's
+  "bases rather than coordinates"). Periodic letters (turns) as the game on a circle.
+- The solver of the game (`Game`/`Closure`): a second-order method, trust region, with the gradient exact from Eq. 9 (Hellmann–Feynman) and the
+  Hessian by autograd through the eigen-solve or by second-order perturbation; the unknowns are few, so this is cheap (the user, 12-17).

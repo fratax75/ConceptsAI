@@ -74,6 +74,22 @@ A learned concept is then a few coefficients of such a table.
 **Documentation.** Doxygen with formulas. Equations of the manuscript are referred to by their label (`eq:C-setting`), and a small script reads the
 `.aux` file of the manuscript and writes the page that gives each label its present number, so that the links stay right when the paper changes.
 
+### 3a. Items from the user's message of 2026-12-17 (the straightened game; the algebra from its invariants), by class
+
+Discussion in `docs/theory/algebra.md` §11. Placed where they will be tested:
+
+- **Theory first (scripts, before any class):** A, the order $\gamma^2$ of Eq. 10 (`eq:C-limit`): $\mathcal L_3$ by the symmetric BCH, the Liouville
+  reduction to Schrödinger, the corrected soliton and eigenvalue relation; B, the order $\gamma^4$: the normal form of Kodama at second order,
+  integrable or an obstruction. C, the one-parameter "field equation": in the 1D game with $D$ unknown, the stationary $D$ of the evidence against the
+  stress of the posterior $\langle p^2\rangle$ (algebra.md §11.1e).
+- **`Algebra`:** `symmetries(law, degree, weak)`: the letters derived from the law (the Killing fields of a quadratic law; Olver Ch. 2 determining
+  equations as linear algebra on polynomial coefficients); test ladder in algebra.md §11.3. After `centralizer()` and the library game, or before, as the
+  user prefers.
+- **`Implementation`:** the straightened chart of each letter as the grid of its pure-state game; the change of chart between letters as a finite map;
+  periodic letters (turns) as the game on a circle (finite-gap, not solitons).
+- **`Game`/`Closure`:** second-order trust region with autograd for the maximisation of the evidence (gradient exact from Eq. 9), in place of gradient
+  descent; few unknowns.
+
 ## 4. Choices still open
 
 1. **The numerical base: standard C++** (user, 19:05: "ok for standard c++"; what he wanted from libtorch is a NumPy and SciPy in C++ with tensors
@@ -372,3 +388,8 @@ each sentence. More steps, each one under control.
 - **12-16, 20:45 (user's commit `42d3165`).** Last pass of the day on the introduction; one dangling "to" removed. `equation_check.md` §54. Text closed; the code
   tomorrow.
 - **12-16, 20:50 (user's commit `72f51e5`).** Final pass on the introduction; two spellings kept British for consistency. `equation_check.md` §55. Closed for the day.
+- **12-17, 12:30 (user, 11:15).** The user's two points on the straightened game and the algebra derived from its invariants: Claude's reaction in
+  `docs/theory/algebra.md` §11 (theorems: one letter at a time the game is 1D and exact; the algebra is the obstruction to straightening together; the
+  quadratic Casimir of the motions is the metric and its value the mass, Wigner; the letters derive from the law by its symmetries, Killing; Eq. 9 is the
+  weak form of a field equation, the stress of the posterior sourcing the law; conjecture: a master equation with one constant). Items placed by class in
+  §3a. Next, on the user's word: script A (order $\gamma^2$ of Eq. 10), then B, then `Algebra::symmetries()`.
