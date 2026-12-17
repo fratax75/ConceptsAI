@@ -591,6 +591,31 @@ $e^{\zeta/2}e^{p^2}e^{\zeta/2}$ is a Floquet operator with imaginary time): near
 **For the manuscript's 1D game:** the small-step expansion of Eq. 10 can be carried to order $\gamma^4$ exactly within the soliton machinery, with
 $\mathcal L_3$ and $R_4$ explicit and the soliton's evidence corrected by $\tfrac{32}{315}\gamma^2\kappa^6$; the step need not be small, only $\gamma^6$ small.
 
+**Results of script D (`check_finite_step_soliton.py`, 12-17): the records without reflection exist at finite step.** The scattering of the
+finite-step operator $\mathcal S=e^{\gamma\zeta/2}e^{\gamma p^2}e^{\gamma\zeta/2}$ on the line is computed exactly (the plane waves and their smooth
+cutoffs under the Gaussian kernel are analytic, an erfc of complex argument; only a localized unknown is discretised, so every quadrature is over a
+decaying function; checks: $R=0$, $T=1$ for $\zeta=0$ to machine precision, $|R|^2+|T|^2=1$ to $10^{-9}$, residual $10^{-9}$). *Part 1, the series.*
+The corrected shapes come order by order from the Liouville map of the reduced operators of script B, $\zeta=\zeta_0+\gamma^2\zeta_2+\gamma^4\zeta_4$ with
+$\zeta_0=2\kappa^2\mathrm{sech}^2\kappa s$:
+$$\zeta_2=-\frac{\zeta_0'^2}{12},\qquad \zeta_4=\zeta_0'\,y_4+(\text{a local differential polynomial in }\zeta_0),\quad y_4=\int_0^s\Big[-\tfrac b2+\tfrac38a^2\Big]ds,$$
+$a=\zeta_0''/3$, $b=\zeta_2''/3+(2\zeta_0'\zeta_0'''+8\zeta_0''^2+\zeta_0^{(6)})/60$, $y_4$ the nonlocal part of the Liouville coordinate (a reciprocal
+transformation, as between KdV and Camassa–Holm). The reflection $|R(1)|$ at $\gamma=0.05,0.1,0.2$: soliton $1.7\times10^{-4}$, $6.9\times10^{-4}$,
+$2.7\times10^{-3}$ (ratios $4.0$, $4.0$: $O(\gamma^2)$); order $\gamma^2$: $2.3\times10^{-7}$, $3.6\times10^{-6}$, $5.4\times10^{-5}$ (ratios $15.4$, $15.0$:
+$O(\gamma^4)$); order $\gamma^4$: $4.7\times10^{-9}$, $1.1\times10^{-7}$, $5.9\times10^{-6}$ (ratios $24$, $53$: $O(\gamma^6)$, the first ratio at the solver's
+floor). The bound level, $\kappa^2(1+0.000253)$ for the soliton at $\gamma=0.05$, is restored to $\kappa^2$ to six figures by $\zeta_2$ alone: the shape
+$\zeta_0-\gamma^2\zeta_0'^2/12$ is the finite-step soliton to that order, with its evidence exactly $\gamma\kappa^2$. The series is asymptotic: the $\gamma^4$
+term of the potential is not small pointwise beyond $\gamma\approx0.3$ (the eighth derivative of $\mathrm{sech}^2$ at the origin is $1.6\times10^4$), which
+is also why script B's $\gamma^4$ correction stopped helping at $\gamma=0.32$. *Part 2, the exact record.* Gauss–Newton on $R(k_j)=0$ at twelve $k_j$ with
+the bound level held at $\kappa^2$, the record parametrised as the $\gamma^2$ shape plus $\mathrm{sech}^2\kappa s\sum_{m<10}c_m\tanh^{2m}\kappa s$. At
+$\gamma=0.4$ (the frame moves $\sqrt{2D}=0.9$ per sample, the record's width being $1/\kappa=1$): $|R|$ from $3\times10^{-3}$ to $5\times10^{-8}$ at every
+$k$, the bound level $\kappa^2$ to eight figures; the exact record is within $2.9\times10^{-2}$ of the soliton and $2.2\times10^{-3}$ of the $\gamma^2$ shape
+($\zeta(1)=0.8197$ against the soliton's $0.8400$). At $\gamma=0.8$ (the frame moves $1.26$ per sample, more than the record's width): $|R|$ from
+$3.3\times10^{-2}$ to $1\times10^{-6}$ (the ten-function basis is the limit), the bound level $\kappa^2$; the record within $0.10$ of the soliton
+($\zeta(1)=0.771$). **So:** the record without reflection, fixed by its invariant and its place, exists at finite step, well beyond the small-step
+limit and beyond the range of the series, and the series gives it in closed form to $\gamma^4$. This is what the game needs; the obstruction of script B
+concerns only the local flows between such records. The circle (the cnoidal record of a turn, the one-gap record of $\mathcal S$) is the same computation
+with Bloch boundary conditions, left for when the turn's game is coded.
+
 ### 11.3 For the code
 
 - `Algebra::symmetries(const PolynomialOperator& law, int degree, bool weak=false)`: the Lie algebra of the first-order operators with polynomial

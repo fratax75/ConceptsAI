@@ -402,3 +402,8 @@ each sentence. More steps, each one under control.
   operator to a second-order one at $\gamma^4$ ($W_4$, $R_4$ explicit; eigenvalue error $O(\gamma^6)$ numerically, ratio 67 vs 64), and meets an obstruction
   at $\gamma^6$ (a quadratic degree-4 coefficient with Euler residue $-\zeta^{(6)}/189$). The induction stops at its second step. Open: the direct local
   Lax-flow test (sufficient vs necessary). Consequence for the 1D game: exact to $O(\gamma^4)$ within the soliton machinery. `algebra.md` §11.2.
+- **12-17, 17:30.** Script D (`docs/theory/check_finite_step_soliton.py`): the scattering of the finite-step operator computed exactly; the shapes from
+  the Liouville map of the reduced operators, $\zeta_0-\gamma^2\zeta_0'^2/12$ (reflection $O(\gamma^4)$, bound level restored to $\kappa^2$) and with
+  $\zeta_4$ ($O(\gamma^6)$); the exact record without reflection found at $\gamma=0.4$ ($|R|\to5\times10^{-8}$) and $0.8$ ($10^{-6}$), beyond the series.
+  **The 1D game is closed:** the records fixed by invariants and places exist at finite step; the flows between them are local to $\gamma^4$ only.
+  `algebra.md` §11.2. Next: the manuscript's rewrite of the game in 1D (the ND packet as the old formulation), then `Algebra::symmetries()`.
