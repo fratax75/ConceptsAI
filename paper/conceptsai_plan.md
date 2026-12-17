@@ -90,6 +90,18 @@ Discussion in `docs/theory/algebra.md` §11. Placed where they will be tested:
 - **`Game`/`Closure`:** second-order trust region with autograd for the maximisation of the evidence (gradient exact from Eq. 9), in place of gradient
   descent; few unknowns.
 
+- **`Game` (from the user, 12-17 14:37):** start the numerics from the soliton series at the best order we have (Eq. 14, $\ell_0-\frac D{12}\ell_0'^2$, and the
+  second-order shape of the SI), then a solver better than Gauss–Newton (a multigrid on the frame grid, as in the archived predictor); first a cheap test, an
+  extension of script D: the distance of the series shapes from the exact record against $D\kappa^2$, to know the order the numerics need. The kicked map as the
+  frame of the theory (KAM, diffusion, chaos): the game is integrable to the second order in $D\kappa^2$ and its records exist beyond.
+- **The law of the step (closure), from the user's question of 12-17:** estimate the whole kernel $K(\xi)$, not $D$ alone, by the same self-consistency: the
+  kernel equals the posterior distribution of the steps over the pair marginals (the EM fixed point, script C in one parameter); the Gaussian is the case that
+  keeps the second moment only, and the cumulants are its parametrisation in the operator, $e^{Dp^2}\to e^{V(p)}$ with $V(p)=\ln\hat K(p)=\sum_n\kappa_np^n/n!$,
+  the cumulant generating function. The KdV invariants constrain the record, not the step: a Gibbs density on them is a prior on records (the invariant measures
+  of KdV), parked. To be written into 3.2 when it is rewritten in 1D.
+- **`Density`:** the McMillan maps (kick $2aq/(1+bq^2)$, i.e. $\ell=(a/b)\ln(1+bq^2)$, the log-likelihood of a heavy-tailed background) are the integrable kicked
+  maps classically; the quantum version to look up (mcmillan1971, not read).
+
 ## 4. Choices still open
 
 1. **The numerical base: standard C++** (user, 19:05: "ok for standard c++"; what he wanted from libtorch is a NumPy and SciPy in C++ with tensors
@@ -393,17 +405,21 @@ each sentence. More steps, each one under control.
   quadratic Casimir of the motions is the metric and its value the mass, Wigner; the letters derive from the law by its symmetries, Killing; Eq. 9 is the
   weak form of a field equation, the stress of the posterior sourcing the law; conjecture: a master equation with one constant). Items placed by class in
   §3a. Next, on the user's word: script A (order $\gamma^2$ of Eq. 10), then B, then `Algebra::symmetries()`.
-- **12-17, 13:30.** Scripts A and C run (`docs/theory/`): A, the orders of Eq. 10: BCH verified, $\mathcal L_3$ Sturm–Liouville (integrable at
+- **12-17, 12:30.** Scripts A and C run (`docs/theory/`): A, the orders of Eq. 10: BCH verified, $\mathcal L_3$ Sturm–Liouville (integrable at
   $\gamma^2$), $\mathcal L_5$ of degree four, the evidence of a soliton $\lambda_0=\kappa^2+\tfrac{32}{315}\gamma^2\kappa^6$ (numerically 0.1015 vs
   0.1016; orders 4 and 16 confirmed); C, the weak field equation: at the maximiser of the evidence $\langle\Delta^2\rangle_{\rm post}=\langle\Delta^2\rangle_K$
   (1.8249 = 1.8249), Hellmann–Feynman along the stream to six figures. Results in `algebra.md` §11.2. Next: script B (the reduction at $\gamma^4$ and
   $\gamma^6$ by a local conjugation, the Euler-operator test), then `Algebra::symmetries()`.
-- **12-17, 14:30.** Script B (`docs/theory/check_reduction_to_second_order.py`): the operator of the evidence at finite step is conjugate by a local
+- **12-17, 13:30.** Script B (`docs/theory/check_reduction_to_second_order.py`): the operator of the evidence at finite step is conjugate by a local
   operator to a second-order one at $\gamma^4$ ($W_4$, $R_4$ explicit; eigenvalue error $O(\gamma^6)$ numerically, ratio 67 vs 64), and meets an obstruction
   at $\gamma^6$ (a quadratic degree-4 coefficient with Euler residue $-\zeta^{(6)}/189$). The induction stops at its second step. Open: the direct local
   Lax-flow test (sufficient vs necessary). Consequence for the 1D game: exact to $O(\gamma^4)$ within the soliton machinery. `algebra.md` §11.2.
-- **12-17, 17:30.** Script D (`docs/theory/check_finite_step_soliton.py`): the scattering of the finite-step operator computed exactly; the shapes from
+- **12-17, 14:30.** Script D (`docs/theory/check_finite_step_soliton.py`): the scattering of the finite-step operator computed exactly; the shapes from
   the Liouville map of the reduced operators, $\zeta_0-\gamma^2\zeta_0'^2/12$ (reflection $O(\gamma^4)$, bound level restored to $\kappa^2$) and with
   $\zeta_4$ ($O(\gamma^6)$); the exact record without reflection found at $\gamma=0.4$ ($|R|\to5\times10^{-8}$) and $0.8$ ($10^{-6}$), beyond the series.
   **The 1D game is closed:** the records fixed by invariants and places exist at finite step; the flows between them are local to $\gamma^4$ only.
   `algebra.md` §11.2. Next: the manuscript's rewrite of the game in 1D (the ND packet as the old formulation), then `Algebra::symmetries()`.
+- **12-17, 15:40 (user, 14:37).** Section 3.1 rewritten in one dimension (the flow box; the kicked operator; Eq. 10 with its orders; Lax, KdV, solitons; the
+  orders beyond the small step, Eqs. 13–14; the exact records at finite step; the bound in 1D); the earlier formulation parked in a last section; the SI
+  paragraph *The orders of the small step* with the numbers of scripts A, B, D (copied to `theory_figures/`). `equation_check.md` §56. Next, on the user's
+  word: his pass on the new 3.1; then `Algebra::symmetries()` (the letters from the law) and the field equation in the algebra.

@@ -1,0 +1,41 @@
+Part 1. The reflection |R(k)| of the finite-step operator through the soliton and its corrected shapes
+   (the residual of the scattering equation and |R|^2 + |T|^2 are printed as checks at k = 1)
+   z2 = -z0'^2 / 12;  z4 = z0' y4 + (local), y4 = int_0^s [ -(5.6*sinh(1.0*s)**6 - 19.3777777777778*sinh(1.0*s)**4 + 61.5111111111111*sinh(1.0*s)**2 - 4.53333333333333*cosh(1.0*s)**6 + 0.211111111111111*cosh(4.0*s) - 0.255555555555556)/cosh(1.0*s)**8 ] ds
+   max|z2| = 0.1975  max|z4| = 0.114
+
+ g = 0.05:
+   shape      max|z - z0|   bound level/kappa^2   |R(0.5)|  |R(1.0)|  |R(1.5)|  |R(2.0)|  |R(3.0)|
+   z0 (soliton)  0.000e+00     1.000253        3.63e-04  1.73e-04  9.74e-05  4.98e-05  9.00e-06   [resid 8.9e-09, |R|^2+|T|^2 = 1.000000]
+   order g^2     4.937e-04     1.000000        6.54e-07  2.32e-07  1.06e-07  5.88e-08  2.17e-08   [resid 8.9e-09, |R|^2+|T|^2 = 1.000000]
+   order g^4     4.930e-04     1.000000        1.36e-08  4.66e-09  3.68e-09  2.11e-09  8.18e-10   [resid 8.9e-09, |R|^2+|T|^2 = 1.000000]
+
+ g = 0.1:
+   shape      max|z - z0|   bound level/kappa^2   |R(0.5)|  |R(1.0)|  |R(1.5)|  |R(2.0)|  |R(3.0)|
+   z0 (soliton)  0.000e+00     1.001008        1.45e-03  6.89e-04  3.89e-04  1.98e-04  3.51e-05   [resid 5.7e-09, |R|^2+|T|^2 = 1.000000]
+   order g^2     1.975e-03     0.999994        1.01e-05  3.57e-06  1.70e-06  9.39e-07  3.24e-07   [resid 5.7e-09, |R|^2+|T|^2 = 1.000000]
+   order g^4     1.963e-03     1.000000        3.93e-07  1.12e-07  4.40e-08  2.22e-08  1.81e-08   [resid 5.7e-09, |R|^2+|T|^2 = 1.000000]
+
+ g = 0.2:
+   shape      max|z - z0|   bound level/kappa^2   |R(0.5)|  |R(1.0)|  |R(1.5)|  |R(2.0)|  |R(3.0)|
+   z0 (soliton)  0.000e+00     1.003952        5.72e-03  2.74e-03  1.54e-03  7.75e-04  1.27e-04   [resid 3.4e-09, |R|^2+|T|^2 = 1.000000]
+   order g^2     7.899e-03     0.999910        1.49e-04  5.36e-05  2.58e-05  1.42e-05  4.25e-06   [resid 3.4e-09, |R|^2+|T|^2 = 1.000000]
+   order g^4     7.718e-03     1.000015        1.98e-05  5.88e-06  2.25e-06  1.17e-06  1.06e-06   [resid 3.4e-09, |R|^2+|T|^2 = 1.000000]
+
+   ratios of |R(1)| when g doubles (0.05 -> 0.1 -> 0.2):  z0 (soliton): 4.0, 4.0; order g^2: 15.4, 15.0; order g^4: 24.0, 52.6    (4, 16, 64 for O(g^2), O(g^4), O(g^6))
+   [69 s]
+
+Part 2. The exact record without reflection at a finite step, by Gauss-Newton on R(k_j) = 0 with the bound level held
+
+ g = 0.4: start from the g^2 shape: max|R| = 3.01e-03, bound level/kappa^2 = 0.998901
+   after Gauss-Newton (39 evaluations, status 3): |R(k)| = 6.5e-08, 5.6e-08, 5.5e-08, 4.5e-08, 2.4e-08, 5.3e-08 at k = [0.5, 1.0, 1.5, 2.0, 3.0, 3.5]; bound level/kappa^2 = 1.00000000
+   distance of the exact record from the soliton: max|z - z0| = 2.942e-02; from the g^2 shape: 2.187e-03  (z0 max = 2.000); coefficients [-1.500000e-04  2.572000e-02 -2.220600e-01  1.457620e+00 -5.187420e+00
+  1.067428e+01 -1.345964e+01  1.044487e+01 -4.627750e+00  8.979700e-01]
+   the record at s = 0, 1, 2, 3: 1.99985, 0.81967, 0.14058, 0.01975   (soliton: 2.00000, 0.83995, 0.14130, 0.01973)
+   [1060 s]
+
+ g = 0.8: start from the g^2 shape: max|R| = 3.28e-02, bound level/kappa^2 = 0.989757
+   after Gauss-Newton (34 evaluations, status 3): |R(k)| = 2.1e-06, 1.3e-06, 1.1e-06, 1.1e-06, 9.4e-07, 9.0e-07 at k = [0.5, 1.0, 1.5, 2.0, 3.0, 3.5]; bound level/kappa^2 = 1.00000001
+   distance of the exact record from the soliton: max|z - z0| = 1.034e-01; from the g^2 shape: 2.318e-02  (z0 max = 2.000); coefficients [ 1.820000e-03 -1.034700e-01  2.903970e+00 -1.506929e+01  3.691553e+01
+ -4.248320e+01  1.053292e+01  2.172218e+01 -1.822654e+01  3.839040e+00]
+   the record at s = 0, 1, 2, 3: 2.00182, 0.77085, 0.14013, 0.02000   (soliton: 2.00000, 0.83995, 0.14130, 0.01973)
+   [720 s]

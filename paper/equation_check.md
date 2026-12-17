@@ -3706,3 +3706,22 @@ Archive `archive/games_of_concepts_before_intro_final_2026-12-16.tex`. The user'
 "training runs"; the sentence on the larger machines split; "whether our society can sustain its price"; the physicians' sentence made its own; "practises on their own"; a
 comma after "In the learner of concepts". Two spellings restored to the British forms the manuscript uses throughout (18 British forms, "organisation", "minimisation",
 "noughts and crosses"): "defence", "practises". 21 + 12 pages, 0 undefined, 0 overfull.
+
+## 56. Section 3.1 rewritten in one dimension; the earlier formulation parked at the end (2026-12-17, user's message of 14:37)
+
+Archive `archive/games_of_concepts_before_1D_game_2026-12-17.tex`, `archive/games_of_concepts_si_before_1D_game_2026-12-17.tex`,
+`archive/references_before_1D_game_2026-12-17.bib`. **The new 3.1**, in one frame coordinate from the first line: the flow-box theorem (olver1993, Prop. 1.29,
+read) makes every reversible concept the shift in a coordinate of its own, so the pure-state game is one-dimensional whatever the concept (a length, an angle, a
+logarithm); the stream's memory and Eqs. 7–9 (operator of the evidence, the held record, Hellmann–Feynman) as before, in 1D; **new:** $\mathcal S$ as the operator
+of a kicked system, its classical limit the kicked map (the standard map for $\ell\propto\cos s$; chirikov1979, fermi1955, zabusky1965 added NOT READ, to be read);
+Eq. 10 with the odd orders $\gamma^3\mathcal L_3+\gamma^5\mathcal L_5$ written; the Schrödinger limit; Lax, KdV and the solitons (Eqs. 11–12) as before, with the
+circle of a turn (finite-gap, cnoidal) in one sentence; **new Eq. 13** ($\gamma^3\mathcal L_3=\frac{D^2}3p\ell''p+\frac{D^2}{12}\ell''''-\frac D{12}\ell'^2$) with
+the Liouville reduction, integrable to the second order in $D\kappa^2$ and not at the third (scripts A, B); **new Eq. 14**, the record without reflection at finite
+step to the first order, $\ell=\ell_0-\frac D{12}\ell_0'^2$, its evidence $D\kappa^2$ exactly, the soliton's $D\kappa^2(1+\frac{32}{315}(D\kappa^2)^2)$; the exact
+records at $D\kappa^2=0.4$ and $0.8$ (script D); the bound, Eq. 15, in 1D (the accuracy–complexity form the introduction refers to). **Parked** in a last section
+"The game with several frame parameters: the earlier formulation" (red note): the action, Born, Heisenberg, the packet (Hartree, KP, the frame of the packet),
+and the ND bound (label `eq:C-bound-old`); its duplicated small-step passage removed, a bridge sentence put in its place. Sections 3.2–3.4 still refer to
+`eq:C-hartree` etc., now at the end; to be rewritten in 1D after the algebra. **SI:** the paragraph *The orders of the small step* (`si:par:orders`) with
+$\mathcal L_3$, the Liouville map, $W_4$, $R_4$, the obstruction's coefficient and Euler residue, the shapes $\zeta_2$, $\zeta_4$, and every number of scripts A, B, D,
+which are copied to `theory_figures/`. Units: main text $D=\gamma b$, SI *Small steps* $Y=\gamma b^2p^2$ (pre-existing; $b=1$ in the new paragraph). 23 + 13 pages,
+0 undefined, 0 overfull, no multiply-defined labels, BibTeX 0 warnings.

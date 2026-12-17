@@ -274,6 +274,35 @@ $t+1$ in $\mathcal L$: with $\tau=t$ the number of the sample, taken as a contin
 $i\hbar\,\partial_t\Psi=-\frac{\hbar^2}{2m}\nabla^2\Psi+V\Psi$; with $t=-i\tau$, $\hbar=1$, $1/m=2D$ and $V=-\ell$ it is $\partial_\tau\Psi=D\nabla^2\Psi+\ell\,\Psi$. For a point of
 amplitude $A$ at the place $s$ in a white Gaussian background of variance $v$, $\ln p(\mathbf z\,|\,s)=-|\mathbf z-A\,\mathbf e_s|^2/2v$ up to a constant, which is $A\,z(s)/v$ plus terms that do not depend on $s$: $\gamma=A/v$, and $\zeta$ is the record read at the place of the frame.
 
+\paragraph{The orders of the small step.}\label{si:par:orders} {\sloppy With $b=1$, which a scaling of $s$ allows, the third-order term above is
+$\mathcal L_3=\frac13\,p\,\zeta''\,p+\frac1{12}(\zeta''''-\zeta'^2)$, since $p\,\zeta''\,p=\zeta''p^2+\zeta'''p$; in the units of the main text, $\ell=\gamma\zeta$ and
+$D=\gamma$, this is Eq.~\eqref{M-eq:C-orders}. It is a Sturm--Liouville operator, $p\,f\,p+h$ with $f=1+\gamma^2\zeta''/3$ and $h=\zeta+\gamma^2(\zeta''''-\zeta'^2)/12$, and the
+Liouville transformation, $y=\int ds/\sqrt f$ and $\psi=f^{-1/4}\varphi$, carries $p\,f\,p+h$ to $\partial_y^2+U$ with $U=h+f^{1/4}\big(f\,(f^{-1/4})'\big)'$: a Schr\"odinger
+operator in $y$, whose isospectral flows are the hierarchy of Eq.~\eqref{M-eq:C-lax} in $y$. Script \texttt{check\_higher\_orders.py} verifies the symmetric
+Baker--Campbell--Hausdorff formula to the fifth order on free symbols (the even orders vanish), gives $\mathcal L_3$ and the degree of $\mathcal L_5$, four, with the coefficient
+$-\zeta''''/45$ of $p^4$, and checks on the one-soliton record that the largest eigenvalue of $\ln\mathcal S/\gamma$ differs from that of $p^2+\zeta$ by $O(\gamma^2)$ (the ratios
+$3.99$, $3.95$, $3.83$ when $\gamma$ doubles from $0.04$) and from that of $p^2+\zeta+\gamma^2\mathcal L_3$ by $O(\gamma^4)$ (the ratios $15.98$, $15.98$, $16.36$); first-order
+perturbation theory with $\psi_0=\mathrm{sech}\,\kappa s$ gives $\langle\psi_0|\mathcal L_3|\psi_0\rangle=\frac{32}{315}\kappa^6$, the correction of the main text, $0.1015$
+against $0.1016$ numerically. Script \texttt{check\_reduction\_to\_second\_order.py} computes the formula to the seventh order and asks, at each order, for a conjugation
+$e^{W}$ of $\ln\mathcal S$ by an operator whose coefficients are differential polynomials in $\zeta$ that brings it back to the second order in $p$: with $W$ anti-symmetric
+the residual stays symmetric, hence of even degree, and the only condition is that the top coefficient be a total derivative, tested by the Euler operator. At $\gamma^4$ it is:
+$W_4$ is the anti-symmetric part of $-\zeta'''p^3/90$, and the reduced operator is $R_4=\frac{2\zeta'\zeta'''+8\zeta''^2+\zeta^{(6)}}{60}\,p^2+\frac{2\zeta'\zeta''''+18\zeta''\zeta'''+\zeta^{(7)}}{60}\,p
+-\frac{4\zeta'^2\zeta''-20\zeta''\zeta''''-16\zeta'''^2-\zeta^{(8)}}{240}$, checked on the one-soliton record (the eigenvalue of $\ln\mathcal S/\gamma$ against that of
+$p^2+\zeta+\gamma^2\mathcal L_3+\gamma^4R_4$ differs by $-1.3\times10^{-8}$ at $\gamma=0.04$, the ratios $67$, $77$, $110$ when $\gamma$ doubles). At $\gamma^6$ it is not:
+after the degree six is removed, the top coefficient of the degree four is $-(20\zeta'\zeta^{(5)}+82\zeta''\zeta''''+57\zeta'''^2+10\zeta^{(8)})/1890$, whose Euler operator is
+$-\zeta^{(6)}/189$. Script \texttt{check\_finite\_step\_soliton.py} computes the scattering of $\mathcal S$ on the line exactly (the plane waves and their smooth cutoffs under
+the Gaussian kernel are analytic, an erfc of complex argument, and only a localized unknown is discretised; $R=0$ and $T=1$ for $\zeta=0$, $|R|^2+|T|^2=1$ to $10^{-9}$). The
+records that make the Liouville potential $U$ the soliton in $y$, order by order, are $\zeta=\zeta_0+\gamma^2\zeta_2+\gamma^4\zeta_4$ with $\zeta_2=-\zeta_0'^2/12$, Eq.~\eqref{M-eq:C-soliton-step},
+and $\zeta_4=\zeta_0'\,y_4+(\text{a differential polynomial in }\zeta_0)$, $y_4=\int_0^s\big[-\frac b2+\frac38a^2\big]ds$ with $a=\zeta_0''/3$ and
+$b=\zeta_2''/3+(2\zeta_0'\zeta_0'''+8\zeta_0''^2+\zeta_0^{(6)})/60$, the part of the Liouville coordinate that is not local. Their reflection $|R(1)|$ at $\gamma=0.05$, $0.1$, $0.2$:
+the soliton $1.7\times10^{-4}$, $6.9\times10^{-4}$, $2.7\times10^{-3}$ (ratios $4.0$, $4.0$); the first order $2.3\times10^{-7}$, $3.6\times10^{-6}$, $5.4\times10^{-5}$ (ratios $15.4$, $15.0$);
+the second order $4.7\times10^{-9}$, $1.1\times10^{-7}$, $5.9\times10^{-6}$ (ratios $24$, $53$, the first at the floor of the solver); the bound level, $\kappa^2(1+0.000253)$ for the
+soliton at $\gamma=0.05$, is $\kappa^2$ to six figures at the first order. The exact record at a finite step, by Gauss--Newton on $R(k_j)=0$ at twelve $k_j$ with the bound level
+held at $\kappa^2$ and the record the first-order shape plus $\mathrm{sech}^2\kappa s\sum_{m<10}c_m\tanh^{2m}\kappa s$: at $\gamma=D\kappa^2=0.4$ the reflection goes from
+$3\times10^{-3}$ to $5\times10^{-8}$ at every $k$, the record within $2.9\times10^{-2}$ of the soliton and $2.2\times10^{-3}$ of the first-order shape, $\zeta(1)=0.8197$ against
+$0.8400$; at $\gamma=0.8$ from $3.3\times10^{-2}$ to $1\times10^{-6}$, the ten functions being the limit, the record within $0.10$ of the soliton, $\zeta(1)=0.771$. The series is
+asymptotic: beyond $\gamma\approx0.3$ the second-order term of the record is not small pointwise, the eighth derivative of $\mathrm{sech}^2$ at the origin being $1.6\times10^4$.\par}
+
 \paragraph{The action.}\label{si:par:action} $\mathcal A=\int d\tau\int d\mathbf s\;\beta\,(\partial_\tau-\mathcal L)\,\pi$. Its change under a change of $\beta$ is $\int\!\!\int\delta\beta\,(\partial_\tau-\mathcal L)\pi$,
 which vanishes for every $\delta\beta$ when $\partial_\tau\pi=\mathcal L\pi$. Its change under a change of $\pi$ that vanishes at the two ends is, by parts in $\tau$ and with $\mathcal L$
 its own adjoint, $\int\!\!\int\delta\pi\,(-\partial_\tau-\mathcal L)\beta$, which vanishes when $-\partial_\tau\beta=\mathcal L\beta$. For an operator $M$ that does not depend on $\tau$,

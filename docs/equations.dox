@@ -1,12 +1,12 @@
 /**
 \page equations Equations of the manuscript
 
-Built on 2026-12-16 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
+Built on 2026-12-17 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
 A comment in the code refers to a label of the manuscript as `\eq{C-closure}`, `\sec{C-steps}`,
 `\fig{memory}` or `\si{concepts}`, and the number below is what the reader sees. When the manuscript
 changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.
 
-\section games_of_concepts The main text (`games_of_concepts.tex`): 36 labels
+\section games_of_concepts The main text (`games_of_concepts.tex`): 40 labels
 
 \subsection sec_goal Section 1
 Label `sec:goal` of `games_of_concepts.tex`, page 2, in *Introduction*.
@@ -51,7 +51,7 @@ Label `eq:C-prediction` of `games_of_concepts.tex`, page 8, in *The learner of t
 Label `sec:C-pure` of `games_of_concepts.tex`, page 8, in *Solving the game for pure states*.
 
 \subsection eq_C-operator Eq. (7)
-Label `eq:C-operator` of `games_of_concepts.tex`, page 8, in *Solving the game for pure states*.
+Label `eq:C-operator` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
 
 \subsection eq_C-ground Eq. (8)
 Label `eq:C-ground` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
@@ -62,61 +62,73 @@ Label `eq:C-hf` of `games_of_concepts.tex`, page 9, in *Solving the game for pur
 \subsection eq_C-limit Eq. (10)
 Label `eq:C-limit` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
 
-\subsection eq_C-action Eq. (11)
-Label `eq:C-action` of `games_of_concepts.tex`, page 9, in *Solving the game for pure states*.
-
-\subsection eq_C-lax Eq. (12)
+\subsection eq_C-lax Eq. (11)
 Label `eq:C-lax` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
-\subsection eq_C-solitons Eq. (13)
+\subsection eq_C-solitons Eq. (12)
 Label `eq:C-solitons` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
-\subsection eq_C-hartree Eq. (14)
-Label `eq:C-hartree` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
+\subsection eq_C-orders Eq. (13)
+Label `eq:C-orders` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
-\subsection eq_C-kp Eq. (15)
-Label `eq:C-kp` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
+\subsection eq_C-soliton-step Eq. (14)
+Label `eq:C-soliton-step` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
-\subsection eq_C-packet Eq. (16)
-Label `eq:C-packet` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
-
-\subsection eq_C-bound Eq. (17)
+\subsection eq_C-bound Eq. (15)
 Label `eq:C-bound` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
 
 \subsection sec_C-steps Section 3.2
-Label `sec:C-steps` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
+Label `sec:C-steps` of `games_of_concepts.tex`, page 11, in *The game, step by step*.
 
-\subsection eq_C-closure Eq. (18)
-Label `eq:C-closure` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
+\subsection eq_C-closure Eq. (16)
+Label `eq:C-closure` of `games_of_concepts.tex`, page 11, in *The game, step by step*.
 
 \subsection sec_C-text Section 3.3
-Label `sec:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
+Label `sec:C-text` of `games_of_concepts.tex`, page 12, in *Text*.
 
-\subsection eq_C-text Eq. (19)
-Label `eq:C-text` of `games_of_concepts.tex`, page 13, in *Text*.
+\subsection eq_C-text Eq. (17)
+Label `eq:C-text` of `games_of_concepts.tex`, page 12, in *Text*.
 
-\subsection eq_C-word Eq. (20)
+\subsection eq_C-word Eq. (18)
 Label `eq:C-word` of `games_of_concepts.tex`, page 13, in *Text*.
 
-\subsection eq_C-pairs Eq. (21)
-Label `eq:C-pairs` of `games_of_concepts.tex`, page 14, in *Text*.
+\subsection eq_C-pairs Eq. (19)
+Label `eq:C-pairs` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection sec_C-mixed Section 3.4
-Label `sec:C-mixed` of `games_of_concepts.tex`, page 14, in *Mixed states*.
+Label `sec:C-mixed` of `games_of_concepts.tex`, page 13, in *Mixed states*.
 
-\subsection eq_G-rho Eq. (22)
-Label `eq:G-rho` of `games_of_concepts.tex`, page 14, in *Mixed states*.
+\subsection eq_G-rho Eq. (20)
+Label `eq:G-rho` of `games_of_concepts.tex`, page 13, in *Mixed states*.
 
-\subsection eq_G-gibbs Eq. (23)
+\subsection eq_G-gibbs Eq. (21)
 Label `eq:G-gibbs` of `games_of_concepts.tex`, page 14, in *Mixed states*.
 
-\subsection eq_G-kinds Eq. (24)
+\subsection eq_G-kinds Eq. (22)
 Label `eq:G-kinds` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
-\subsection eq_G-parts Eq. (25)
+\subsection eq_G-parts Eq. (23)
 Label `eq:G-parts` of `games_of_concepts.tex`, page 15, in *Mixed states*.
 
-\section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 27 labels
+\subsection sec_C-old Section 4
+Label `sec:C-old` of `games_of_concepts.tex`, page 16, in *The game with several frame parameters: the earlier formulation*.
+
+\subsection eq_C-action Eq. (24)
+Label `eq:C-action` of `games_of_concepts.tex`, page 16, in *The game with several frame parameters: the earlier formulation*.
+
+\subsection eq_C-hartree Eq. (25)
+Label `eq:C-hartree` of `games_of_concepts.tex`, page 16, in *The game with several frame parameters: the earlier formulation*.
+
+\subsection eq_C-kp Eq. (26)
+Label `eq:C-kp` of `games_of_concepts.tex`, page 17, in *The game with several frame parameters: the earlier formulation*.
+
+\subsection eq_C-packet Eq. (27)
+Label `eq:C-packet` of `games_of_concepts.tex`, page 17, in *The game with several frame parameters: the earlier formulation*.
+
+\subsection eq_C-bound-old Eq. (28)
+Label `eq:C-bound-old` of `games_of_concepts.tex`, page 17, in *The game with several frame parameters: the earlier formulation*.
+
+\section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 28 labels
 
 \subsection si_law Section S1
 Label `si:law` of `games_of_concepts_si.tex`, page 2, in *The law of the samples*.
@@ -169,34 +181,37 @@ Label `si:par:held` of `games_of_concepts_si.tex`, page 7, in *A record that is 
 \subsection si_par_steps Section S2
 Label `si:par:steps` of `games_of_concepts_si.tex`, page 7, in *Small steps*.
 
+\subsection si_par_orders Section S2
+Label `si:par:orders` of `games_of_concepts_si.tex`, page 7, in *The orders of the small step*.
+
 \subsection si_par_action Section S2
-Label `si:par:action` of `games_of_concepts_si.tex`, page 7, in *The action*.
+Label `si:par:action` of `games_of_concepts_si.tex`, page 8, in *The action*.
 
 \subsection si_par_bound Section S2
-Label `si:par:bound` of `games_of_concepts_si.tex`, page 8, in *The bound of a stream*.
+Label `si:par:bound` of `games_of_concepts_si.tex`, page 9, in *The bound of a stream*.
 
 \subsection si_par_one Section S2
-Label `si:par:one` of `games_of_concepts_si.tex`, page 8, in *One frame parameter*.
+Label `si:par:one` of `games_of_concepts_si.tex`, page 9, in *One frame parameter*.
 
 \subsection si_par_several Section S2
-Label `si:par:several` of `games_of_concepts_si.tex`, page 9, in *Several frame parameters*.
+Label `si:par:several` of `games_of_concepts_si.tex`, page 10, in *Several frame parameters*.
 
 \subsection si_par_profiles Section S2
-Label `si:par:profiles` of `games_of_concepts_si.tex`, page 9, in *The packet: its profiles*.
+Label `si:par:profiles` of `games_of_concepts_si.tex`, page 10, in *The packet: its profiles*.
 
 \subsection si_par_frame Section S2
 Label `si:par:frame` of `games_of_concepts_si.tex`, page 10, in *The packet: its frame*.
 
 \subsection si_par_closure Section S2
-Label `si:par:closure` of `games_of_concepts_si.tex`, page 10, in *The closure*.
+Label `si:par:closure` of `games_of_concepts_si.tex`, page 11, in *The closure*.
 
 \subsection si_par_leave Section S2
-Label `si:par:leave` of `games_of_concepts_si.tex`, page 10, in *What the known concepts leave*.
+Label `si:par:leave` of `games_of_concepts_si.tex`, page 11, in *What the known concepts leave*.
 
 \subsection si_par_text Section S2
 Label `si:par:text` of `games_of_concepts_si.tex`, page 11, in *Text*.
 
 \subsection si_par_mixed Section S2
-Label `si:par:mixed` of `games_of_concepts_si.tex`, page 11, in *Mixed states*.
+Label `si:par:mixed` of `games_of_concepts_si.tex`, page 12, in *Mixed states*.
 
 */

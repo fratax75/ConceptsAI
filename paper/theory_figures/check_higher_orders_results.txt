@@ -1,0 +1,25 @@
+1. symmetric BCH, log(e^{A/2} e^B e^{A/2}):
+   order 1: A + B
+   order 2: 0    (zero: the product is symmetric)
+   order 3 - [ (1/12)[B,[B,A]] - (1/24)[A,[A,B]] ] = 0
+   order 4: 0    (zero)
+   order 5: number of words = 30
+
+2. L1 = (b) p^2 + (z(s)) p^0
+   L3 = (b**2*Derivative(z(s), (s, 2))/3) p^2 + (b**2*Derivative(z(s), (s, 3))/3) p^1 + (b*(b*Derivative(z(s), (s, 4)) - Derivative(z(s), s)**2)/12) p^0
+   L3 - p f p with f = coefficient of p^2 = (b**2*Derivative(z(s), (s, 3))/3) p^1 + (b*(b*Derivative(z(s), (s, 4)) - Derivative(z(s), s)**2)/12) p^0   -> degree 1 (a function: L3 = p f p + h)
+   f = b**2*Derivative(z(s), (s, 2))/3 ;  h = b*(b*Derivative(z(s), (s, 4)) - Derivative(z(s), s)**2)/12
+
+3. L5: degree in p = 4 ; coefficient of p^4 = -b**4*Derivative(z(s), (s, 4))/45
+   (the operator is no longer of second order at g^4: the test of integrability is the normal form at that order, script B)
+
+4. one soliton, k = 1, b = 1: largest eigenvalue of L = p^2 + z on the grid: 1.0000000000 (exact k^2 = 1)
+   g        log(Lambda)/g      err vs L        err vs L+g^2 L3
+   0.04   1.0001623328   +1.623e-04   -1.134e-06
+   0.08   1.0006469244   +6.469e-04   -1.812e-05
+   0.16   1.0025526391   +2.553e-03   -2.896e-04
+   0.32   1.0097719671   +9.772e-03   -4.737e-03
+   ratios of successive errors (g doubled): vs L: 3.99 3.95 3.83   (4 for O(g^2));  vs L+g^2 L3: 15.98 15.98 16.36   (16 for O(g^4))
+
+5. first-order perturbation: lambda_0 = k^2 + g^2 <psi_0|L3|psi_0> + O(g^4), with <psi_0|L3|psi_0> = 32*k**6/315
+   numerically, (log(Lambda)/g - k^2)/g^2 at the smallest g: 0.1015   against 0.1016

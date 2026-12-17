@@ -283,80 +283,72 @@ generators and the density of the records in the reference frame. The same relat
 
 \subsection{Solving the game for pure states}\label{sec:C-pure}
 
-Take a record in a pure state, along a stream. A stream has a memory: the frame of a sample is that of the sample before, moved by a random step,
-$s_k(t+1)=s_k(t)+\xi_k(t)$, with $\avg{\xi_k}=0$ and $\avg{\xi_k\xi_l}=2D^{kl}$, a property of the stream that is found with the rest. This is what the continuity of a stream in time
-is, for the frames. A record depends on its own frame alone. Let $\pi_t(\mathbf s)=p(\mathbf z_{1:t},\mathbf s_t=\mathbf s)$ be the probability of the records up to sample $t$ together with the frame of that sample, and
-$\beta_t(\mathbf s)=p(\mathbf z_{t+1:T}\,|\,\mathbf s_t=\mathbf s)$ the probability of the records after it given that frame, with $\mathbf z_{1:t}$ the records from the first to
-sample $t$ and $T$ the last sample. By the rule of Bayes~\cite{bayes1763} (\SIpar{operator}),
+A record in a pure state has one concept. Its generator is a vector field on the frame, and a theorem of the theory of Lie, the flow box, says that in a coordinate of its own every
+vector field that does not vanish is the shift~\cite{olver1993}: $Q=p=\partial/\partial s$. Each reversible concept is then a shift in a coordinate of its own, one number $s$ for each
+sample, and the game of a pure state is played in that coordinate, in one dimension, whatever the concept: the coordinate is a length for a shift, an angle for a turn, a logarithm
+for a dilation. A stream has a memory: the frame of a sample is that of the sample before, moved by a random step, $s(t+1)=s(t)+\xi(t)$, with $\avg{\xi}=0$ and
+$\avg{\xi^2}=2D$, a property of the stream that is found with the rest. This is what the continuity of a stream in time is, for the frames. A record depends on its own frame alone.
+Let $\pi_t(s)=p(\mathbf z_{1:t},s_t=s)$ be the probability of the records up to sample $t$ together with the frame of that sample, and $\beta_t(s)=p(\mathbf z_{t+1:T}\,|\,s_t=s)$
+the probability of the records after it given that frame, with $\mathbf z_{1:t}$ the records from the first to sample $t$ and $T$ the last sample. By the rule of
+Bayes~\cite{bayes1763} (\SIpar{operator}),
 \begin{equation}\label{eq:C-operator}
-\pi_{t+1}=\mathcal T_{t+1}\,\pi_t,\qquad \beta_t=\mathcal T_{t+1}^{\dagger}\,\beta_{t+1},\qquad \mathcal T_t=e^{\ell(\mathbf z_t,\mathbf s)}\;e^{D^{kl}p_kp_l},\qquad p_k=\frac{\partial}{\partial s_k},
+\pi_{t+1}=\mathcal T_{t+1}\,\pi_t,\qquad \beta_t=\mathcal T_{t+1}^{\dagger}\,\beta_{t+1},\qquad \mathcal T_t=e^{\ell(\mathbf z_t,s)}\;e^{Dp^2},\qquad p=\frac{\partial}{\partial s},
 \end{equation}
-with $\ell(\mathbf z_t,\mathbf s)=\ln p(\mathbf z_t\,|\,\mathbf s)=\ln\int d\bar{\mathbf z}\,\bar p(\bar{\mathbf z})\,p_e\big(\mathbf z_t-e^{s_kQ^k}\bar{\mathbf z}\big)$ the logarithm of
-the probability of the record at the frame $\mathbf s$, $\bar p$ and $p_e$ the densities of the records in the reference frame and of the background, $p_k$ the generator of the shifts
-of the frame, and $\mathcal T^\dagger=e^{D^{kl}p_kp_l}e^{\ell}$ the adjoint. The evidence of the stream is $\ln p(\mathbf z_{1:t})=\ln\int d\mathbf s\,\mathcal T_t\cdots\mathcal T_1\pi_0$, a sum
-over the paths of the frame, with $\pi_0$ the probability of the frame before any record, and the posterior of the frame given all the $T$ records is
-$\pi_t\beta_t/p(\mathbf z_{1:T})$. We call $\mathcal T_t$ the \textbf{operator of the evidence}. Eq.~\eqref{eq:C-operator} is exact, and it is the form of Lie for a probability: each
-sample acts on the probability of the frame as exponentials of generators, the rule of Bayes is the composition of these operators, and the logarithm of a probability is a generator.
-The two factors do not commute, $[p_k,\ell]=\partial\ell/\partial s_k$, which is the statement that the record says something of a frame that moves. The same operator is that of the
-theory of filters, of the sum over paths of Feynman and Kac, and of a directed polymer in a random medium~\cite{zakai1969,feynman1948,kac1949,parisi1990,mezardparisi1991}.
+with $\ell(\mathbf z_t,s)=\ln p(\mathbf z_t\,|\,s)=\ln\int d\bar{\mathbf z}\,\bar p(\bar{\mathbf z})\,p_e\big(\mathbf z_t-e^{sQ}\bar{\mathbf z}\big)$ the logarithm of the probability
+of the record at the frame $s$, $\bar p$ and $p_e$ the densities of the records in the reference frame and of the background, $p$ the generator of the shifts of the frame, and
+$\mathcal T^\dagger=e^{Dp^2}e^{\ell}$ the adjoint. The evidence of the stream is $\ln p(\mathbf z_{1:t})=\ln\int ds\,\mathcal T_t\cdots\mathcal T_1\pi_0$, a sum over the paths of
+the frame, with $\pi_0$ the probability of the frame before any record, and the posterior of the frame given all the $T$ records is $\pi_t\beta_t/p(\mathbf z_{1:T})$. We call
+$\mathcal T_t$ the \textbf{operator of the evidence}. Eq.~\eqref{eq:C-operator} is exact, and it is the form of Lie for a probability: each sample acts on the probability of the
+frame as exponentials of generators, the rule of Bayes is the composition of these operators, and the logarithm of a probability is a generator. The two factors do not commute,
+$[p,\ell]=\ell'$, which is the statement that the record says something of a frame that moves. The same operator is that of the theory of filters, of the sum over paths of Feynman
+and Kac, and of a directed polymer in a random medium~\cite{zakai1969,feynman1948,kac1949,parisi1990,mezardparisi1991}.
 
-For a record that is held, $\ell(\mathbf z_t,\mathbf s)=\ell(\mathbf s)$ at every sample of a stretch, the operator is the same at every sample, and a change of the function it acts on
-makes it its own adjoint, $\mathcal S=e^{-\ell/2}\,\mathcal T\,e^{\ell/2}=e^{\ell/2}\,e^{D^{kl}p_kp_l}\,e^{\ell/2}$, the \textbf{symmetric operator of the evidence}. With $\psi_n$ and
-$e^{\lambda_n}$ its eigenfunctions and eigenvalues, $\lambda_0$ the largest, for a long stretch (\SIpar{held})
+For a record that is held, $\ell(\mathbf z_t,s)=\ell(s)$ at every sample of a stretch, the operator is the same at every sample, and a change of the function it acts on makes it its
+own adjoint, $\mathcal S=e^{-\ell/2}\,\mathcal T\,e^{\ell/2}=e^{\ell/2}\,e^{Dp^2}\,e^{\ell/2}$, the \textbf{symmetric operator of the evidence}. With $\psi_n$ and $e^{\lambda_n}$ its
+eigenfunctions and eigenvalues, $\lambda_0$ the largest, for a long stretch (\SIpar{held})
 \begin{equation}\label{eq:C-ground}
-p(\mathbf z_{1:t})\propto e^{\lambda_0t},\qquad p(\mathbf s_t\,|\,\mathbf z_{1:t})\propto e^{\ell(\mathbf s_t)/2}\,\psi_0(\mathbf s_t),\qquad p(\mathbf s_t\,|\,\mathbf z_{1:T})=\psi_0(\mathbf s_t)^2 ,
+p(\mathbf z_{1:t})\propto e^{\lambda_0t},\qquad p(s_t\,|\,\mathbf z_{1:t})\propto e^{\ell(s_t)/2}\,\psi_0(s_t),\qquad p(s_t\,|\,\mathbf z_{1:T})=\psi_0(s_t)^2 ,
 \end{equation}
 with no approximation. $\lambda_0$ is the evidence for each sample. The second is the posterior of the frame given the records up to that sample, and the third its posterior given
 all the records, those before and those after. The evidence changes with any unknown $\theta$ of $\ell$ as
 \begin{equation}\label{eq:C-hf}
-\frac{\partial\lambda_0}{\partial\theta}=\int d\mathbf s\;\psi_0(\mathbf s)^2\,\frac{\partial\ell}{\partial\theta} ,
+\frac{\partial\lambda_0}{\partial\theta}=\int ds\;\psi_0(s)^2\,\frac{\partial\ell}{\partial\theta} ,
 \end{equation}
-the average over the posterior of the derivative of the logarithm of the probability, the theorem of Hellmann and Feynman~\cite{hellmann1937,feynman1939} (\SIpar{held}); along a stream the posterior of each
-sample, $\pi_t\beta_t/p(\mathbf z_{1:T})$, stands in the place of $\psi_0^2$. This is how the variational free energy is made smallest. Eq.~\eqref{eq:C-F} says what is minimised,
-exactly and from first principles, and Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf} how: the posterior from the operator of the evidence, and the unknowns from the posterior, by turns. The equation for the
-posterior is linear, and the record that enters it is made from its solution: the game is nonlinear, where the predictor of Section~\ref{sec:predictor} is linear in the targets it keeps.
+the average over the posterior of the derivative of the logarithm of the probability, the theorem of Hellmann and Feynman~\cite{hellmann1937,feynman1939} (\SIpar{held}); along a
+stream the posterior of each sample, $\pi_t\beta_t/p(\mathbf z_{1:T})$, stands in the place of $\psi_0^2$. This is how the variational free energy is made smallest. Eq.~\eqref{eq:C-F}
+says what is minimised, exactly and from first principles, and Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf} how: the posterior from the operator of the evidence, and the unknowns
+from the posterior, by turns. The equation for the posterior is linear, and the record that enters it is made from its solution: the game is nonlinear, where the predictor of
+Section~\ref{sec:predictor} is linear in the targets it keeps.
 
-The third of Eqs.~\eqref{eq:C-ground} is a product of the solution that runs forwards and the one that runs backwards, the structure that Schr\"odinger found for a diffusion and set
-beside the wave function~\cite{schrodinger1931}. In the limit of small steps it is a wave function. Let the learner take little from each record, $\ell=\gamma\,\zeta$, with $\gamma$ a small number and
-$\zeta(\mathbf z_t,\mathbf s)=\ell(\mathbf z_t,\mathbf s)/\gamma$, of order one, the logarithm of the probability of the record in units of $\gamma$; and let the frame move little
-at each sample, $D^{kl}=\gamma\,b^{kl}$, with $b^{kl}$ of order one. Then (\SIpar{steps})
+$\mathcal S$ is the operator of a kicked system: the frame moves freely for one sample, the diffusion $e^{Dp^2}$, and is kicked by the record, $e^{\ell}$, and the two alternate. Its
+classical limit is the map $s'=s+2Dp'$, $p'=p+\ell'(s)$, which for $\ell\propto\cos s$ is the standard map of Chirikov~\cite{chirikov1979}, the simplest system in which the theorem
+of Kolmogorov, Arnold and Moser, the onset of chaos and the diffusion of the action are seen; and the near-integrable lattice of Fermi, Pasta and Ulam, which did not reach
+equipartition~\cite{fermi1955}, led through its continuum limit to the soliton~\cite{zabusky1965}. The game sits where that theory sits: it is integrable at small kicks, to an order
+found below, and its records without reflection exist beyond.
+
+In the limit of small steps the product is one exponential. Let the learner take little from each record, $\ell=\gamma\,\zeta$, with $\gamma$ a small number and
+$\zeta(\mathbf z_t,s)=\ell(\mathbf z_t,s)/\gamma$, of order one, the logarithm of the probability of the record in units of $\gamma$; and let the frame move little at each sample,
+$D=\gamma\,b$, with $b$ of order one. Then (\SIpar{steps})
 \begin{equation}\label{eq:C-limit}
-\mathcal S=e^{\gamma\zeta/2}\,e^{\gamma\,b^{kl}p_kp_l}\,e^{\gamma\zeta/2}=e^{\gamma\,\mathcal L_b+O(\gamma^3)},\qquad \gamma\,\mathcal L_b=\mathcal L=D^{kl}p_kp_l+\ell ,
+\mathcal S=e^{\gamma\zeta/2}\,e^{\gamma\,b\,p^2}\,e^{\gamma\zeta/2}=e^{\gamma\,\mathcal L_b+\gamma^3\mathcal L_3+\gamma^5\mathcal L_5+\dots},\qquad \gamma\,\mathcal L_b=\mathcal L=Dp^2+\ell ,
 \end{equation}
-so that $\mathcal L\psi_0=\lambda_0\psi_0$. Minus $\mathcal L$ is the operator of Schr\"odinger~\cite{schrodinger1926} with the potential $-\ell$, $\hbar=1$, the inverse of the
-mass $2D^{kl}$, and for the imaginary time the number of the sample, $\tau=t$, which in this limit is a continuous variable~\cite{nelson1966,zambrini1986}: $\psi_0$ is its ground
-state and $\lambda_0$ minus its energy. For a structure taken for a point of amplitude $A$ in a white Gaussian background of variance $v$, $\gamma=A/v$ and $\zeta$ is the record
-itself, read at the place of the frame: minus the record is the potential. Along a stream, in this limit, the recursions of Eq.~\eqref{eq:C-operator} become equations in $\tau$
-for the same two functions, $\pi(\tau,\mathbf s)=\pi_t(\mathbf s)$ and $\beta(\tau,\mathbf s)=\beta_t(\mathbf s)$ at $t=\tau$: $\partial_\tau\pi=\mathcal L\pi$ and
-$-\partial_\tau\beta=\mathcal L\beta$, with $\mathcal L=D^{kl}p_kp_l+\ell(\tau,\mathbf s)$ and $\ell(\tau,\mathbf s)=\ell(\mathbf z_\tau,\mathbf s)$ the record of sample $\tau$.
-The two equations follow from one action,
-\begin{equation}\label{eq:C-action}
-\begin{gathered}
-\mathcal A[\beta,\pi]=\int d\tau\;\langle\beta|\,\partial_\tau-\mathcal L\,|\pi\rangle,\\
-\pi(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{\sigma(\tau,\mathbf s)},\qquad \beta(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{-\sigma(\tau,\mathbf s)} ,
-\end{gathered}
-\end{equation}
-with $\langle\beta|M|\pi\rangle=\int d\mathbf s\;\beta(\tau,\mathbf s)\,M\,\pi(\tau,\mathbf s)$ for an operator $M$, and
-$Z=\langle\beta|\pi\rangle=\int d\mathbf s\;\beta\,\pi=p(\mathbf z_{1:T})$, the evidence, which does not change with $\tau$. $\mathcal A$ does not change, to the first order, when
-$\beta$ is changed and when $\pi$ is changed: it is the action of the Schr\"odinger equation, with the pair $\pi$, $\beta$, a ket and a bra, in the place of the wave function and
-its conjugate. The second and the third of Eqs.~\eqref{eq:C-action} write the pair as two real functions, $\psi_0$ and $\sigma$. The first is the wave function of the frame:
-$\psi_0(\tau,\mathbf s)^2=\pi\beta/Z$ is the posterior of the frame of sample $\tau$ given all the records, the rule of Born~\cite{born1926}, with the rule of Bayes in the place
-of the postulate; for a record that is held it does not depend on $\tau$, and it is the $\psi_0(\mathbf s)$ of Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf}. For any operator $M$,
-$d\avg{M}/d\tau=\avg{[M,\mathcal L]}$ with $\avg{M}=\langle\beta|M|\pi\rangle/Z$, the equation of Heisenberg~\cite{heisenberg1925,bornjordan1925}. The phase
-$\sigma(\tau,\mathbf s)$ is where the record acts, as a potential, and its gradient is the velocity with which the posterior moves, $v_k=-2D^{kl}\partial_l\sigma$; for a record
-that is held nothing moves. This is quantum mechanics with the time imaginary: there the bra is the complex conjugate of the ket, here it is the ket of the stream read
-backwards~\cite{zambrini1986,aharonov1964}.
+with odd orders only, the product being symmetric, so that $\mathcal L\psi_0=\lambda_0\psi_0$ to the first order. Minus $\mathcal L$ is the operator of
+Schr\"odinger~\cite{schrodinger1926} with the potential $-\ell$, $\hbar=1$, the inverse of the mass $2D$, and for the imaginary time the number of the sample, $\tau=t$, which in
+this limit is a continuous variable~\cite{nelson1966,zambrini1986}: $\psi_0$ is its ground state and $\lambda_0$ minus its energy. For a structure taken for a point of amplitude
+$A$ in a white Gaussian background of variance $v$, $\gamma=A/v$ and $\zeta$ is the record itself, read at the place of the frame: minus the record is the potential. The third of
+Eqs.~\eqref{eq:C-ground} is then the product of the solution that runs forwards and the one that runs backwards, the structure that Schr\"odinger found for a diffusion and set
+beside the wave function~\cite{schrodinger1931}.
 
-With one frame parameter, one generator and one number $s$ for each sample, this limit is solved. Let the same held record be seen in another frame, carried by a transformation of the frame of generator $M$ by an amount $a$. With
-$M=p$, the shift, and with $M=4p^3+\frac3D(\ell p+p\ell)$ in the limit of Eq.~\eqref{eq:C-limit} (\SIpar{one}),
+In this limit the game is solved. Let the same held record be seen in another frame, carried by a transformation of the frame of generator $M$ by an amount $a$. With $M=p$, the
+shift, and with $M=4p^3+\frac3D(\ell p+p\ell)$ (\SIpar{one}),
 \begin{equation}\label{eq:C-lax}
 \mathcal S(a)=e^{aM}\,\mathcal S\,e^{-aM},\qquad \frac{d\mathcal S}{da}=\big[M,\mathcal S(a)\big];\qquad \frac{\partial\ell}{\partial a}=\ell'''+\frac6D\,\ell\,\ell' .
 \end{equation}
 The first two are the equation of Lax, in which a linear operator is moved by another with its eigenvalues unchanged~\cite{lax1968,ggkm1967}. The eigenvalues are the invariants, what
 a record is whatever its frame, $\lambda_0$ the evidence for each sample; the places of the eigenfunctions are the frames. The third is what the equation of Lax becomes for the second
-$M$, an equation for the record alone, that of Korteweg and de Vries~\cite{korteweg1895}, the first after the shift of a hierarchy of flows that commute. Each flow keeps every eigenvalue: the flows are
-the directions in which a record can change without changing the evidence. A record is without reflection when all of it is in its bound levels. It is then fixed by $N$ eigenvalues,
-$\lambda_n=D\kappa_n^2$, and by $N$ places $s_n$, and by nothing else~\cite{kay1956}:
+$M$, an equation for the record alone, that of Korteweg and de Vries~\cite{korteweg1895}, the first after the shift of a hierarchy of flows that commute. Each flow keeps every
+eigenvalue: the flows are the directions in which a record can change without changing the evidence. A record is without reflection when all of it is in its bound levels. It is then
+fixed by $N$ eigenvalues, $\lambda_n=D\kappa_n^2$, and by $N$ places $s_n$, and by nothing else~\cite{kay1956}:
 \begin{equation}\label{eq:C-solitons}
 \begin{gathered}
 \ell=4D\sum_n\kappa_n\,\psi_n^2,\qquad \psi_n=\sum_m\big[(1+A)^{-1}\big]_{nm}\,c_m\,e^{-\kappa_ms},\\
@@ -364,52 +356,38 @@ A_{mn}=\frac{c_mc_n\,e^{-(\kappa_m+\kappa_n)s}}{\kappa_m+\kappa_n},\qquad c_n^2=
 \end{gathered}
 \end{equation}
 The record is the sum of the squares of its own eigenfunctions, one for each of its structures, a soliton. The $\kappa_n$ are its invariants and the $s_n$ its frames, one of each for
-each structure, exactly, and the flows of the hierarchy move the places and never the invariants.
+each structure, exactly, and the flows of the hierarchy move the places and never the invariants. For a turn the coordinate is an angle and the game is played on a circle: the
+records without reflection are then the potentials with finitely many gaps of the periodic problem, the simplest the cnoidal wave, with the band edges for invariants.
 
-With several frame parameters the transformations of the frame that leave the step as it is are its isometries: the shifts, $M=p_k$, and the rotations between two coordinates along
-which the step is the same, $M=s_kp_l-s_lp_k$. For each the equation of Lax holds, and the eigenvalues are the invariants up to the isometries. For a record that is not a sum of
-records of one coordinate each, no other transformation is known that keeps the invariants~\cite{manakov1976,taimanov2022}: there is no hierarchy, and an approximation is needed. It comes from the action. A structure has frame coordinates of its own, $u_a(\mathbf s)$: the frame $\mathbf s$ carried by maps of the frame, a shift to the place of the
-structure, a rotation to its axes, a stretch to its widths. Each map $\mu$ has a generator, $M_\mu=v^\mu_k(\mathbf s)\,p_k$, and an amount, $a_\mu$, and it carries a function of
-the frame as $e^{a_\mu M_\mu}$, as $e^{sp}$ does in Eq.~\eqref{eq:C-sine}: $M_\mu=p_k$ for the shifts, and $M_\mu=(s-m)_kp_l$ for the linear maps about a centre $\mathbf m$,
-which are the rotations, the stretches and the shears. Let the pair be a product of functions of one frame coordinate each, $\pi=\prod_a\pi_a(\tau,u_a)$ and
-$\beta=\prod_a\beta_a(\tau,u_a)$: a \textbf{packet}. $\mathcal A$ does not change under a change of one factor when (\SIpar{profiles})
-\begin{equation}\label{eq:C-hartree}
-\partial_\tau\pi_a=\big(D_a\,p_a^2+\bar\ell_a\big)\pi_a,\qquad -\partial_\tau\beta_a=\big(D_a\,p_a^2+\bar\ell_a\big)\beta_a,\qquad
-\bar\ell_a(\tau,u_a)=\int\ell\,\prod_{b\neq a}\frac{\pi_b\,\beta_b}{\langle\beta_b|\pi_b\rangle}\,du_b ,
+The step need not be small. The orders of Eq.~\eqref{eq:C-limit} beyond the first are commutators of the symmetric product, and the first of them is
+\begin{equation}\label{eq:C-orders}
+\gamma^3\mathcal L_3=\frac{D^2}{3}\,p\,\ell''\,p+\frac{D^2}{12}\,\ell''''-\frac{D}{12}\,\ell'^2 ,
 \end{equation}
-with $D_a$ the step along the frame coordinate $u_a$ and $p_a=\partial/\partial u_a$: the record averaged over the other frame coordinates, the mean field of Hartree~\cite{hartree1928}. Each frame coordinate is a problem of one frame parameter, with a record that changes with the sample. Its operator, $-\partial_\tau+D\,p^2+\bar\ell$, is the one whose flows are the hierarchy of
-Kadomtsev and Petviashvili~\cite{kadomtsev1970,boiti2011}, and it has records without reflection in closed form: with $f$ any positive solution of the equation without a record
-(\SIpar{one}),
-\begin{equation}\label{eq:C-kp}
-\bar\ell(\tau,s)=2D\,\frac{\partial^2}{\partial s^2}\ln f,\qquad f=\sum_na_n\,e^{\kappa_ns+D\kappa_n^2\tau},\qquad \beta=\frac1f .
+an operator of the second order in $p$ still, of Sturm and Liouville, which a change of the frame coordinate and of the function carries to the operator of Schr\"odinger with
+another potential (\SIpar{orders}): its flows are the same hierarchy in the new coordinate, and the game is solved to this order as it is in the limit. The small quantity is
+$D\kappa^2$, half the square of the step against the width of a structure. The next order is of the fourth order in $p$, and a change of the function that is local in the
+record brings it back to the second; the order after that is not brought back: at the third order in $D\kappa^2$ the operator of the evidence leaves the class of Sturm and
+Liouville, by terms quadratic in the record (\SIpar{orders}). The record without reflection changes with the step accordingly. To the first order it is
+\begin{equation}\label{eq:C-soliton-step}
+\ell=\ell_0-\frac{D}{12}\,\ell_0'^2 ,
 \end{equation}
-With two terms it is one soliton that moves, at the velocity $-D(\kappa_1+\kappa_2)$, and at rest it is that of Eq.~\eqref{eq:C-solitons}; with more, solitons that move each at its
-velocity, meet and merge. Several frame parameters are thus as many problems of one, each of the form that has a hierarchy and records in closed form, tied by their mean fields. What ties the frame coordinates $\mathbf u$ to the frame $\mathbf s$ is the same action. It does not change under a change of the amount $a_\mu$ of a map when
-$d\avg{M_\mu}/d\tau=\avg{[M_\mu,\mathcal L]}$, the equation of Heisenberg for the maps that the packet is free to make~\cite{epstein1961}, one equation for each map $\mu$. For a
-record that is held nothing moves, the pair is one function, $\Psi(\mathbf s)=\prod_a\psi_a(u_a)$, which stands for $\psi_0$, and (\SIpar{frame})
-\begin{equation}\label{eq:C-packet}
-\avg{\Psi|\,[M_\mu,\mathcal L]\,|\Psi}=0\ \ \text{for each map }\mu:\qquad
-\avg{\partial_k\ell}=0,\qquad 2D\!\int\!\partial_k\Psi\,\partial_l\Psi\,d\mathbf s=-\avg{(s-m)_k\,\partial_l\ell} ,
-\end{equation}
-the first for the shifts, $M_\mu=p_k$, and the second for the linear maps about the centre $\mathbf m$ of the packet, $M_\mu=(s-m)_kp_l$, with the averages over $\Psi^2$. At the best place the record
-exerts no force on the packet. At the best width along an axis the cost of the width, $D\int(\partial_k\Psi)^2$, and the pull of the record balance, which is the theorem of the virial~\cite{hirschfelder1960};
-the mixed terms do the same for the shears. The difference of two shears is a rotation, which costs no width: the record exerts no torque on the packet, and this fixes its axes. The
-amounts of the isometries are the frame of the structure, its place and its orientation, and those of the other maps are its shape. For a structure that is an ellipse turned by $34$
-degrees from the axes of the frame, a product in the axes of the frame misses $3.6\%$ of the evidence and the packet, turned by the angle of no torque, $0.06\%$ (\SIpar{frame}).
+with $\ell_0$ the soliton of Eq.~\eqref{eq:C-solitons}, and its evidence is $D\kappa^2$ exactly, where the soliton kept as it is has the evidence
+$D\kappa^2\big(1+\frac{32}{315}(D\kappa^2)^2\big)$ and a reflection; the second order is in the SI. Beyond the orders, the record without reflection is found by making the
+reflection of $\mathcal S$ vanish: at $D\kappa^2=0.4$, where the frame moves at each sample by nine tenths of the width of the structure, it exists and is within $3\%$ of the
+soliton, and at $D\kappa^2=0.8$, where the step exceeds the width, within $10\%$ (\SIpar{orders}). What the game needs is the record fixed by its invariants and its places, and it
+exists at the steps tried; the flows that join such records are local in the record to the second order in $D\kappa^2$ and not beyond.
 
-What a trial pair misses is given by a bound. In Eq.~\eqref{eq:C-F} the density $q$ is, for a stream, the law of the whole path of the frame. Let it be that of a walk with the step
-$D^{kl}$ and a drift, with density $\psi^2$ at sample $\tau$ and velocity $\mathbf v$, the two tied by $\partial_\tau\psi^2+\partial_k(\psi^2v_k)=0$. Then (\SIpar{bound})
+What a trial posterior misses is given by a bound. In Eq.~\eqref{eq:C-F} the density $q$ is, for a stream, the law of the whole path of the frame. Let it be that of a walk with the
+step $D$ and a drift, with density $\psi^2$ at sample $\tau$ and velocity $v$, the two tied by $\partial_\tau\psi^2+\partial_s(\psi^2v)=0$. Then (\SIpar{bound})
 \begin{equation}\label{eq:C-bound}
-\ln p(\mathbf z_{1:T})\;\ge\;\int d\tau\,\Big[\avg{\ell}-D^{kl}\!\int\!\partial_k\psi\,\partial_l\psi\,d\mathbf s-\tfrac14\,(D^{-1})_{kl}\avg{v_kv_l}\Big]
-+\tfrac12\big(H_T-H_0\big)-\mathrm{KL}\big(\psi^2\big|_{\tau=0}\,\big\|\,\pi_0\big),
+\ln p(\mathbf z_{1:T})\;\ge\;\int d\tau\,\Big[\avg{\ell}-D\!\int\!\psi'^2\,ds-\frac{\avg{v^2}}{4D}\Big]+\tfrac12\big(H_T-H_0\big)-\mathrm{KL}\big(\psi^2\big|_{\tau=0}\,\big\|\,\pi_0\big),
 \end{equation}
-with the averages over $\psi^2$ and $H_\tau$ the entropy of $\psi^2$ at sample $\tau$. The bound is reached by the $\psi_0$ and the velocity of Eq.~\eqref{eq:C-action}. It is the free
-energy of the theory of the brain in its form of accuracy and complexity~\cite{friston2010}, with the two in closed form. The accuracy is $\avg{\ell}$, what the record says where
-the wave function is. The complexity, the divergence of the law of the path from that of the walk, is for each sample a kinetic energy: that of the width of the wave function,
-$D^{kl}\int\partial_k\psi\,\partial_l\psi\,d\mathbf s$, and that of its motion, of a mass $1/2D$. There, the recognition density is taken Gaussian and its mean descends the bound.
-Here a packet is a trial pair in Eq.~\eqref{eq:C-bound}, its equations hold where it makes the bound largest, and what it misses of the evidence is measured: $1.4\%$ for a Gaussian
-packet on a record that moves and changes (\SIpar{bound}). For a record that is held nothing moves, and for each sample $\lambda_0\ge\avg{\Psi|\mathcal L|\Psi}$ for any $\Psi$ of unit norm:
-the evidence is minus the energy of the ground state, and its bound is the variational principle of quantum mechanics.
+with the averages over $\psi^2$ and $H_\tau$ the entropy of $\psi^2$ at sample $\tau$. The bound is reached by the exact posterior and its velocity. It is the free energy of the
+theory of the brain in its form of accuracy and complexity~\cite{friston2010}, with the two in closed form. The accuracy is $\avg{\ell}$, what the record says where the wave
+function is. The complexity, the divergence of the law of the path from that of the walk, is for each sample a kinetic energy: that of the width of the wave function,
+$D\int\psi'^2ds$, and that of its motion, of a mass $1/2D$. There, the recognition density is taken Gaussian and its mean descends the bound. For a record that is held nothing
+moves, and for each sample $\lambda_0\ge\avg{\Psi|\mathcal L|\Psi}$ for any $\Psi$ of unit norm: the evidence is minus the energy of the ground state, and its bound is the
+variational principle of quantum mechanics.
 
 \subsection{The game, step by step}\label{sec:C-steps}
 
@@ -590,6 +568,77 @@ observable that commutes with the known concepts, a function of their invariants
 Eq.~\eqref{eq:C-solitons} do not change when the record is carried along its orbits, and they label the record up to the places of its structures.
 
 %==========================================================================
+
+%==========================================================================
+\section{The game with several frame parameters: the earlier formulation}\label{sec:C-old}
+\textcolor{red}{[Kept from the earlier formulation, for reference, until Sections 3.2--3.4 are rewritten in one dimension. The equations of this section
+are referred to from there.]}
+
+With several frame parameters, in the limit of small steps of Eq.~\eqref{eq:C-limit} with $D^{kl}=\gamma\,b^{kl}$ and $\mathcal L=D^{kl}p_kp_l+\ell$, along a stream the
+recursions of Eq.~\eqref{eq:C-operator} become equations in $\tau$ for the same two functions, $\pi(\tau,\mathbf s)=\pi_t(\mathbf s)$ and
+$\beta(\tau,\mathbf s)=\beta_t(\mathbf s)$ at $t=\tau$: $\partial_\tau\pi=\mathcal L\pi$ and $-\partial_\tau\beta=\mathcal L\beta$, with
+$\ell(\tau,\mathbf s)=\ell(\mathbf z_\tau,\mathbf s)$ the record of sample $\tau$. The two equations follow from one action,
+\begin{equation}\label{eq:C-action}
+\begin{gathered}
+\mathcal A[\beta,\pi]=\int d\tau\;\langle\beta|\,\partial_\tau-\mathcal L\,|\pi\rangle,\\
+\pi(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{\sigma(\tau,\mathbf s)},\qquad \beta(\tau,\mathbf s)=\sqrt Z\,\psi_0(\tau,\mathbf s)\,e^{-\sigma(\tau,\mathbf s)} ,
+\end{gathered}
+\end{equation}
+with $\langle\beta|M|\pi\rangle=\int d\mathbf s\;\beta(\tau,\mathbf s)\,M\,\pi(\tau,\mathbf s)$ for an operator $M$, and
+$Z=\langle\beta|\pi\rangle=\int d\mathbf s\;\beta\,\pi=p(\mathbf z_{1:T})$, the evidence, which does not change with $\tau$. $\mathcal A$ does not change, to the first order, when
+$\beta$ is changed and when $\pi$ is changed: it is the action of the Schr\"odinger equation, with the pair $\pi$, $\beta$, a ket and a bra, in the place of the wave function and
+its conjugate. The second and the third of Eqs.~\eqref{eq:C-action} write the pair as two real functions, $\psi_0$ and $\sigma$. The first is the wave function of the frame:
+$\psi_0(\tau,\mathbf s)^2=\pi\beta/Z$ is the posterior of the frame of sample $\tau$ given all the records, the rule of Born~\cite{born1926}, with the rule of Bayes in the place
+of the postulate; for a record that is held it does not depend on $\tau$, and it is the $\psi_0(\mathbf s)$ of Eqs.~\eqref{eq:C-ground} and~\eqref{eq:C-hf}. For any operator $M$,
+$d\avg{M}/d\tau=\avg{[M,\mathcal L]}$ with $\avg{M}=\langle\beta|M|\pi\rangle/Z$, the equation of Heisenberg~\cite{heisenberg1925,bornjordan1925}. The phase
+$\sigma(\tau,\mathbf s)$ is where the record acts, as a potential, and its gradient is the velocity with which the posterior moves, $v_k=-2D^{kl}\partial_l\sigma$; for a record
+that is held nothing moves. This is quantum mechanics with the time imaginary: there the bra is the complex conjugate of the ket, here it is the ket of the stream read
+backwards~\cite{zambrini1986,aharonov1964}.
+
+With several frame parameters the transformations of the frame that leave the step as it is are its isometries: the shifts, $M=p_k$, and the rotations between two coordinates along
+which the step is the same, $M=s_kp_l-s_lp_k$. For each the equation of Lax holds, and the eigenvalues are the invariants up to the isometries. For a record that is not a sum of
+records of one coordinate each, no other transformation is known that keeps the invariants~\cite{manakov1976,taimanov2022}: there is no hierarchy, and an approximation is needed. It comes from the action. A structure has frame coordinates of its own, $u_a(\mathbf s)$: the frame $\mathbf s$ carried by maps of the frame, a shift to the place of the
+structure, a rotation to its axes, a stretch to its widths. Each map $\mu$ has a generator, $M_\mu=v^\mu_k(\mathbf s)\,p_k$, and an amount, $a_\mu$, and it carries a function of
+the frame as $e^{a_\mu M_\mu}$, as $e^{sp}$ does in Eq.~\eqref{eq:C-sine}: $M_\mu=p_k$ for the shifts, and $M_\mu=(s-m)_kp_l$ for the linear maps about a centre $\mathbf m$,
+which are the rotations, the stretches and the shears. Let the pair be a product of functions of one frame coordinate each, $\pi=\prod_a\pi_a(\tau,u_a)$ and
+$\beta=\prod_a\beta_a(\tau,u_a)$: a \textbf{packet}. $\mathcal A$ does not change under a change of one factor when (\SIpar{profiles})
+\begin{equation}\label{eq:C-hartree}
+\partial_\tau\pi_a=\big(D_a\,p_a^2+\bar\ell_a\big)\pi_a,\qquad -\partial_\tau\beta_a=\big(D_a\,p_a^2+\bar\ell_a\big)\beta_a,\qquad
+\bar\ell_a(\tau,u_a)=\int\ell\,\prod_{b\neq a}\frac{\pi_b\,\beta_b}{\langle\beta_b|\pi_b\rangle}\,du_b ,
+\end{equation}
+with $D_a$ the step along the frame coordinate $u_a$ and $p_a=\partial/\partial u_a$: the record averaged over the other frame coordinates, the mean field of Hartree~\cite{hartree1928}. Each frame coordinate is a problem of one frame parameter, with a record that changes with the sample. Its operator, $-\partial_\tau+D\,p^2+\bar\ell$, is the one whose flows are the hierarchy of
+Kadomtsev and Petviashvili~\cite{kadomtsev1970,boiti2011}, and it has records without reflection in closed form: with $f$ any positive solution of the equation without a record
+(\SIpar{one}),
+\begin{equation}\label{eq:C-kp}
+\bar\ell(\tau,s)=2D\,\frac{\partial^2}{\partial s^2}\ln f,\qquad f=\sum_na_n\,e^{\kappa_ns+D\kappa_n^2\tau},\qquad \beta=\frac1f .
+\end{equation}
+With two terms it is one soliton that moves, at the velocity $-D(\kappa_1+\kappa_2)$, and at rest it is that of Eq.~\eqref{eq:C-solitons}; with more, solitons that move each at its
+velocity, meet and merge. Several frame parameters are thus as many problems of one, each of the form that has a hierarchy and records in closed form, tied by their mean fields. What ties the frame coordinates $\mathbf u$ to the frame $\mathbf s$ is the same action. It does not change under a change of the amount $a_\mu$ of a map when
+$d\avg{M_\mu}/d\tau=\avg{[M_\mu,\mathcal L]}$, the equation of Heisenberg for the maps that the packet is free to make~\cite{epstein1961}, one equation for each map $\mu$. For a
+record that is held nothing moves, the pair is one function, $\Psi(\mathbf s)=\prod_a\psi_a(u_a)$, which stands for $\psi_0$, and (\SIpar{frame})
+\begin{equation}\label{eq:C-packet}
+\avg{\Psi|\,[M_\mu,\mathcal L]\,|\Psi}=0\ \ \text{for each map }\mu:\qquad
+\avg{\partial_k\ell}=0,\qquad 2D\!\int\!\partial_k\Psi\,\partial_l\Psi\,d\mathbf s=-\avg{(s-m)_k\,\partial_l\ell} ,
+\end{equation}
+the first for the shifts, $M_\mu=p_k$, and the second for the linear maps about the centre $\mathbf m$ of the packet, $M_\mu=(s-m)_kp_l$, with the averages over $\Psi^2$. At the best place the record
+exerts no force on the packet. At the best width along an axis the cost of the width, $D\int(\partial_k\Psi)^2$, and the pull of the record balance, which is the theorem of the virial~\cite{hirschfelder1960};
+the mixed terms do the same for the shears. The difference of two shears is a rotation, which costs no width: the record exerts no torque on the packet, and this fixes its axes. The
+amounts of the isometries are the frame of the structure, its place and its orientation, and those of the other maps are its shape. For a structure that is an ellipse turned by $34$
+degrees from the axes of the frame, a product in the axes of the frame misses $3.6\%$ of the evidence and the packet, turned by the angle of no torque, $0.06\%$ (\SIpar{frame}).
+
+What a trial pair misses is given by a bound. In Eq.~\eqref{eq:C-F} the density $q$ is, for a stream, the law of the whole path of the frame. Let it be that of a walk with the step
+$D^{kl}$ and a drift, with density $\psi^2$ at sample $\tau$ and velocity $\mathbf v$, the two tied by $\partial_\tau\psi^2+\partial_k(\psi^2v_k)=0$. Then (\SIpar{bound})
+\begin{equation}\label{eq:C-bound-old}
+\ln p(\mathbf z_{1:T})\;\ge\;\int d\tau\,\Big[\avg{\ell}-D^{kl}\!\int\!\partial_k\psi\,\partial_l\psi\,d\mathbf s-\tfrac14\,(D^{-1})_{kl}\avg{v_kv_l}\Big]
++\tfrac12\big(H_T-H_0\big)-\mathrm{KL}\big(\psi^2\big|_{\tau=0}\,\big\|\,\pi_0\big),
+\end{equation}
+with the averages over $\psi^2$ and $H_\tau$ the entropy of $\psi^2$ at sample $\tau$. The bound is reached by the $\psi_0$ and the velocity of Eq.~\eqref{eq:C-action}. It is the free
+energy of the theory of the brain in its form of accuracy and complexity~\cite{friston2010}, with the two in closed form. The accuracy is $\avg{\ell}$, what the record says where
+the wave function is. The complexity, the divergence of the law of the path from that of the walk, is for each sample a kinetic energy: that of the width of the wave function,
+$D^{kl}\int\partial_k\psi\,\partial_l\psi\,d\mathbf s$, and that of its motion, of a mass $1/2D$. There, the recognition density is taken Gaussian and its mean descends the bound.
+Here a packet is a trial pair in Eq.~\eqref{eq:C-bound}, its equations hold where it makes the bound largest, and what it misses of the evidence is measured: $1.4\%$ for a Gaussian
+packet on a record that moves and changes (\SIpar{bound}). For a record that is held nothing moves, and for each sample $\lambda_0\ge\avg{\Psi|\mathcal L|\Psi}$ for any $\Psi$ of unit norm:
+the evidence is minus the energy of the ground state, and its bound is the variational principle of quantum mechanics.
 
 \bibliographystyle{unsrt}
 \bibliography{references}
