@@ -387,8 +387,9 @@ translation.
 | G10 | G3 in two alphabets | the same constants up to a change of letters | invariants before the dictionary; a dictionary up to the symmetries; two words told give the third |
 | G11 | one grammar in two implementations | $SA_k=B_kS$ | one map, no map, or a map that loses |
 | G12 | G2 to G1; G3 to the turn alone | letters lost together | what a translation that keeps the rules can lose |
+| G13 | the Laplacian of the plane, of the sphere, of the half plane, of space; Helmholtz; a law without symmetry | the letters from the law: the symmetries of a given law, Killing's equation (added 2026-12-17, `algebra.md` §11) | the law first, then the letters: $e(2)$, $so(3)$, $sl(2,\mathbb R)$, $e(3)$ derived, not assumed; the conformal fields with a polynomial multiplier |
 
-G9, G10 and G12 need `Concept` and `Algebra` only. G11 waits for `Implementation`.
+G9, G10, G12 and G13 need `Concept` and `Algebra` only. G11 waits for `Implementation`.
 
 **In the paper (applied on 2026-12-10, 10:09, by the user's decision: the weak form, with the word algebra).** Two paragraphs close Section 3.1, lines 225 to 254 of the PDF
 of that day. The first: the constants $f$ of $[R^k,R^l]=f^{kl}{}_mR^m$ are the algebra of the concepts; an implementation carries it in its numbers; a concept kept as an

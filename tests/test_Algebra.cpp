@@ -34,7 +34,7 @@ int main() {
     using O = PolynomialOperator;
     const O X = O::x(), P = O::p(), ONE = O::one();
     const O Px = O::p(0, 2), Py = O::p(1, 2), J = Concept::turn().op();
-    const O Xp = O::x(0, 2), Yp = O::x(1, 2);
+    const O Xp = O::x(0, 2), Yp = O::x(1, 2), ONE2 = O::one(2);
     /// The letters of an algebra are concepts: a generator each.
     auto C = [](std::initializer_list<O> ops) { std::vector<Concept> out; for (const O& q : ops) out.emplace_back(q); return out; };
 
@@ -198,6 +198,54 @@ int main() {
     t::equal("G3: the turn takes everything", G3.ideal_dimension(2), 3);
     t::equal("the turns of space: nothing can be lost", so3.ideal_dimension(0), 3);
     t::equal("degree two: nothing can be lost", sl2.ideal_dimension(2), 3);
+
+    // ------------------------------------------------------------ G13: the letters derived from a law (algebra.md §11)
+    t::section("G13: the letters from the law (the symmetries of a law, Killing's equation)");
+    // in the span of a basis: the residual of the least-squares fit of Q on the generators of A
+    auto in_span = [](const Algebra& A, const O& Q) {
+        std::vector<Concept> c = A.letters();
+        c.emplace_back(Q);
+        const Algebra B(c);
+        return B.dimension() == A.dimension();
+    };
+    const O Lap = Px * Px + Py * Py;
+    const Algebra e2 = Algebra::from_law(Lap, 1);
+    t::equal("Laplacian of the plane, degree 1: three letters", e2.size(), 3);
+    t::equal("they are p_x, p_y and J", (in_span(e2, Px) && in_span(e2, Py) && in_span(e2, J)) ? 1 : 0, 1);
+    t::equal("they close", (e2.closes()) ? 1 : 0, 1);
+    t::equal("the Laplacian is their invariant", (e2.is_invariant(Lap)) ? 1 : 0, 1);
+    t::equal("Laplacian, degree 2: still three (the plane is flat, n(n+1)/2 = 3)", Algebra::from_law(Lap, 2).size(), 3);
+    const Algebra conf1 = Algebra::from_law(Lap, 1, true);
+    t::equal("Laplacian, degree 1, weak: four (the dilation joins)", conf1.size(), 4);
+    t::equal("the dilation is among them", (in_span(conf1, Xp * Px + Yp * Py)) ? 1 : 0, 1);
+    const Algebra conf2 = Algebra::from_law(Lap, 2, true);
+    t::equal("Laplacian, degree 2, weak: six (the conformal fields of the plane up to degree two)", conf2.size(), 6);
+    t::equal("the conformal fields close", (conf2.closes()) ? 1 : 0, 1);
+    t::equal("Helmholtz, degree 2, weak: the motions only", Algebra::from_law(Lap + ONE2, 2, true).size(), 3);
+    const O R2 = ONE2 + Xp * Xp + Yp * Yp;
+    const O sphere = 0.25 * R2 * R2 * Lap;                       // the Laplacian of the sphere in the stereographic chart
+    const Algebra so3s = Algebra::from_law(sphere, 2);
+    t::equal("Laplacian of the sphere, degree 2: three letters, so(3)", so3s.size(), 3);
+    t::equal("they close", (so3s.closes()) ? 1 : 0, 1);
+    {
+        const auto sg = so3s.signature();
+        t::equal("Killing form negative definite, as for the turns of space", (sg[0] == 0 && sg[1] == 3) ? 1 : 0, 1);
+    }
+    t::equal("the sphere, weak: three (the multiplier of the other conformal fields is rational in this chart)", Algebra::from_law(sphere, 2, true).size(), 3);
+    const O half = Yp * Yp * Lap;                                  // the Laplacian of the half plane
+    const Algebra sl2h = Algebra::from_law(half, 2);
+    t::equal("Laplacian of the half plane, degree 2: three letters, sl(2,R)", sl2h.size(), 3);
+    {
+        const auto sg = sl2h.signature();
+        t::equal("Killing form of signature (2, 1), as for sl(2,R)", (sg[0] == 2 && sg[1] == 1) ? 1 : 0, 1);
+    }
+    const O bumpy = (ONE2 + Xp * Xp * Yp * Yp) * Lap;
+    t::equal("a law with no symmetry: none found up to degree 3", static_cast<int64_t>(Algebra::symmetries(bumpy, 3).size()), 0);
+    const O Lap3 = O::p(0, 3) * O::p(0, 3) + O::p(1, 3) * O::p(1, 3) + O::p(2, 3) * O::p(2, 3);
+    const Algebra e3 = Algebra::from_law(Lap3, 1);
+    t::equal("Laplacian of space, degree 1: six letters, e(3), the most for n = 3", e3.size(), 6);
+    t::equal("they close", (e3.closes()) ? 1 : 0, 1);
+    t::equal("their invariants of degree 2: 1 and the Laplacian", static_cast<int64_t>(e3.invariants(2).size()), 2);
 
     return t::summary();
 }

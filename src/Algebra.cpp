@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -286,6 +287,66 @@ std::vector<PolynomialOperator> Algebra::invariants(int max_degree) const {
 }
 
 // ---------------------------------------------------------------- words and rules
+// ------------------------------------------------------------ the letters derived from a law
+
+std::vector<Concept> Algebra::symmetries(const PolynomialOperator& law, int degree, bool weak, real tolerance) {
+    const int n = law.coordinates();
+    // the monomials x^a of degree at most `degree`, as exponent vectors
+    std::vector<std::vector<int>> exps;
+    std::vector<int> a(static_cast<size_t>(n), 0);
+    std::function<void(int, int)> rec = [&](int i, int left) {
+        if (i == n) { exps.push_back(a); return; }
+        for (int e = 0; e <= left; ++e) { a[static_cast<size_t>(i)] = e; rec(i + 1, left - e); }
+        a[static_cast<size_t>(i)] = 0;
+    };
+    rec(0, degree);
+    // the unknowns: x^a p_i for each i and a, then (weak) x^a for c; the map sends each to [x^a p_i, L] or to -x^a L
+    std::vector<PolynomialOperator> unknowns, images;
+    const std::vector<int> zero(static_cast<size_t>(n), 0);
+    for (int i = 0; i < n; ++i)
+        for (const std::vector<int>& e : exps) {
+            std::vector<int> b = zero; b[static_cast<size_t>(i)] = 1;
+            const PolynomialOperator X = PolynomialOperator::monomial(e, b);
+            unknowns.push_back(X);
+            images.push_back(commutator(X, law));
+        }
+    const size_t fields = unknowns.size();
+    if (weak)
+        for (const std::vector<int>& e : exps) {
+            const PolynomialOperator c = PolynomialOperator::monomial(e, zero);
+            unknowns.push_back(c);
+            images.push_back(-(c * law));
+        }
+    const std::vector<Monomial> mons = monomials_of(images);
+    const torch::Tensor A = matrix_of(images, mons);          // (monomials, unknowns)
+    const torch::Tensor null = null_space(A, tolerance);        // rows: the null vectors
+    // the fields of each null vector, made independent and cleaned
+    std::vector<PolynomialOperator> basis;
+    for (int64_t r = 0; r < null.size(0); ++r) {
+        PolynomialOperator X(n);
+        for (size_t u = 0; u < fields; ++u) {
+            const real coeff = null[r][static_cast<int64_t>(u)].item<real>();
+            if (std::abs(coeff) > tolerance) X += coeff * unknowns[u];
+        }
+        if (X.is_zero()) continue;
+        X *= 1 / X.largest();
+        X = X.cleaned(tolerance);
+        std::vector<PolynomialOperator> trial = basis;
+        trial.push_back(X);
+        if (rank_of(trial, tolerance) > static_cast<int>(basis.size())) basis.push_back(X);
+    }
+    std::vector<Concept> out;
+    for (const PolynomialOperator& X : basis) out.emplace_back(X);
+    return out;
+}
+
+Algebra Algebra::from_law(const PolynomialOperator& law, int degree, bool weak, real tolerance) {
+    std::vector<Concept> letters = symmetries(law, degree, weak, tolerance);
+    std::vector<std::string> names;
+    for (size_t k = 0; k < letters.size(); ++k) names.push_back("X" + std::to_string(k + 1));
+    return Algebra(std::move(letters), std::move(names));
+}
+
 PolynomialOperator Algebra::word(const std::vector<int>& indices) const {
     PolynomialOperator W = PolynomialOperator::one(coordinates());
     for (int i : indices) W = W * letters_.at(i);

@@ -646,3 +646,20 @@ the game. (Aside: the Gibbs measure of KdV in the literature, $e^{-\beta I_3}$ o
 restriction is the user's principle, the record that learns is without reflection, the rest is background.) The closure of 3.2 already estimates the step density
 $p_\xi$ and the background $p_e$ nonparametrically (Eq. 16, "with nothing assumed of the form of the two densities"), which answers the question of 14:37 on the
 step: the whole shape is estimated; the Gaussian is the special case.
+
+### 11.5 `Algebra::symmetries()` and `Algebra::from_law()`: the letters derived from the law (code, 12-17)
+
+The chain of 11.1(d) in the code. `symmetries(law, degree, weak, tolerance)` returns a basis of the generators $X=\sum_iv_i(x)p_i$ with polynomial coefficients of
+degree at most `degree` that commute with the law, or, with `weak`, that obey $[X,L]=c(x)L$ with $c$ a polynomial of degree at most `degree`: the determining equations
+of Olver's Chapter 2 for a linear operator, as the null space of the linear map $X\mapsto[X,L]$ (and $(X,c)\mapsto[X,L]-cL$) on the coefficients, with the exact product
+of `PolynomialOperator`; each generator scaled to a largest coefficient of one and cleaned; `from_law` returns the basis as an `Algebra` with the names `X1, X2, …`
+(it throws when there is none). The symmetries of an operator close under the commutator, so the result is a Lie algebra. **Test G13** (`test_Algebra`, all checks
+pass with g++ and clang++, Doxygen clean): the Laplacian of the plane, degree 1 → three letters, which are $p_x$, $p_y$, $J$, closing, with the Laplacian their invariant;
+degree 2 → still three (flat: $n(n+1)/2=3$); weak, degree 1 → four, the dilation joining; weak, degree 2 → six, the conformal fields of the plane up to degree two,
+closing; Helmholtz $\Delta+1$, weak → the three motions only; the Laplacian of the sphere in the stereographic chart, $\frac14(1+r^2)^2\Delta$, degree 2 → three, closing, the
+form of Killing negative definite ($so(3)$); weak → still three, because the multiplier of the plane's translations and special conformal fields is rational in this
+chart, $4x/(1+r^2)$, and the multiplier is sought polynomial (a limit of the search, noted in the header); the Laplacian of the half plane, $y^2\Delta$, degree 2 → three
+with the signature $(2,1)$ of Killing ($sl(2,\mathbb R)$); $(1+x^2y^2)\Delta$, degree 3 → none; the Laplacian of space, degree 1 → six, $e(3)$, the most for $n=3$, closing,
+with the invariants $1$ and $\Delta$ up to degree 2. **So:** given the law, the letters come out, with their algebra, in every case of the ladder; the a posteriori is
+gone in the code as in the theory. Next in this direction: the law from the data (Prony, `generators_and_laws.md` §4) feeding `from_law`; and the field equation in the
+algebra, the law's coefficients sourced by the stress of the posterior (11.1(e)), which needs the game.

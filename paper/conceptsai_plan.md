@@ -429,3 +429,7 @@ each sentence. More steps, each one under control.
 - **12-17, 16:25 (user, 15:09).** The Gibbs prior of the record stated in a few lines at the closure of 3.2 (facts: $N$ invariants, power sums, uniform in the
   places, $2N$ numbers), a short red marker left; 3.1 approved by the user. `equation_check.md` §57. **Next: the algebra** (`Algebra::symmetries()`, the letters
   from the law; then the field equation in the algebra).
+- **12-17, 17:00 (user, 15:18).** `Algebra::symmetries(law, degree, weak)` and `Algebra::from_law()`: the letters derived from the law (the null space of
+  $X\mapsto[X,L]$, or $[X,L]-cL$, on polynomial coefficients). Test G13: $e(2)$, the conformal fields (4, 6), Helmholtz (3), the sphere ($so(3)$), the half plane
+  ($sl(2,\mathbb R)$), none, $e(3)$; all pass, g++ and clang++, Doxygen clean. `algebra.md` §11.5, `polynomial_concepts.md` §8c (G13). Stopped for the user's
+  review; his questions on the algebra go to `algebra_primer.md` from now on (his rule of 15:18), the results to `algebra.md`.

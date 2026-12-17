@@ -119,6 +119,31 @@ public:
     /// \f$1\f$ and \f$p_x^2+p_y^2\f$; for the turns of space, \f$1\f$ and \f$J_x^2+J_y^2+J_z^2\f$.
     std::vector<PolynomialOperator> invariants(int max_degree = 2) const;
 
+    // ------------------------------------------------------------ the letters derived from a law (§11 of the note)
+    /// \brief The symmetries of a law: a basis of the generators \f$X=\sum_iv_i(x)\,p_i\f$, vector fields with polynomial
+    /// coefficients of degree at most `degree`, that commute with `law`, \f$[X,L]=0\f$; with `weak`, those that commute with
+    /// it up to a multiple, \f$[X,L]=c(x)\,L\f$ with \f$c\f$ a polynomial of degree at most `degree`.
+    ///
+    /// This is the chain of `algebra.md` §11.1(d) run backwards: the law first, the letters from it. The condition is linear
+    /// in the coefficients of \f$v\f$ (and of \f$c\f$), the determining equations of Olver (Ch. 2) for a linear operator,
+    /// and the basis is the null space of that map, found with the exact product of `PolynomialOperator`. For a quadratic
+    /// law \f$L=g^{ab}(x)p_ap_b\f$ the condition is Killing's equation and the symmetries are the isometries of the metric
+    /// \f$g\f$, at most \f$n(n+1)/2\f$ of them, that many only at constant curvature; with `weak` they are the conformal
+    /// Killing fields, infinite in number in two dimensions, which the degree bounds; the multiplier \f$c\f$ is polynomial
+    /// here, so a field whose multiplier is rational in the chart, as the plane's translations are for the sphere's
+    /// stereographic chart, is not found. The symmetries of an operator close
+    /// under the commutator, so the result is a Lie algebra: from_law() returns it as an `Algebra`.
+    ///
+    /// Each generator of the basis is scaled to a largest coefficient of 1 and cleaned to `tolerance`. For \f$\Delta\f$ in
+    /// the plane and `degree` 1: \f$p_x,p_y,J\f$, the motions, \f$e(2)\f$; with `weak`, the dilation too; with `weak` and
+    /// `degree` 2 the six conformal fields; for \f$\Delta+k^2\f$ the motions only; for the Laplacian of the sphere in the
+    /// stereographic chart, \f$\frac14(1+x^2+y^2)^2\Delta\f$, three fields, \f$so(3)\f$; for that of the half plane, \f$y^2\Delta\f$,
+    /// three, \f$sl(2,\mathbb R)\f$ (test G13).
+    static std::vector<Concept> symmetries(const PolynomialOperator& law, int degree, bool weak = false, real tolerance = 1e-9);
+    /// The algebra of the symmetries of a law, symmetries() as an `Algebra`, with the names `X1, X2, ...`; throws
+    /// `std::invalid_argument` when the law has none (an `Algebra` has at least one letter).
+    static Algebra from_law(const PolynomialOperator& law, int degree, bool weak = false, real tolerance = 1e-9);
+
     // ------------------------------------------------------------ words and rules (§3 of the note)
     /// The word \f$Q_{i_1}Q_{i_2}\cdots Q_{i_m}\f$ as one table, an operator (a product of generators is not one); the empty word is the constant 1.
     PolynomialOperator word(const std::vector<int>& indices) const;
