@@ -398,3 +398,7 @@ each sentence. More steps, each one under control.
   0.1016; orders 4 and 16 confirmed); C, the weak field equation: at the maximiser of the evidence $\langle\Delta^2\rangle_{\rm post}=\langle\Delta^2\rangle_K$
   (1.8249 = 1.8249), Hellmann–Feynman along the stream to six figures. Results in `algebra.md` §11.2. Next: script B (the reduction at $\gamma^4$ and
   $\gamma^6$ by a local conjugation, the Euler-operator test), then `Algebra::symmetries()`.
+- **12-17, 14:30.** Script B (`docs/theory/check_reduction_to_second_order.py`): the operator of the evidence at finite step is conjugate by a local
+  operator to a second-order one at $\gamma^4$ ($W_4$, $R_4$ explicit; eigenvalue error $O(\gamma^6)$ numerically, ratio 67 vs 64), and meets an obstruction
+  at $\gamma^6$ (a quadratic degree-4 coefficient with Euler residue $-\zeta^{(6)}/189$). The induction stops at its second step. Open: the direct local
+  Lax-flow test (sufficient vs necessary). Consequence for the 1D game: exact to $O(\gamma^4)$ within the soliton machinery. `algebra.md` §11.2.

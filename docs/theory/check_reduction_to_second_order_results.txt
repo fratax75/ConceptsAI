@@ -1,0 +1,25 @@
+BCH on free symbols to order 7: 16.2 s
+L1: degree 2, symmetric: True, top coefficient: 1   [16.2 s]
+L3: degree 2, symmetric: True, top coefficient: z2/3   [16.2 s]
+L5: degree 4, symmetric: True, top coefficient: -z4/45   [16.5 s]
+L7: degree 6, symmetric: True, top coefficient: 2*z6/945   [19.7 s]
+
+L3 = (z2/3) p^2 + (z3/3) p^1 + (-(z1**2 - z4)/12) p^0  -> degree 2 (second order, no conjugation needed)
+
+== order g^4: residual of degree 4, symmetric: True
+   degree 4 removed with w_3 = -z3/90  -> residual degree 2
+   W at g^4: (-z3/90) p^3 + (-z4/60) p^2 + (-z5/60) p^1 + (-z6/180) p^0
+   reduced operator at g^4: ((2*z1*z3 + 8*z2**2 + z6)/60) p^2 + ((2*z1*z4 + 18*z2*z3 + z7)/60) p^1 + (-(4*z1**2*z2 - 20*z2*z4 - 16*z3**2 - z8)/240) p^0
+   [19.8 s]
+
+== order g^6: residual of degree 6, symmetric: True
+   degree 6 removed with w_5 = z5/945  -> residual degree 4
+   OBSTRUCTION at degree 4: the top coefficient -(20*z1*z5 + 82*z2*z4 + 57*z3**2 + 10*z8)/1890 is not a total derivative; Euler operator = -z6/189
+
+Numerical check on the one-soliton record (k = 1): largest eigenvalue of log S / g against
+   g        err vs L+g^2 L3     err vs L+g^2 L3+g^4 R4 (R4 the reduced second-order operator)
+   0.04   -1.141e-06          -1.314e-08
+   0.08   -1.823e-05          -8.858e-07
+   0.16   -2.914e-04          -6.781e-05
+   0.32   -4.767e-03          -7.496e-03
+   ratios when g doubles: vs L+g^2 L3: 16.0 16.0 16.4 (16 for O(g^4));  vs ...+g^4 R4: 67.4 76.5 110.5 (64 for O(g^6))

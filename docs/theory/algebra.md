@@ -568,6 +568,29 @@ posterior sources the coefficient of $p^2$, balanced by the kernel's own term**,
 (3) $\hat D=0.91$ against $D_{\rm true}=1$; the realised walk had mean square step $1.93$ (against $2.0$ expected), and the posterior holds the frame at the
 true site with probability $0.40$ on average; the gap between $\hat D$ and $D_{\rm true}$ is the finite stream.
 
+**Results of script B (`check_reduction_to_second_order.py`, 12-17).** The BCH on free symbols to order 7; the tops of $\mathcal L_3,\mathcal L_5,\mathcal L_7$
+are $\zeta''/3$, $-\zeta''''/45$, $2\zeta^{(6)}/945$, which are the coefficients of $\tfrac x2\coth\tfrac x2=1+\tfrac{x^2}{12}-\tfrac{x^4}{720}+\tfrac{x^6}{30240}-\dots$
+times $4^m$ (the part of the symmetric BCH linear in $\zeta$ is $\tfrac{\mathrm{ad}_B}{2}\coth\tfrac{\mathrm{ad}_B}{2}\,\zeta$), so the series is right; every
+$\mathcal L_{2m+1}$ is symmetric, the even orders vanish. **Order $\gamma^4$: the reduction works.** $W_4=$ the anti-symmetric part of $-\tfrac{\zeta'''}{90}p^3$,
+i.e. $-\tfrac{\zeta'''}{90}p^3-\tfrac{\zeta''''}{60}p^2-\tfrac{\zeta^{(5)}}{60}p-\tfrac{\zeta^{(6)}}{180}$, local and unique (weight 8; the degree-1 freedom does
+not reach the degrees that matter), and the reduced second-order operator at $\gamma^4$ is
+$$R_4=\frac{2\zeta'\zeta'''+8\zeta''^2+\zeta^{(6)}}{60}\,p^2+\frac{2\zeta'\zeta''''+18\zeta''\zeta'''+\zeta^{(7)}}{60}\,p-\frac{4\zeta'^2\zeta''-20\zeta''\zeta''''-16\zeta'''^2-\zeta^{(8)}}{240},$$
+symmetric ($f_1=f_2'$). Checked numerically on the one-soliton record: the eigenvalue of $\log\mathcal S/\gamma$ against that of
+$p^2+\zeta+\gamma^2\mathcal L_3+\gamma^4R_4$ differs by $-1.3\times10^{-8}$ at $\gamma=0.04$, with ratios $67$, $77$, $110$ as $\gamma$ doubles ($64$ for $O(\gamma^6)$,
+the larger ratios at larger $\gamma$ being the next order): **the finite-step game is integrable to order $\gamma^4$**, with explicit local transformations.
+**Order $\gamma^6$: an obstruction.** After the degree-6 top is removed ($w_5=\zeta^{(5)}/945$), the top coefficient of the degree-4 residual is
+$$-\frac{20\,\zeta'\zeta^{(5)}+82\,\zeta''\zeta''''+57\,\zeta'''^2+10\,\zeta^{(8)}}{1890},$$
+whose Euler operator is $-\zeta^{(6)}/189\neq0$: it is not a total derivative, so no *local* $W_6$ brings the operator back to second order. The freedom
+of the conjugation does not help: by weight homogeneity $W_4$ is unique above degree 1, constants in $W$ are excluded by the weights, and every
+$c$-dependent contribution to this coefficient is exact. **So the induction the user proposed stops at its second step**, with the obstruction in
+closed form: the operator of the evidence at finite step is, to order $\gamma^4$, a Sturm–Liouville operator in disguise, and at order $\gamma^6$ it leaves
+that class in the local sense, by the quadratic terms above. What is still open, and is the last test in this direction: the *direct* existence of a
+local isospectral flow on the family (a local $M$ and a local $\zeta_a$ in the Lax equation, without asking for a conjugation to second order); the
+conjugation is sufficient, and I believe it is necessary, but have not proved it. Physically the picture is the kicked system (the symmetric product
+$e^{\zeta/2}e^{p^2}e^{\zeta/2}$ is a Floquet operator with imaginary time): near-integrable at small kicks to a high order, and not beyond.
+**For the manuscript's 1D game:** the small-step expansion of Eq. 10 can be carried to order $\gamma^4$ exactly within the soliton machinery, with
+$\mathcal L_3$ and $R_4$ explicit and the soliton's evidence corrected by $\tfrac{32}{315}\gamma^2\kappa^6$; the step need not be small, only $\gamma^6$ small.
+
 ### 11.3 For the code
 
 - `Algebra::symmetries(const PolynomialOperator& law, int degree, bool weak=false)`: the Lie algebra of the first-order operators with polynomial
