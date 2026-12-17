@@ -3725,3 +3725,12 @@ and the ND bound (label `eq:C-bound-old`); its duplicated small-step passage rem
 $\mathcal L_3$, the Liouville map, $W_4$, $R_4$, the obstruction's coefficient and Euler residue, the shapes $\zeta_2$, $\zeta_4$, and every number of scripts A, B, D,
 which are copied to `theory_figures/`. Units: main text $D=\gamma b$, SI *Small steps* $Y=\gamma b^2p^2$ (pre-existing; $b=1$ in the new paragraph). 23 + 13 pages,
 0 undefined, 0 overfull, no multiply-defined labels, BibTeX 0 warnings.
+
+## 57. The record closed as a few numbers: lines at the closure of 3.2 (2026-12-17, 15:09)
+
+Archive `archive/games_of_concepts_before_gibbs_lines_2026-12-17.tex`. The red note of §56's follow-up replaced by text, after the condition of Nishimori: a record
+without reflection is $N$ invariants and $N$ places, its invariants the power sums of the $\kappa_n$ ($\int\ell=4D\sum\kappa_n$, $\int\ell^2=\frac{16}3D^2\sum\kappa_n^3$,
+from $u=\ell/D$ and the check script), $N$ independent, the places carrying none; the density that assumes nothing but the expected invariants is uniform in the
+places and Gibbs in the power sums with $N$ multipliers; the integral over the held record in Eq. 7 is then over $2N$ numbers with the record in closed form; the
+multipliers closed by Eq. 9. A short red marker remains for the parameters and their closure, to be developed with the game. The SI pointer is to *The closure*,
+where the nonparametric closure is derived; the Gibbs form is not yet in the SI. 23 pages, logs clean.

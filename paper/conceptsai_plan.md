@@ -426,3 +426,6 @@ each sentence. More steps, each one under control.
 - **12-17, 16:10 (user, 15:00).** The prior of the record as a Gibbs density in its invariants: the count checked (`check_record_invariants.py`: power sums
   of the $\kappa$'s, $N$ independent for $N$ structures, the places carry none); a red note at the closure of 3.2 to develop it with the game; `algebra.md` §11.4.
   The closure of 3.2 already estimates $p_\xi$ and $p_e$ nonparametrically.
+- **12-17, 16:25 (user, 15:09).** The Gibbs prior of the record stated in a few lines at the closure of 3.2 (facts: $N$ invariants, power sums, uniform in the
+  places, $2N$ numbers), a short red marker left; 3.1 approved by the user. `equation_check.md` §57. **Next: the algebra** (`Algebra::symmetries()`, the letters
+  from the law; then the field equation in the algebra).
