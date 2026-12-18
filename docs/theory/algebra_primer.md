@@ -356,6 +356,24 @@ by the rule of the product, so $B^2-2(AC+CA)=-\tfrac34$ (this realisation is one
 invariant acts on it as a constant, Schur's lemma): the class finds the constants only, which is the right answer here. When $K$ is not degenerate the quadratic invariant is $\sum K^{ab}Q_aQ_b$ with $K^{ab}$ the inverse of Killing;
 for the plane $K$ is degenerate and the null space finds the invariant anyway.
 
+
+**Questions (user, 2026-12-18, 18:20).** Are the letters that "come back" and "push away" always a turn and a dilation? Does the law fix the
+alphabet and its kinds? Can an algebra have more than one law?
+
+**Answers.** *The kinds.* The sign of $K$ along a letter is the growth of its action on the alphabet, $e^{t\,\mathrm{ad}Q}$, and a matrix has three
+behaviours: periodic (imaginary eigenvalues), polynomial (nilpotent), exponential (real eigenvalues). $K<0$: the orbits close, a turn in whatever space,
+$J$ on the plane, or $A+C=\tfrac12(x^2+p^2)$ in degree two, the harmonic oscillator, which turns the phase plane. $K>0$: the orbits run off exponentially,
+a dilation or a boost, $B=xp+\tfrac12$ which stretches $x$ and squeezes $p$, or $A-C=\tfrac12(x^2-p^2)$, a hyperbolic turn. $K=0$: polynomial orbits,
+the shifts and more generally the shears, $A=\tfrac12x^2$ moving $p$ by an amount proportional to $x$. So the three kinds are turn, stretch and slide,
+with the shear as the general slide. *The law and the alphabet.* The law gives the algebra of its symmetries (`from_law`), and the form of Killing of
+that algebra the counts: the flat plane $(0,1,2)$, the sphere $(0,3,0)$, the half plane $(2,1,0)$, space $(0,3,3)$; the size and the composition of the
+alphabet are decided by the law. *More than one law.* Yes. For a semisimple algebra the number of independent Casimirs is its rank: one for the turns
+of space ($J^2$) and for degree two; two for $\mathfrak{so}(4)$; two for $\mathfrak{sl}(3)$, quadratic and cubic. For the others, the invariant polynomials
+of the enveloping algebra: the plane has one, $p^2$; the motions of space, $e(3)$, two, $p^2$ and $\mathbf p\cdot\mathbf J$, the mass and the helicity; the
+Poincaré algebra two, mass and spin, Wigner's labels of a particle; Heisenberg one, the central $1$. A representation is labelled by one value per law,
+and the alphabet is fixed by the laws together; the plane is the case where one suffices. `invariants(degree)` finds them up to a degree, which is how
+the ladder 6, 2, 1 of the SI was counted (two shifts: six invariants of degree $\le2$; with the turn: $1$ and $p^2$; with the dilation: $1$).
+
 ---
 
 ## 7. A change of alphabet, and what each number does
