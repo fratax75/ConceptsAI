@@ -113,6 +113,15 @@ only says what the map does to a basis letter. The notation is standard, written
 $\mathrm{ad}\,Q\,X$ is avoided because it could be read as $\mathrm{ad}$ of the product $QX$. Olver writes $\mathrm{Ad}\,g$ for the group map and
 $\mathrm{ad}\,\mathbf v$ for its generator. From here on: $(\mathrm{ad}\,Q)X$.
 
+*A letter as a column, and the word (user, 11:45).* Once the alphabet is fixed, a letter and its column of coefficients are the same object,
+$X=\sum_lx_lQ_l\leftrightarrow(x_1,\dots,x_K)$; column $l$ of $\mathrm{ad}\,Q_k$ holds the coefficients of $[Q_k,Q_l]$, so $(\mathrm{ad}\,Q_k)e_l$ is that column:
+for the plane $(\mathrm{ad}\,J)(1,0,0)=(0,-1,0)$, which is $-p_y$. In the code, `adjoint(k)` times the column of $X$ is the column of $[Q_k,X]$, and
+`combination(letters, coefficients)` turns a column back into an operator. The images sit in columns so that the matrix acts from the left on
+columns, the usual convention for a linear map; there is no transposition behind the name. *Adjoint* here means the algebra represented on
+itself, Olver's adjoint representation, $\mathrm{Ad}\,g\,X=gXg^{-1}$ and its generator $\mathrm{ad}\,Q$; it is not the other adjoint, the transpose or
+Hermitian conjugate $Q^\dagger$ ($x^\dagger=x$, $p^\dagger=-p$) that `Concept::kind()` uses to tell a unitary concept from an invertible one. One
+word, two things.
+
 *Two spaces, one grammar.* A letter acts on functions, $Q:f\mapsto Qf$, a record moved. $\mathrm{ad}\,Q$ acts on letters,
 $X\mapsto[Q,X]$, on the $K$ coefficients of $X$ in the alphabet. You are right that a $K\times K$ matrix multiplies a vector of coefficients and
 not a function, so $\mathrm{ad}\,Q$ and $X$ are not added or bracketed with each other. But the two actions are tied by one rule,
