@@ -248,6 +248,19 @@ change it produces, and what does not change with coordinates is the group eleme
 element, and such identities, $e^{aJ}e^{bp_x}e^{-aJ}=e^{b(\cos a\,p_x-\sin a\,p_y)}$, are the grammar at the level of words, where Section 3.3 on text
 begins.
 
+*Who decides which letter is the turn (user, 17:39).* In its own chart every letter is $\partial$ of something, and alone, locally, $\partial_\theta$ and
+$\partial_x$ cannot be told apart. Two things tell them apart, neither a metric. *The space:* on the plane $\theta$ is periodic, the orbit of $J$ closes,
+which is topology; taking $(\rho,\theta)\in\mathbb R^2$ with $\theta$ not periodic is another space, on which $\partial_\theta$ is another letter with open
+orbits, a shift. The game sees this with no metric: a compact concept brings the record back, and its law has roots on the unit circle (the sine),
+a shift's real or zero. *The company:* turn in the sense of Killing is what a letter does to the other letters, $[J,p_x]=-p_y$, $[J,p_y]=p_x$, $\mathrm{ad}\,J$
+rotating the alphabet; the same $\partial_\theta$ on a cylinder with the companions $\{\partial_\rho,\partial_\theta\}$ alone is a shift in Killing's sense
+($K=0$) though its orbits close. A single letter has no Killing character; the kind is born with the alphabet. *Where the metric comes in:* it is one
+way, and in the theory the way, of choosing the company: the letters that keep a law are the algebra of motions (`from_law`): the flat metric on $(x,y)$
+gives $p_x,p_y,J$; the flat metric on the non-periodic $(\rho,\theta)$ gives $\partial_\rho,\partial_\theta,\rho\partial_\theta-\theta\partial_\rho$, another
+algebra on another space, in which $\partial_\theta$ is a shift. Then Killing tells the kinds. The order is the user's: the law first, from the data; the
+letters as its symmetries; their kinds from Killing; the value of the law labelling the representation. No one declares the metric; the stream does,
+through the law.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
