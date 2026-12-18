@@ -202,6 +202,26 @@ invariance $K(e^{a\,\mathrm{ad}Q}X,e^{a\,\mathrm{ad}Q}Y)=K(X,Y)$ reads $(e^{a\,\
 respect to $K$, which is why $K$ is a metric on the alphabet. The law $C=\sum K^{ab}Q_aQ_b$, with $K^{ab}$ the inverse matrix, is a product of operators,
 not of matrices: for the turns of space $K=-2\cdot\mathbb 1$ and $C=-\tfrac12(J_x^2+J_y^2+J_z^2)$.
 
+*Shifts in their own charts, and what makes letters not commute (user, 16:47).* One letter is a shift in a chart of its own, always (Olver 1.29).
+Several letters are shifts in one common chart exactly when they commute, and only as many as the largest set of commuting letters: two for the
+plane, one for the turns of space, two for Heisenberg. An algebra with a turn is never all shifts in any chart: a change of coordinates on the space
+changes how each field is written, not the brackets, so the constants, $K$ and its signature are untouched. What makes two letters not commute is not a
+metric: they are two flows on the same space and the second changes along the first; in $J$'s chart, polar coordinates, $J=\partial_\theta$ is a shift but
+$p_x=\cos\theta\,\partial_r-\frac{\sin\theta}r\partial_\theta$ varies with $\theta$, so $[J,p_x]\ne0$; the chart that straightens $J$ is not the one that
+straightens $p_x$, and the mismatch of the charts is the algebra. A metric enters elsewhere (`algebra.md` §11): given the space with a metric, the
+law, the letters that keep it are the algebra of motions, and the quadratic Casimir of that algebra, written on the space, is the inverse metric. So the
+*shape* of the Casimir as an operator on the space is the metric, and its *value* is the label of the representation, the $k^2$ of Helmholtz, the
+frequency of the sine. The thread into §3: the derived algebra measures how far from commuting an alphabet is.
+
+*The derivation of the invariance (user, 16:47).* $e^A\approx1+A$ gives $(1+A^\top)K(1+A)=K+(A^\top K+KA)+A^\top KA$, with a plus. The first-order
+term vanishes not because $A$ is symmetric but because $KA$ is antisymmetric, $(KA)^\top=-KA$, which is the infinitesimal invariance
+$K([Q,X],Y)+K(X,[Q,Y])=0$: with $\mathrm{ad}[Q,X]=[\mathrm{ad}Q,\mathrm{ad}X]$ (Jacobi) and the cyclic trace,
+$\mathrm{tr}(\mathrm{ad}[Q,X]\,\mathrm{ad}Y)+\mathrm{tr}(\mathrm{ad}X\,\mathrm{ad}[Q,Y])=\mathrm{tr}(\mathrm{ad}Q\,\mathrm{ad}X\,\mathrm{ad}Y)-\mathrm{tr}(\mathrm{ad}X\,\mathrm{ad}Y\,\mathrm{ad}Q)=0$.
+Then all orders follow: $A^\top K=-KA$ gives $(A^\top)^nK=(-1)^nKA^n$, so $e^{A^\top}K=Ke^{-A}$ and $(e^A)^\top Ke^A=Ke^{-A}e^A=K$. *Worked, degree two:*
+$A=\mathrm{ad}\,B=\mathrm{diag}(2,0,-2)$ is not antisymmetric, $KA=\begin{pmatrix}0&0&8\\0&0&0\\-8&0&0\end{pmatrix}$ is, $e^A=\mathrm{diag}(e^2,1,e^{-2})$
+stretches $A$ and squeezes $C$, and in $K_{AC}$ the two cancel, $e^2\cdot(-4)\cdot e^{-2}=-4$ (checked numerically to $10^{-15}$). *The turns of space:*
+$\mathrm{ad}\,J_z$ is itself antisymmetric and $e^{\mathrm{ad}J_z}$ a rotation, the compact case, where invariance of $K$ and orthogonality coincide.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
