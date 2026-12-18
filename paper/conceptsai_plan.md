@@ -433,3 +433,8 @@ each sentence. More steps, each one under control.
   $X\mapsto[X,L]$, or $[X,L]-cL$, on polynomial coefficients). Test G13: $e(2)$, the conformal fields (4, 6), Helmholtz (3), the sphere ($so(3)$), the half plane
   ($sl(2,\mathbb R)$), none, $e(3)$; all pass, g++ and clang++, Doxygen clean. `algebra.md` §11.5, `polynomial_concepts.md` §8c (G13). Stopped for the user's
   review; his questions on the algebra go to `algebra_primer.md` from now on (his rule of 15:18), the results to `algebra.md`.
+- **12-18, 11:40 (user, 11:07).** The user's first questions on the algebra answered in `algebra_primer.md`, in place under §0 (the axiomatic bracket
+  of Olver 1.45 against the commutator: no restriction, the commutator realises every Lie algebra and is Olver's bracket of vector fields), §1
+  (what the adjoint does: the generator of the change of the alphabet under a frame change, $e^{aQ}Xe^{-aQ}=e^{a\,\mathrm{ad}Q}X$; two spaces,
+  one grammar, covariance) and §2 (the physics of Killing: what comes back after two moves; the sign tells turn, stretch, shift; the metric of the
+  alphabet and the law as its inverse). His rule: questions in the primer, results in `algebra.md`.

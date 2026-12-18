@@ -1,6 +1,6 @@
 # A primer on the algebra of concepts, with worked examples
 
-For reading the class `Algebra` and section 2 of `algebra.md`, 2026-12-11. Everything is done on four small algebras of
+For reading the class `Algebra` and section 2 of `algebra.md`, 2026-12-11; the user's questions on the algebra and their answers are added in place, under the section they concern (from 2026-12-18). Everything is done on four small algebras of
 three letters each, by hand, and the numbers are those printed by `check_algebra_primer.py` (results in
 `check_algebra_primer_results.txt`) and by `tests/test_Algebra.cpp`. Convention as in the code: $[p,x]=1$;
 $f_{kl}{}^m$ is the coefficient of $Q_m$ in $[Q_k,Q_l]$. The letters are generators, $Q_{\rm op}$, and the invariants of §6 are laws,
@@ -44,6 +44,32 @@ $e^{\theta J}p_xe^{-\theta J}=p_x+\theta[J,p_x]+\dots$, that is $[J,p_x]=-p_y$: 
 turns when the turn is applied first. That one number, and
 $[J,p_y]=p_x$, is the whole geometry of the plane's motions; the two shifts commute, $[p_x,p_y]=0$.
 
+
+**Question (user, 2026-12-18).** Olver's Definition 1.45 defines a Lie algebra axiomatically, a linear space with a bracket that is bilinear,
+antisymmetric and obeys Jacobi, and says nothing of a product; we use $[A,B]=AB-BA$. Is ours a particular case, restricting us to some group?
+
+**Answer.** No, in two directions. *First*, the commutator of operators obeys the three axioms always: bilinear and antisymmetric by inspection,
+and Jacobi is an identity of any associative product (expand the three terms and the twelve products cancel in pairs). So every set of operators
+that closes under commutators is a Lie algebra in Olver's sense, and ours are. *Second*, the converse: every Lie algebra in Olver's sense is
+realised by commutators. The adjoint matrices of §1 realise it on itself, $\mathrm{ad}[A,B]=[\mathrm{ad}A,\mathrm{ad}B]$, which is Jacobi again,
+written as the statement that $\mathrm{ad}$ is a homomorphism; what $\mathrm{ad}$ loses is the centre ($\mathrm{ad}\,1=0$ in Heisenberg), and
+Ado's theorem says a faithful matrix realisation exists for every finite-dimensional algebra. And for Olver's own algebras, the algebras of vector
+fields, the bracket of Definition 1.45 *is* the commutator: his (1.27)–(1.28), $[\mathbf v,\mathbf w]=\mathbf v(\mathbf w)-\mathbf w(\mathbf v)$,
+is $\mathbf v\mathbf w-\mathbf w\mathbf v$ for the fields as first-order operators, the second-order parts cancelling. The axioms do not choose a
+group; they say what a bracket must obey for a group to exist at all (Lie's third theorem: every finite-dimensional Lie algebra is the algebra
+of some Lie group). What the axiomatic form buys is the brackets that are not written as commutators: the cross product on $\mathbb R^3$, which
+is $\mathfrak{so}(3)$ in disguise; the Poisson bracket of functions on phase space, which is the commutator of $x$ and $p$ as $\hbar\to0$, ours
+being the quantum version with $[p,x]=1$; a vector field thought of as an arrow rather than as an operator.
+
+*For our theory.* A concept is a generator $Q=\mathbf v(\mathbf x)\cdot\mathbf p$, of degree one in $p$, and the commutator of two of them is
+again of degree one, $[\mathbf v\cdot\mathbf p,\mathbf w\cdot\mathbf p]=(\mathbf v\cdot\nabla\mathbf w-\mathbf w\cdot\nabla\mathbf v)\cdot\mathbf p$:
+the product $\mathbf v\mathbf w$, of second order, never appears in the grammar, only the bracket. So the algebra of concepts is exactly Olver's
+Lie algebra of vector fields, with his bracket, and no more special than that. The products do exist in `PolynomialOperator`, which is the
+Weyl algebra ($x$, $p$, $[p,x]=1$, all polynomials in them), and they are needed for two other things: the laws, which are quadratic (the Casimir
+$p_x^2+p_y^2$ is a product), and the implementation on functions. The letters are the degree-one elements of that algebra. *Worked, the plane:*
+$[J,p_x]$ as the commutator of operators, $(xp_y-yp_x)p_x-p_x(xp_y-yp_x)=-p_y$ by $[p_x,x]=1$; as Olver's bracket of the fields $\mathbf v=(-y,x)$ and
+$\mathbf w=(1,0)$, $\mathbf v(\mathbf w)-\mathbf w(\mathbf v)=0-\partial_x(-y,x)=(0,-1)$, the field $-p_y$: the same number.
+
 ---
 
 ## 1. The adjoint matrices: an algebra as a set of matrices on itself
@@ -65,6 +91,32 @@ of the plane of the shifts, with the turn fixed. $\mathrm{ad}\,p_x$ sends $J\map
 *The turns of space*: $\mathrm{ad}\,J_z$ rotates $(J_x,J_y)$, and so on: three rotations. *Degree two*:
 $\mathrm{ad}\,B=\mathrm{diag}(2,0,-2)$, the scaling that stretches $x^2$ and squeezes $p^2$; $\mathrm{ad}\,A$ and $\mathrm{ad}\,C$
 nilpotent.
+
+
+**Question (user, 2026-12-18).** The adjoint matrices are computed clearly, but what do they *do*? They are a map, but is it a transformation one
+implements by commutators of $\mathrm{ad}\,Q_k$ with the letters, or a map used elsewhere? They are matrices and not generators, so it seems they
+cannot be combined with the bracket of the letters, only among themselves, adjoints with adjoints and letters with letters. Is this right?
+
+**Answer.** $\mathrm{ad}\,Q$ *is* a generator: the generator of the change of the alphabet when the frame is moved by $Q$. The exact statement is
+$$e^{aQ}\,X\,e^{-aQ}=e^{a\,\mathrm{ad}Q}\,X=X+a[Q,X]+\tfrac{a^2}2[Q,[Q,X]]+\dots,$$
+Olver's $\mathrm{Ad}$ of the group element $e^{aQ}$ and its generator $\mathrm{ad}\,Q$: move the frame by $Q$, and every letter $X$ of the
+alphabet is seen in the moved frame as $e^{a\,\mathrm{ad}Q}X$, a combination of the letters with the coefficients given by the matrix exponential.
+*Worked, the plane:* $e^{\theta\,\mathrm{ad}J}$ on $(p_x,p_y,J)$ is the matrix exponential of $\theta$ times the $\mathrm{ad}\,J$ of this section, a
+rotation of the plane of the shifts, $p_x\mapsto\cos\theta\,p_x-\sin\theta\,p_y$, $J\mapsto J$: the worked example of §0, now as a matrix. So the
+adjoint matrices are the alphabet's own rules of transformation under the frame changes that the alphabet generates: the dictionary of the
+alphabet with itself, one matrix for each letter that moves the frame.
+
+*Two spaces, one grammar.* A letter acts on functions, $Q:f\mapsto Qf$, a record moved. $\mathrm{ad}\,Q$ acts on letters,
+$X\mapsto[Q,X]$, on the $K$ coefficients of $X$ in the alphabet. You are right that a $K\times K$ matrix multiplies a vector of coefficients and
+not a function, so $\mathrm{ad}\,Q$ and $X$ are not added or bracketed with each other. But the two actions are tied by one rule,
+$$e^{aQ}\,(Xf)=\big(e^{a\,\mathrm{ad}Q}X\big)\big(e^{aQ}f\big):$$
+moving the frame of "$X$ applied to $f$" is applying the moved $X$ to the moved $f$. This is covariance, and it is the rule behind the
+dictionary (§5, §7) and behind the invariants: $[Q,C]=0$ for every letter $Q$ says $e^{a\,\mathrm{ad}Q}C=C$, the law looks the same in every
+frame. And $\mathrm{ad}$ is a *representation*: $[\mathrm{ad}A,\mathrm{ad}B]=\mathrm{ad}[A,B]$ (Jacobi), so the matrices obey the same table of
+constants as the letters, and any computation of brackets can be done on the matrices with the same result, as test G10 does when it compares
+two alphabets by their tables alone, the only loss being the centre ($\mathrm{ad}$ of a central letter is the zero matrix). In the words of the
+class: $\mathrm{ad}\,Q$ is the implementation of $Q$ on the alphabet, by commutation, as `Concept::implementation(family)` is the implementation of
+$Q$ on a family of functions, by application; the same letter, two matrices, one grammar.
 
 ---
 
@@ -92,6 +144,30 @@ Two stretching directions and one that rotates; no zero: the algebra is simple (
 
 Four algebras of three letters, four different sign patterns: none of them can be carried into another by a change
 of letters. This is the sense of "the invariants say it before one tries" in §8c of the note.
+
+
+**Question (user, 2026-12-18).** The form of Killing is clear as a computation; its physics needs the adjoint's.
+
+**Answer, with the adjoint of §1 in hand.** Take a letter $Z$, move the frame a little by $Y$ and then by $X$, and ask how much of the twice-moved
+letter $[X,[Y,Z]]$ lies along $Z$ itself; add over the alphabet. That is $\mathrm{tr}(\mathrm{ad}X\,\mathrm{ad}Y)=K(X,Y)$. On the diagonal, $K(X,X)$ asks
+whether moving the frame twice along $X$ brings the letters back towards themselves or sends them away:
+a turn, $[J,[J,p_x]]=[J,-p_y]=-p_x$, each shift comes back with the sign reversed, $K(J,J)=-2<0$; a stretch, $(\mathrm{ad}B)^2A=4A$, the letter
+comes back on its own side, $K(B,B)=8>0$; a shift, $(\mathrm{ad}p_x)^2=0$, nothing comes back, $K(p_x,p_x)=0$. So the sign of $K$ along a letter
+says, from the table of constants alone and before any flow is computed, what kind of motion of the frame that letter generates for the *other
+concepts*: a turn (the flow of the alphabet comes back, compact), a stretch (it runs off), a shift (it slides the other letters without turning
+or stretching them, nilpotent). Four algebras of three letters, four patterns: $(0,1,2)$ one turn and two shifts, $(0,3,0)$ three turns,
+$(2,1,0)$ two stretches and a turn, $(0,0,3)$ three shifts. This is the first thing a learner knows of an alphabet it has just closed.
+
+*The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
+(the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
+degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
+$K=-2\cdot\mathbb 1$ gives $J_x^2+J_y^2+J_z^2$, and for degree two the inverse of the matrix of §2 gives $\frac18\big[B^2-2(AC+CA)\big]$, the
+Casimir of $\mathfrak{sl}_2$. So for these algebras the law is the Laplacian of the Killing metric, the same object as the quadratic Casimir of
+the algebra of motions being the metric of the space in `algebra.md` §11.1(c), with the alphabet in the place of the space. Where $K$ is degenerate,
+as for the plane and for Heisenberg, it does not see the shifts, which form an ideal (§4), and the law is the invariant form of that ideal,
+$p_x^2+p_y^2$, found by the null space of §6 anyway: the metric of the plane, on which the turn acts as a rotation. In one line: the form of
+Killing reads off the alphabet which letters turn, which stretch and which slide, and, where it is a metric, the law is its inverse on the
+letters.
 
 ---
 
