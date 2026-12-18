@@ -222,6 +222,18 @@ $A=\mathrm{ad}\,B=\mathrm{diag}(2,0,-2)$ is not antisymmetric, $KA=\begin{pmatri
 stretches $A$ and squeezes $C$, and in $K_{AC}$ the two cancel, $e^2\cdot(-4)\cdot e^{-2}=-4$ (checked numerically to $10^{-15}$). *The turns of space:*
 $\mathrm{ad}\,J_z$ is itself antisymmetric and $e^{\mathrm{ad}J_z}$ a rotation, the compact case, where invariance of $K$ and orthogonality coincide.
 
+*The picture, and where the meaning sits (user, 16:59).* The commutator needs the two letters on one space, and once they are there any chart
+of that space gives the same commutator, the bracket of two flows being coordinate-free: constants, Killing and signature survive every choice of
+coordinates. A letter alone is a straight motion and nothing more. But its meaning is not given by the coordinates; it is given by two things no chart
+changes: its relation to the other letters, and the shape of its orbits. In polar coordinates $p_x$ is written with $\cos\theta$ and $\sin\theta$, yet it
+moves every point along a straight line, commutes with $p_y$ and is nilpotent in the algebra; $J$ is written $\partial_\theta$, a shift in the expression,
+yet its orbits are circles and $K(J,J)=-2$. Turn and shift are properties of a letter among the others and of its orbits, not of one letter: $J$ alone on
+a line would be a shift; $J$ with $p_x,p_y$ on the plane is the turn. Where the intuition "the space gives the meaning" is literally right is the
+*representation*: the same abstract algebra is realised on different spaces, and there the look of each letter is given by the space it acts on,
+$\mathfrak{so}(3)$ as the rotations of the sphere's points, as $3\times3$ matrices on vectors, as $(2\ell+1)\times(2\ell+1)$ matrices on the harmonics of
+degree $\ell$, as the matrices $\mathrm{ad}$ on its own alphabet; one grammar, many implementations, which is `Concept::implementation(family)` and
+`Algebra::adjoint()`. In the theory the frame space of the record is one realisation, and the law with its value picks the representation.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
