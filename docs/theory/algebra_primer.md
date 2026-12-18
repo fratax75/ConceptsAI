@@ -98,13 +98,20 @@ implements by commutators of $\mathrm{ad}\,Q_k$ with the letters, or a map used 
 cannot be combined with the bracket of the letters, only among themselves, adjoints with adjoints and letters with letters. Is this right?
 
 **Answer.** $\mathrm{ad}\,Q$ *is* a generator: the generator of the change of the alphabet when the frame is moved by $Q$. The exact statement is
-$$e^{aQ}\,X\,e^{-aQ}=e^{a\,\mathrm{ad}Q}\,X=X+a[Q,X]+\tfrac{a^2}2[Q,[Q,X]]+\dots,$$
+$$e^{aQ}\,X\,e^{-aQ}=e^{a\,\mathrm{ad}Q}\,X=X+a\,(\mathrm{ad}\,Q)X+\tfrac{a^2}2[Q,[Q,X]]+\dots,$$
 Olver's $\mathrm{Ad}$ of the group element $e^{aQ}$ and its generator $\mathrm{ad}\,Q$: move the frame by $Q$, and every letter $X$ of the
 alphabet is seen in the moved frame as $e^{a\,\mathrm{ad}Q}X$, a combination of the letters with the coefficients given by the matrix exponential.
 *Worked, the plane:* $e^{\theta\,\mathrm{ad}J}$ on $(p_x,p_y,J)$ is the matrix exponential of $\theta$ times the $\mathrm{ad}\,J$ of this section, a
 rotation of the plane of the shifts, $p_x\mapsto\cos\theta\,p_x-\sin\theta\,p_y$, $J\mapsto J$: the worked example of §0, now as a matrix. So the
 adjoint matrices are the alphabet's own rules of transformation under the frame changes that the alphabet generates: the dictionary of the
 alphabet with itself, one matrix for each letter that moves the frame.
+
+*On the notation (user, 11:35).* $(\mathrm{ad}\,Q)\,X$ is read as a matrix times a vector, and that reading is right: $\mathrm{ad}\,Q$ is a linear map
+on the space of the algebra, $X$ a vector of that space, its $K$ coefficients in the alphabet, and $(\mathrm{ad}\,Q)X=[Q,X]$ is the matrix of this section
+times the coefficient column of $X$; $e^{a\,\mathrm{ad}Q}X$ is the matrix exponential times that column. The colon above, $\mathrm{ad}\,Q:Q_l\mapsto[Q_k,Q_l]$,
+only says what the map does to a basis letter. The notation is standard, written $\mathrm{ad}_QX$, $(\mathrm{ad}\,Q)(X)$ or $[Q,\cdot\,]$; the bare
+$\mathrm{ad}\,Q\,X$ is avoided because it could be read as $\mathrm{ad}$ of the product $QX$. Olver writes $\mathrm{Ad}\,g$ for the group map and
+$\mathrm{ad}\,\mathbf v$ for its generator. From here on: $(\mathrm{ad}\,Q)X$.
 
 *Two spaces, one grammar.* A letter acts on functions, $Q:f\mapsto Qf$, a record moved. $\mathrm{ad}\,Q$ acts on letters,
 $X\mapsto[Q,X]$, on the $K$ coefficients of $X$ in the alphabet. You are right that a $K\times K$ matrix multiplies a vector of coefficients and
