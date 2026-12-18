@@ -174,6 +174,17 @@ concepts*: a turn (the flow of the alphabet comes back, compact), a stretch (it 
 or stretching them, nilpotent). Four algebras of three letters, four patterns: $(0,1,2)$ one turn and two shifts, $(0,3,0)$ three turns,
 $(2,1,0)$ two stretches and a turn, $(0,0,3)$ three shifts. This is the first thing a learner knows of an alphabet it has just closed.
 
+*The count, and what Sylvester counts (user, 16:04).* Two matrices are in play. $(\mathrm{ad}\,J)^2=\mathrm{diag}(-1,-1,0)$ is a map on the letters;
+its eigenvalues, $-1,-1,0$, are the squares of those of $\mathrm{ad}\,J$, which are $\pm i,0$: a rotation. The form of Killing is another $3\times3$
+matrix, on *pairs* of letters, $K_{ab}=\mathrm{tr}(\mathrm{ad}\,Q_a\,\mathrm{ad}\,Q_b)$; the trace of $(\mathrm{ad}\,J)^2$, $-1-1+0=-2$, is one entry of it,
+$K_{JJ}$, and the others are $K_{p_xp_x}=\mathrm{tr}(\mathrm{ad}\,p_x)^2=0$, $K_{p_yp_y}=0$, the cross terms zero. So $K=\mathrm{diag}(0,0,-2)$, and the count of
+Sylvester is of the eigenvalues of $K$, $0,0,-2$: $(+,-,0)=(0,1,2)$. The eigenvalues of $(\mathrm{ad}\,J)^2$ are never counted, only their sum enters $K$.
+Under a change of alphabet $Q'=MQ$ the form changes by congruence, $K'=MKM^\top$, which changes the eigenvalues but not their signs' count. *Worked:*
+the new letters $p_x+J,\ p_y,\ J$, i.e. $M=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix}$, give
+$$K'=\begin{pmatrix}-2&0&-2\\0&0&0\\-2&0&-2\end{pmatrix},\qquad\text{eigenvalues }-4,\ 0,\ 0:$$
+different numbers, the same count $(0,1,2)$, and the same meaning, one direction along which the frame change turns the alphabet, two along which it
+only slides it.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
