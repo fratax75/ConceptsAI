@@ -185,6 +185,23 @@ $$K'=\begin{pmatrix}-2&0&-2\\0&0&0\\-2&0&-2\end{pmatrix},\qquad\text{eigenvalues
 different numbers, the same count $(0,1,2)$, and the same meaning, one direction along which the frame change turns the alphabet, two along which it
 only slides it.
 
+*What the form tells, and what it does not (user, 16:16).* In every alphabet the algebra has the same number of directions of each kind, and there is
+always an alphabet in which each letter is of one kind, a turn, a stretch or a slide (the decompositions of Levi and Cartan: where $K$ is not
+degenerate, compact and non-compact directions; where it vanishes, the solvable part, the shifts). Two limits. The kinds are not independent pieces
+of the algebra: they act on each other, the turn rotates the shifts, and that action, the table of constants, is the rest of the grammar, which the
+form does not contain. And the form is a coarse invariant, necessary and not sufficient: the Heisenberg algebra and three commuting shifts both have
+$K=0$, signature $(0,0,3)$, and are different algebras. What different signatures rule out is certain; what equal ones allow is checked by the
+constants, as in test G10.
+
+*The notation $K_{ab}$ against $K(X,Y)$ (user, 16:16).* $K_{ab}=\mathrm{tr}(\mathrm{ad}\,Q_a\,\mathrm{ad}\,Q_b)$ is a number for each pair of basis letters,
+the trace of the product of two matrices, and the $K\times K$ array of these numbers is the matrix of the form in that alphabet. For general elements
+$X=\sum_ax_aQ_a$ and $Y=\sum_by_bQ_b$ the form is the number
+$$K(X,Y)=\mathrm{tr}(\mathrm{ad}\,X\,\mathrm{ad}\,Y)=\sum_{ab}x_ay_bK_{ab}=x^\top Ky,$$
+since $\mathrm{ad}\,X=\sum_ax_a\,\mathrm{ad}\,Q_a$ is linear in $X$: the form on the two coefficient columns, and $K_{ab}$ its values on the basis. The
+invariance $K(e^{a\,\mathrm{ad}Q}X,e^{a\,\mathrm{ad}Q}Y)=K(X,Y)$ reads $(e^{a\,\mathrm{ad}Q})^\top K\,e^{a\,\mathrm{ad}Q}=K$: the frame change is orthogonal with
+respect to $K$, which is why $K$ is a metric on the alphabet. The law $C=\sum K^{ab}Q_aQ_b$, with $K^{ab}$ the inverse matrix, is a product of operators,
+not of matrices: for the turns of space $K=-2\cdot\mathbb 1$ and $C=-\tfrac12(J_x^2+J_y^2+J_z^2)$.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
