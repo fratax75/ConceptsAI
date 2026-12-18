@@ -234,6 +234,20 @@ $\mathfrak{so}(3)$ as the rotations of the sphere's points, as $3\times3$ matric
 degree $\ell$, as the matrices $\mathrm{ad}$ on its own alphabet; one grammar, many implementations, which is `Concept::implementation(family)` and
 `Algebra::adjoint()`. In the theory the frame space of the record is one realisation, and the law with its value picks the representation.
 
+*Coordinates, alphabets and words (user, 17:13).* Coordinates do not swap roles: $p_x$ in polar coordinates still moves every point along a
+straight line, its orbits never close and $K(p_x,p_x)=0$; that its expression contains $\partial_\theta$ means its straight lines change $\theta$, not that
+it turns; $J$ written as $\partial_\theta$ has circles for orbits still. A shift is not a bare derivative in some chart, since every letter is that in its own
+chart; the kind of a letter is its orbits and its relation to the others, and no change of coordinates touches either. What can present the algebra
+with letters of other kinds is a change of *alphabet*: $p_x+J=xp_y-(y-1)p_x$ is a turn about the point $(0,1)$, so the alphabet $\{p_x+J,p_y,J\}$ has
+two letters that turn and one that slides, with the signature $(0,1,2)$ unchanged, the two turns differing by a shift and being one turning
+direction. Kinds belong to directions of the algebra; letters are a choice of basis in it. *Words.* A word is a composition of flows,
+$e^{aQ_1}e^{bQ_2}\cdots$, a group element, a transformation of the record; its meaning is what it does, independent of coordinates and of alphabet,
+and in another alphabet the same transformation is spelled by another word (the dictionary, §5, §7). What a word does to a record: it leaves every
+invariant of the record unchanged, the eigenvalues and the values of the laws, and changes its frame, the places. So the meaning of a word is the frame
+change it produces, and what does not change with coordinates is the group element, not its spelling; two spellings with the same effect are the same
+element, and such identities, $e^{aJ}e^{bp_x}e^{-aJ}=e^{b(\cos a\,p_x-\sin a\,p_y)}$, are the grammar at the level of words, where Section 3.3 on text
+begins.
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space
