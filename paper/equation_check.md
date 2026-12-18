@@ -3734,3 +3734,14 @@ from $u=\ell/D$ and the check script), $N$ independent, the places carrying none
 places and Gibbs in the power sums with $N$ multipliers; the integral over the held record in Eq. 7 is then over $2N$ numbers with the record in closed form; the
 multipliers closed by Eq. 9. A short red marker remains for the parameters and their closure, to be developed with the game. The SI pointer is to *The closure*,
 where the nonparametric closure is derived; the Gibbs form is not yet in the SI. 23 pages, logs clean.
+
+## 58. The two topologies of the 1D game (2026-12-18, user's question of 18:09)
+
+Archive `archive/games_of_concepts_before_topology_2026-12-18.tex`, `archive/references_before_topology_2026-12-18.bib`. In 3.1, after the solitons, the one
+sentence on the circle replaced by a paragraph: the three kinds of concept give two topologies for $s$; the shift the line; the dilation the line too, $s=\ln r$,
+the fixed point $r=0$ (where the flow box fails) sent to $-\infty$, a step in $s$ a multiplicative step in $r$ absorbed by the law of the step; the turn the circle,
+the posterior periodic, the spectrum of $\mathcal S$ in bands, the records that stand where the solitons stand being the finite-gap potentials (novikov1974, its1975,
+mckean1975 added NOT READ, to be read), fixed by their band edges and places, the one-gap the cnoidal wave, the solitons recovered as the circle grows; the topology
+of the orbits as what the game sees of the kind of a concept, with no metric told (a compact concept brings the record back; the roots of its law on the unit
+circle, a shift's real or zero: `generators_and_laws.md` §4). From the user's thread of 12-18 in `algebra_primer.md` §2. The count of the parameters of an $N$-gap
+potential at a fixed period, and the cnoidal record of $\mathcal S$ at finite step, are left for the code of the turn's game. 23 pages, logs clean.

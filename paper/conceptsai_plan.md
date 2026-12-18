@@ -438,3 +438,6 @@ each sentence. More steps, each one under control.
   (what the adjoint does: the generator of the change of the alphabet under a frame change, $e^{aQ}Xe^{-aQ}=e^{a\,\mathrm{ad}Q}X$; two spaces,
   one grammar, covariance) and §2 (the physics of Killing: what comes back after two moves; the sign tells turn, stretch, shift; the metric of the
   alphabet and the law as its inverse). His rule: questions in the primer, results in `algebra.md`.
+- **12-18, 18:30 (user, 18:09).** 3.1: the paragraph on the two topologies of the 1D game (line for shift and dilation, circle for the turn; finite-gap
+  potentials; the topology as what the game sees of a kind). Three references NOT READ. `equation_check.md` §58. The user's questions of 12-18 on the
+  algebra (bracket, adjoint, Killing, coordinates, alphabets, words, topology) answered in `algebra_primer.md` §0–§2.

@@ -261,6 +261,9 @@ algebra on another space, in which $\partial_\theta$ is a shift. Then Killing te
 letters as its symmetries; their kinds from Killing; the value of the law labelling the representation. No one declares the metric; the stream does,
 through the law.
 
+*(The thread's consequence for the paper: 3.1 now states the two topologies of the 1D game, the line for a shift and for a dilation with $s=\ln r$, the
+circle for a turn with the finite-gap potentials in place of the solitons; `equation_check.md` §58.)*
+
 *The form as a metric, and the law.* $K$ is a quadratic form on the alphabet, invariant under every change of frame, $K(e^{\mathrm{ad}Q}X,e^{\mathrm{ad}Q}Y)=K(X,Y)$
 (the trace does not see the conjugation): it is the metric of the alphabet. Where it is not degenerate, as for the turns of space and for
 degree two, its inverse contracted with the letters, $C=\sum K^{ab}Q_aQ_b$, is the quadratic invariant of §6, the law: for the turns of space

@@ -1,7 +1,7 @@
 /**
 \page equations Equations of the manuscript
 
-Built on 2026-12-17 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
+Built on 2026-12-18 by `tools/eqlabels.py` from `games_of_concepts.aux`, `games_of_concepts_si.aux`.
 A comment in the code refers to a label of the manuscript as `\eq{C-closure}`, `\sec{C-steps}`,
 `\fig{memory}` or `\si{concepts}`, and the number below is what the reader sees. When the manuscript
 changes: pdflatex, then `cmake --build build --target equations` (or this script), then the documentation.
@@ -72,7 +72,7 @@ Label `eq:C-solitons` of `games_of_concepts.tex`, page 10, in *Solving the game 
 Label `eq:C-orders` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
 
 \subsection eq_C-soliton-step Eq. (14)
-Label `eq:C-soliton-step` of `games_of_concepts.tex`, page 10, in *Solving the game for pure states*.
+Label `eq:C-soliton-step` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
 
 \subsection eq_C-bound Eq. (15)
 Label `eq:C-bound` of `games_of_concepts.tex`, page 11, in *Solving the game for pure states*.
@@ -81,7 +81,7 @@ Label `eq:C-bound` of `games_of_concepts.tex`, page 11, in *Solving the game for
 Label `sec:C-steps` of `games_of_concepts.tex`, page 11, in *The game, step by step*.
 
 \subsection eq_C-closure Eq. (16)
-Label `eq:C-closure` of `games_of_concepts.tex`, page 11, in *The game, step by step*.
+Label `eq:C-closure` of `games_of_concepts.tex`, page 12, in *The game, step by step*.
 
 \subsection sec_C-text Section 3.3
 Label `sec:C-text` of `games_of_concepts.tex`, page 12, in *Text*.
@@ -96,7 +96,7 @@ Label `eq:C-word` of `games_of_concepts.tex`, page 13, in *Text*.
 Label `eq:C-pairs` of `games_of_concepts.tex`, page 13, in *Text*.
 
 \subsection sec_C-mixed Section 3.4
-Label `sec:C-mixed` of `games_of_concepts.tex`, page 13, in *Mixed states*.
+Label `sec:C-mixed` of `games_of_concepts.tex`, page 14, in *Mixed states*.
 
 \subsection eq_G-rho Eq. (20)
 Label `eq:G-rho` of `games_of_concepts.tex`, page 14, in *Mixed states*.
@@ -126,7 +126,7 @@ Label `eq:C-kp` of `games_of_concepts.tex`, page 17, in *The game with several f
 Label `eq:C-packet` of `games_of_concepts.tex`, page 17, in *The game with several frame parameters: the earlier formulation*.
 
 \subsection eq_C-bound-old Eq. (28)
-Label `eq:C-bound-old` of `games_of_concepts.tex`, page 17, in *The game with several frame parameters: the earlier formulation*.
+Label `eq:C-bound-old` of `games_of_concepts.tex`, page 18, in *The game with several frame parameters: the earlier formulation*.
 
 \section games_of_concepts_si The supplementary information (`games_of_concepts_si.tex`): 28 labels
 
