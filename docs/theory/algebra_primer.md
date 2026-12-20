@@ -403,3 +403,53 @@ $(2,1,0)$; commutators $1,2,3,3$; freedom $6,4,3,3$; the ideals of §4; the inva
 hand computation here and the class is that the class takes the letters as tables of $x$ and $p$ and *computes* the
 constants by a least-squares fit of each commutator on the letters, where this primer takes the constants as given;
 the fit is exact to rounding ($10^{-16}$) and `closes()` says whether the letters close at all.
+
+---
+
+## 9. Brainstorm of 2026-12-20: the general law, its factorisation, and where the algebra is sourced
+
+**The user's points.** (1) The example of Section 3, the sine, was not general enough, and it led us to think of the expansion of a solution in
+harmonics, a combination of pure states, as a kind of mixed state; it is not, and the theory has to be worked out from a general case. (2) The general
+law is a differential object with no source points, $L(p^n,\dots,p,1,s^n,\dots,s)\,F(s)=0$: at finite $n$ the holonomic functions, all that
+engineering, physics and mathematics use, and in the limit $n\to\infty$ the rest. (3) Everything we do originates in the factorisation of $L$, which is
+non-trivial because $p$ and $s$ do not commute, $ps=sp+1$, our basic bracket: $L$ lives in the Weyl algebra, and its elements originate in the Casimirs set
+to a constant, $p_i^2-\omega^2=0$ for real factors, the rest coming from turning each factor into an exponential, Lie's way. The metric, the law with a
+value, is sourced in the building block of the Weyl algebra, and the different algebras, from different Casimirs, must originate in the ways the general
+operator can be decomposed; the mathematics of this exists and is to be found; it may give the master equation if there is one. Once the algebra is
+closed, the document is updated before the class `Lattice`.
+
+**Claude's answer.**
+
+*The general law.* $L(s,p)F=0$ with polynomial coefficients is the definition of a *holonomic* (D-finite) function, one annihilated by a nonzero
+element of the Weyl algebra: exponentials, polynomials, Bessel, Airy, the hypergeometric functions, the orthogonal polynomials. The class is closed under
+sums, products, derivatives, integrals and algebraic substitutions (Stanley 1980, Zeilberger 1990; to be read), which is what makes it computable. The
+law of a given $F$ is the generator of its annihilator ideal, the operator of least order. Prony's law is the sub-case of constant coefficients,
+$L=\prod_i(p-\alpha_i)$, with the exponential polynomials for solutions; the Casimir $p^2$ with the value $-\omega^2$ is its simplest member. The
+"$n\to\infty$ gives everything" holds as approximation (truncated series are holonomic), to be stated as such.
+
+*The factorisation, and why non-commutativity is the whole story.* The Weyl algebra in one variable is a non-commutative Euclidean domain (Ore 1933,
+to be read): division with remainder exists, and so do factorisations into first-order factors, but they are **not unique**, and the non-uniqueness is
+parametrised by the solutions. On the simplest law:
+$$p^2=\Big(p+\frac1{s+c}\Big)\Big(p-\frac1{s+c}\Big)\quad\text{for every }c,$$
+since $(p+a)(p-a)=p^2-a'-a^2=p^2$ for $a=1/(s+c)$, and the right factor $p-F'/F$ kills the solution $F=s+c$ (checked symbolically). In general a right
+factor $p-F'/F$ of $L$ is a solution $F$, the Riccati variable $F'/F$: **the factorisations of a law are its solution space**, and choosing a
+factorisation is choosing a solution, a frame. With constant coefficients the factorisation is unique, the roots $\alpha_i$, which is why the sine
+looked simple and misled. Loewy's decomposition is the uniqueness that survives, up to similarity of the factors.
+
+*Where the algebra is sourced: two algebras of one law.* (a) The point symmetries: the transformations of $s$ (and of $F$ by a factor) that carry
+solutions to solutions, Olver's Chapter 2, what `from_law` computes on the frame space: the frames, the game of pure states. (b) The differential
+Galois group of the law (Picard–Vessiot theory: Kolchin; van der Put and Singer 2003; Kovacic 1986 for the second order; to be read): the group of
+*linear* transformations of the solution space that preserve every algebraic relation among the solutions and their derivatives, determined by the law,
+algorithmically at low order, and the meeting point with the factorisation: **a law factors over its field of coefficients if and only if its Galois
+group leaves a subspace of solutions invariant**. For $p^2+\omega^2$ the group is a torus, $e^{\pm i\omega s}$ scaled by inverse phases, which is why it
+looked like frames; for the Airy law $p^2-s$ it is $SL(2)$; in general a non-abelian group on an $n$-dimensional solution space. So a superposition of
+solutions is a point of the solution space, moved by the Galois algebra of the law, not a mixture of concepts and not a frame: this is the general
+object behind "several pure states together", and the law sources it. The chain: data $\to$ the coefficients of the law (Eq. 9, the weak field
+equation) $\to$ its point symmetries (the letters, the frames) and its Galois group (the algebra of the superpositions). Picard–Vessiot is the master
+equation in the weak sense, the law determining its group; whether one equation gives every law is the strong sense, still open.
+
+*What to do.* Read before building: Ore 1933, van der Put–Singer (the first chapters), Kovacic 1986, Stanley 1980, Zeilberger 1990 (bib entries to
+add, NOT READ). In the code, `PolynomialOperator` is the Weyl algebra already: right division with remainder, and the factorisation of a law through its
+solutions, are the natural next pieces; `symmetries()` to be allowed a scalar part, so that it returns the full point-symmetry algebra of a linear law.
+In the paper, at the rewrite of 3.2–3.4 in one dimension: the law in its general form $L(s,p)$ with its two algebras, the sine as the case where both
+are abelian.

@@ -441,3 +441,8 @@ each sentence. More steps, each one under control.
 - **12-18, 18:30 (user, 18:09).** 3.1: the paragraph on the two topologies of the 1D game (line for shift and dilation, circle for the turn; finite-gap
   potentials; the topology as what the game sees of a kind). Three references NOT READ. `equation_check.md` §58. The user's questions of 12-18 on the
   algebra (bracket, adjoint, Killing, coordinates, alphabets, words, topology) answered in `algebra_primer.md` §0–§2.
+- **12-20, 11:30 (user, 10:47).** Brainstorm recorded in `algebra_primer.md` §9: the general law $L(s,p)F=0$ (holonomic functions), its non-unique
+  factorisation in the Weyl algebra (the factorisations are the solution space, checked on $p^2$), the two algebras of a law (point symmetries =
+  frames; the differential Galois group = the algebra of the superpositions; a law factors iff the group has an invariant subspace), Picard–Vessiot
+  as the master equation in the weak sense. To read: Ore 1933, van der Put–Singer 2003, Kovacic 1986, Stanley 1980, Zeilberger 1990. Code items:
+  right division and factorisation in `PolynomialOperator`; a scalar part in `symmetries()`. Tomorrow: the primer point by point.
