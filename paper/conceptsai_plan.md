@@ -451,3 +451,6 @@ each sentence. More steps, each one under control.
   Claude before writing the next primer: Ore 1933; van der Put–Singer 2003 (first chapters); Kovacic 1986; Stanley 1980 and Zeilberger 1990. Then a
   primer on the law and its two algebras, worked on the sine and the Airy law, to go through point by point with the user. The external test: the
   alphabets built from streams against the order in which children learn.
+- **12-20, 12:20.** Reading: Singer's LMS introduction READ in full (Prop. 1.3.28 right factors = invariant subspaces; Thm. 1.6.12 the law from the Lie
+  algebra as a connection; 1.7.20 isomonodromy = complete integrability); Kovacic 1986 and Zeilberger 1990 READ IN PART; Ore 1933, Stanley 1980 and the
+  van der Put–Singer book not reachable, to be sourced by the user. Log in `algebra_primer.md` §9.

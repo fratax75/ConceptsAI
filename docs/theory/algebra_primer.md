@@ -453,3 +453,29 @@ add, NOT READ). In the code, `PolynomialOperator` is the Weyl algebra already: r
 solutions, are the natural next pieces; `symmetries()` to be allowed a scalar part, so that it returns the full point-symmetry algebra of a linear law.
 In the paper, at the rewrite of 3.2–3.4 in one dimension: the law in its general form $L(s,p)$ with its two algebras, the sine as the case where both
 are abelian.
+
+**Reading log (Claude, 12-20, after the user left).**
+- *Singer, "Introduction to the Galois theory of linear differential equations" (LMS lectures, arXiv 0712.4124, 2007): READ in full* (two fetches). The three
+  presentations of a law (scalar $L(y)=0$ with $L\in k[\partial]$, systems $Y'=AY$, differential modules; the cyclic vector theorem, every system a
+  scalar equation); $k[\partial]$ with $\partial a=a'+a\partial$, left division with remainder (Lemma 1.2.7), left ideals principal; factorisation not unique
+  with the example $\partial^2=(\partial+1/x)(\partial-1/x)$, the irreducible factors unique up to isomorphism (Jordan–Hölder). Picard–Vessiot: the
+  Galois group a linear algebraic group on the solution space (Prop. 1.3.6), the Galois correspondence (Thm. 1.3.9), $\dim G$ the transcendence degree
+  (1.3.21); **Prop. 1.3.28: monic right factors of $L$, submodules, and $G$-invariant subspaces of the solutions are in bijection**, the factor of a subspace
+  $W$ being $L_W=\mathrm{wr}(Y,b_1,\dots,b_t)/\mathrm{wr}(b_1,\dots,b_t)$; invariant lines $\leftrightarrow$ $u=z'/z$ fixed by $G$ $\leftrightarrow$ $\partial-u$ a
+  right factor (1.5.17). Examples: $y'=y$, $GL_1$; $y'=(\alpha/x)y$, $\mathbb Z/m$ or $\mathbb C^*$; Bessel and Airy, $SL_2$; Euler, a torus formally and
+  triangular with the Stokes matrix. Schlesinger: the monodromy is Zariski-dense for regular singular points. Liouvillian solvability $\leftrightarrow$
+  $G^0$ solvable (Kolchin); Lie–Kolchin. **Inverse problem (Thm. 1.6.12): every linear algebraic group is a Galois group over $\mathbb C(x)$, with the
+  law written from its Lie algebra, $Y'=(\sum_iA_i/(x-\alpha_i)+A_\infty)Y$, $A_i\in\mathcal G$**: the law as a connection with values in the algebra, the
+  group its holonomy. **Families (1.7.20–22): the parameterised Galois group is constant iff the family is completely integrable (isomonodromic)**; for
+  second order, $SL_2$, or solvable, or isomonodromic. Singer's Thm. 1.5.22: not solvable by lower-order equations iff the Lie algebra of $G$ is simple
+  without small faithful representations.
+- *Kovacic 1986 (J. Symbolic Computation 2, 3–43; scan at CCNY): READ IN PART* (the theorem and the structure). $y''=ry$, $r\in\mathbb C(x)$; $G\subset SL_2$
+  in exactly one of four cases: triangular (a solution $e^{\int\omega}$, $\omega$ rational), the normaliser of the diagonal group (dihedral; $\omega$ of
+  degree 2), finite (tetrahedral, octahedral, icosahedral; $\omega$ of degree 4, 6, 12; all solutions algebraic), $SL_2$ (no Liouvillian solution). Necessary
+  conditions from the orders of the poles of $r$; the algorithm through the Riccati variable $\omega=y'/y$, $\omega'+\omega^2=r$, exponents at the poles, a
+  polynomial $P$ by a recurrence. Airy $y''=xy$ the example of the last case; Bessel in case 1 iff the order is half an odd integer.
+- *Zeilberger 1990 (JCAM 32, 321–368; the TeX source on his page): READ IN PART* (Sections 2–5). Holonomic: the module $A_n/I_f$ of least dimension $n$
+  (Bernstein's inequality); in one variable holonomic = D-finite = P-finite (Stanley's name); closure under sum, product, derivative, integral,
+  evaluation, convolution (Props. 3.1–3.5); the elimination by non-commutative Sylvester (monomial multiples, $Nn=(n+1)N$); creative telescoping.
+- *Ore 1933 (Annals 34, 480–508): NOT REACHED* (JSTOR). *Stanley 1980 (Europ. J. Comb. 1, 175–188): NOT REACHED.* *van der Put–Singer 2003 (the
+  book): NOT REACHED*; the 2001 manuscript is a .ps on Singer's page, not readable here. To be sourced by the user.
