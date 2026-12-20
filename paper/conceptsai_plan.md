@@ -446,3 +446,8 @@ each sentence. More steps, each one under control.
   frames; the differential Galois group = the algebra of the superpositions; a law factors iff the group has an invariant subspace), Picard–Vessiot
   as the master equation in the weak sense. To read: Ore 1933, van der Put–Singer 2003, Kovacic 1986, Stanley 1980, Zeilberger 1990. Code items:
   right division and factorisation in `PolynomialOperator`; a scalar part in `symmetries()`. Tomorrow: the primer point by point.
+- **12-20, 11:40 (user, 10:56).** The root below Lie: the Weyl algebra with $[p,s]=1$ (`PolynomialOperator`), from which the law of a function, its
+  factorisations (solutions, frames), its Galois group (superpositions) and its point symmetries (Lie's letters) follow in order. Reading order for
+  Claude before writing the next primer: Ore 1933; van der Put–Singer 2003 (first chapters); Kovacic 1986; Stanley 1980 and Zeilberger 1990. Then a
+  primer on the law and its two algebras, worked on the sine and the Airy law, to go through point by point with the user. The external test: the
+  alphabets built from streams against the order in which children learn.
