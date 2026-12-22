@@ -477,5 +477,7 @@ are abelian.
 - *Zeilberger 1990 (JCAM 32, 321–368; the TeX source on his page): READ IN PART* (Sections 2–5). Holonomic: the module $A_n/I_f$ of least dimension $n$
   (Bernstein's inequality); in one variable holonomic = D-finite = P-finite (Stanley's name); closure under sum, product, derivative, integral,
   evaluation, convolution (Props. 3.1–3.5); the elimination by non-commutative Sylvester (monomial multiples, $Nn=(n+1)N$); creative telescoping.
-- *Ore 1933 (Annals 34, 480–508): NOT REACHED* (JSTOR). *Stanley 1980 (Europ. J. Comb. 1, 175–188): NOT REACHED.* *van der Put–Singer 2003 (the
-  book): NOT REACHED*; the 2001 manuscript is a .ps on Singer's page, not readable here. To be sourced by the user.
+- *Ore 1933, Stanley 1980 and van der Put–Singer 2003 were sourced by the user on 12-22 and read then; the reading of Kovacic 1986 and Zeilberger 1990 was
+  completed on 12-22.* Statuses in `references.bib`; the results in `algebra.md` §12 (the ring of the law and Ore's similarity, §12.1; where the algebra of the
+  law is sourced, Prop. 1.31 / Remark 1.33(2) and the Mitschi–Singer law written from the letters, Thm. 11.30, §12.2; the algorithms, §12.3; the holonomic
+  class and the point that the sech$^2$ records are not D-finite in $s$ but rational in $\tanh\kappa s$, §12.4).

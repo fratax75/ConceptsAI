@@ -663,3 +663,120 @@ with the signature $(2,1)$ of Killing ($sl(2,\mathbb R)$); $(1+x^2y^2)\Delta$, d
 with the invariants $1$ and $\Delta$ up to degree 2. **So:** given the law, the letters come out, with their algebra, in every case of the ladder; the a posteriori is
 gone in the code as in the theory. Next in this direction: the law from the data (Prony, `generators_and_laws.md` §4) feeding `from_law`; and the field equation in the
 algebra, the law's coefficients sourced by the stress of the posterior (11.1(e)), which needs the game.
+
+## 12. The law and its two algebras: what the sources say (read 12-20 and 12-22)
+
+The brainstorm of 12-20 (`algebra_primer.md` §9) asked where the algebra of a law is sourced and how a law factors. The sources were read on 12-20 and 12-22
+(Ore 1933, Stanley 1980, van der Put–Singer 2003 Ch. 1, 2, 4, 5, 11, Singer 2007, Kovacic 1986, Zeilberger 1990; statuses in `references.bib`). What they say,
+with what it means for us. Numbers of theorems refer to van der Put–Singer unless said otherwise.
+
+### 12.1 The ring of the law (Ore; Ch. 2)
+
+The letters and laws of 1D live in $k[\partial]$, polynomials in $\partial$ with coefficients in a differential field $k$ (for us $\mathbb C(s)$, or the field of the
+chart) and the rule $\partial a=a\partial+a'$; Ore's ring is the general case $xa=\bar ax+a'$ with a conjugation and a derivation, and the differential case is
+$\bar a=a$ (Ore p. 482). Facts: the degree of a product is the sum of the degrees; right division with remainder always holds, left division too in the
+differential case (Ore Thm. 6, Lemma 2.1); every left ideal is principal (Cor. 2.3); two operators have a unique monic greatest common right divisor (Ore's
+cross-cut) and a least common left multiple (Ore's union), the union given by the Euclid chain (Ore Thm. 8, Eq. (21)), with $\deg A+\deg B=\deg[A,B]+\deg(A,B)$
+(Ore (24)); the involution $L\mapsto L^*=\sum(-1)^i\partial^ia_i$, the formal adjoint, exchanges left and right (Ex. 2.2), which is the $\dagger$ of
+`PolynomialOperator` up to the sign of $p$. **Ore's transform** $B\,A\,B^{-1}:=[A,B]\,B^{-1}$ (Ore (29)) sends $A$ to a similar operator: $A$ and $A_1$ are
+similar when $A_1=BAB^{-1}$ with $(A,B)=1$, and then $k[\partial]/k[\partial]A\cong k[\partial]/k[\partial]A_1$ ("of the same type", Ex. 2.12.7(b): $A_1R=SA$ with
+$\mathrm{GCRD}(R,A)=1$). If $AB$ is divisible by $C$ then $A$ is divisible by $BCB^{-1}$ (Ore Thm. 11); the transform of a product is the product of the transforms
+(Ore Thm. 16).
+
+**Factorisation** (Ore Ch. II, §2.4). Every monic operator is a product of irreducibles; two factorisations have the same number of factors, similar in pairs, and
+one is obtained from the other by interchanging factors (Ore Thm. 1; Jordan–Hölder, p. 58): $AB=[A_1,B]=\,(A_1BA_1^{-1})\,A_1$ when $A=BA_1B^{-1}$. The factorisation is
+not unique in the commutative sense, and the number of divisors can be infinite (Ore p. 495): over $\mathbb C(z)$, $\partial^2=(\partial+f'/f)(\partial-f'/f)$ for
+every monic $f$ of degree $\le1$ (p. 58), the right factor $\partial-f'/f$ being the solution $f$ (the fact checked symbolically on 12-20 for $f=s+c$). An operator is
+**completely reducible** when it is the union (LCLM) of irreducibles (Ore Thm. 2; Ex. 2.39), equivalently when any two prime factors can be interchanged (Ore
+Thm. 3), and then it has a unique product of maximal completely reducible factors (Ore Thm. 7) and a unique union of mutually prime indecomposables with
+replaceable components (Ore Thm. 13, Krull–Schmidt). The **eigenring** $E(L)=\{R:\deg R<n,\ LR=SL\}$ is the ring of endomorphisms of $k[\partial]/k[\partial]L$
+(Prop. 2.13); it is $\mathbb C$ when $L$ is irreducible, a product of matrix algebras $\prod M_{n_i}(\mathbb C)$ when $L$ is completely reducible with isotypic
+multiplicities $n_i$ (Prop. 2.40), and a reducible $L$ can still have a trivial eigenring (Ex. 2.14: $(\partial+1+z^{-1})(\partial-1)$).
+
+**For us.** The factorisation of the law is the a posteriori of a solution: a right factor $\partial-u$ is a solution $e^{\int u}$; a right factor of degree $d$ is a
+$d$-dimensional space of solutions closed under the group (12.2). Ore's similarity is the change of frame at the level of the law (the map between alphabets of §4),
+and the interchange of factors is the non-commutative freedom that the commutative picture of "$\prod_i(p_i-\alpha_i)$" lacks: the factors are determined up to
+similarity, not as elements. The exact product of `PolynomialOperator` gives the ring; right division, GCRD and LCLM, the transform, and the eigenring (the rational
+solutions of $B'=BA-AB$, §12.3) are the operations to add (plan §3a).
+
+### 12.2 The group of the law and where its algebra is sourced (Ch. 1, 5, 11; Singer 2007)
+
+A law $L$ of order $n$ is the same object as a differential module $M=k[\partial]/k[\partial]L$ of dimension $n$ and as a matrix equation $Y'=AY$ with $A$ the
+companion matrix, up to a change of basis $\tilde A=B^{-1}AB-B^{-1}B'$ (§1.2; every matrix equation is a scalar one by a cyclic vector, Prop. 2.9). Its
+**Picard–Vessiot ring** is the ring generated by a fundamental matrix with no new constants (Def. 1.15; existence and unicity, Prop. 1.20); its **Galois group** $G$
+is the group of differential automorphisms of that ring, a linear algebraic group acting on the solution space $V$ ($\dim V=n$), whose Lie algebra is the algebra of
+the derivations of the extension that commute with $\partial$ (Thm. 1.27); the transcendence degree of the extension is $\dim G$ (Cor. 1.30); the Galois
+correspondence holds between closed subgroups and intermediate differential fields (Prop. 1.34). The elements of the PV ring are exactly the elements with a
+finite-dimensional orbit under $G$, equivalently the ones satisfying a linear law over $k$ (Cor. 1.38).
+
+**Where the algebra is sourced (Prop. 1.31, Cor. 1.32, Remark 1.33(2)).** If $A\in\mathfrak h(k)$ for a connected algebraic group $H$ with Lie algebra
+$\mathfrak h$, then $G\subset H$ up to conjugation; and over a $C_1$ field such as $\mathbb C(z)$, when $G$ is connected, **the Lie algebra of $G$ is the smallest
+algebraic Lie subalgebra $\mathfrak h\subset M_n(\mathbb C)$ such that a gauge-equivalent $\tilde A$ lies in $\mathfrak h(k)$**: the algebra of the law is read off
+the law once the law is written in the right frame. The converse construction is the inverse problem: every linear algebraic group over $\mathbb C$ is the group of a
+law over $\mathbb C(z)$ (Tretkoff, Thm. 5.12, by a Zariski-dense finitely generated subgroup realised as monodromy, Thm. 5.15), and for a connected semisimple $G$
+**the law is written from the letters** (Mitschi–Singer, Thm. 11.30): $Y'=(A_0+A_1z)Y$ with $A_0=\sum_\alpha X_\alpha$ the sum of the root vectors and $A_1$ a Cartan
+element with distinct non-zero values on the roots and weights; "the Lie algebra $\mathfrak g$ is generated by $A_0$ and $A_1$", a polynomial $A$ gives a connected
+group (Lemma 11.32), and a Chevalley module separates $G$ from its proper subgroups. Example 11.35: $Y'=\begin{pmatrix}z&1\\1&-z\end{pmatrix}Y$ has group $SL_2$.
+For regular singular laws the group is the Zariski closure of the monodromy group (Thm. 5.8; locally $\delta-A\sim\delta-C$ with $C$ constant and monodromy
+$e^{2\pi iC}$, Thm. 5.1); the law as a connection with values in the algebra and the group as its holonomy is Singer's Thm. 1.6.12 (the Fuchsian form
+$\sum_iA_i/(z-\alpha_i)+A_\infty$, $A_i\in\mathfrak g$).
+
+**The two algebras of a law, made precise.** The Galois group acts on the solution space $V$ by constant matrices; its Lie algebra is a subalgebra of
+$\mathfrak{gl}(V)$, dimension at most $n^2$, and it is the group of the *superpositions* (the frames of 11.1(c)): the right factors of $L$ are in bijection with the
+$G$-invariant subspaces of $V$ and with the submodules of $M$ (Cor. 2.35; Singer's Prop. 1.3.28 with $L_W=\mathrm{wr}(Y,b_1..b_t)/\mathrm{wr}(b_1..b_t)$); exponential
+solutions, i.e. rational solutions $u$ of the Riccati equation of $L$, are the $G$-invariant lines (Lemma 4.8, with a character $\chi$ of $G$); $L$ is completely
+reducible iff $G$ is reductive (Ex. 2.38); $L$ is solvable in finite terms (Liouvillian) iff $G^0$ is solvable (Thm. 1.43), and some solution is Liouvillian iff
+$u=y'/y$ is algebraic over $k$ (Prop. 1.45). The point symmetries of `from_law` (§11.5) are a different algebra, acting on the coordinates and leaving the law
+invariant up to a multiplier; the generic law of order $n$, $L(Y)=\mathrm{wr}(Y,y_1,\dots,y_n)/\mathrm{wr}(y_1,\dots,y_n)$, has group $GL_n$ (Ex. 1.35.4), the group
+is in $SL_n$ iff the coefficient $a_{n-1}$ is a logarithmic derivative (Ex. 1.35.5), which is the normal form $y''=ry$ of the kicked operator's orders. Second-order
+laws over $\mathbb C(z)$ with $G\subset SL_2$: $G$ is triangular, dihedral, finite (tetrahedral, octahedral, icosahedral) or $SL_2$ (Thm. 4.29; Kovacic's four cases),
+decided by an algebraic solution of the Riccati equation of degree $1,2,4,6,12$ (the shortest orbit of a line); Liouville's theorem (Ex. 1.36.4): $y''=ry$ with $r$ a
+polynomial has group $SL_2$ unless $\deg r$ is even and the Riccati has a solution $v+F'/F$ with $v$ a polynomial of degree $\deg r/2$; Airy, $y''=zy$, has no
+Liouvillian solution (Ex. 1.46; Kovacic's case 4), and $\partial^2+p$ with $p$ of odd degree is irreducible (Ex. 4.16, Kovacic's Eisenstein criterion).
+
+**For us.** (i) Remark 1.33(2) is the Galois side of "the algebra from the law": for a law given as a connection $A$, the algebra is the minimal one in which a
+frame-equivalent $A$ can be written; `from_law` does the point-symmetry side. (ii) Thm. 11.30 is the user's picture of 12-20 in the sources: the law is a Cartan
+letter times the coordinate plus the sum of the raising and lowering letters, and the group of that law is the whole group; the Weyl algebra of `PolynomialOperator`
+holds both (the letters as first-order operators, the law as the connection). (iii) The factorisation of the law sorts the solutions by the invariant subspaces of
+$G$: no invariant subspace, no factor (Airy; the generic law). (iv) Open, to discuss with the user: how the two algebras are related in our setting — for the law
+$p^2-\kappa^2$ the point symmetries are the shifts and the group is the torus $\mathbb C^*$ acting on $e^{\pm\kappa s}$; for the Laplacian of the plane the point
+symmetries are $e(2)$ and the Galois side is a partial differential equation, outside the sources read (the differential Galois theory of the book is for ordinary
+laws; PDEs need the parameterised or several-derivation theory, Singer's Section 1.7 as a start).
+
+### 12.3 The algorithms (Ch. 4; Kovacic)
+
+Rational solutions of $L$: the denominator's places are among the poles of the coefficients, the exponent at each place $q$ a negative integer root of the indicial
+polynomial of $L$ at $q$, the degree of the numerator from the indicial polynomial at $\infty$, then linear algebra (Prop. 4.1). Exponential solutions = rational
+solutions of the Riccati equation $R(u)=0$ ($y=e^{\int u}$, $P_{i+1}=P_i'+uP_i$), of the form $u=P'/P+Q+R/S$ with the zeros of $S$ singular and those of $P$ regular
+(4.3): the principal parts at the singular points from the Newton polygon, the gluing by a polynomial (Prop. 4.9, Beke). Right factors of degree $d$: a
+$d$-dimensional submodule $N$ gives the 1-dimensional submodule $\Lambda^dN$ of $\Lambda^dM$ generated by a decomposable vector (Plücker relations), so Beke's
+algorithm finds the exponential solutions of the exterior power and keeps the decomposable ones (§4.2.1). The eigenring method: the rational solutions $B$ of
+$B'=BA-AB$ (the matrices commuting with $\frac d{dz}+A$), the minimal polynomial $I(T)$ of $B$, and $\ker(B-c)$ a submodule for a root $c$; idempotents give the
+direct decompositions; it finds every factor of a completely reducible $L$ (§4.2.2). Liouvillian solutions: $u=y'/y$ algebraic of degree $\le I(n)$ by Jordan's
+theorem on finite linear groups (Prop. 4.19), found as exponential solutions of the symmetric powers $\mathrm{Sym}^m(L)$, whose solutions are the products of $m$
+solutions of $L$ (Prop. 4.24); for order two, $\mathrm{Sym}^n(L)$ has order $n+1$ with the recurrence $L_{i+1}=\partial L_i+iaL_i+i(n-i+1)bL_{i-1}$ (Prop. 4.26), and
+Kovacic's algorithm tries $n=1,2,4,6,12$ with his necessary conditions on the orders of the poles of $r$ (case 1: even orders or 1, at $\infty$ even or $>2$; case 2:
+a pole of order 2 or odd $>2$; case 3: orders $\le2$), the exponents at the poles, and a polynomial $P$ of degree $d$ by undetermined coefficients (Kovacic
+§§2–5). All of this is on $\mathbb C(z)$ with exact arithmetic; our records are not rational in $s$ (12.4), so the use for the code is the structure (right division,
+the Riccati form of a right factor, the eigenring), not the algorithms as they stand.
+
+### 12.4 Holonomic functions (Stanley; Zeilberger)
+
+A power series is D-finite when it and its derivatives span a finite-dimensional space over $\mathbb C(x)$, equivalently when it satisfies a linear ODE with
+polynomial coefficients, equivalently when its coefficients are P-recursive (Stanley Thm. 1.2, 1.5); in several variables, holonomic when the Weyl-algebra module
+$A_n/I_f$ has the least dimension $n$ (Zeilberger §2.4, Bernstein's inequality), the same as D-finite in one variable. The class is closed under sum, product
+(Stanley Thm. 2.3), Hadamard product (Thm. 2.10), derivative, integral, evaluation, summation and convolution (Zeilberger Props. 3.1–3.5; the sum or integral of a
+holonomic function is holonomic, by elimination of the summed variable), and composition with an *algebraic* inner function (Stanley Thm. 2.7); it contains the
+algebraic functions (Thm. 2.1), $e^x$, $\sin$, $\log(1+x)$, $\sum n!x^n$, Bessel, hypergeometric, the orthogonal polynomials; it is **not** closed under reciprocal
+($\sec x$, Ex. 2.5), square root or composition of two D-finite functions (Ex. 2.6), or compositional inverse ($\tan^{-1}$ vs $\tan$); a D-finite function continues
+analytically outside the zeros of the leading coefficient, so a function with infinitely many poles ($\sec$, $\tan$) or a natural boundary (the partition
+generating function) is not D-finite (§4(a)).
+
+**For us.** The general law $L(s,p)F=0$ of the brainstorm annihilates exactly the D-finite functions, and the limit $n\to\infty$ is where the class ends. A point
+to settle with the user: the reflectionless records of the 1D game, $\ell=2\kappa^2D\,\mathrm{sech}^2(\kappa s)$, have infinitely many poles on the imaginary axis,
+so they are **not** D-finite in $s$, and neither is the law $p^2-\ell(s)$ an operator with polynomial coefficients in $s$, nor are its solutions D-finite in $s$
+(they carry $\tanh\kappa s$, with the same poles). In the straightened coordinate $t=\tanh\kappa s$ everything is holonomic: $\mathrm{sech}^2=1-t^2$ is a polynomial,
+$p_s=\kappa(1-t^2)p_t$, and the law $-p_s^2-2\kappa^2\mathrm{sech}^2\kappa s-E$ becomes $-\kappa^2(1-t^2)\big[\frac d{dt}(1-t^2)\frac d{dt}+2-\frac{m^2}{1-t^2}\big]$ with $m^2=-E/\kappa^2$, the associated Legendre equation with $\nu=1$ (checked symbolically, 12-22; the bound state $E=-\kappa^2$ is $m=1$, $\mathrm{sech}\,\kappa s=\sqrt{1-t^2}=P_1^1$), whose solutions are the Legendre functions, D-finite in $t$. So the
+holonomic class is a statement about the chart: the record and the law of the 1D game are in it in the chart in which the concept is a shift, not in the chart in
+which it is written at first; the class is closed under algebraic changes of coordinate only (Stanley Thm. 2.7), and $\tanh$ is not algebraic in $s$. This fits
+§11.1(a), and it says which coordinate the general law $L(s,p)$ should be written in.

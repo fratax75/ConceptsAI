@@ -454,3 +454,11 @@ each sentence. More steps, each one under control.
 - **12-20, 12:20.** Reading: Singer's LMS introduction READ in full (Prop. 1.3.28 right factors = invariant subspaces; Thm. 1.6.12 the law from the Lie
   algebra as a connection; 1.7.20 isomonodromy = complete integrability); Kovacic 1986 and Zeilberger 1990 READ IN PART; Ore 1933, Stanley 1980 and the
   van der Put–Singer book not reachable, to be sourced by the user. Log in `algebra_primer.md` §9.
+- **12-22, 09:40 (user, 08:15).** The user sourced Ore 1933 (JSTOR), Stanley 1980 and the van der Put–Singer book; read: Ore and Stanley in full, the book's
+  Ch. 1, 2, 4.1–4.3, 5.1–5.3, 11.1 and 11.7, and the reading of Kovacic 1986 and Zeilberger 1990 completed. Bib entries with status (ore1933, stanley1980,
+  vanderput2003, singer2007, kovacic1986, zeilberger1990); the results in `algebra.md` §12: the ring of the law and Ore's similarity and decomposition
+  theorems; the Galois group of a law, Prop. 1.31 / Remark 1.33(2) (its algebra is the minimal one in which a frame-equivalent connection can be written) and
+  Thm. 11.30 (the law written from the letters, $Y'=(A_0+A_1z)Y$, $SL_2$ example); the algorithms (indicial polynomials, Riccati, Beke, eigenring, symmetric
+  powers, Kovacic's cases); the holonomic class, with the point that the sech$^2$ law and its records are holonomic in $t=\tanh\kappa s$ (Legendre, checked)
+  and not in $s$. Primer §9's log updated. **For the code (§3a):** right division, GCRD/LCLM, Ore's transform and the eigenring in `PolynomialOperator`;
+  the Galois side of `from_law` (minimal algebra of a connection) later.
