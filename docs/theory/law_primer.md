@@ -36,6 +36,22 @@ field $k=\mathbb C(s)$) unless said otherwise. The dictionary a physicist can ke
 The two algebras of the title are the last two rows: the point symmetries act on the coordinate $s$, the Galois group acts on the solutions. The
 primer's end (§6) says how they are related and which one the game needs where.
 
+**Question (user, 12-22).** Reading §0–§1: Lie is already off the root; the peeling off, like Michelangelo's, is earlier in the root; this theory
+should give the fitting from first principles; a factorisation with constant coefficients looks like imposing the weights of a network, and this
+approach like doing the field theory of it. Practical question: finish `algebra_primer.md` first, or go over this primer first and build the algebra
+over it?
+
+**Answer.** Go over this one first, §0–§3, which need nothing from the algebra primer (a ring, division, a field, a group of matrices). Before §4–§6,
+read of `algebra_primer.md` only what they use: §1 (a letter as a matrix in a representation, $(\mathrm{ad}\,Q)X=[Q,X]$) and §6 (the kinds of letters,
+the Cartan and ladder letters, the Casimir as the law); the form of Killing, derivations, ideals and words can wait, they come back when the algebra
+is built over the law, on the point side. On the remarks: Lie is not off the tree but at its first fork; the ring is the root, and from it two
+algebras grow, the point symmetries (Lie, Olver: the letters the game plays, `from_law`) and the Galois group (Picard–Vessiot: the solutions and the
+factors); §6 says how they meet. The peeling is right division, and it is the operation at the root. The analogy with the weights holds in §4: a
+factor $p-\alpha$ with $\alpha$ constant is a fixed weight; a factor $p-u(s)$ with $u$ obeying the Riccati equation of the law is the same weight as a
+field, and the frames are its gauge transformations; the field theory proper, the source of the law in the stress of the posterior, is Eq. 9 of the
+paper (`algebra.md` §11.1(e)), still to be built. The fitting from first principles is the Riccati remainder: zero iff the record is a solution, so a
+fit of the law to records is the search for a law with vanishing remainders on them; to be made precise at §3 and §8.
+
 ## 1. The ring of the law: division and factorisation
 
 **Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one
