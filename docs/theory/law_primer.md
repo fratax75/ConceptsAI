@@ -52,6 +52,18 @@ field, and the frames are its gauge transformations; the field theory proper, th
 paper (`algebra.md` §11.1(e)), still to be built. The fitting from first principles is the Riccati remainder: zero iff the record is a solution, so a
 fit of the law to records is the search for a law with vanishing remainders on them; to be made precise at §3 and §8.
 
+**Observation (user, 12-22, before reading on).** The game played with the frame is the only way to learn from continuous output data alone;
+any other way needs the input as well, not the stream. How is this knowledge innate in babies and then lost in adults, who do not play this game
+much and learn in an unnatural way? There has to be a real last chain: a single master equation that sets this into motion.
+
+**Answer (to keep as a conjecture, not a fact, until shown).** In the terms of this primer the claim has a precise form: learning from the stream
+alone is finding the law whose solutions are the records, with no coefficient known in advance — the Galois side (§2: what the solutions can do that
+the coefficients cannot see), and the frame is the only freedom the law leaves (§4). Whether it is the *only* way is a theorem to state and prove,
+not to assert; the paper states facts. The innate/lost question is developmental psychology, outside the sources read; it stays a remark for the
+discussion of the paper, with sources read before it is cited. The master equation: §5–§6 give the weak form from the sources (an algebra and its
+law determine each other through the connection, up to the frame); the strong form, one equation from which every algebra of concepts comes, is
+open, and §8 lists what has to be built before it can be tested.
+
 ## 1. The ring of the law: division and factorisation
 
 **Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one
