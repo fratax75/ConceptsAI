@@ -462,3 +462,12 @@ each sentence. More steps, each one under control.
   powers, Kovacic's cases); the holonomic class, with the point that the sech$^2$ law and its records are holonomic in $t=\tanh\kappa s$ (Legendre, checked)
   and not in $s$. Primer §9's log updated. **For the code (§3a):** right division, GCRD/LCLM, Ore's transform and the eigenring in `PolynomialOperator`;
   the Galois side of `from_law` (minimal algebra of a connection) later.
+- **12-22, 15:40 (user, 14:39).** `docs/theory/law_primer.md`: the primer on the law and its two algebras, to go through point by point (§0 the cast,
+  the sine and Airy laws, and the dictionary; §1 the ring of the law, right division, the Riccati remainder, factorisation and Ore's similarity; §2 the
+  Galois group, worked on five laws, monodromy and Stokes; §3 factors = invariant subspaces, the reflectionless record as a law that factors at every
+  energy in the chart $t$; §4 the algebra sourced from the connection, Prop. 1.31, the frame as the only freedom; §5 the law from the letters, Thm.
+  11.30, the $SL_2$ law in scalar form $y''=(s^2+2)y$ with Kovacic's test; §6 point symmetries vs Galois, the bridge for constant coefficients, the code's
+  `symmetries()` on the four laws; §7 the chart and the holonomic class; §8 what it suggests for the code and the paper, to settle). Checks:
+  `check_law_primer.py` (sympy) and `check_law_primer_symmetries.cpp` (the library). The user's questions go in place. **Rule kept:** no change to the
+  code or the paper until the primer is settled; then the code (division, GCRD/LCLM, transform, eigenring, the connection's algebra) and the rewrite of
+  3.2–3.4.

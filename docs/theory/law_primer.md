@@ -1,0 +1,278 @@
+# A primer on the law and its two algebras
+
+*Written 2026-12-22, from the reading of Ore 1933, Stanley 1980, van der Put–Singer 2003 (Ch. 1, 2, 4, 5, 11), Singer 2007, Kovacic 1986 and Zeilberger
+1990 (statuses in `paper/references.bib`; the results as read in `algebra.md` §12). To be gone through point by point with the user, who is not of this
+field: each point has a small primer in it, a worked example on two laws we carry throughout, and what it means for us. The user's questions go in
+place, under the point they concern, as "**Question (user, date).** … **Answer.**", as in `algebra_primer.md`. Every number and claim marked "(check)"
+is produced by `check_law_primer.py` (results in `check_law_primer_results.txt`) or by `check_law_primer_symmetries.cpp` (the code's `symmetries()`).
+Theorem numbers refer to van der Put–Singer unless said otherwise. Nothing here changes the code or the paper yet: the point of the primer is to settle
+the starting point first.*
+
+## 0. The cast, and the dictionary
+
+Two laws are carried through every point, chosen because they sit at the two ends of what a law can be:
+
+- **the sine law** $L=p^2+1$, i.e. $y''+y=0$, solutions $e^{is}$, $e^{-is}$ (or $\cos s$, $\sin s$): a law with constant coefficients, the 1D Helmholtz law
+  of the paper with $\kappa=1$, the one our shift $p$ leaves invariant;
+- **the Airy law** $L=p^2-s$, i.e. $y''=sy$, solutions $\mathrm{Ai}(s)$, $\mathrm{Bi}(s)$: the simplest law whose solutions cannot be written in closed form,
+  with no continuous symmetry in the chart $s$.
+
+Side examples: $y'=y$ (one solution, $e^s$), $y'=\frac{\alpha}{s}y$ (solution $s^\alpha$), $y''=0$ (solutions $1$, $s$), and $y'=y/s$ (solution $s$).
+Throughout, $p=\partial_s$ with $[p,s]=1$, the Weyl algebra of `PolynomialOperator`, and the coefficients of a law are rational functions of $s$ (the
+field $k=\mathbb C(s)$) unless said otherwise. The dictionary a physicist can keep in mind, to be made precise point by point:
+
+| in the sources | here | the physical picture |
+|---|---|---|
+| $k[\partial]$, Ore's ring | the laws and letters of `PolynomialOperator` in 1D | the operators of a quantum mechanics with $[p,s]=1$ |
+| a law $L$, $Ly=0$, order $n$ | the law | an equation of motion of order $n$ |
+| the solution space $V$, $\dim V=n$ | the concepts the law allows | the state space of the motion |
+| a right factor $R$ of $L$, $L=QR$ | a solution (order 1) or a family of solutions (order $d$) | a sub-motion closed in itself |
+| the Picard–Vessiot field | the field of the coefficients with the solutions adjoined | the observables built from the solutions |
+| the Galois group $G$ of $L$ | the group of the superpositions of 11.1(c) | the transformations of the states that no observable with known coefficients can see (a gauge freedom) |
+| $Y'=AY$, $A\in\mathfrak g(k)$ | the law written from the letters | a gauge potential with values in the Lie algebra |
+| monodromy, Stokes matrices | — | the phase picked up around a singular point (Aharonov–Bohm, Berry); the jump between sectors at an irregular point |
+| the point symmetries of $L$ (Olver) | `Algebra::symmetries()`, `from_law()` | the motions of the coordinate that leave the law invariant |
+
+The two algebras of the title are the last two rows: the point symmetries act on the coordinate $s$, the Galois group acts on the solutions. The
+primer's end (§6) says how they are related and which one the game needs where.
+
+## 1. The ring of the law: division and factorisation
+
+**Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one
+letter $p$ with coefficients that are functions of $s$, multiplied with the rule $pa=ap+a'$ (the Leibniz rule, $[p,a]=a'$), form such a ring: it is the
+algebra of the differential operators, Ore's "non-commutative polynomials", $k[\partial]$ in the book. Our `PolynomialOperator` holds the same ring with
+polynomial coefficients in $s$ (the Weyl algebra $A_1$); to *divide* one needs rational coefficients, $k=\mathbb C(s)$, which is why the sources work there.
+What survives from ordinary polynomials: the *degree* (the order in $p$) of a product is the sum of the degrees; one can **divide with remainder on the
+right**: for $L$ and $R$ of orders $n\ge m$ there are unique $Q$ and $\mathrm{rem}$ with
+$$L=Q\,R+\mathrm{rem},\qquad \mathrm{order}(\mathrm{rem})<m,$$
+(Ore Thm. 6, Lemma 2.1; also on the left in the differential case); Euclid's algorithm then gives a greatest common right divisor (Ore's *cross-cut*) and
+a least common left multiple (Ore's *union*), and the degrees add up, $\deg A+\deg B=\deg\mathrm{LCLM}+\deg\mathrm{GCRD}$ (Ore (24)). What does not
+survive: a product can be factored in several ways, and the factors are not even determined as elements, only up to a *similarity* (Ore's transform,
+§1, below). The non-commutativity is the whole content: $pa\neq ap$ is $[p,s]=1$, the canonical commutator of quantum mechanics with $\hbar=1$ and
+$p=\partial_s$ (no $-i$; the $i$ is a matter of convention, our letters are real vector fields).
+
+**Why division matters: a right factor of order one is a solution.** Divide $L$ by $p-u$ with $u$ a function:
+$$L=Q\,(p-u)+\mathrm{rem},\qquad \mathrm{rem}\ \text{a function of } s.$$
+Apply both sides to $y=e^{\int u}$, which obeys $(p-u)y=0$: $Ly=\mathrm{rem}\cdot y$. So $e^{\int u}$ solves the law **iff the remainder vanishes**, and
+the remainder is a differential polynomial in $u$, the *Riccati equation* of the law (Def. 4.6, Ex. 4.7). Dividing is "peeling off a solution". Worked
+(check):
+- sine law: $p^2+1=(p+i)(p-i)+0$: the remainder is zero, $e^{is}$ is a solution, and $p-i$ is a right factor; likewise $p+i$.
+- Airy law: $p^2-s=(p+u)(p-u)+(u'+u^2-s)$: the remainder is Airy's Riccati expression $u'+u^2-s$; no rational $u$ makes it vanish (Kovacic's
+  case 4, §2), so the Airy law has no right factor of order one over $\mathbb C(s)$: it is *irreducible*.
+- free law: $p^2=(p+\tfrac{f'}{f})(p-\tfrac{f'}{f})$ for every $f=s+c$ (check), and also $p\cdot p$ ($f=1$): **infinitely many factorisations**, one for
+  each solution $f$ of $y''=0$, each right factor $p-f'/f$ *being* the solution $f$ written as an operator (Ore p. 495; the book p. 58).
+
+**Factorisation in general (Ore Ch. II; Jordan–Hölder, p. 58).** Every law is a product of irreducible laws, $L=L_1L_2\cdots L_r$; any two such
+factorisations have the same length, with factors *similar* in pairs, and one goes from one to the other by interchanging neighbouring factors:
+$AB=(BA_1B^{-1})\,A_1$ when $A=BA_1B^{-1}$. Ore's **transform** $B\,A\,B^{-1}:=\mathrm{LCLM}(A,B)\,B^{-1}$ is the operator that $B$ carries $A$ to: $A$ and
+$BAB^{-1}$ have isomorphic solution spaces (the book, Ex. 2.12.7(b): $A_1R=SA$ with $\mathrm{GCRD}(R,A)=1$ is an isomorphism of the modules), and it
+behaves like a conjugation: the transform of a product is the product of the transforms (Ore Thm. 16), and if $C$ divides $AB$ then $BCB^{-1}$ divides
+$A$ (Ore Thm. 11). A law is *completely reducible* when it is the LCLM of irreducible laws, equivalently when any two of its prime factors can be
+interchanged (Ore Thms. 2, 3); every law has a unique product of maximal completely reducible factors (Ore Thm. 7), and the sine law is completely
+reducible, $p^2+1=\mathrm{LCLM}(p-i,p+i)$, while the free law is too (LCLM of $p$ and $p-1/s$, say), and the Airy law is irreducible.
+
+**For us.** (a) This is the ring the user named on 12-20 as the root below Lie: the letters (order one in $p$) and the laws live in it, the exact
+product of `PolynomialOperator` is its product, and the operations to add are right division with remainder, GCRD and LCLM, the transform, and the
+Riccati remainder (plan §3a). (b) "The law factors into $\prod_i(p_i-\alpha_i)$" of the brainstorm is right in spirit and wrong in detail: the factors
+exist, one per solution peeled off, but they are not commuting constants $\alpha_i$; they are functions $u_i(s)$, the factorisation is not unique, and
+the factors are determined only up to Ore's similarity, which is a change of frame at the level of the law (the map between alphabets of
+`algebra.md` §4, seen from the law). (c) The reducibility of a law is a property of its *solutions*, not of its coefficients: the next point says
+which solutions.
+
+## 2. The group of the law: what the solutions can do that the coefficients cannot see
+
+**Primer.** Take the field $k$ of the coefficients ($\mathbb C(s)$, the rational functions: "what is known") and *adjoin* the solutions of the law and
+their derivatives: the field $K$ so obtained is the **Picard–Vessiot field** of the law (Def. 1.15; it exists and is unique up to isomorphism, Prop.
+1.20, provided no new constants are adjoined). The **Galois group** $G$ of the law is the group of the automorphisms of $K$ that fix $k$ element by
+element and commute with $\partial$ (Def. 1.25): the transformations of the solutions that preserve every algebraic and differential relation among
+them with coefficients in $k$. Since an automorphism sends solutions to solutions, $G$ acts linearly on the solution space $V$: it is a group of
+$n\times n$ matrices, and a *linear algebraic group* (a group cut out by polynomial equations in the matrix entries, Thm. 1.27). The fewer relations the
+solutions obey, the bigger the group; precisely, the number of transcendental quantities among the solutions and their derivatives (the transcendence
+degree of $K$ over $k$) equals $\dim G$ (Cor. 1.30). Worked:
+- $y'=y$: solution $e^s$; it obeys no algebraic relation over $\mathbb C(s)$, and $e^s\mapsto c\,e^s$ preserves the law; $G=\mathbb C^*$ ($GL_1$),
+  $\dim G=1$: one transcendental, $e^s$.
+- $y'=\frac{\alpha}{s}y$: solution $s^\alpha$. If $\alpha=m/n$ there is a relation, $(s^\alpha)^n=s^m\in k$, and only $c^n=1$ is allowed: $G=\mathbb Z/n$,
+  finite, $\dim G=0$ (the solution is algebraic). If $\alpha$ is irrational there is none: $G=\mathbb C^*$.
+- the sine law: solutions $e^{is},e^{-is}$ with the relation $e^{is}e^{-is}=1$ (the Wronskian is constant), so $(e^{is},e^{-is})\mapsto(c\,e^{is},c^{-1}e^{-is})$:
+  $G=\{\mathrm{diag}(c,c^{-1})\}=\mathbb C^*$, a *torus* inside $SL_2$, $\dim G=1$.
+- the Airy law: the only relation is the constant Wronskian, $G=SL_2$ (Ex. 1.46; Kovacic's example of case 4), $\dim G=3$: three transcendentals,
+  $\mathrm{Ai},\mathrm{Ai}',\mathrm{Bi}$.
+- $y''=0$ and $y'=y/s$: the solutions are already in $k$; $K=k$, $G=\{1\}$.
+
+**What the group tells.** (i) *Solvability in closed form*: the law has a solution by quadratures, exponentials and algebraic functions (Liouvillian)
+iff $G^0$, the connected component of the identity, is solvable (Thm. 1.43; Kolchin); for $SL_2$ it is not, which is the precise sense in which Airy
+cannot be written in closed form, while every solvable group gives closed forms. (ii) *The Galois correspondence*: closed subgroups of $G$ correspond
+to intermediate fields between $k$ and $K$ (Prop. 1.34). (iii) *What is in the Picard–Vessiot field*: exactly the elements whose orbit under $G$ spans a
+finite-dimensional space, equivalently the elements satisfying a linear law over $k$ (Cor. 1.38): so the field is the closure of the solutions under
+the constructions of linear algebra (sums, products, symmetric and exterior powers, Sec. 2.3), and the group is the symmetry of that whole tower.
+
+**Where the group comes from, analytically.** Around a singular point of the coefficients, continuing a solution along a loop brings it back as a
+linear combination of the solutions: the *monodromy* matrix (§5.1; for $y'=\frac\alpha sy$ it is $e^{2\pi i\alpha}$, check). For laws whose singular
+points are *regular singular* (solutions of moderate growth, Thm. 5.4, Fuchs's criterion) the Galois group is the **Zariski closure** of the group
+generated by the monodromy matrices (Thm. 5.8): the smallest algebraic group containing them. That is the physicist's picture: the group is the
+holonomy of the law, the Aharonov–Bohm phases around the singularities, completed to an algebraic group. At an *irregular* singular point (the sine and
+Airy laws at $\infty$, where $e^{is}$ and $\mathrm{Ai}\sim e^{-\frac23s^{3/2}}$ grow faster than any power) the group also receives the exponential torus and
+the Stokes matrices, the jumps of the asymptotic expansions between sectors (Ch. 8, not read); for the sine law the torus $\mathrm{diag}(c,c^{-1})$ is
+exactly the exponential torus of $e^{\pm is}$.
+
+**For us.** The shift $s\to s+t$ is a symmetry of the sine law; on its solutions it acts as $\mathrm{diag}(e^{it},e^{-it})$ (check), which **is** an element
+of the Galois group $\mathrm{diag}(c,c^{-1})$. The point symmetry of the law (our letter $p$) and the Galois group act on the solutions by the same
+matrices in this case; §6 says when this happens. The group is a property of the pair (law, field of coefficients): change what counts as known (the
+chart, the coefficients one allows) and the group changes, which is what §7 says about the chart $t=\tanh\kappa s$.
+
+## 3. The factors of the law are the invariant subspaces of its group
+
+**Primer.** A subspace $W\subset V$ of the solution space is *invariant* under $G$ when $gW=W$ for every $g\in G$. The central fact (Cor. 2.35; Singer's
+Prop. 1.3.28): the monic right factors of $L$, the submodules of $k[\partial]/k[\partial]L$, and the $G$-invariant subspaces of $V$ are in bijection; the
+factor of a subspace $W$ with basis $b_1,\dots,b_t$ is
+$$L_W(y)=\frac{\mathrm{wr}(y,b_1,\dots,b_t)}{\mathrm{wr}(b_1,\dots,b_t)},$$
+the law of order $t$ whose solutions are exactly $W$ (the Wronskian quotient is a law with coefficients in $k$ precisely because $W$ is invariant). In
+particular: an invariant *line* $\mathbb Cy$ is a right factor $p-y'/y$ of order one, i.e. an *exponential solution* ($y'/y\in k$), i.e. a rational
+solution of the Riccati equation (Lemma 4.8, with a character $\chi$ of $G$, $gy=\chi(g)y$); and the law is irreducible iff $G$ acts irreducibly on $V$.
+Worked:
+- sine law: $G=\mathrm{diag}(c,c^{-1})$ has exactly two invariant lines, $\mathbb Ce^{is}$ and $\mathbb Ce^{-is}$, hence exactly two right factors of
+  order one, $p-i$ and $p+i$, and the law is their LCLM: completely reducible (and the eigenring, the endomorphisms of the module, is
+  $\mathbb C\oplus\mathbb C$, Prop. 2.40).
+- Airy law: $SL_2$ has no invariant subspace of $\mathbb C^2$: no factor, irreducible (and the eigenring is $\mathbb C$, Prop. 2.13).
+- free law: $G=\{1\}$, every line is invariant: a right factor $p-f'/f$ for every $f=a+bs$, the infinitely many factorisations of §1.
+- $y''+y'/s=0$, i.e. $(p+\tfrac1s)\,p$ (the book's Ex. 2.39(4)): solutions $1$ and $\log s$, group $\begin{pmatrix}1&a\\0&1\end{pmatrix}$ (unipotent,
+  $\log s\mapsto\log s+a$), one invariant line $\mathbb C\cdot1$ with no invariant complement: *reducible but not completely reducible*, with the
+  single factor $p$ on the right; the book's Ex. 2.14, $(\partial+1+s^{-1})(\partial-1)$, is such a law with a trivial eigenring.
+
+Completely reducible laws are those whose group is *reductive* (Ex. 2.38), and then the module splits into isotypic blocks with the eigenring a product
+of matrix algebras (Prop. 2.40); a reducible law with a non-reductive (unipotent part) group has factors that cannot be interchanged. The group also
+bounds the search for closed forms: some solution is Liouvillian iff $u=y'/y$ is algebraic over $k$ of degree at most $I(n)$, a number from Jordan's
+theorem on finite linear groups ($J(2)=12$, $J(3)=360$; Props. 4.18–4.19), which is where Kovacic's $1,2,4,6,12$ come from (the shortest orbit of a
+line under the possible subgroups of $SL_2$: triangular, dihedral, tetrahedral, octahedral, icosahedral; Thm. 4.29).
+
+**For us.** The factorisation of the law *is* the decomposition of its solution space under its group. A reflectionless record, the a posteriori of the
+1D game, is in these terms a law $p^2-\ell(s)$ whose group has invariant lines at every energy: in the chart $t=\tanh\kappa s$ of §7 the Jost solutions
+$e^{iks}(t-ik/\kappa)=\big(\tfrac{1+t}{1-t}\big)^{ik/2\kappa}(t-ik/\kappa)$ have a rational logarithmic derivative in $t$, so each is an exponential solution
+and a right factor of order one, and the law factors at every energy; this is the Galois reading of "reflectionless", to be made precise there.
+The eigenring is the thing to compute to find the factors when they exist (§4.2.2: the rational solutions of $B'=BA-AB$), and the Riccati remainder of
+§1 is the test for a factor of order one.
+
+## 4. Where the algebra of the law is sourced: the law as a connection
+
+**Primer.** Any law of order $n$ is a first-order system $Y'=AY$ for the vector $Y=(y,y',\dots,y^{(n-1)})$, with $A$ the *companion matrix* (zeros,
+a superdiagonal of ones, the coefficients in the last row); conversely every system is a scalar law by a cyclic vector (Prop. 2.9). A change of basis
+of $Y$ by a matrix $B(s)$ with entries in $k$ (a *frame*, a gauge transformation) changes $A$ into
+$$\tilde A=B^{-1}AB-B^{-1}B',$$
+exactly as a gauge potential transforms, and the group does not change. Now the fact the brainstorm asked for. Let $H$ be a connected linear
+algebraic group with Lie algebra $\mathfrak h$ (a set of matrices closed under the commutator). **If $A$ takes its values in $\mathfrak h$ — every entry a
+function of $s$, the matrix in $\mathfrak h$ at every $s$ — then the Galois group is contained in $H$** (Prop. 1.31), and over $\mathbb C(s)$, when $G$ is
+connected, **the Lie algebra of $G$ is the smallest algebraic Lie algebra $\mathfrak h$ such that some frame brings $A$ into $\mathfrak h(k)$** (Cor. 1.32,
+Remark 1.33(2)). The algebra of the law is read off the law once the law is written in the right frame. Worked (check):
+- sine law: $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, a constant matrix generating a one-dimensional algebra; the constant frame of its eigenvectors
+  makes it $\mathrm{diag}(i,-i)$: the Lie algebra of the torus $\mathrm{diag}(c,c^{-1})$, $\dim 1$, as in §2.
+- Airy law: $A=\begin{pmatrix}0&1\\s&0\end{pmatrix}=E+sF$ with $E$, $F$ the raising and lowering matrices, which generate $\mathfrak{sl}_2$ (dimension 3),
+  and no frame lowers it: $G=SL_2$.
+- $y'=y/s$: $A=1/s$ lies in $\mathfrak{gl}_1$ (dimension 1), but the frame $B=s$ gives $\tilde A=B^{-1}AB-B^{-1}B'=0$: the algebra is $0$, $G=\{1\}$. The
+  algebra generated by the coefficient matrices in a given frame is only an *upper bound*; the frame that lowers it is the rational solution.
+
+The physicist's reading: $A$ is a gauge potential on the line with values in a Lie algebra, the law is the parallel transport $Y'=AY$, the Galois
+group is the holonomy group of the connection (completed to an algebraic group), and the proposition says that the holonomy algebra is the smallest
+algebra in which the potential can be written in some gauge — the analogue, on a one-dimensional base where there is no curvature, of the
+Ambrose–Singer theorem that the holonomy algebra is generated by the curvature (from memory; to read before citing). On the line the holonomy comes
+from the singular points (monodromy, §2) and from the transcendence of the solutions (Stokes), not from curvature.
+
+**For us.** This is the Galois side of "the algebra from the law" (the user's point 2 of 12-17 and the brainstorm of 12-20): the algebra of the
+Galois group is sourced from the law as the minimal algebra of its connection matrix over all frames. `from_law` is the other side: the algebra of the
+point symmetries of the scalar law in the chart. The two are different objects (§6), and the first one is what governs the factorisation (§3). A
+computable piece for the code: the algebra generated by the coefficient matrices of $A(s)=\sum_iA_is^i$ (an upper bound for the Galois algebra, exact
+when no frame lowers it), from `Algebra::from_rule` on the matrices.
+
+## 5. The law written from the letters
+
+**Primer.** The converse of §4: given a group, write a law that has it. For a connected semisimple group $G$ with Lie algebra
+$\mathfrak g=\mathfrak h\oplus\bigoplus_\alpha\mathbb CX_\alpha$ (a Cartan subalgebra $\mathfrak h$, the commuting letters that can be diagonalised
+together, and the root vectors $X_\alpha$, the raising and lowering letters, $[h,X_\alpha]=\alpha(h)X_\alpha$), Mitschi and Singer's Theorem 11.30 says:
+$$Y'=(A_0+A_1s)\,Y,\qquad A_0=\sum_{\alpha\ne0}X_\alpha,\quad A_1\in\mathfrak h\ \text{generic},$$
+has Galois group exactly $G$. Why: $A$ takes values in $\mathfrak g$, so $G_{\mathrm{law}}\subset G$ (§4); a polynomial $A$ gives a connected group
+(Lemma 11.32: the only singular point is $\infty$); and "the Lie algebra $\mathfrak g$ is generated by $A_0$ and $A_1$", so that no proper subgroup can
+contain the group of the law (the argument uses a representation, a *Chevalley module*, in which every proper subgroup fixes a line and $G$ does not,
+Def. 11.33, Lemma 11.34). Example 11.35: for $SL_2$, $A_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ (raising plus lowering), $A_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$
+(the Cartan letter), and
+$$Y'=\begin{pmatrix}s&1\\1&-s\end{pmatrix}Y\quad\text{has group }SL_2.$$
+Worked (check): eliminating $y_2=y_1'-sy_1$ gives the scalar form $y''=(s^2+2)\,y$, a Weber (parabolic cylinder) law. Kovacic's test confirms the group:
+$r=s^2+2$ has no finite pole and order $-2$ at $\infty$, so only cases 1 or 4 are possible; in case 1 the exponents at $\infty$ are
+$\alpha_\infty^\pm=\frac12(\pm\frac ba-\nu)=\frac12,-\frac32$, not non-negative integers, so case 1 fails and the group is $SL_2$; the same numbers come
+out of the Hermite ansatz $y=e^{\pm s^2/2}P(s)$, whose polynomial $P$ would need degree $\frac12$ or $-\frac32$. (For Weber's law $y''=(\frac{x^2}4+a)y$ the ansatz $e^{\mp x^2/4}P$ needs $a=\mp(d+\frac12)$, a half odd integer, the Hermite case,
+check; here, in the variable $x=\sqrt2\,s$, $a=1$.)
+
+**For us.** This is the user's picture of 12-20 in the sources, and it is more specific than the picture: the law of a group is *one Cartan letter
+times the coordinate, plus the sum of the ladder letters*, and nothing else is needed. In our words: the letters of an `Algebra` in a representation
+(the matrices $Q_{\mathrm{mat}}$ of `implementation`), one of them multiplied by $s$, the others summed, give the connection of the law of that algebra;
+the law is linear in the coordinate. For the general group the same holds with poles added, $Y'=(\sum_iA_i/(s-a_i)+A_\infty)Y$, $A_i\in\mathfrak g$
+(Thm. 11.28; Singer's Thm. 1.6.12), the number of poles being the number of generators the group needs beyond its connected part. Not every law of a
+group is of this form (Airy is $E+sF$, the two ladder letters without the Cartan one, and has $SL_2$ too); the theorem gives one law per group, the
+simplest. The inverse question — given the law, the group — is §4; the two together are the weak master equation of the brainstorm: the group and
+its law determine each other, through the Lie algebra, with the frame as the only freedom.
+
+## 6. The two algebras of a law, and when they coincide
+
+**Primer.** The *point symmetries* of a law (Olver Ch. 2; `Algebra::symmetries()`) are the vector fields $X=v(s)p$ on the coordinate whose flow maps
+solutions to solutions, $[X,L]=c\,L$; they act on the independent variable (and, for Olver, on the dependent one too). The *Galois group* acts on the
+solutions by constant matrices and fixes the coordinate. They answer different questions: "which motions of the coordinate leave the law as it is"
+versus "which rearrangements of the solutions are invisible from the coefficients". Two facts set them apart:
+- (a) For ordinary laws, the point symmetries in the full sense of Lie do not see the law: every linear second-order ODE is mapped to $y''=0$ by a point
+  transformation built from two of its solutions, so all share the same eight-dimensional algebra $\mathfrak{sl}_3$ (Lie's theorem on linearisable
+  equations; Olver's example of $y''=0$; from memory, to read before citing). What makes `symmetries()` informative is the *filter*: generators acting
+  on $s$ only, with polynomial coefficients, in a fixed chart. With that filter (check, `check_law_primer_symmetries.cpp`, degree $\le3$): the sine
+  law has one letter, $p$ (the shift), strict and weak; the Airy law none; the free law $p^2$ has the shift strictly and the shift plus the dilation
+  $sp$ weakly; the Weber law $p^2-s^2-2$ of §5 none.
+- (b) The Galois algebra does not depend on the chart within the field (any rational change of $s$ gives an isomorphic group) but depends on the field
+  of coefficients; it has dimension $1$ for the sine law, $3$ for Airy, $0$ for the free law, $3$ for Weber.
+
+So the two algebras are not even of the same size: the sine law has one of each (and they *coincide* on the solutions, §2: the shift acts on $V$ as the
+Galois torus); the Airy law has no point letter and a three-dimensional Galois algebra; the free law has two point letters and no Galois algebra. The
+rule behind the sine case: when a point symmetry $X$ commutes with $L$ *and* leaves the field of coefficients fixed (constant coefficients: the shift
+moves $s$ but not the coefficients of $p^2+1$), its action on $V$ is a differential automorphism over $k$ of the solutions' field, hence an element of
+$G$; its generator is then in the Galois algebra. For Airy the coefficient $s$ moves under every motion of the coordinate, so no point symmetry lands
+in $G$, and the three transcendentals of $\mathrm{Ai},\mathrm{Ai}',\mathrm{Bi}$ give $G$ its dimension with no coordinate motion behind them.
+
+**For us.** (i) The letters of the game are motions of the coordinate: concepts are shifts in their own chart (11.1(a)), and the law is their Casimir
+with a value; this is the *point* side, and `from_law` is right to look there. (ii) The Galois side governs what the law's solutions are and how it
+factors, i.e. the a posteriori: which records are reflectionless, which laws are solvable in closed form (the soliton series), which are not (Airy-like
+records: a law whose solutions are new transcendentals). (iii) The bridge is the case of §2: for a law with constant coefficients in the straightened
+chart — our laws, by 11.1(a) — the letters act on the solutions as elements of the Galois group, and the Galois algebra of the law *is* the algebra
+of the letters restricted to the solution space (for $p^2+\kappa^2$: one letter, one-dimensional torus). The master equation of the brainstorm, if it
+exists, lives in the relation between the two algebras: the point algebra fixes the chart and the law, the Galois algebra fixes the solutions. To
+settle with the user: whether the game needs the Galois algebra as an object in the code (the eigenring, the factors), or only the point algebra and
+the factorisation as a test.
+
+## 7. The chart: the holonomic class
+
+**Primer.** A function is *D-finite* (holonomic in one variable) when it satisfies a linear law with polynomial coefficients, equivalently when it
+and its derivatives span a finite-dimensional space over $\mathbb C(s)$ (Stanley Def. 1.1, Thm. 1.2), equivalently when the coefficients of its series
+obey a recurrence with polynomial coefficients (Thm. 1.5); in several variables, when its annihilator in the Weyl algebra leaves a module of the least
+possible dimension (Zeilberger, Bernstein). The class is closed under sum, product, derivative, integral, Hadamard product, and composition with an
+*algebraic* inner function (Stanley Thms. 2.3, 2.7, 2.10; Zeilberger Props. 3.1–3.5), and not under reciprocal, square root, composition of two of its
+members, or compositional inverse ($\sec$, $\tan$, Stanley Ex. 2.5–2.6); a D-finite function continues analytically outside the zeros of the leading
+coefficient, so a function with infinitely many poles is not D-finite (Stanley §4(a)). This is the class of functions that a finite law $L(s,p)F=0$
+annihilates, the "general law" of the brainstorm, and the limit $n\to\infty$ is where the class ends.
+
+**Worked (check).** The reflectionless record $\ell=2\kappa^2D\,\mathrm{sech}^2\kappa s$ has poles at $s=i\pi(2m+1)/2\kappa$ for every integer $m$: not
+D-finite in $s$, and neither are the solutions of its law (they carry $\tanh\kappa s$). In the straightened coordinate $t=\tanh\kappa s$,
+$\mathrm{sech}^2=1-t^2$ and $p_s=\kappa(1-t^2)p_t$, and the law $-p_s^2-2\kappa^2\mathrm{sech}^2\kappa s-E$ becomes
+$-\kappa^2(1-t^2)\big[\tfrac d{dt}(1-t^2)\tfrac d{dt}+2-\tfrac{m^2}{1-t^2}\big]$ with $m^2=-E/\kappa^2$: the associated Legendre law with $\nu=1$, polynomial
+coefficients, D-finite solutions (the Legendre functions; the bound state $E=-\kappa^2$ is $m=1$, $\mathrm{sech}\,\kappa s=\sqrt{1-t^2}=P_1^1$).
+
+**For us.** The holonomic class is a statement about the chart: the law and the records of the 1D game are in it in the chart in which the concept is
+a shift (11.1(a)), not in the chart in which they are first written, and the class is closed under algebraic changes of coordinate only ($\tanh$ is
+not algebraic in $s$). So the general law $L(s,p)$ of the brainstorm is to be written in the straightened chart, and the Galois group of §2 is to be
+taken there: for the Legendre law with $\nu=1$, $m=1$ the solutions are algebraic and Liouvillian (a finite or solvable group), which is the Galois
+reading of "the bound state is simple".
+
+## 8. What this suggests for the code and the paper (to settle with the user, not done)
+
+**Code.** In `PolynomialOperator` (1D first): right division with remainder, the Riccati remainder of $p-u$, GCRD and LCLM by Euclid, Ore's transform;
+in `Algebra`: the algebra generated by the coefficient matrices of a connection $A(s)=\sum_iA_is^i$ (`from_rule` on matrices; the upper bound of §4),
+and the eigenring of a law (the rational solutions of $B'=BA-AB$) as the test of reducibility (§3). `symmetries()` stays as it is, with the scalar part
+to add. The game's records: the Galois reading of reflectionless (§3), to be checked on the soliton law in the chart $t$.
+
+**Paper.** The rewrite of 3.2–3.4 in 1D, planned, now with a starting point: the law in the straightened chart, written in the ring of §1; the letters
+from the law (point side, `from_law`) and the group of the law (Galois side) as the two algebras, with the bridge of §6 for laws with constant
+coefficients; the factorisation as the a posteriori (§3); the law from the letters (§5) as the statement that an algebra determines its law up to the
+frame, which is the weak master equation. All of it to cite at the base: Ore 1933, Picard–Vessiot via van der Put–Singer, Kovacic 1986, Mitschi–Singer
+(Thm. 11.30), Stanley 1980, Zeilberger 1990; the Lie-theorem and Ambrose–Singer remarks only after reading.

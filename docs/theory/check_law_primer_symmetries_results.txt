@@ -1,0 +1,8 @@
+sine law p^2 + 1, strict, degree <= 3: 1 letter(s)  [-p]
+sine law p^2 + 1, weak, degree <= 3: 1 letter(s)  [p]
+Airy law p^2 - s, strict, degree <= 3: 0 letter(s)
+Airy law p^2 - s, weak, degree <= 3: 0 letter(s)
+free law p^2, strict, degree <= 3: 1 letter(s)  [-p]
+free law p^2, weak, degree <= 3: 2 letter(s)  [-0.894427191 s p + p]  [0.2236067977 s p + p]
+Weber law p^2 - s^2 - 2, strict, degree <= 3: 0 letter(s)
+Weber law p^2 - s^2 - 2, weak, degree <= 3: 0 letter(s)
