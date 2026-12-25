@@ -129,4 +129,39 @@ law = sp.simplify(law.subs(sp.tanh(k * s), T).subs(sp.sech(k * s)**2, 1 - T**2).
 m2 = -E_ / k**2
 leg = -k**2 * (1 - T**2) * (sp.diff((1 - T**2) * sp.diff(Y(T), T), T) + (2 - m2 / (1 - T**2)) * Y(T))
 P('law - Legendre form =', sp.simplify(sp.expand(law - leg)), ';  bound state E = -kappa^2, Y = sqrt(1-T^2):', sp.simplify(leg.subs(E_, -k**2).subs(Y(T), sp.sqrt(1 - T**2)).doit()))
+
+P('\n== 0a. Polynomial or rational coefficients: the same solutions, the factors rational ==')
+c = sp.symbols('c')
+Lrat = [-1 / (s + c), sp.S(1)]                 # p - 1/(s+c)
+Lpol = [sp.S(-1), s + c]                       # (s+c) p - 1 = (s+c) (p - 1/(s+c))
+P('p - 1/(s+c) applied to s + c:', sp.simplify(sp.diff(s + c, s) * Lrat[1] + Lrat[0] * (s + c)),
+  ';  (s+c)p - 1 applied to s + c:', sp.simplify(Lpol[1] * sp.diff(s + c, s) + Lpol[0] * (s + c)), '  [same solution; the polynomial law is the rational one times its denominator]')
+# pseudo-division inside the polynomial ring: multiply L by the leading coefficient of R before dividing, so the quotient stays polynomial
+L = [sp.S(0), sp.S(0), sp.S(1)]                # p^2
+R = [sp.S(-1), s]                              # s p - 1 (solution s)
+lead = R[1]
+Q, rem = divide_right([lead**2 * x for x in L], R)
+P('pseudo-division: s^2 * p^2 = (', show(Q), ') (s p - 1) + ', show(rem), '  [quotient and remainder polynomial; remainder 0: s solves y\'\' = 0]')
+
+P('\n== 0b. The flows of polynomial letters v(s) p: algebraic for degree <= 3 here, not in general ==')
+tt, s0 = sp.symbols('t s0')
+for v in (sp.S(1), s, s**2, s**3, s * (s - 1)):
+    flow = sp.dsolve(sp.Eq(sp.Derivative(sp.Function('S')(tt), tt), v.subs(s, sp.Function('S')(tt))), ics={sp.Function('S')(0): s0})
+    P('v =', v, ': e^{t v p} s0 =', sp.simplify(flow.rhs))
+P('general v with simple roots r_i: int ds/v = sum_i ln(s - r_i)/v\'(r_i) = t, i.e. prod_i (s - r_i)^{1/v\'(r_i)} = C e^t: algebraic in s0 iff the exponents are commensurable')
+
+P('\n== 0c. The Helmholtz law of the plane separates along a commuting set of letters into 1D laws ==')
+X, Yv, kx, ky, kap, rr, th = sp.symbols('x y k_x k_y kappa r theta', positive=True)
+m = sp.symbols('m', integer=True, positive=True)
+u = sp.exp(I * kx * X + I * ky * Yv)
+helm = sp.diff(u, X, 2) + sp.diff(u, Yv, 2) + kap**2 * u
+P('Cartesian: (Delta + kappa^2) e^{i(kx x + ky y)} =', sp.simplify(helm / u), '* e^{...}: zero iff kx^2 + ky^2 = kappa^2 (the Casimir ties the two 1D sine laws)')
+f = sp.Function('f')
+upol = sp.exp(I * m * th) * f(rr)
+helm_pol = sp.diff(upol, rr, 2) + sp.diff(upol, rr) / rr + sp.diff(upol, th, 2) / rr**2 + kap**2 * upol
+radial = sp.simplify(helm_pol / sp.exp(I * m * th))
+P('polar: with e^{i m theta} f(r):', sp.expand(radial), '= 0, Bessel\'s law in r with m as parameter;')
+bess = radial.subs(f(rr), sp.besselj(m, kap * rr)).doit()
+P('  J_m(kappa r) solves it:', sp.simplify(bess))
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

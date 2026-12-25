@@ -26,3 +26,20 @@ solution s^alpha; around s = 0 it becomes exp(2*I*pi*alpha) * s^alpha; alpha = 1
 
 == 6. The sech^2 law in t = tanh(kappa s) is Legendre's ==
 law - Legendre form = 0 ;  bound state E = -kappa^2, Y = sqrt(1-T^2): 0
+
+== 0a. Polynomial or rational coefficients: the same solutions, the factors rational ==
+p - 1/(s+c) applied to s + c: 0 ;  (s+c)p - 1 applied to s + c: 0   [same solution; the polynomial law is the rational one times its denominator]
+pseudo-division: s^2 * p^2 = ( (s) d^1 ) (s p - 1) +  0   [quotient and remainder polynomial; remainder 0: s solves y'' = 0]
+
+== 0b. The flows of polynomial letters v(s) p: algebraic for degree <= 3 here, not in general ==
+v = 1 : e^{t v p} s0 = s0 + t
+v = s : e^{t v p} s0 = s0*exp(t)
+v = s**2 : e^{t v p} s0 = -s0/(s0*t - 1)
+v = s**3 : e^{t v p} s0 = sqrt(-s0**2/(2*s0**2*t - 1))
+v = s*(s - 1) : e^{t v p} s0 = s0/(s0 - (s0 - 1)*exp(t))
+general v with simple roots r_i: int ds/v = sum_i ln(s - r_i)/v'(r_i) = t, i.e. prod_i (s - r_i)^{1/v'(r_i)} = C e^t: algebraic in s0 iff the exponents are commensurable
+
+== 0c. The Helmholtz law of the plane separates along a commuting set of letters into 1D laws ==
+Cartesian: (Delta + kappa^2) e^{i(kx x + ky y)} = -k_x**2 - k_y**2 + kappa**2 * e^{...}: zero iff kx^2 + ky^2 = kappa^2 (the Casimir ties the two 1D sine laws)
+polar: with e^{i m theta} f(r): kappa**2*f(r) - m**2*f(r)/r**2 + Derivative(f(r), (r, 2)) + Derivative(f(r), r)/r = 0, Bessel's law in r with m as parameter;
+  J_m(kappa r) solves it: 0

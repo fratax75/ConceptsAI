@@ -471,3 +471,12 @@ each sentence. More steps, each one under control.
   `check_law_primer.py` (sympy) and `check_law_primer_symmetries.cpp` (the library). The user's questions go in place. **Rule kept:** no change to the
   code or the paper until the primer is settled; then the code (division, GCRD/LCLM, transform, eigenring, the connection's algebra) and the rewrite of
   3.2–3.4.
+- **12-25, 18:30 (user, 17:04).** The user's first questions on the law primer (rational vs polynomial coefficients; the D-finite class and the
+  ways out; the comparison with networks; the kinds of factors and the theorems to keep; 1D vs $N$D). Appendix D of the book read (partial
+  differential operators, integrable systems, (D.4) zero curvature, the PV theory for finite-rank systems; bib updated). `law_primer.md` §0 rewritten
+  as the foundation (0.1 the proposition; 0.2 polynomial or rational coefficients, pseudo-division; 0.3 the class and the three ways out, the
+  flows of the letters that keep the class; 0.4 networks, facts only; 0.5 the nonlinearity is in the coefficients; 0.6 $N$D to 1D along a commuting
+  set of letters, the Casimir and the non-commuting letters as what is not 1D, the shifts' sine laws vs the turn's Bessel law; 0.7 cast and
+  dictionary; the questions recorded with answers) and §1 polished (the shape (4.3) of a factor of order one; the three kinds of second-order laws,
+  correcting "$p^2+1$ irreducible"; the theorems to keep (a)–(k)). Checks added to `check_law_primer.py` (0a clearing denominators and
+  pseudo-division; 0b flows of $v(s)p$; 0c Helmholtz separated in Cartesian and polar charts).

@@ -1,6 +1,6 @@
 # A primer on the law and its two algebras
 
-*Written 2026-12-22, from the reading of Ore 1933, Stanley 1980, van der Put–Singer 2003 (Ch. 1, 2, 4, 5, 11), Singer 2007, Kovacic 1986 and Zeilberger
+*Written 2026-12-22, from the reading of Ore 1933, Stanley 1980, van der Put–Singer 2003 (Ch. 1, 2, 4, 5, 11, App. D), Singer 2007, Kovacic 1986 and Zeilberger
 1990 (statuses in `paper/references.bib`; the results as read in `algebra.md` §12). To be gone through point by point with the user, who is not of this
 field: each point has a small primer in it, a worked example on two laws we carry throughout, and what it means for us. The user's questions go in
 place, under the point they concern, as "**Question (user, date).** … **Answer.**", as in `algebra_primer.md`. Every number and claim marked "(check)"
@@ -8,33 +8,114 @@ is produced by `check_law_primer.py` (results in `check_law_primer_results.txt`)
 Theorem numbers refer to van der Put–Singer unless said otherwise. Nothing here changes the code or the paper yet: the point of the primer is to settle
 the starting point first.*
 
-## 0. The cast, and the dictionary
+## 0. The foundation: the law, its ring, and the functions it creates
 
-Two laws are carried through every point, chosen because they sit at the two ends of what a law can be:
+*Revised 12-25 after the user's first set of questions (recorded at the end of this section). Written to be the base of the theory in the paper.*
 
-- **the sine law** $L=p^2+1$, i.e. $y''+y=0$, solutions $e^{is}$, $e^{-is}$ (or $\cos s$, $\sin s$): a law with constant coefficients, the 1D Helmholtz law
-  of the paper with $\kappa=1$, the one our shift $p$ leaves invariant;
-- **the Airy law** $L=p^2-s$, i.e. $y''=sy$, solutions $\mathrm{Ai}(s)$, $\mathrm{Bi}(s)$: the simplest law whose solutions cannot be written in closed form,
-  with no continuous symmetry in the chart $s$.
+### 0.1 The proposition
 
-Side examples: $y'=y$ (one solution, $e^s$), $y'=\frac{\alpha}{s}y$ (solution $s^\alpha$), $y''=0$ (solutions $1$, $s$), and $y'=y/s$ (solution $s$).
-Throughout, $p=\partial_s$ with $[p,s]=1$, the Weyl algebra of `PolynomialOperator`, and the coefficients of a law are rational functions of $s$ (the
-field $k=\mathbb C(s)$) unless said otherwise. The dictionary a physicist can keep in mind, to be made precise point by point:
+A record is a function $F(s)$ of one coordinate; the game creates it from a **law**,
+$$L(s,p)\,F=0,\qquad L=\sum_{k=0}^{n}a_k(s)\,p^k,\quad p=\frac{d}{ds},\quad [p,s]=1,$$
+with coefficients $a_k$ polynomial in $s$ (the Weyl algebra, `PolynomialOperator`), or rational in $s$ (Ore's ring $k[\partial]$ with $k=\mathbb C(s)$, the ring
+of the sources). The order $n$ is finite, so the solutions form a space $V$ of dimension $n$: every record the law creates is a superposition of $n$ of them.
+The letters of the algebra are the elements of degree one in $p$ (the vector fields $v(s)p$), the laws are the elements of higher degree, and both live in
+the same ring: this is the one structure under everything that follows.
+
+### 0.2 Polynomial or rational coefficients: the same functions, two rings
+
+Rational coefficients create no new function: a law with rational coefficients, multiplied on the left by the common denominator $q(s)$ of its
+coefficients, becomes a law $qL$ with polynomial coefficients and the same solutions (wherever $q\neq0$). Worked (check): $p-\frac1{s+c}$ and
+$(s+c)p-1$ both annihilate $s+c$. So the class of functions is fixed by the polynomial ring; what the rational ring adds is **division**: in $k[\partial]$ one
+can divide on the right and on the left with a remainder (Ore Thm. 6), every left ideal is principal (Cor. 2.3), and the factors of a law live there
+— the factor $p-f'/f$ of $y''=0$ has the rational coefficient $1/(s+c)$, not a polynomial one. The Weyl algebra has no division (one cannot divide $p^2$
+by $sp-1$ inside it) but has *pseudo-division*: multiply the law by a power of the leading coefficient of the divisor first, and quotient and remainder
+stay polynomial (check: $s^2p^2=(sp)(sp-1)+0$). So the paper's position stands as the user put it: the law is polynomial in $s$ and $p$; the ring in
+which it is divided and factored is the rational one, and the code divides by pseudo-division or by carrying a denominator.
+
+### 0.3 The functions a law creates, and the three ways out
+
+With polynomial (or rational) coefficients and finite order, the functions the laws create are exactly the **D-finite** (holonomic) functions
+(Stanley Def. 1.1, Thm. 1.2; §7): the algebraic functions, $e^s$, $\sin s$, $\log(1+s)$, Bessel, Airy, the hypergeometric functions, the orthogonal
+polynomials; closed under sum, product, derivative, integral, Hadamard product and algebraic change of variable; with singularities only at the zeros
+of the leading coefficient $a_n(s)$ (and at $\infty$). Outside the class: $\sec s$, $\tan s$, $\tanh s$, $\mathrm{sech}^2s$ (infinitely many poles),
+$e^{e^s}$, $\Gamma(s)$, the generating function of the partitions. The three ways out the user listed, and what each costs:
+
+- (a) *A nonlinear law* (terms in $F$, $F'$, …): the superposition of solutions is lost, with it the solution space $V$, the group acting on it (§2) and
+  the factorisation (§3); the Lie algebra of the letters survives (point symmetries exist for nonlinear laws, Olver Ch. 2), the Galois side does not.
+- (b) and (c) are one way: *coefficients that are not rational in $s$* (a series in $s$, or transcendental functions of $s$). Less is lost than the
+  user feared: Ore's ring is defined over **any** differential field $k$, so with $k$ the meromorphic functions one still has division, GCRD and LCLM,
+  the factorisation, and the whole Picard–Vessiot theory (the book assumes only that $k$ has an algebraically closed field of constants, Ch. 1). What is
+  lost is *finiteness*: the law is no longer a finite table of numbers (no closure of the class under the finite operations of §7, no algorithms, which
+  all need $\mathbb C(s)$), and the solutions are no longer D-finite in $s$.
+
+The user's conclusion (his point 3) holds in this form: with polynomial coefficients, raising the degree in $s$ places the singularities of the created
+functions where the data need them (the zeros of $a_n$), so that on a bounded interval any continuous function is approximated (the polynomials are
+already in the class), while every holonomic function is created *exactly*, and the ring, the group and the factorisation are kept throughout. The
+class is a statement about the chart: the record $\mathrm{sech}^2\kappa s$ of the 1D game is outside it in $s$ and inside it in $t=\tanh\kappa s$ (§7),
+and the flows of the letters keep the class only when they are algebraic changes of coordinate (Stanley Thm. 2.7): the shift, the dilation and the
+Möbius flows are (check, $v=1,s,s^2,s^3,s(s-1)$), the flow of a general polynomial field $v(s)p$ with simple roots $r_i$ is
+$\prod_i(s-r_i)^{1/v'(r_i)}=Ce^t$, algebraic only when the exponents are commensurable.
+
+### 0.4 A remark on networks (facts only)
+
+A network represents exactly a different set: with rectified units the continuous piecewise-linear functions, with $\tanh$ units nested compositions
+of $\tanh$ and affine maps, neither of which is D-finite ($\tanh$ has infinitely many poles), and neither of which contains Bessel or Airy; both sets
+and ours are dense in the continuous functions on a bounded interval (their universal approximation theorems, our Weierstrass). So neither class
+contains the other, and the honest statement for the paper is not "larger" but *structured*: the laws form a ring with division, their solutions a
+space with a group, and the factorisation of a law is the decomposition of what it creates; a nested nonlinearity has no such structure to read. The
+paper states these facts and leaves the comparison of approximation rates to a test.
+
+### 0.5 Where the nonlinearity lives
+
+The law stays linear in $F$ throughout the theory; the nonlinearity of the game is in its *coefficients*. In the 1D game the record $\ell(s)$ is the
+coefficient of the law $p^2-\ell(s)$ (the potential), the solutions $F$ of that law are the modes the step operator acts on, and the game — the
+condition that the law be reflectionless, KdV — is a nonlinear equation on $\ell$, not on $F$. This is how a linear ring creates a record that is not
+in its own class in $s$ (0.3): the record is not a solution, it is a coefficient, selected by a condition on the group of its law (§3).
+
+### 0.6 From several coordinates to one (the book's Appendix D, read 12-25)
+
+In $N$ coordinates the ring is $k[\partial_1,\dots,\partial_N]$ with commuting $\partial_i$ (Def. D.2), and two things change. A left ideal is no longer
+generated by one element, so "the law" is an ideal, a *system*; and a single operator has an infinite-dimensional solution space (the ideal generated
+by $\partial_1$ alone, Def. D.4; our Helmholtz law of the plane, with all its plane waves). The Picard–Vessiot theory, with every result of Ch. 1 and
+Ch. 2 (the group, the correspondence, the torsor, Liouvillian solutions, the tannakian equivalence, reducibility), holds for the systems of **finite
+rank**: $\partial_iu=A_iu$ with the **integrability conditions** $\partial_iA_j+A_iA_j=\partial_jA_i+A_jA_i$ (D.4), the zero-curvature condition of a flat
+connection (Def. D.7, D.10; Sec. D.2 items 1–6). The holonomic rank of the Weyl-algebra ideal is the rank of the ideal over $\mathbb C(z)$ (Remark D.6.3).
+
+This is the mathematics of the user's idea. A law of the plane becomes a finite-rank system once the eigen-equations of a **commuting set of letters**
+are added to it: the Helmholtz law with $p_y=ik_y$ is the 1D sine law in $x$ with $k_x^2=\kappa^2-k_y^2$ (rank 2); with $p_\theta=im$ it is Bessel's law in $r$
+(rank 2) (check). Commuting letters can be straightened *together* (Olver Ch. 1, the flow box for a commuting set), so the game along each is 1D in the
+common chart, and all of the 1D theory applies to it; the integrability condition is the statement that the letters commute. What is **not** 1D is
+kept in two places: the Casimir relation among the separation constants ($k_x^2+k_y^2=\kappa^2$: the law ties the 1D games), and the letters that do
+not commute with the chosen set (the turn against the shifts), which change the chart and with it the 1D laws and their groups — the shifts' 1D laws
+are sine laws (completely reducible, a torus), the turn's radial law is Bessel's ($SL_2$ for integer $m$, Kovacic's example). So "forget $N$D, work in
+1D" is right along one commuting set at a time; the algebra of the letters is the record of how the 1D games of different sets are glued (the structure
+constants, the Casimir), and that is what `Algebra` holds. (The separable charts of a law are classified by its commuting pairs of symmetry operators —
+Miller 1977, *Symmetry and Separation of Variables*, NOT READ, to cite if used.)
+
+### 0.7 The cast, and the dictionary
+
+Two laws are carried through every point, at the two ends of what a law can be: **the sine law** $L=p^2+1$ ($y''+y=0$, solutions $e^{\pm is}$: constant
+coefficients, the 1D Helmholtz law of the paper with $\kappa=1$, the one the shift $p$ leaves invariant) and **the Airy law** $L=p^2-s$ ($y''=sy$,
+solutions $\mathrm{Ai},\mathrm{Bi}$: the simplest law whose solutions cannot be written in closed form, with no continuous symmetry in the chart $s$).
+Side examples: $y'=y$, $y'=\frac\alpha sy$, $y''=0$, $y'=y/s$, $y''+y'/s=0$.
 
 | in the sources | here | the physical picture |
 |---|---|---|
 | $k[\partial]$, Ore's ring | the laws and letters of `PolynomialOperator` in 1D | the operators of a quantum mechanics with $[p,s]=1$ |
 | a law $L$, $Ly=0$, order $n$ | the law | an equation of motion of order $n$ |
-| the solution space $V$, $\dim V=n$ | the concepts the law allows | the state space of the motion |
+| the solution space $V$, $\dim V=n$ | the functions the law creates | the state space of the motion |
 | a right factor $R$ of $L$, $L=QR$ | a solution (order 1) or a family of solutions (order $d$) | a sub-motion closed in itself |
 | the Picard–Vessiot field | the field of the coefficients with the solutions adjoined | the observables built from the solutions |
 | the Galois group $G$ of $L$ | the group of the superpositions of 11.1(c) | the transformations of the states that no observable with known coefficients can see (a gauge freedom) |
 | $Y'=AY$, $A\in\mathfrak g(k)$ | the law written from the letters | a gauge potential with values in the Lie algebra |
-| monodromy, Stokes matrices | — | the phase picked up around a singular point (Aharonov–Bohm, Berry); the jump between sectors at an irregular point |
+| an integrable system (D.4) | the law with a commuting set of letters | a flat connection; the 1D games along the set |
+| monodromy, Stokes matrices | — | the phase picked up around a singular point; the jump between sectors at an irregular point |
 | the point symmetries of $L$ (Olver) | `Algebra::symmetries()`, `from_law()` | the motions of the coordinate that leave the law invariant |
 
-The two algebras of the title are the last two rows: the point symmetries act on the coordinate $s$, the Galois group acts on the solutions. The
-primer's end (§6) says how they are related and which one the game needs where.
+The two algebras of the title are the last two rows but one: the point symmetries act on the coordinate, the Galois group on the solutions; §6 says
+how they are related and which one the game needs where.
+
+### Questions recorded under §0
 
 **Question (user, 12-22).** Reading §0–§1: Lie is already off the root; the peeling off, like Michelangelo's, is earlier in the root; this theory
 should give the fitting from first principles; a factorisation with constant coefficients looks like imposing the weights of a network, and this
@@ -64,19 +145,34 @@ discussion of the paper, with sources read before it is cited. The master equati
 law determine each other through the connection, up to the frame); the strong form, one equation from which every algebra of concepts comes, is
 open, and §8 lists what has to be built before it can be tested.
 
+**Questions (user, 12-25), after studying the material.** (1) The basic proposition is creating $F$ from $L(p,s)F=0$; the sources use rational $s$,
+which does not enlarge the space of functions but gives flexibility in the factors: clarify. (2) The space is the D-finite functions; the ways to add
+the others — a nonlinear $L$, an infinite series in $s$, transcendental coefficients — and what each loses. (3) With polynomial coefficients of high
+enough degree we approximate any function (as many poles as needed) while keeping the algebra: the best of both worlds; what networks represent, and
+whether our base is as large as theirs. (4) Factorisation: the factors $p-a(s)$ from a Riccati equation, two types of irreducible factors, $p^2+1$
+and $p^2-s$; which theorems of the factorisation theory are worth keeping. (5) 1D versus $N$D: every letter is a shift in its own chart, so the game can
+be played in 1D letter by letter once the law says how many letters there are; is this sound, and what is lost?
+
+**Answers.** (1) is 0.2; (2) is 0.3, with one correction: the series and the transcendental coefficients are one way out, and they lose finiteness, not
+the algebra. (3) is 0.3–0.4: the approximation claim holds (density, with the degree in $s$ placing the singularities), the exact class is the holonomic
+one, and the comparison with networks is "a different exact set, both dense, ours with a structure to read", not "larger". (4) is §1, with one
+correction: $p^2+1$ is not irreducible, it is completely reducible, $(p+i)(p-i)$; the irreducible factors are of order one (a rational solution of the
+Riccati equation) or of higher order with no invariant subspace (Airy); the theorems to keep are listed at the end of §1. (5) is 0.6: sound along one
+commuting set of letters at a time, by Appendix D of the book and the straightening of commuting fields; what is not 1D is the Casimir tying the
+separation constants and the non-commuting letters changing the chart, i.e. the algebra itself.
+
 ## 1. The ring of the law: division and factorisation
 
 **Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one
 letter $p$ with coefficients that are functions of $s$, multiplied with the rule $pa=ap+a'$ (the Leibniz rule, $[p,a]=a'$), form such a ring: it is the
-algebra of the differential operators, Ore's "non-commutative polynomials", $k[\partial]$ in the book. Our `PolynomialOperator` holds the same ring with
-polynomial coefficients in $s$ (the Weyl algebra $A_1$); to *divide* one needs rational coefficients, $k=\mathbb C(s)$, which is why the sources work there.
-What survives from ordinary polynomials: the *degree* (the order in $p$) of a product is the sum of the degrees; one can **divide with remainder on the
-right**: for $L$ and $R$ of orders $n\ge m$ there are unique $Q$ and $\mathrm{rem}$ with
+algebra of the differential operators, Ore's "non-commutative polynomials", $k[\partial]$ in the book, the Weyl algebra of `PolynomialOperator` when the
+coefficients are polynomial (0.2). What survives from ordinary polynomials: the *degree* (the order in $p$) of a product is the sum of the degrees; one
+can **divide with remainder on the right**: for $L$ and $R$ of orders $n\ge m$ there are unique $Q$ and $\mathrm{rem}$ with
 $$L=Q\,R+\mathrm{rem},\qquad \mathrm{order}(\mathrm{rem})<m,$$
 (Ore Thm. 6, Lemma 2.1; also on the left in the differential case); Euclid's algorithm then gives a greatest common right divisor (Ore's *cross-cut*) and
 a least common left multiple (Ore's *union*), and the degrees add up, $\deg A+\deg B=\deg\mathrm{LCLM}+\deg\mathrm{GCRD}$ (Ore (24)). What does not
 survive: a product can be factored in several ways, and the factors are not even determined as elements, only up to a *similarity* (Ore's transform,
-§1, below). The non-commutativity is the whole content: $pa\neq ap$ is $[p,s]=1$, the canonical commutator of quantum mechanics with $\hbar=1$ and
+below). The non-commutativity is the whole content: $pa\neq ap$ is $[p,s]=1$, the canonical commutator of quantum mechanics with $\hbar=1$ and
 $p=\partial_s$ (no $-i$; the $i$ is a matter of convention, our letters are real vector fields).
 
 **Why division matters: a right factor of order one is a solution.** Divide $L$ by $p-u$ with $u$ a function:
@@ -90,6 +186,20 @@ the remainder is a differential polynomial in $u$, the *Riccati equation* of the
 - free law: $p^2=(p+\tfrac{f'}{f})(p-\tfrac{f'}{f})$ for every $f=s+c$ (check), and also $p\cdot p$ ($f=1$): **infinitely many factorisations**, one for
   each solution $f$ of $y''=0$, each right factor $p-f'/f$ *being* the solution $f$ written as an operator (Ore p. 495; the book p. 58).
 
+**What a factor of order one can be** (the book, (4.3), Prop. 4.9). A rational solution of the Riccati equation has the form
+$$u=\frac{P'}{P}+Q+\frac{R}{S},$$
+with $P$ a polynomial whose zeros are at regular points of the law (simple poles of $u$ with positive integer residue: $e^{\int u}$ has a zero there), $S$
+a polynomial whose zeros are the singular points of the law, and $Q$ a polynomial (the behaviour at $\infty$): a factor is a logarithmic derivative plus a
+rational function supported at the singular points. This is the shape a "peeled" solution can have, and the shape a fit of a factor should assume.
+
+**Three kinds of second-order laws** (Thm. 4.29; Kovacic). Over $\mathbb C(s)$ a law of order two with $G\subset SL_2$ is of exactly one of three kinds:
+*reducible*, with a right factor of order one, a rational solution $u$ of its Riccati equation, a group inside the triangular matrices (Kovacic's
+case 1; the sine law, with two such factors and a diagonal group); *irreducible with a Liouvillian solution*, no factor over $\mathbb C(s)$ but a solution
+$u$ of the Riccati equation algebraic of degree $2,4,6,12$, the group dihedral or finite (cases 2 and 3; the solutions are in closed form after an
+algebraic extension of the coefficients); *irreducible with no Liouvillian solution*, $G=SL_2$ (case 4; the Airy law). So "$p^2+1$ and $p^2-s$" are
+not two kinds of irreducible factor: the sine law is completely reducible, $(p+i)(p-i)$, and the irreducible factors of any law are of order one (a
+peeled solution) or of order $\ge2$ with no invariant subspace (§3).
+
 **Factorisation in general (Ore Ch. II; Jordan–Hölder, p. 58).** Every law is a product of irreducible laws, $L=L_1L_2\cdots L_r$; any two such
 factorisations have the same length, with factors *similar* in pairs, and one goes from one to the other by interchanging neighbouring factors:
 $AB=(BA_1B^{-1})\,A_1$ when $A=BA_1B^{-1}$. Ore's **transform** $B\,A\,B^{-1}:=\mathrm{LCLM}(A,B)\,B^{-1}$ is the operator that $B$ carries $A$ to: $A$ and
@@ -99,13 +209,32 @@ $A$ (Ore Thm. 11). A law is *completely reducible* when it is the LCLM of irredu
 interchanged (Ore Thms. 2, 3); every law has a unique product of maximal completely reducible factors (Ore Thm. 7), and the sine law is completely
 reducible, $p^2+1=\mathrm{LCLM}(p-i,p+i)$, while the free law is too (LCLM of $p$ and $p-1/s$, say), and the Airy law is irreducible.
 
+**The theorems to keep** (the user's question 4), each with its use for us:
+- (a) the right division with remainder and the Riccati remainder (Ore Thm. 6; Def. 4.6): the exact test "is this function a solution of this law", the
+  residual of a fit;
+- (b) Jordan–Hölder (Ore Ch. II Thm. 1): infinitely many factorisations, the same number of irreducible factors, similar in pairs: the *content* of a
+  law is its list of irreducible factors up to similarity, not one factorisation;
+- (c) Ore's transform and similarity (Ore (29), Thms. 11, 16): the change of frame at the level of the law;
+- (d) complete reducibility = LCLM of primes = interchangeable factors (Ore Thms. 2, 3, 7): the laws whose solutions split into independent families;
+- (e) factors $\leftrightarrow$ invariant subspaces of the group, $L_W=\mathrm{wr}(y,b_1..b_t)/\mathrm{wr}(b_1..b_t)$ (Cor. 2.35; §3): the bridge from
+  the ring to the group;
+- (f) the shape of a factor of order one, (4.3): what to fit;
+- (g) the eigenring, $E(L)=\{R:\deg R<n,\ LR=SL\}$ (Prop. 2.13; §4.2.2): the computable test of reducibility, by linear algebra;
+- (h) the degree bound $I(n)$ for Liouvillian solutions (Props. 4.18–4.19; Kovacic's $1,2,4,6,12$): the finite list of closed forms a law of order two
+  can have;
+- (i) the symmetric powers $\mathrm{Sym}^m(L)$, whose solutions are the products of $m$ solutions (Prop. 4.24, 4.26): the law of a product of records;
+- (j) the adjoint $L^*$ and the exterior power $\Lambda^{n-1}$ (Ex. 2.2, 2.30): the dual law, our $\dagger$;
+- (k) the degree count $\deg A+\deg B=\deg\mathrm{LCLM}+\deg\mathrm{GCRD}$ (Ore (24)): the dimension count of common and joined solutions.
+The algorithms themselves (Beke, Kovacic, the rational-solution search of §4.1) are what the game replaces by peeling and fitting; the theorems above
+are what it keeps.
+
 **For us.** (a) This is the ring the user named on 12-20 as the root below Lie: the letters (order one in $p$) and the laws live in it, the exact
-product of `PolynomialOperator` is its product, and the operations to add are right division with remainder, GCRD and LCLM, the transform, and the
-Riccati remainder (plan §3a). (b) "The law factors into $\prod_i(p_i-\alpha_i)$" of the brainstorm is right in spirit and wrong in detail: the factors
-exist, one per solution peeled off, but they are not commuting constants $\alpha_i$; they are functions $u_i(s)$, the factorisation is not unique, and
-the factors are determined only up to Ore's similarity, which is a change of frame at the level of the law (the map between alphabets of
-`algebra.md` §4, seen from the law). (c) The reducibility of a law is a property of its *solutions*, not of its coefficients: the next point says
-which solutions.
+product of `PolynomialOperator` is its product, and the operations to add are right division with remainder (pseudo-division in the polynomial ring,
+0.2), GCRD and LCLM, the transform, and the Riccati remainder (plan §3a). (b) "The law factors into $\prod_i(p_i-\alpha_i)$" of the brainstorm is right
+in spirit and wrong in detail: the factors exist, one per solution peeled off, but they are not commuting constants $\alpha_i$; they are functions
+$u_i(s)$ of the shape (4.3), the factorisation is not unique, and the factors are determined only up to Ore's similarity, which is a change of frame at
+the level of the law (the map between alphabets of `algebra.md` §4, seen from the law). (c) The reducibility of a law is a property of its *solutions*,
+not of its coefficients: the next point says which solutions.
 
 ## 2. The group of the law: what the solutions can do that the coefficients cannot see
 
