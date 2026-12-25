@@ -480,3 +480,9 @@ each sentence. More steps, each one under control.
   dictionary; the questions recorded with answers) and §1 polished (the shape (4.3) of a factor of order one; the three kinds of second-order laws,
   correcting "$p^2+1$ irreducible"; the theorems to keep (a)–(k)). Checks added to `check_law_primer.py` (0a clearing denominators and
   pseudo-division; 0b flows of $v(s)p$; 0c Helmholtz separated in Cartesian and polar charts).
+- **12-25, 18:50 (user, 17:21).** `law_primer.md` §0 restructured at the user's request: 0.1 the proposition in $N$ coordinates (letters, Casimir with
+  a value, the ring of partial differential operators; why it pushes to 1D: infinite rank of a single law, no common straightening of non-commuting
+  letters); 0.2 the reduction in five steps (maximal commuting set, common chart, eigen-equations → integrable finite-rank system (D.4), separation
+  with the Casimir tying the parameters, the game in 1D); what stays $N$-dimensional (the algebra as kinematics, the Casimir relation, non-separable
+  records → numerics); 0.3–0.8 the 1D parts renumbered. **Agreed with the user: the theory is written in 1D; $N$ dimensions only in the algebra and
+  in numerics.**
