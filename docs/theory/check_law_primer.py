@@ -164,4 +164,30 @@ P('polar: with e^{i m theta} f(r):', sp.expand(radial), '= 0, Bessel\'s law in r
 bess = radial.subs(f(rr), sp.besselj(m, kap * rr)).doit()
 P('  J_m(kappa r) solves it:', sp.simplify(bess))
 
+P('\n== 0d. The determining system of a law: a vector-valued unknown with a system of linear laws of finite rank ==')
+# the letter X = a(x,y) p_x + b(x,y) p_y, the law L = p_x^2 + p_y^2 + kappa^2; [X, L] = c L is a linear system for (a, b, c)
+xx, yy = sp.symbols('x y')
+a = sp.Function('a')(xx, yy); b = sp.Function('b')(xx, yy); cc = sp.Function('c')(xx, yy)
+phi = sp.Function('phi')(xx, yy)
+X = lambda f: a * sp.diff(f, xx) + b * sp.diff(f, yy)
+Lap = lambda f: sp.diff(f, xx, 2) + sp.diff(f, yy, 2) + kap**2 * f
+comm = sp.expand(X(Lap(phi)) - Lap(X(phi)) - cc * Lap(phi))
+# collect the coefficients of the derivatives of phi: each must vanish
+derivs = [sp.diff(phi, xx, 2), sp.diff(phi, xx, yy), sp.diff(phi, yy, 2), sp.diff(phi, xx), sp.diff(phi, yy), phi]
+eqs = []
+rest = comm
+for dname, dv in zip(['phi_xx', 'phi_xy', 'phi_yy', 'phi_x', 'phi_y', 'phi'], derivs):
+    co = rest.coeff(dv); rest = sp.expand(rest - co * dv); eqs.append((dname, sp.simplify(co)))
+for dname, co in eqs: P('  coefficient of', dname, ':', co, '= 0')
+P('  [a linear system for the components (a, b) and the multiplier c: the vector law of the letters; with kappa != 0 the last equation forces c = 0]')
+# its polynomial solutions of degree <= 1 (the rational solutions of the system): the letters of e(2)
+A0, A1, A2, B0, B1, B2, C0 = sp.symbols('A0 A1 A2 B0 B1 B2 C0')
+sub = {a: A0 + A1 * xx + A2 * yy, b: B0 + B1 * xx + B2 * yy, cc: C0}
+conds = []
+for dname, co in eqs:
+    e = sp.expand(co.subs(sub).doit())
+    conds += sp.Poly(e, xx, yy).coeffs()
+sol = sp.solve(conds, [A0, A1, A2, B0, B1, B2, C0], dict=True)
+P('  polynomial solutions of degree <= 1:', sol, ' -> a free (shift p_x), b free (shift p_y), a = -gamma y, b = gamma x (the turn J): 3 letters, e(2); c = 0')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

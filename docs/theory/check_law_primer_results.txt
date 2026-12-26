@@ -43,3 +43,13 @@ general v with simple roots r_i: int ds/v = sum_i ln(s - r_i)/v'(r_i) = t, i.e. 
 Cartesian: (Delta + kappa^2) e^{i(kx x + ky y)} = -k_x**2 - k_y**2 + kappa**2 * e^{...}: zero iff kx^2 + ky^2 = kappa^2 (the Casimir ties the two 1D sine laws)
 polar: with e^{i m theta} f(r): kappa**2*f(r) - m**2*f(r)/r**2 + Derivative(f(r), (r, 2)) + Derivative(f(r), r)/r = 0, Bessel's law in r with m as parameter;
   J_m(kappa r) solves it: 0
+
+== 0d. The determining system of a law: a vector-valued unknown with a system of linear laws of finite rank ==
+  coefficient of phi_xx : -c(x, y) - 2*Derivative(a(x, y), x) = 0
+  coefficient of phi_xy : -2*Derivative(a(x, y), y) - 2*Derivative(b(x, y), x) = 0
+  coefficient of phi_yy : -c(x, y) - 2*Derivative(b(x, y), y) = 0
+  coefficient of phi_x : -Derivative(a(x, y), (x, 2)) - Derivative(a(x, y), (y, 2)) = 0
+  coefficient of phi_y : -Derivative(b(x, y), (x, 2)) - Derivative(b(x, y), (y, 2)) = 0
+  coefficient of phi : -kappa**2*c(x, y) = 0
+  [a linear system for the components (a, b) and the multiplier c: the vector law of the letters; with kappa != 0 the last equation forces c = 0]
+  polynomial solutions of degree <= 1: [{A1: 0, A2: -B1, B2: 0, C0: 0}]  -> a free (shift p_x), b free (shift p_y), a = -gamma y, b = gamma x (the turn J): 3 letters, e(2); c = 0

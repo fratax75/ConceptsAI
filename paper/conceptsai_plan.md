@@ -486,3 +486,9 @@ each sentence. More steps, each one under control.
   with the Casimir tying the parameters, the game in 1D); what stays $N$-dimensional (the algebra as kinematics, the Casimir relation, non-separable
   records → numerics); 0.3–0.8 the 1D parts renumbered. **Agreed with the user: the theory is written in 1D; $N$ dimensions only in the algebra and
   in numerics.**
+- **12-27, 09:20 (user, 12-26, 21:46).** The user's remark: in $N$D the object built is a transformer $\mathbf x\mapsto\mathbf x'$, so the primary
+  unknown is a vector-valued flow fixed by a vector law. `law_primer.md` 0.1–0.2 rewritten: the transformer's generator is the vector field, its
+  vector law is the determining system $[\mathbf v\cdot\mathbf p,L]=cL$ (linear, finite rank, Killing bound; the letters as solutions; App. D /
+  Kolchin applies; `from_law` solves its rational solutions), the scalar law is the Casimir (infinite rank, from the stream); the reduction now in
+  five steps from the scalar law to the vector law to the letters to the straightened chart to the 1D game. Check 0d added (the determining system
+  of Helmholtz written out by sympy: conformal Killing + harmonic components, $c=0$, three letters of degree $\le1$).
