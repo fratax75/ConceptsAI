@@ -41,6 +41,14 @@ are the same letters in two pictures (the kicked map and the step $S$ of 3.1 are
 side, where the letters compose linearly, and read on the point side, where the records move. Choosing a basis of functions — matrices, as networks
 do — fixes a representation and loses the analytic core; it is done last, in numerics (`implementation`).
 
+**Working statement (user, 12-27; no theorem, the position of the paper until the pure game is complete).** The problem is not the networks' one
+of mapping many records to one label (all the letters A to one class); it is to find the **held record**: the same record, always, in the set,
+which the transformer $e^{s(t)Q_{\rm tot}}$ moves along its orbit and the game aligns to the data each time; there is no label known in advance,
+and whatever labels appear come from the analysis. In this problem a *mixture* of pure states is identified by a probability density of the record
+being a superposition of pure states, and a reduction of dimension, if ever necessary — from the infinite space of the record $\mathbf x$ (or
+$\mathbf z$ in the paper) to a finite open domain — can only be made by a probability density, never by a transformation (the early formulation
+had it the other way). To be implemented after the pure-state game, not before.
+
 ### 0.2 The algebra of letters
 
 The generator is expanded into **letters**: a finite set $Q_1,\dots,Q_k$ of vector fields, each a basic concept, closed under the commutator,
@@ -70,6 +78,41 @@ is certain is that it is a combination of letters, and the organisation is left 
 - **The rules of the stream** (`from_rule`): letters read directly from the transformations the stream shows, their commutators closed into an
   algebra, and the law as the Casimir of that algebra. The two routes meet in the law: the algebra determines its Casimir, the Casimir its algebra
   (§4–§5, the weak master equation).
+
+**Casimirs, values and languages (the user's questions of 12-27, answered here).**
+
+(i) *One letter, several values.* The laws of a single letter — the shift $p$, an abelian algebra, every element of which is a Casimir — are the
+polynomials in $p$ with constant coefficients, and their values are the **spectrum** of the letter: the modes $e^{\pm i\kappa s}$ of $p^2+\kappa^2$,
+and the harmonic analysis of a density along the letter is the spectral theory of its Casimirs (the Fourier transform for the shift, the Fourier
+series for the turn, the Mellin transform for the dilation). A superposition of harmonics of different values $\kappa_1,\dots,\kappa_n$ is annihilated
+not by one Casimir at one value but by their **LCLM**, Ore's union, $\prod_k(p^2+\kappa_k^2)$ (constant coefficients commute, so the union is the
+product; order $2n$, completely reducible, group a torus): check 0e, $(p^2+1)(p^2+4)$ annihilates $e^{is}+3e^{2is}$ and each factor divides it on the
+right. One value can be scaled to $1$ by $s\to\kappa s$; the *ratios* of several values cannot, they are the content. On the point side the repeated
+letter collapses, $e^{s_1p}e^{s_2p}=e^{(s_1+s_2)p}$: the frame of an abelian algebra is one parameter per letter, and the values $\kappa_k$ are not
+frame parameters but the labels of the modes. So the user's picture is right with that correction: the fields of physics and engineering are
+represented along one letter by the spectrum of its Casimirs, and the law of a superposition is the union of the laws of its parts (the degree count
+of Ore (24): the order of the union is the sum of the orders when the laws share no solution).
+
+(ii) *Several Casimirs of one algebra.* The Casimirs of an algebra are polynomials in its **letters** (elements of its enveloping algebra: $p^2$
+and $\mathbf p\cdot\mathbf J$ for $e(3)$), so they share one set of letters; more Casimirs do not give more letters, they give more **labels** of the
+representation that the law fixes (a mass and a helicity, a Casimir value for each; `algebra.md` §6, the rank), i.e. more parameters the game fits.
+*Different algebras* (different structure constants: $e(2)$, $so(3)$, $sl(2,\mathbb R)$ for the plane, the sphere, the half plane) have different
+letters, different Casimirs, different laws and different families of modes (plane waves, spherical harmonics, …): these are the different
+**languages**, each with its laws, each dense for approximation, each exact for its own flows. The remark that this is why there are many
+languages, each able to fit the game with its own laws, is recorded as the user's conjecture.
+
+(iii) *Mixing algebras, and the best expansion.* Letters of several algebras can be combined: the expansion of 0.2 then lives in the algebra
+**generated** by their union under the commutator (the closure, `Algebra::close()`), which can be much larger than the parts (the shifts, the turn
+and the dilation of the plane close on $4$ letters; adding the inversions gives the conformal algebra, finite in $N\ge3$ and infinite in the plane:
+to cite if used). The analogue of choosing the basis with the fewest terms is to choose, **in a fixed chart and up to a fixed degree**, the algebra
+with the fewest letters that contains the flow: any single flow is one letter in its own chart (11.1(a)), so the count has meaning only with the
+chart and the degree fixed; the Galois form of the same criterion is Prop. 1.31 (§4), the minimal algebra in which the law can be written. The
+growth the user describes — minimise the Casimirs, add letters, the same algebra used more and more — is `concepts_algebra_skills_memory_game.md`
+§7: the best complete set is a basis adapted to the chain of subalgebras, the abelian part first, then what acts on it, which is also the order in
+which a learner can find the letters from the records. Ideas to develop in the code, later: a *dictionary* of letters (the polynomial vector fields
+of degree $\le d$ in the chart, grouped by the algebras they close into); a *sparse fit* of $Q_{\rm tot}$ in the dictionary (fewest letters for a
+given residual of the game); a *growth rule* (add a letter when the game fails, close, recompute the Casimirs); and the test, approximation error
+against number of letters on known flows, which decides whether an expansion better than the adapted basis exists.
 
 ### 0.3 From $N$ coordinates to one
 
@@ -265,6 +308,21 @@ otherwise (the Möbius flow leaves the line, check 0b); the point and operator p
 after straightening, the frame parameter of a letter is the coordinate along it, so the one symbol $s$ serves. The expansion into letters is the
 canonical coordinates of the second kind, exact when $Q_{\rm tot}$ is in the algebra, with BCH the converse. On the chat: a few more iterations here
 until §0 is settled, then a new chat for §1 onwards, starting from the primer as it stands in the repository.
+
+**Questions (user, 12-27, second round on §0).** (1) The dimension statement is a working statement: the problem is to find the held record
+moved along its orbit, no labels; mixtures as a probability density of superposition of pure states; reduction only by a density, never by a
+transformation; to implement after the pure game. (2) Reversibility: clear. (3) The algebra of letters: (i) a superposition of letters from the same
+Casimir at different values is the same law with $c=1$ and different scalings of $s$ — a Fourier representation, enough for the fields of physics
+and engineering; (ii) more Casimirs of one algebra, more sets of letters? different families of functions, like different languages? (iii) mixing
+algebras; the expansion with the fewest letters; the growth by minimising Casimirs and adding letters (memory note §7); can we devise a better
+expansion and automatise it?
+
+**Answers.** (1) Recorded in 0.1 as the working statement. (3) In 0.2, "Casimirs, values and languages": (i) right with one correction — one value
+scales to $1$, several do not, and the law of a superposition is the LCLM of the laws, not one law at one value (check 0e); the values are the
+spectrum of the letter, the frame of an abelian letter is one parameter; (ii) the Casimirs share the letters, more Casimirs are more labels, not
+more letters; different *algebras* are the different languages (recorded as the user's conjecture); (iii) mixing is the closure of the union; the
+fewest letters has meaning in a fixed chart and degree, the Galois form is Prop. 1.31; the adapted basis of the memory note; four ideas for the
+code listed there.
 
 ## 1. The ring of the law: division and factorisation
 

@@ -499,3 +499,8 @@ each sentence. More steps, each one under control.
   in letters = canonical coordinates of the second kind, BCH; the law as Casimir; the vector law = determining system with check 0d; `from_rule`),
   0.3 the reduction to one coordinate (the frame parameter = the coordinate along the letter), 0.4–0.9 the 1D parts. "Frame" now only in the
   paper's sense; the book's change of basis called a gauge in §4. Agreed: a few more iterations on §0 here, then a new chat for §1 onwards.
+- **12-27, 16:10 (user, 14:38).** Second round on §0: the working statement on the held record and mixtures (0.1); "Casimirs, values and languages"
+  in 0.2: one letter several values = the spectrum, the law of a superposition is the LCLM (check 0e), one value scales, ratios do not; Casimirs
+  share the letters, more Casimirs = more labels; different algebras = languages (user's conjecture); mixing = closure; fewest letters in a fixed
+  chart and degree, Prop. 1.31 as the Galois form; memory note §7; four ideas for the code (dictionary of letters, sparse fit, growth rule, the
+  error-vs-letters test). Questions recorded.

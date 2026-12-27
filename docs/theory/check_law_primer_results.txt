@@ -53,3 +53,8 @@ polar: with e^{i m theta} f(r): kappa**2*f(r) - m**2*f(r)/r**2 + Derivative(f(r)
   coefficient of phi : -kappa**2*c(x, y) = 0
   [a linear system for the components (a, b) and the multiplier c: the vector law of the letters; with kappa != 0 the last equation forces c = 0]
   polynomial solutions of degree <= 1: [{A1: 0, A2: -B1, B2: 0, C0: 0}]  -> a free (shift p_x), b free (shift p_y), a = -gamma y, b = gamma x (the turn J): 3 letters, e(2); c = 0
+
+== 0e. One letter, several values: the law of a superposition is the LCLM of the laws (Ore's union) ==
+(p^2+1)(p^2+4) = (4) d^0 + (5) d^2 + (1) d^4 ;  applied to e^{is} + 3 e^{2is}: 0  [constant coefficients commute: the LCLM is the product, order 2+2, GCRD = 1]
+  right division by p^2+1: remainder 0 ; by p^2+4: 0
+  the scaling s -> 2 s maps p^2 + 4 to 4 (p^2 + 1): one value can be scaled to 1, the ratio of two values cannot

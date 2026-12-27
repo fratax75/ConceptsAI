@@ -190,4 +190,14 @@ for dname, co in eqs:
 sol = sp.solve(conds, [A0, A1, A2, B0, B1, B2, C0], dict=True)
 P('  polynomial solutions of degree <= 1:', sol, ' -> a free (shift p_x), b free (shift p_y), a = -gamma y, b = gamma x (the turn J): 3 letters, e(2); c = 0')
 
+P('\n== 0e. One letter, several values: the law of a superposition is the LCLM of the laws (Ore\'s union) ==')
+L1 = [sp.S(1), sp.S(0), sp.S(1)]            # p^2 + 1
+L2 = [sp.S(4), sp.S(0), sp.S(1)]            # p^2 + 4
+L12 = mul(L1, L2)
+yy = sp.exp(I * s) + 3 * sp.exp(2 * I * s)
+app = sum(c * sp.diff(yy, s, k) for k, c in enumerate(L12))
+P('(p^2+1)(p^2+4) =', show(L12), ';  applied to e^{is} + 3 e^{2is}:', sp.simplify(app), ' [constant coefficients commute: the LCLM is the product, order 2+2, GCRD = 1]')
+Q, rem = divide_right(L12, L1); P('  right division by p^2+1: remainder', show(rem), '; by p^2+4:', show(divide_right(L12, L2)[1]))
+P('  the scaling s -> 2 s maps p^2 + 4 to 4 (p^2 + 1): one value can be scaled to 1, the ratio of two values cannot')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')
