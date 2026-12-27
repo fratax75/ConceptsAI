@@ -58,3 +58,8 @@ polar: with e^{i m theta} f(r): kappa**2*f(r) - m**2*f(r)/r**2 + Derivative(f(r)
 (p^2+1)(p^2+4) = (4) d^0 + (5) d^2 + (1) d^4 ;  applied to e^{is} + 3 e^{2is}: 0  [constant coefficients commute: the LCLM is the product, order 2+2, GCRD = 1]
   right division by p^2+1: remainder 0 ; by p^2+4: 0
   the scaling s -> 2 s maps p^2 + 4 to 4 (p^2 + 1): one value can be scaled to 1, the ratio of two values cannot
+
+== 0f. The orbit of a one-parameter group is a curve with constant invariants: a screw motion of E(3) traces a helix ==
+curvature 1/(c**2 + 1)  torsion c/(c**2 + 1)  [both constant along the orbit; the arc length is proportional to the frame parameter s]
+the record cos s + 3 cos 2s (four modes, the law (p^2+1)(p^2+4)) sampled at step h: a constant-coefficient law annihilating the samples is linear prediction (Prony):
+  roots of the recurrence e^{i kappa h} ->  kappa = [-2. -1.  1.  2.]  [the values +-1, +-2 of the law, recovered from 12 samples]

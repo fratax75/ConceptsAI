@@ -200,4 +200,21 @@ P('(p^2+1)(p^2+4) =', show(L12), ';  applied to e^{is} + 3 e^{2is}:', sp.simplif
 Q, rem = divide_right(L12, L1); P('  right division by p^2+1: remainder', show(rem), '; by p^2+4:', show(divide_right(L12, L2)[1]))
 P('  the scaling s -> 2 s maps p^2 + 4 to 4 (p^2 + 1): one value can be scaled to 1, the ratio of two values cannot')
 
+P('\n== 0f. The orbit of a one-parameter group is a curve with constant invariants: a screw motion of E(3) traces a helix ==')
+cz, sr = sp.symbols('c s_r', positive=True)
+r = sp.Matrix([sp.cos(sr), sp.sin(sr), cz * sr])        # e^{s(J_z + c p_z)} applied to (1,0,0), s real
+r1, r2, r3 = r.diff(sr), r.diff(sr, 2), r.diff(sr, 3)
+curv = sp.simplify(sp.sqrt(sp.simplify(r1.cross(r2).dot(r1.cross(r2)))) / sp.sqrt(sp.simplify(r1.dot(r1)))**3)
+tors = sp.simplify(r1.cross(r2).dot(r3) / sp.simplify(r1.cross(r2).dot(r1.cross(r2))))
+P('curvature', curv, ' torsion', tors, ' [both constant along the orbit; the arc length is proportional to the frame parameter s]')
+P('the record cos s + 3 cos 2s (four modes, the law (p^2+1)(p^2+4)) sampled at step h: a constant-coefficient law annihilating the samples is linear prediction (Prony):')
+import numpy as np
+h = 0.3
+samples = [float((sp.cos(s) + 3 * sp.cos(2 * s)).subs(s, k * h).evalf()) for k in range(12)]
+H = np.array([[samples[i + j] for j in range(4)] for i in range(8)])
+rhs = np.array([samples[i + 4] for i in range(8)])
+coef, *_ = np.linalg.lstsq(H, rhs, rcond=None)
+roots = np.roots(np.r_[1, -coef[::-1]])
+P('  roots of the recurrence e^{i kappa h} ->  kappa =', np.round(np.sort(np.angle(roots) / h), 6), ' [the values +-1, +-2 of the law, recovered from 12 samples]')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

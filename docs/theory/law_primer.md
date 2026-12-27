@@ -114,6 +114,36 @@ of degree $\le d$ in the chart, grouped by the algebras they close into); a *spa
 given residual of the game); a *growth rule* (add a letter when the game fails, close, recompute the Casimirs); and the test, approximation error
 against number of letters on known flows, which decides whether an expansion better than the adapted basis exists.
 
+(iv) *The game and the law, on the example* (the user's reading of 12-27, made exact). To learn the record $F=\cos s+3\cos2s$ with the shift: the
+game uses one letter, $e^{s(t)p}$, and fits the frame $s(t)$ so that $e^{-s(t)p}$ brings each datum back to the **held record** $F(x_0)$ — the game
+moves, and only moves. What makes the held record learnable from finitely many numbers is the **law**, $(p^2+1)(p^2+4)F=0$: it says that $F$ lies in
+a space of dimension four, so that one datum fixes it. The law is not implemented by the game; it is found once, from the stream (Eq. 1 of the
+paper, the law of least oscillation), and finding a constant-coefficient law that annihilates the samples *is* the spectral analysis, done once as a
+law rather than at every step — in the constant-coefficient case it is linear prediction, Prony's method (check 0f: the values $\pm1,\pm2$
+recovered from twelve samples; Prony 1795, NOT READ, to cite if used). So: the law holds the family and its spectrum, the game holds the position
+on the orbit; the two together are the learner, and the spectral analysis has not disappeared, it has become the law. The reading "the letters
+only move, like toys into a moulded shape" is right: in its own chart every letter is an additive move, and the differences between the kinds
+(shift, turn, dilation) are seen in the topology of the orbit (the line, the circle, the half line with its fixed point: `algebra.md` §11.1(d), the
+two topologies of 3.1) and in the commutators with the other letters (`algebra_primer.md` §6), not in the move itself.
+
+(v) *Curves, orbits, and what an algebra holds* (the user's second reading, with two distinctions). The flow of one letter traces a **curve** in the
+space of records, the orbit $e^{sQ}\mathbf x_0$, and its straightened coordinate is the arc length along it: the orbit of a one-parameter group is a
+curve all of whose differential invariants are constant (for the Euclidean group of space, a helix: check 0f, curvature $1/(1+c^2)$ and torsion
+$c/(1+c^2)$ along the orbit of $J_z+cp_z$, the Frenet–Serret frame moving with the letter; the general statement is Olver's, Ch. 2–3, on invariants
+along orbits, to cite after reading). A word with $k$ parameters traces a $k$-dimensional orbit, of dimension at most the number of letters that
+move the record (the letters minus the stabiliser). Two numbers must then be kept apart. The **Casimir values** (as many as the rank $K$) label the
+*family*, the representation the law fixes; the eigenvalues of a **maximal commuting set** of letters label the *modes* within the family (for
+$e(3)$: $\kappa^2$ and the helicity for the family, $k_x,k_y,k_z$ with $k^2=\kappa^2$ for the modes). So "several Casimirs originate the modes" is to be
+read as "several Casimirs label the family, and the commuting letters its modes", and the normal-mode picture is right with that: the modes are
+the joint eigenfunctions of the commuting letters, their evolution under the letters is trivial (a phase), and different algebras have different
+modes because they have different letters. Every algebra works with the same game — along a letter the game is the 1D move of (iv) — and what
+differs between algebras is the family of records they hold exactly (plane waves against spherical harmonics) and how their 1D games are glued
+(0.3). On **capacity**: it needs a definition before a claim. Two counts are available — the dimension of the family (the modes: $2j+1$ for a
+representation of $so(3)$ with Casimir $j(j+1)$, polynomial in the labels by Weyl's dimension formula, from memory, to cite; infinite for the
+plane's $e(2)$, the plane waves of one $\kappa$ being labelled by a continuous angle) and the dimension of the orbit (at most the number of letters).
+Neither is exponential in $K\cdot D$; an exponential count in a network comes from the depth of compositions, which here would be the *length of
+words*, an open question to test, not to state. Recorded as the user's conjecture, with these two counts as what the code can measure first.
+
 ### 0.3 From $N$ coordinates to one
 
 The letters do not commute, and the straightening of 11.1(a) — every letter a shift in its own chart — holds for one letter, or for a commuting
@@ -323,6 +353,20 @@ spectrum of the letter, the frame of an abelian letter is one parameter; (ii) th
 more letters; different *algebras* are the different languages (recorded as the user's conjecture); (iii) mixing is the closure of the union; the
 fewest letters has meaning in a fixed chart and degree, the Galois form is Prop. 1.31; the adapted basis of the memory note; four ideas for the
 code listed there.
+
+**Questions (user, 12-27, third round on §0).** (1) Learning $e^{is}+3e^{2is}$: the law $(p^2+1)(p^2+4)F=0$ fixes the modes; the game uses one
+letter, the shift, and the frame $s(t)$, aligning the data to the held record; so the game implements the law, fitting the modes without spectral
+analysis, and the letters only move, the differences being the topology (additive, periodic, multiplicative). Correct? (2) Several Casimirs
+originate the modes, as in a normal-mode decomposition; the algebras create curves in several dimensions and need the Casimir values to fix the
+mode evolution; any algebra works with the same game; the 1D straightening comes from always being on a curve (Frenet–Serret); the merit of an
+algebra is also the dimension of the space of the curve and a memory capacity exponential in $K\cdot D$. Correct?
+
+**Answers.** (1) Right on the move, with one correction, (iv) of 0.2: the game does not implement the law, the law is found once from the stream
+and is the spectral analysis (Prony in the constant-coefficient case, check 0f); the game holds the position on the orbit, the law holds the family
+and its spectrum. (2) Right on curves and on "any algebra, the same game", with two distinctions, (v) of 0.2: Casimir values label the family,
+the commuting letters' eigenvalues label the modes; the dimension of the orbit is bounded by the number of letters, not by the number of
+Casimirs; the orbit of a letter has constant invariants (a helix for a screw motion, check 0f); capacity needs a definition, two counts are given,
+neither exponential in $K\cdot D$; word length is where an exponential count could come from, open.
 
 ## 1. The ring of the law: division and factorisation
 

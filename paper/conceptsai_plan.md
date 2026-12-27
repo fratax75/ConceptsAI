@@ -504,3 +504,7 @@ each sentence. More steps, each one under control.
   share the letters, more Casimirs = more labels; different algebras = languages (user's conjecture); mixing = closure; fewest letters in a fixed
   chart and degree, Prop. 1.31 as the Galois form; memory note §7; four ideas for the code (dictionary of letters, sparse fit, growth rule, the
   error-vs-letters test). Questions recorded.
+- **12-27, 17:00 (user, 15:20).** Third round on §0: (iv) the game and the law on the example $\cos s+3\cos2s$ — the game moves, the law holds the
+  family and is the spectral analysis done once (Prony, check 0f recovers $\pm1,\pm2$ from 12 samples); (v) curves, orbits and capacity — the
+  orbit of a letter has constant invariants (helix, curvature and torsion checked), Casimir values label the family and commuting letters the
+  modes, orbit dimension ≤ letters, capacity to be defined (two counts), word length as the open exponential count. Questions recorded.
