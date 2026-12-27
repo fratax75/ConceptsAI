@@ -8,86 +8,108 @@ is produced by `check_law_primer.py` (results in `check_law_primer_results.txt`)
 Theorem numbers refer to van der Put–Singer unless said otherwise. Nothing here changes the code or the paper yet: the point of the primer is to settle
 the starting point first.*
 
-## 0. The foundation: the proposition in $N$ coordinates, its reduction to one, and the ring of the law
+## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
-*Revised 12-25 after the user's first set of questions (recorded at the end of this section), and restructured the same day at his request: the
-proposition is stated in $N$ coordinates, the reduction to one coordinate follows, and everything after it is in one coordinate. Written to be the base
-of the theory in the paper.*
+*Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
+what is learned is a flow, not a scalar function. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
-### 0.1 The proposition, in $N$ coordinates: the transformer and its generator
+### 0.1 The proposition: what is learned is a transformer
 
-*Rewritten 12-27 after the user's remark that in $N$ coordinates the object we build is a transformer, $\mathbf x\mapsto\mathbf x'$ of the same
-dimension, so that the primary unknown is a vector-valued $F$, a flow of $\mathbf x$, fixed uniquely only by a vector law, a system.*
+The data are **records** $\mathbf x$, continuous fields on $N$ coordinates (an image is the map from the pixel coordinates to the intensities; the
+theory is analogue throughout and becomes discrete only in numerics, when the measurement does). What is learned is a **function of the record**,
+as in Section 2 of the paper, and it is implemented as a **flow**: a transformer that carries every record to a record of the same dimension,
+$$\Psi(s,\mathbf x)=e^{sQ_{\mathrm{tot}}}\,\mathbf x,\qquad Q_{\mathrm{tot}}=\mathbf v(\mathbf x)\cdot\mathbf p,\quad \mathbf p=(\partial_1,\dots,\partial_N),$$
+in Olver's form: an infinitesimal generator, a vector field with $N$ component functions, exponentiated. The **unknown of the problem is
+$\mathbf v(\mathbf x)$**; the flow of $Q_{\mathrm{tot}}$ generates the orbits of the records, an infinite set, and the parameter $s$ — the **frame**, in the
+paper's sense, the parameters $(s_1,\dots,s_k)$ of 0.2 — is what the game fixes. There is no scalar "function to learn" $F(\mathbf x)$ in this
+theory, and the earlier text of this primer that spoke of frames as scalar functions came from the practice of networks, where data change
+dimension at every block and are samples $x_i\mapsto y_j$ on a grid with no field behind them; here every object is a transformation that keeps the
+dimension of the stream, and the only scalar functions that appear are **probabilities**: the densities of the game (the record $\ell$ of 3.1, the
+posterior), which project. The paper's notation $x_i$, $y_j$ follows the networks' and is to be revised with the rest.
 
-In $N$ coordinates the learner builds a **transformer**: a map $\mathbf x\mapsto\mathbf x'=\Phi(\mathbf x)$ of the frame's coordinates into themselves. Its
-generator is a **vector field** $\mathbf v(\mathbf x)$, $N$ component functions, and the transformer is its flow, $\Phi_t=e^{t\,\mathbf v\cdot\mathbf p}$, the
-word $e^{t_1Q_1}\cdots e^{t_kQ_k}$ of the letters $Q_a=\mathbf v_a\cdot\mathbf p$ (`Concept`, the words of `Algebra`). This is the vector-valued $F$ of the
-user's remark: the primary unknown of the $N$-dimensional problem is $\mathbf v$, not a scalar function, and a scalar record $F(\mathbf x)$ (a frame) is
-what the transformer carries, $F\mapsto F\circ\Phi_t$ — the same object seen on points (the flow, the kicked map of 3.1 in the classical limit) and on
-functions (the operator $e^{tQ}$, the step $S$); the two pictures are dual, and the letters are the same in both.
+Three facts about the flow, to state in the paper. (i) **It is reversible**: $e^{-sQ}$ undoes $e^{sQ}$, on points and on functions, for every
+letter including the dilation ($e^{s\,x\partial_x}x=e^sx$, invertible for every finite $s$); the one caveat is the domain: the flow of a letter exists
+for all $s$ when the field is *complete* (the shift, the dilation, every field on a compact space such as the turn on the circle), and only for $s$
+small enough when it is not (the Möbius flow $x\mapsto x/(1-sx)$ of $x^2\partial_x$ leaves the line at $s=1/x$, check 0b); on the space of functions
+$e^{sQ}$ is an invertible operator wherever the flow exists. This is why the algebra can be played with: the games go back. (ii) **Dimension is
+kept**: a pure system transforms its records into records of the same size; the reduction of dimension one sees in data is, in this theory, the
+mark of a *mixed* state — records observed on a background that does not learn — and the system is a composition of pure states of fixed size, so
+that the whole transformation theory built on letters that keep the dimension holds (the user's position, to be carried as the proposition of the
+paper). (iii) **Points and functions are dual**: the flow $\Psi$ on points and the operator $e^{sQ}$ on functions of $\mathbf x$ ($f\mapsto f\circ\Psi$)
+are the same letters in two pictures (the kicked map and the step $S$ of 3.1 are the two faces of one game); the theory is written on the operator
+side, where the letters compose linearly, and read on the point side, where the records move. Choosing a basis of functions — matrices, as networks
+do — fixes a representation and loses the analytic core; it is done last, in numerics (`implementation`).
 
-A vector-valued unknown is fixed uniquely by a **vector law**, a system of linear equations on its components. Here it is the **determining system**
-of the scalar law (Olver Ch. 2; `from_law`): a vector field $\mathbf v\cdot\mathbf p$ is a letter of the law $L$ when
-$$[\mathbf v\cdot\mathbf p,\,L]=c\,L,$$
-and writing out the commutator and collecting the coefficients of the derivatives gives linear partial differential equations for the components
-$v_i$ and the multiplier $c$. Worked (check 0d), for the Helmholtz law of the plane and $\mathbf v=(a,b)$:
-$$c=-2a_x=-2b_y,\qquad a_y+b_x=0,\qquad \Delta a=\Delta b=0,\qquad \kappa^2c=0,$$
-the conformal Killing equations with the harmonicity of the components, and $c=0$ as soon as $\kappa\neq0$; the polynomial solutions of degree $\le1$
-are $a$ and $b$ constant (the two shifts) and $(a,b)=\gamma(-y,x)$ (the turn): three letters, $e(2)$. The system is overdetermined and of **finite
-rank**: for a law of order two its solutions are fixed by their value and first derivatives at a point, at most $N(N+1)/2$ of them (the Killing bound,
-`algebra.md` §11); it is a linear differential ideal of finite linear dimension in the unknowns $v_1,\dots,v_N$ (Kolchin, Remark D.6.2), so the
-Picard–Vessiot theory of Appendix D applies to it, and the solutions found by `from_law` — polynomial, in the chart — are its *rational* solutions, the
-case the algorithms of App. D treat. Its solution space, closed under the commutator, is the **algebra of letters**; the algebra's Casimir with its
-value is the scalar law $L$ again: the vector law determines the letters from the scalar law, the scalar law is the Casimir of the letters.
+### 0.2 The algebra of letters
 
-So the proposition in $N$ coordinates has two laws, one for each kind of object: the **scalar law** $L(\mathbf x,\mathbf p)F=0$ for the frames, an element
-of the ring $k[\partial_1,\dots,\partial_N]$ ($k=\mathbb C(x_1,\dots,x_N)$, Def. D.2) that the letters leave invariant, with an *infinite-dimensional* solution
-space (the left ideals of the ring are not principal, App. D Def. D.4: all plane waves of one $\kappa$) — it fixes a family of frames, not one; and
-the **vector law**, the determining system, of *finite* rank, which fixes the transformers. The scalar law comes from the stream (Eq. 1 of the paper);
-the vector law comes from the scalar one; the game is played with the transformers.
+The generator is expanded into **letters**: a finite set $Q_1,\dots,Q_k$ of vector fields, each a basic concept, closed under the commutator,
+$[Q_a,Q_b]=f_{ab}{}^cQ_c$ (a Lie algebra, `Algebra`; `algebra_primer.md`), and the flow of $Q_{\mathrm{tot}}$ is written as a product of their flows,
+$$e^{sQ_{\mathrm{tot}}}=e^{s_1Q_1}\,e^{s_2Q_2}\cdots e^{s_kQ_k},$$
+which is possible exactly when $Q_{\mathrm{tot}}$ lies in the algebra they span: near the identity every element of the group is such a product
+(canonical coordinates of the second kind), and conversely a product of flows of letters is the flow of one element of the algebra (Baker–Campbell–
+Hausdorff; `algebra.md`, the symmetric BCH of 3.1). So **$Q_{\mathrm{tot}}$ is a concept, expressed in letters**, and the parameters $(s_1,\dots,s_k)$
+are the frame. That the product is a word, a sentence, or a book — how the letters are organised into higher structures — is not known yet; what
+is certain is that it is a combination of letters, and the organisation is left to later sections. Two things fix the letters:
 
-### 0.2 From $N$ coordinates to one
+- **The law.** The algebra has Casimirs, elements commuting with every letter; a Casimir with a value is the **law**, $L=C(Q)-c$, an element of the
+  ring $k[\partial_1,\dots,\partial_N]$ of partial differential operators (App. D Def. D.2; polynomial coefficients in `PolynomialOperator`) that every
+  letter leaves invariant, $[Q_a,L]=0$. The letters of a given law are the solutions of its **determining system** (Olver Ch. 2; `from_law`): a
+  vector field $\mathbf v\cdot\mathbf p$ is a letter when $[\mathbf v\cdot\mathbf p,L]=cL$, and collecting the coefficients of the derivatives gives linear
+  partial differential equations for the components $v_i$ and the multiplier $c$ — the **vector law** that fixes the vector-valued unknown of 0.1.
+  Worked (check 0d), for the Helmholtz law of the plane and $\mathbf v=(a,b)$:
+  $$c=-2a_x=-2b_y,\qquad a_y+b_x=0,\qquad \Delta a=\Delta b=0,\qquad \kappa^2c=0,$$
+  the conformal Killing equations with harmonic components, $c=0$ as soon as $\kappa\neq0$; its polynomial solutions of degree $\le1$ are the two
+  shifts and the turn, $e(2)$. The system is overdetermined and of **finite rank** — for a law of order two the letters are fixed by their value and
+  first derivatives at a point, at most $N(N+1)/2$ of them (the Killing bound, `algebra.md` §11) — a linear differential ideal of finite linear
+  dimension in the unknowns $v_1,\dots,v_N$ (Kolchin, Remark D.6.2), to which the Picard–Vessiot theory of Appendix D applies; `from_law` finds its
+  *rational* solutions (polynomial, in the chart), the case the algorithms of App. D treat (`algebra.md` §11.5: the plane's Laplacian three letters,
+  weak four; the sphere's and the half plane's three; the Laplacian of space six). The scalar law $L$, by contrast, has an **infinite-dimensional**
+  solution space in $N\ge2$ coordinates (the left ideals of the ring are not principal, App. D Def. D.4: all plane waves of one $\kappa$): it does not
+  fix a function, it fixes the letters, through the vector law, and the letters fix it back as their Casimir.
+- **The rules of the stream** (`from_rule`): letters read directly from the transformations the stream shows, their commutators closed into an
+  algebra, and the law as the Casimir of that algebra. The two routes meet in the law: the algebra determines its Casimir, the Casimir its algebra
+  (§4–§5, the weak master equation).
 
-The reduction starts from the vector law, as the user asked, and ends in one coordinate per letter. The mathematics is Appendix D of the book (read
-12-25), Olver's straightening (Ch. 1), and the determining equations (Olver Ch. 2).
+### 0.3 From $N$ coordinates to one
 
-1. **The scalar law from the stream** (Eq. 1 of the paper): $L=C(Q)-c$, a Casimir with a value, in the ring of the frame's coordinates.
-2. **The vector law from the scalar law**: the determining system $[\mathbf v\cdot\mathbf p,L]=cL$, a linear system for the $N$ components of $\mathbf v$,
-   of finite rank; its (rational) solutions are the letters, their commutators the algebra (`from_law`: for the plane's Laplacian three letters,
-   weak four; for the sphere's and the half plane's three; for the Laplacian of space six, `algebra.md` §11.5). The transformers are the flows of
-   the letters, the words of the algebra. This is the step that makes the $N$-dimensional unknown finite.
-3. **Straighten one letter, or a commuting set together**: every letter is a shift in its own chart (Olver 1.29, `algebra.md` 11.1(a)); commuting
-   letters $\{Q_1,\dots,Q_r\}$ have a common chart $(y_1,\dots,y_r,\dots)$ with $Q_i=\partial_{y_i}$ (Olver Ch. 1, the flow box for a commuting set:
-   Cartesian for the shifts, polar for the turn). Along a letter the transformer is a translation of its coordinate, $y\mapsto y+t$.
-4. **The scalar law along the set**: add the eigen-equations $Q_iF=\lambda_iF$ to $L$. The system $\{L,Q_1-\lambda_1,\dots,Q_r-\lambda_r\}$ is integrable
-   (its compatibility, the zero-curvature condition (D.4), is $[Q_i,Q_j]=0$ and $[L,Q_i]=0$) and of finite rank, so the Picard–Vessiot theory holds for
-   it (Sec. D.2); in the common chart it separates, $F=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $L$ becomes on $g$ a law in
-   **one coordinate** with the $\lambda_i$ as parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c): Helmholtz with
-   $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$ in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
-5. **The game in one coordinate**, along each letter in its own coordinate, with the theory of §1–§7: the ring, division, the factorisation, the group,
-   the fit; the record of the game (the potential $\ell$ of 3.1) is a function of that coordinate, and the transformer along the letter is the
-   step. A frame of the $N$-dimensional stream is then a superposition, over the parameters, of products of 1D records.
+The letters do not commute, and the straightening of 11.1(a) — every letter a shift in its own chart — holds for one letter, or for a commuting
+set, not for the whole algebra at once; and the law alone fixes no finite family (0.2). The reduction (App. D, read 12-25; Olver Ch. 1):
 
-What stays $N$-dimensional, and where it lives. (i) The **vector law and its algebra**: which letters there are, which commuting sets, their charts,
-and the structure constants that relate the 1D games of different sets (the turn does not commute with the shifts; the change of chart from
-Cartesian to polar is the expansion of a plane wave in Bessel functions, and the two sets give 1D laws with *different groups*, the sine law's torus
-and Bessel's $SL_2$); this is kinematics, and `Algebra` holds it. (ii) The **Casimir relation** among the parameters, the one trace of the scalar law
-that is not in any single 1D game. (iii) The records that are **not separable** along any commuting set: the 1D games create, along a set, the records
-that are sums and products of 1D ones (a potential $\ell(x)+\ell(y)$, not a general $\ell(x,y)$); the general record is the business of numerics in $N$
-dimensions, when needed, and the paper says so. Everything else — the ring, the factorisation, the group, the fit, the master equation of §5–§6 — is
-done once, in one coordinate: the theory is written in 1D, with the algebra as the only $N$-dimensional object, and $N$ dimensions appear again only in
-numerics.
+1. **Straighten one letter, or a commuting set together**: every letter is a shift in its own chart (Olver 1.29); commuting letters
+   $\{Q_1,\dots,Q_r\}$ have a common chart $(y_1,\dots,y_r,\dots)$ with $Q_i=\partial_{y_i}$ (Olver Ch. 1, the flow box for a commuting set: Cartesian for
+   the shifts, polar for the turn; for $e(2)$ the maximal commuting sets are $\{p_x,p_y\}$ and $\{J\}$, not conjugate, so the plane has two kinds of
+   chart). Along a letter the transformer is a translation of its coordinate, $y\mapsto y+s$: **the frame parameter $s$ of the letter is the
+   coordinate along it**, and the two meanings of $s$ coincide.
+2. **The law along the set**: add the eigen-equations $Q_i\phi=\lambda_i\phi$ to $L$, on the functions $\phi$ of the operator side. The system
+   $\{L,Q_1-\lambda_1,\dots,Q_r-\lambda_r\}$ is integrable — its compatibility, the zero-curvature condition (D.4), is $[Q_i,Q_j]=0$ and $[L,Q_i]=0$ — and of
+   finite rank (Def. D.4, D.7), so the Picard–Vessiot theory holds for it (Sec. D.2); in the common chart it separates,
+   $\phi=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $L$ becomes on $g$ a law in **one coordinate** with the $\lambda_i$ as
+   parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c): Helmholtz with $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$
+   in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
+3. **The game in one coordinate**, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
+   factorisation, the group, the fit. The transformer along the letter is the step $S$ of 3.1; the record of the game, $\ell(s)$, is a density along
+   the coordinate, the only scalar in sight, and it enters the 1D law as its coefficient (0.8).
 
-### 0.3 The proposition, in one coordinate
+What stays $N$-dimensional, and where it lives. (i) The **algebra of letters**: which letters, which commuting sets, their charts, and the structure
+constants that relate the 1D games of different sets (the turn does not commute with the shifts; the change of chart from Cartesian to polar is the
+expansion of a plane wave in Bessel functions, and the two sets give 1D laws with *different groups*, the sine law's torus and Bessel's $SL_2$); this
+is kinematics, and `Algebra` holds it. (ii) The **Casimir relation** among the parameters, the one trace of the law that is not in any single 1D
+game. (iii) The records of the game that are **not separable** along any commuting set (a density $\ell(x)+\ell(y)$ is, a general $\ell(x,y)$ is not):
+the business of numerics in $N$ dimensions, when needed, and the paper says so. Everything else — the ring, the factorisation, the group, the fit,
+the master equation of §5–§6 — is done once, in one coordinate: the theory is written in 1D, with the algebra as the only $N$-dimensional object,
+and $N$ dimensions appear again only in numerics.
 
-After the reduction, a record is a function $F(s)$ of one coordinate $s$ (the straightened coordinate of a letter), and the game creates it from a **law**,
+### 0.4 The law in one coordinate
+
+After the reduction, the objects are functions $F(s)$ of one coordinate $s$, the straightened coordinate of a letter (the modes on the operator side, the densities of the game), and the **law** of the letter is
 $$L(s,p)\,F=0,\qquad L=\sum_{k=0}^{n}a_k(s)\,p^k,\quad p=\frac{d}{ds},\quad [p,s]=1,$$
 with coefficients $a_k$ polynomial in $s$ (the Weyl algebra, `PolynomialOperator`), or rational in $s$ (Ore's ring $k[\partial]$ with $k=\mathbb C(s)$, the ring
-of the sources). The order $n$ is finite, so the solutions form a space $V$ of dimension $n$: every record the law creates is a superposition of $n$ of them.
+of the sources). The order $n$ is finite, so the solutions form a space $V$ of dimension $n$: every function the law creates is a superposition of $n$ of them.
 The letters of the algebra are the elements of degree one in $p$ (the vector fields $v(s)p$), the laws are the elements of higher degree, and both live in
 the same ring: this is the one structure under everything that follows.
 
-### 0.4 Polynomial or rational coefficients: the same functions, two rings
+### 0.5 Polynomial or rational coefficients: the same functions, two rings
 
 Rational coefficients create no new function: a law with rational coefficients, multiplied on the left by the common denominator $q(s)$ of its
 coefficients, becomes a law $qL$ with polynomial coefficients and the same solutions (wherever $q\neq0$). Worked (check): $p-\frac1{s+c}$ and
@@ -98,7 +120,7 @@ by $sp-1$ inside it) but has *pseudo-division*: multiply the law by a power of t
 stay polynomial (check: $s^2p^2=(sp)(sp-1)+0$). So the paper's position stands as the user put it: the law is polynomial in $s$ and $p$; the ring in
 which it is divided and factored is the rational one, and the code divides by pseudo-division or by carrying a denominator.
 
-### 0.5 The functions a law creates, and the three ways out
+### 0.6 The functions a law creates, and the three ways out
 
 With polynomial (or rational) coefficients and finite order, the functions the laws create are exactly the **D-finite** (holonomic) functions
 (Stanley Def. 1.1, Thm. 1.2; §7): the algebraic functions, $e^s$, $\sin s$, $\log(1+s)$, Bessel, Airy, the hypergeometric functions, the orthogonal
@@ -122,7 +144,7 @@ and the flows of the letters keep the class only when they are algebraic changes
 Möbius flows are (check, $v=1,s,s^2,s^3,s(s-1)$), the flow of a general polynomial field $v(s)p$ with simple roots $r_i$ is
 $\prod_i(s-r_i)^{1/v'(r_i)}=Ce^t$, algebraic only when the exponents are commensurable.
 
-### 0.6 A remark on networks (facts only)
+### 0.7 A remark on networks (facts only)
 
 A network represents exactly a different set: with rectified units the continuous piecewise-linear functions, with $\tanh$ units nested compositions
 of $\tanh$ and affine maps, neither of which is D-finite ($\tanh$ has infinitely many poles), and neither of which contains Bessel or Airy; both sets
@@ -131,14 +153,14 @@ contains the other, and the honest statement for the paper is not "larger" but *
 space with a group, and the factorisation of a law is the decomposition of what it creates; a nested nonlinearity has no such structure to read. The
 paper states these facts and leaves the comparison of approximation rates to a test.
 
-### 0.7 Where the nonlinearity lives
+### 0.8 Where the nonlinearity lives
 
 The law stays linear in $F$ throughout the theory; the nonlinearity of the game is in its *coefficients*. In the 1D game the record $\ell(s)$ is the
 coefficient of the law $p^2-\ell(s)$ (the potential), the solutions $F$ of that law are the modes the step operator acts on, and the game — the
 condition that the law be reflectionless, KdV — is a nonlinear equation on $\ell$, not on $F$. This is how a linear ring creates a record that is not
-in its own class in $s$ (0.5): the record is not a solution, it is a coefficient, selected by a condition on the group of its law (§3).
+in its own class in $s$ (0.6): the record is not a solution, it is a coefficient, selected by a condition on the group of its law (§3).
 
-### 0.8 The cast, and the dictionary
+### 0.9 The cast, and the dictionary
 
 Two laws are carried through every point, at the two ends of what a law can be: **the sine law** $L=p^2+1$ ($y''+y=0$, solutions $e^{\pm is}$: constant
 coefficients, the 1D Helmholtz law of the paper with $\kappa=1$, the one the shift $p$ leaves invariant) and **the Airy law** $L=p^2-s$ ($y''=sy$,
@@ -149,12 +171,13 @@ Side examples: $y'=y$, $y'=\frac\alpha sy$, $y''=0$, $y'=y/s$, $y''+y'/s=0$.
 |---|---|---|
 | $k[\partial]$, Ore's ring | the laws and letters of `PolynomialOperator` in 1D | the operators of a quantum mechanics with $[p,s]=1$ |
 | a law $L$, $Ly=0$, order $n$ | the law | an equation of motion of order $n$ |
-| the solution space $V$, $\dim V=n$ | the functions the law creates | the state space of the motion |
+| the solution space $V$, $\dim V=n$ | the modes of the law on the operator side | the state space of the motion |
 | a right factor $R$ of $L$, $L=QR$ | a solution (order 1) or a family of solutions (order $d$) | a sub-motion closed in itself |
 | the Picard–Vessiot field | the field of the coefficients with the solutions adjoined | the observables built from the solutions |
 | the Galois group $G$ of $L$ | the group of the superpositions of 11.1(c) | the transformations of the states that no observable with known coefficients can see (a gauge freedom) |
 | $Y'=AY$, $A\in\mathfrak g(k)$ | the law written from the letters | a gauge potential with values in the Lie algebra |
 | an integrable system (D.4) | the law with a commuting set of letters | a flat connection; the 1D games along the set |
+| a vector field $\mathbf v\cdot\mathbf p$, its flow | a letter, a concept; the transformer | the infinitesimal generator and its one-parameter group |
 | monodromy, Stokes matrices | — | the phase picked up around a singular point; the jump between sectors at an irregular point |
 | the point symmetries of $L$ (Olver) | `Algebra::symmetries()`, `from_law()` | the motions of the coordinate that leave the law invariant |
 
@@ -175,7 +198,7 @@ is built over the law, on the point side. On the remarks: Lie is not off the tre
 algebras grow, the point symmetries (Lie, Olver: the letters the game plays, `from_law`) and the Galois group (Picard–Vessiot: the solutions and the
 factors); §6 says how they meet. The peeling is right division, and it is the operation at the root. The analogy with the weights holds in §4: a
 factor $p-\alpha$ with $\alpha$ constant is a fixed weight; a factor $p-u(s)$ with $u$ obeying the Riccati equation of the law is the same weight as a
-field, and the frames are its gauge transformations; the field theory proper, the source of the law in the stress of the posterior, is Eq. 9 of the
+field, and the gauges $B(s)$ are its gauge transformations; the field theory proper, the source of the law in the stress of the posterior, is Eq. 9 of the
 paper (`algebra.md` §11.1(e)), still to be built. The fitting from first principles is the Riccati remainder: zero iff the record is a solution, so a
 fit of the law to records is the search for a law with vanishing remainders on them; to be made precise at §3 and §8.
 
@@ -185,10 +208,10 @@ much and learn in an unnatural way? There has to be a real last chain: a single 
 
 **Answer (to keep as a conjecture, not a fact, until shown).** In the terms of this primer the claim has a precise form: learning from the stream
 alone is finding the law whose solutions are the records, with no coefficient known in advance — the Galois side (§2: what the solutions can do that
-the coefficients cannot see), and the frame is the only freedom the law leaves (§4). Whether it is the *only* way is a theorem to state and prove,
+the coefficients cannot see), and the gauge of the connection is the only freedom the law leaves (§4). Whether it is the *only* way is a theorem to state and prove,
 not to assert; the paper states facts. The innate/lost question is developmental psychology, outside the sources read; it stays a remark for the
 discussion of the paper, with sources read before it is cited. The master equation: §5–§6 give the weak form from the sources (an algebra and its
-law determine each other through the connection, up to the frame); the strong form, one equation from which every algebra of concepts comes, is
+law determine each other through the connection, up to the gauge); the strong form, one equation from which every algebra of concepts comes, is
 open, and §8 lists what has to be built before it can be tested.
 
 **Questions (user, 12-25), after studying the material.** (1) The basic proposition is creating $F$ from $L(p,s)F=0$; the sources use rational $s$,
@@ -199,18 +222,18 @@ whether our base is as large as theirs. (4) Factorisation: the factors $p-a(s)$ 
 and $p^2-s$; which theorems of the factorisation theory are worth keeping. (5) 1D versus $N$D: every letter is a shift in its own chart, so the game can
 be played in 1D letter by letter once the law says how many letters there are; is this sound, and what is lost?
 
-**Answers.** (1) is 0.4; (2) is 0.5, with one correction: the series and the transcendental coefficients are one way out, and they lose finiteness, not
-the algebra. (3) is 0.5–0.6: the approximation claim holds (density, with the degree in $s$ placing the singularities), the exact class is the holonomic
+**Answers.** (1) is 0.5; (2) is 0.6, with one correction: the series and the transcendental coefficients are one way out, and they lose finiteness, not
+the algebra. (3) is 0.6–0.7: the approximation claim holds (density, with the degree in $s$ placing the singularities), the exact class is the holonomic
 one, and the comparison with networks is "a different exact set, both dense, ours with a structure to read", not "larger". (4) is §1, with one
 correction: $p^2+1$ is not irreducible, it is completely reducible, $(p+i)(p-i)$; the irreducible factors are of order one (a rational solution of the
-Riccati equation) or of higher order with no invariant subspace (Airy); the theorems to keep are listed at the end of §1. (5) is 0.2: sound along one
+Riccati equation) or of higher order with no invariant subspace (Airy); the theorems to keep are listed at the end of §1. (5) is 0.3: sound along one
 commuting set of letters at a time, by Appendix D of the book and the straightening of commuting fields; what is not 1D is the Casimir tying the
 separation constants and the non-commuting letters changing the chart, i.e. the algebra itself.
 
 **Question (user, 12-25, second).** Structure it: start from $N$ coordinates, define how the $N$-dimensional problem becomes a 1D one, then the
 1D structure; we will work only in 1D, with $N$ dimensions in numerics only when needed. Agreed?
 
-**Answer.** Agreed, and done: 0.1 the proposition in $N$ coordinates, 0.2 the reduction in five steps, 0.3 onwards in one coordinate. One boundary
+**Answer.** Agreed, and done (now 0.1–0.3 after the rewrite of 12-27, 0.4 onwards in one coordinate). One boundary
 to keep in the paper: what stays $N$-dimensional is the algebra (which commuting sets, their charts, the structure constants, the Casimir relation
 among the parameters), which is kinematics and is already what `Algebra` holds; and the records that do not separate along any commuting set, which
 are the numerics. The game, the ring, the factorisation, the group and the fit are 1D, once.
@@ -219,21 +242,36 @@ are the numerics. The game, the ring, the factorisation, the group and the fit a
 starting object must be a vector-valued $F$, a flow of $\mathbf x$, and to fix it uniquely one needs a vector law, a system, since a single scalar law
 creates an infinite set; the reduction should start from that flow. Should the steps change?
 
-**Answer.** Yes, and they have (0.1–0.2 rewritten 12-27). The vector-valued unknown is the generator of the transformer, a vector field $\mathbf v$,
+**Answer.** Yes, and they have (0.1–0.2 rewritten 12-27; after the user's statement of the proposition the same day, the vector law is in 0.2 and the reduction in 0.3). The vector-valued unknown is the generator of the transformer, a vector field $\mathbf v$,
 and its vector law is the determining system of the scalar law, $[\mathbf v\cdot\mathbf p,L]=cL$: linear, overdetermined, of finite rank (the Killing
 bound), with the letters as its solutions and the algebra as its solution space (check 0d: for Helmholtz, the conformal Killing equations with
 harmonic components, $c=0$, three letters). This is what `from_law` already solves, and Appendix D's theory applies to it (Kolchin's linear
-differential ideals of finite linear dimension in several unknowns). The scalar law is the Casimir of those letters, fixes a family of frames (infinite
+differential ideals of finite linear dimension in several unknowns). The scalar law is the Casimir of those letters, fixes a family of functions (infinite
 rank) and comes from the stream; the vector law fixes the transformers. The reduction now runs: scalar law from the stream → vector law → letters and
 their algebra → straighten a letter or a commuting set → the scalar law separated along the set, 1D with the Casimir tying the parameters → the game
 in one coordinate. The flow on points and the operator on functions are the same letters in two dual pictures (the kicked map and the step $S$ of 3.1).
+
+**Question (user, 12-27).** The proposition: we learn a function of the record, as in Section 2, implemented as a flow $\Psi(s,\mathbf x)=e^{sQ_{\rm tot}}\mathbf x$
+that keeps the dimension (a transformer), reversible for every letter, the dilation included, because the space is infinite-dimensional; $s$ as in
+the paper, since later $s(t)$; the expansion into letters is a combination of letters, whether a word or a book is not known yet; the unknown is
+$\mathbf v(\mathbf x)$; there is no scalar function $F(\mathbf x)$ to learn, that notion comes from networks; dimension reduction is only apparent (mixed
+states, a background that does not learn); the theory is analogue, matrices come last; anything that projects is a probability. First clarify
+this, then how the letters are created (0.2), then the 1D problem (0.3). Also: finish this chat or open a new one?
+
+**Answer.** Taken as the proposition, 0.1–0.3 rewritten in that order, the scalar "frames" removed throughout (frame now means only the parameters
+$(s_1,\dots,s_k)$, as in the paper; the book's "frame" for a change of basis is now called a gauge in §4). Three precisions kept in 0.1: reversibility
+holds wherever the flow exists, for all $s$ when the letter's field is complete (shift, dilation, the turn on the circle) and for small $s$
+otherwise (the Möbius flow leaves the line, check 0b); the point and operator pictures are dual, and the theory is written on the operator side;
+after straightening, the frame parameter of a letter is the coordinate along it, so the one symbol $s$ serves. The expansion into letters is the
+canonical coordinates of the second kind, exact when $Q_{\rm tot}$ is in the algebra, with BCH the converse. On the chat: a few more iterations here
+until §0 is settled, then a new chat for §1 onwards, starting from the primer as it stands in the repository.
 
 ## 1. The ring of the law: division and factorisation
 
 **Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one
 letter $p$ with coefficients that are functions of $s$, multiplied with the rule $pa=ap+a'$ (the Leibniz rule, $[p,a]=a'$), form such a ring: it is the
 algebra of the differential operators, Ore's "non-commutative polynomials", $k[\partial]$ in the book, the Weyl algebra of `PolynomialOperator` when the
-coefficients are polynomial (0.4). What survives from ordinary polynomials: the *degree* (the order in $p$) of a product is the sum of the degrees; one
+coefficients are polynomial (0.5). What survives from ordinary polynomials: the *degree* (the order in $p$) of a product is the sum of the degrees; one
 can **divide with remainder on the right**: for $L$ and $R$ of orders $n\ge m$ there are unique $Q$ and $\mathrm{rem}$ with
 $$L=Q\,R+\mathrm{rem},\qquad \mathrm{order}(\mathrm{rem})<m,$$
 (Ore Thm. 6, Lemma 2.1; also on the left in the differential case); Euclid's algorithm then gives a greatest common right divisor (Ore's *cross-cut*) and
@@ -281,7 +319,7 @@ reducible, $p^2+1=\mathrm{LCLM}(p-i,p+i)$, while the free law is too (LCLM of $p
   residual of a fit;
 - (b) Jordan–Hölder (Ore Ch. II Thm. 1): infinitely many factorisations, the same number of irreducible factors, similar in pairs: the *content* of a
   law is its list of irreducible factors up to similarity, not one factorisation;
-- (c) Ore's transform and similarity (Ore (29), Thms. 11, 16): the change of frame at the level of the law;
+- (c) Ore's transform and similarity (Ore (29), Thms. 11, 16): the change of basis at the level of the law;
 - (d) complete reducibility = LCLM of primes = interchangeable factors (Ore Thms. 2, 3, 7): the laws whose solutions split into independent families;
 - (e) factors $\leftrightarrow$ invariant subspaces of the group, $L_W=\mathrm{wr}(y,b_1..b_t)/\mathrm{wr}(b_1..b_t)$ (Cor. 2.35; §3): the bridge from
   the ring to the group;
@@ -297,9 +335,9 @@ are what it keeps.
 
 **For us.** (a) This is the ring the user named on 12-20 as the root below Lie: the letters (order one in $p$) and the laws live in it, the exact
 product of `PolynomialOperator` is its product, and the operations to add are right division with remainder (pseudo-division in the polynomial ring,
-0.4), GCRD and LCLM, the transform, and the Riccati remainder (plan §3a). (b) "The law factors into $\prod_i(p_i-\alpha_i)$" of the brainstorm is right
+0.5), GCRD and LCLM, the transform, and the Riccati remainder (plan §3a). (b) "The law factors into $\prod_i(p_i-\alpha_i)$" of the brainstorm is right
 in spirit and wrong in detail: the factors exist, one per solution peeled off, but they are not commuting constants $\alpha_i$; they are functions
-$u_i(s)$ of the shape (4.3), the factorisation is not unique, and the factors are determined only up to Ore's similarity, which is a change of frame at
+$u_i(s)$ of the shape (4.3), the factorisation is not unique, and the factors are determined only up to Ore's similarity, which is a change of basis at
 the level of the law (the map between alphabets of `algebra.md` §4, seen from the law). (c) The reducibility of a law is a property of its *solutions*,
 not of its coefficients: the next point says which solutions.
 
@@ -380,19 +418,19 @@ The eigenring is the thing to compute to find the factors when they exist (§4.2
 
 **Primer.** Any law of order $n$ is a first-order system $Y'=AY$ for the vector $Y=(y,y',\dots,y^{(n-1)})$, with $A$ the *companion matrix* (zeros,
 a superdiagonal of ones, the coefficients in the last row); conversely every system is a scalar law by a cyclic vector (Prop. 2.9). A change of basis
-of $Y$ by a matrix $B(s)$ with entries in $k$ (a *frame*, a gauge transformation) changes $A$ into
+of $Y$ by a matrix $B(s)$ with entries in $k$ (a *gauge transformation*; the book says a change of basis, not to be confused with the paper's frame, the parameters of the flow) changes $A$ into
 $$\tilde A=B^{-1}AB-B^{-1}B',$$
 exactly as a gauge potential transforms, and the group does not change. Now the fact the brainstorm asked for. Let $H$ be a connected linear
 algebraic group with Lie algebra $\mathfrak h$ (a set of matrices closed under the commutator). **If $A$ takes its values in $\mathfrak h$ — every entry a
 function of $s$, the matrix in $\mathfrak h$ at every $s$ — then the Galois group is contained in $H$** (Prop. 1.31), and over $\mathbb C(s)$, when $G$ is
-connected, **the Lie algebra of $G$ is the smallest algebraic Lie algebra $\mathfrak h$ such that some frame brings $A$ into $\mathfrak h(k)$** (Cor. 1.32,
-Remark 1.33(2)). The algebra of the law is read off the law once the law is written in the right frame. Worked (check):
-- sine law: $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, a constant matrix generating a one-dimensional algebra; the constant frame of its eigenvectors
+connected, **the Lie algebra of $G$ is the smallest algebraic Lie algebra $\mathfrak h$ such that some gauge brings $A$ into $\mathfrak h(k)$** (Cor. 1.32,
+Remark 1.33(2)). The algebra of the law is read off the law once the law is written in the right gauge. Worked (check):
+- sine law: $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, a constant matrix generating a one-dimensional algebra; the constant gauge of its eigenvectors
   makes it $\mathrm{diag}(i,-i)$: the Lie algebra of the torus $\mathrm{diag}(c,c^{-1})$, $\dim 1$, as in §2.
 - Airy law: $A=\begin{pmatrix}0&1\\s&0\end{pmatrix}=E+sF$ with $E$, $F$ the raising and lowering matrices, which generate $\mathfrak{sl}_2$ (dimension 3),
-  and no frame lowers it: $G=SL_2$.
-- $y'=y/s$: $A=1/s$ lies in $\mathfrak{gl}_1$ (dimension 1), but the frame $B=s$ gives $\tilde A=B^{-1}AB-B^{-1}B'=0$: the algebra is $0$, $G=\{1\}$. The
-  algebra generated by the coefficient matrices in a given frame is only an *upper bound*; the frame that lowers it is the rational solution.
+  and no gauge lowers it: $G=SL_2$.
+- $y'=y/s$: $A=1/s$ lies in $\mathfrak{gl}_1$ (dimension 1), but the gauge $B=s$ gives $\tilde A=B^{-1}AB-B^{-1}B'=0$: the algebra is $0$, $G=\{1\}$. The
+  algebra generated by the coefficient matrices in a given gauge is only an *upper bound*; the gauge that lowers it is the rational solution.
 
 The physicist's reading: $A$ is a gauge potential on the line with values in a Lie algebra, the law is the parallel transport $Y'=AY$, the Galois
 group is the holonomy group of the connection (completed to an algebraic group), and the proposition says that the holonomy algebra is the smallest
@@ -401,10 +439,10 @@ Ambrose–Singer theorem that the holonomy algebra is generated by the curvature
 from the singular points (monodromy, §2) and from the transcendence of the solutions (Stokes), not from curvature.
 
 **For us.** This is the Galois side of "the algebra from the law" (the user's point 2 of 12-17 and the brainstorm of 12-20): the algebra of the
-Galois group is sourced from the law as the minimal algebra of its connection matrix over all frames. `from_law` is the other side: the algebra of the
+Galois group is sourced from the law as the minimal algebra of its connection matrix over all gauges. `from_law` is the other side: the algebra of the
 point symmetries of the scalar law in the chart. The two are different objects (§6), and the first one is what governs the factorisation (§3). A
 computable piece for the code: the algebra generated by the coefficient matrices of $A(s)=\sum_iA_is^i$ (an upper bound for the Galois algebra, exact
-when no frame lowers it), from `Algebra::from_rule` on the matrices.
+when no gauge lowers it), from `Algebra::from_rule` on the matrices.
 
 ## 5. The law written from the letters
 
@@ -431,7 +469,7 @@ the law is linear in the coordinate. For the general group the same holds with p
 (Thm. 11.28; Singer's Thm. 1.6.12), the number of poles being the number of generators the group needs beyond its connected part. Not every law of a
 group is of this form (Airy is $E+sF$, the two ladder letters without the Cartan one, and has $SL_2$ too); the theorem gives one law per group, the
 simplest. The inverse question — given the law, the group — is §4; the two together are the weak master equation of the brainstorm: the group and
-its law determine each other, through the Lie algebra, with the frame as the only freedom.
+its law determine each other, through the Lie algebra, with the gauge as the only freedom.
 
 ## 6. The two algebras of a law, and when they coincide
 
@@ -498,5 +536,5 @@ to add. The game's records: the Galois reading of reflectionless (§3), to be ch
 **Paper.** The rewrite of 3.2–3.4 in 1D, planned, now with a starting point: the law in the straightened chart, written in the ring of §1; the letters
 from the law (point side, `from_law`) and the group of the law (Galois side) as the two algebras, with the bridge of §6 for laws with constant
 coefficients; the factorisation as the a posteriori (§3); the law from the letters (§5) as the statement that an algebra determines its law up to the
-frame, which is the weak master equation. All of it to cite at the base: Ore 1933, Picard–Vessiot via van der Put–Singer, Kovacic 1986, Mitschi–Singer
+gauge, which is the weak master equation. All of it to cite at the base: Ore 1933, Picard–Vessiot via van der Put–Singer, Kovacic 1986, Mitschi–Singer
 (Thm. 11.30), Stanley 1980, Zeilberger 1990; the Lie-theorem and Ambrose–Singer remarks only after reading.

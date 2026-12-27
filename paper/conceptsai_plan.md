@@ -492,3 +492,10 @@ each sentence. More steps, each one under control.
   Kolchin applies; `from_law` solves its rational solutions), the scalar law is the Casimir (infinite rank, from the stream); the reduction now in
   five steps from the scalar law to the vector law to the letters to the straightened chart to the 1D game. Check 0d added (the determining system
   of Helmholtz written out by sympy: conformal Killing + harmonic components, $c=0$, three letters of degree $\le1$).
+- **12-27, 15:10 (user, 13:38).** The user's statement of the proposition: what is learned is a flow $\Psi(s,\mathbf x)=e^{sQ_{\rm tot}}\mathbf x$, a
+  transformer keeping the dimension; the unknown is $\mathbf v(\mathbf x)$; no scalar function to learn (a network's notion); frame = the parameters
+  $(s_1..s_k)$; probabilities are the only scalars; analogue theory, matrices last. `law_primer.md` §0 rewritten in his order: 0.1 the proposition
+  (reversibility and completeness of the flow, dimension kept and mixed states, the point/operator duality), 0.2 the algebra of letters (expansion
+  in letters = canonical coordinates of the second kind, BCH; the law as Casimir; the vector law = determining system with check 0d; `from_rule`),
+  0.3 the reduction to one coordinate (the frame parameter = the coordinate along the letter), 0.4–0.9 the 1D parts. "Frame" now only in the
+  paper's sense; the book's change of basis called a gauge in §4. Agreed: a few more iterations on §0 here, then a new chat for §1 onwards.
