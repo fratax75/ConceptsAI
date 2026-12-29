@@ -63,3 +63,42 @@ polar: with e^{i m theta} f(r): kappa**2*f(r) - m**2*f(r)/r**2 + Derivative(f(r)
 curvature 1/(c**2 + 1)  torsion c/(c**2 + 1)  [both constant along the orbit; the arc length is proportional to the frame parameter s]
 the record cos s + 3 cos 2s (four modes, the law (p^2+1)(p^2+4)) sampled at step h: a constant-coefficient law annihilating the samples is linear prediction (Prony):
   roots of the recurrence e^{i kappa h} ->  kappa = [-2. -1.  1.  2.]  [the values +-1, +-2 of the law, recovered from 12 samples]
+
+== 0g. The chart of a letter from its flow (0.3, step 3): the shift, the turn and the dilation of the plane ==
+shift p_x: v = (1, 0);  flow Psi_s(x,y) = (s + x, y);  dPsi/ds - v(Psi) = (0, 0), Psi_0 - id = (0, 0)
+   chart from the section Sigma(eta) = (0, eta):  (x, y) = Phi(sigma, eta) = (sigma, eta)
+   coordinate along, sigma = x: Q sigma = 1;   invariant, eta = y: Q eta = 0   [so Q = d/dsigma in the chart]
+   the flow in the chart, Psi_s(Phi(sigma, eta)) - Phi(sigma + s, eta) = (0, 0)   [a translation of sigma by s: the frame parameter is the coordinate]
+   the Helmholtz law p_x^2 + p_y^2 + kappa**2 in the chart: F_ss: 1, F_ee: 1, F: kappa**2
+   [d/dsigma, L] in the chart: d/dsigma of the coefficients = 0;  ratio to the coefficients = {0}   [strict: [Q, L] = 0]
+turn J: v = (-y, x);  flow Psi_s(x,y) = (x*cos(s) - y*sin(s), x*sin(s) + y*cos(s));  dPsi/ds - v(Psi) = (0, 0), Psi_0 - id = (0, 0)
+   chart from the section Sigma(eta) = (eta, 0):  (x, y) = Phi(sigma, eta) = (eta*cos(sigma), eta*sin(sigma))
+   coordinate along, sigma = atan2(y, x): Q sigma = 1;   invariant, eta = sqrt(x**2 + y**2): Q eta = 0   [so Q = d/dsigma in the chart]
+   the flow in the chart, Psi_s(Phi(sigma, eta)) - Phi(sigma + s, eta) = (0, 0)   [a translation of sigma by s: the frame parameter is the coordinate]
+   the Helmholtz law p_x^2 + p_y^2 + kappa**2 in the chart: F_ss: eta**(-2), F_ee: 1, F_e: 1/eta, F: kappa**2
+   [d/dsigma, L] in the chart: d/dsigma of the coefficients = 0;  ratio to the coefficients = {0}   [strict: [Q, L] = 0]
+dilation D: v = (x, y);  flow Psi_s(x,y) = (x*exp(s), y*exp(s));  dPsi/ds - v(Psi) = (0, 0), Psi_0 - id = (0, 0)
+   chart from the section Sigma(eta) = (cos(eta), sin(eta)):  (x, y) = Phi(sigma, eta) = (exp(sigma)*cos(eta), exp(sigma)*sin(eta))
+   coordinate along, sigma = log(x**2 + y**2)/2: Q sigma = 1;   invariant, eta = atan2(y, x): Q eta = 0   [so Q = d/dsigma in the chart]
+   the flow in the chart, Psi_s(Phi(sigma, eta)) - Phi(sigma + s, eta) = (0, 0)   [a translation of sigma by s: the frame parameter is the coordinate]
+   the Laplace law p_x^2 + p_y^2 + 0 in the chart: F_ss: exp(-2*sigma), F_ee: exp(-2*sigma)
+   [d/dsigma, L] in the chart: d/dsigma of the coefficients = [-2*exp(-2*sigma), -2*exp(-2*sigma)];  ratio to the coefficients = {-2}   [weak: [Q, L] = c L with c = {-2}]
+shift: with p_y = i k_y, F = e^{i k_y eta} g(sigma): -k_y**2*g(sigma) + kappa**2*g(sigma) + Derivative(g(sigma), (sigma, 2)) = 0: the sine law p^2 + (kappa^2 - k_y^2) along the shift (check 0c); in the set {p_x, p_y} both coordinates are along letters
+turn: with J = i m, F = e^{i m sigma} g(eta): kappa**2*g(eta) + Derivative(g(eta), (eta, 2)) + Derivative(g(eta), eta)/eta - m**2*g(eta)/eta**2 = 0: Bessel in the invariant eta = r (check 0c), m an integer because sigma is an angle
+   with a transverse mode u(eta) obeying Bessel's law, F = g(sigma) u(eta):  eta^2 L F / u = m**2*g(sigma) + Derivative(g(sigma), (sigma, 2)) = 0: the law along the turn is p^2 + m^2 on the circle, modes e^{+-i m sigma}
+dilation: with J = i m, F = e^{i m eta} g(sigma): (-m**2*g(sigma) + Derivative(g(sigma), (sigma, 2)))*exp(-2*sigma) = 0: the law along the dilation is e^{-2 sigma}(p^2 - m^2), modes e^{+-m sigma} = r^{+-m}, real exponents; {D, J} commute, both coordinates are along letters
+   check: e^{m sigma} e^{i m eta} = r^m e^{i m theta} is harmonic: 0
+   Helmholtz in the chart of the dilation: d/dsigma of the coefficients over the coefficients = {'F_ss': -2, 'F_ee': -2, 'F': 0} [not one constant: [D, Delta + kappa^2] = -2 Delta is not c (Delta + kappa^2); the equation kappa^2 c = 0 of check 0d]
+
+== 0h. The orbit of a record under one letter and under a word (0.3, step 3), with the figure law_primer_orbits.png ==
+record z: two Gaussian bumps at [1.2, 0.3] (width 0.3) and [1.8, 0.8] (width 0.2, height 0.6); grid step 0.02, |z|^2 = 0.347972, centroid [1.3263, 0.4053]
+shift: s = -1.500 .. 1.500, step 0.2500;  |e^{sQ} z|^2 / |z|^2 at s = (-1.50, 0.00, 1.50): 1.0000, 1.0000, 1.0000;  |e^{(s+ds)Q} z - e^{sQ} z| / ds at the first, middle, last interval: 1.2935, 1.2935, 1.2935;  Gram matrix <e^{sQ}z, e^{s'Q}z>/|z|^2: largest variation along a diagonal 5.1e-08 [a function of s - s']
+turn: s = 0.000 .. 6.021, step 0.2618;  |e^{sQ} z|^2 / |z|^2 at s = (0.00, 3.14, 6.02): 1.0000, 1.0000, 1.0000;  |e^{(s+ds)Q} z - e^{sQ} z| / ds at the first, middle, last interval: 1.8163, 1.8163, 1.8163;  Gram matrix <e^{sQ}z, e^{s'Q}z>/|z|^2: largest variation along a diagonal 1.1e-14 [a function of s - s']
+   turn: G(s, s + pi) = 3.36e-08, G(s, s + 2 pi - ds) = G(s, s - ds) = 0.6751 = 0.6751: the orbit closes (circulant)
+dilation: s = -0.600 .. 0.600, step 0.1000;  |e^{sQ} z|^2 / |z|^2 at s = (-0.60, 0.00, 0.60): 3.3189, 1.0000, 0.3012;  |e^{(s+ds)Q} z - e^{sQ} z| / ds at the first, middle, last interval: 3.3340, 1.8328, 1.1117;  Gram matrix <e^{sQ}z, e^{s'Q}z>/|z|^2: largest variation along a diagonal 3.0e+00 [not a function of s - s']
+   the flat measure gives |e^{sD} z|^2 = e^{-2s} |z|^2: e^{-2s} at s = -0.60, 0.60 is 3.3201, 0.3012;  with the measure d^2x / r^2 = dsigma dtheta, flat in the chart of the dilation: |e^{sD} z|^2 / |z|^2 = 0.9999, 1.0000, 1.0000, and the Gram matrix varies along a diagonal by at most 1.0e-04: the dilation is unitary for its own measure
+word e^{a p_x} e^{b J} e^{-a p_x} e^{-b J} z with a = b = 0.5: the centroid returns displaced by [-0.06121, -0.23971];  exact (the group commutator of the shift and the turn is the translation by -a(1 - cos b, sin b)): [-0.06121, -0.23971];  first order e^{ab [p_x, J]} = e^{ab p_y}: (0, -ab) = (0, -0.25);  |defect| = 0.24740, 2 a sin(b/2) = 0.24740
+word e^{a p_x} e^{b p_y} e^{-a p_x} e^{-b p_y} z (commuting letters): the centroid returns displaced by [0.0, 0.0]
+word e^{s_1 p_x} e^{s_2 J} z over s_1 in [-1.0, -0.5, 0.0, 0.5, 1.0], s_2 in [-0.6, -0.3, 0.0, 0.3, 0.6]: 25 records; the Gram matrix varies within a class of equal (s_1 - s_1', s_2 - s_2') by up to 0.335 [not a function of the differences];  for e^{s_1 p_x} e^{s_2 p_y} z (commuting) by 6.7e-16
+   its centroid is R(-s_2) c - s_1 e_x: at (s_1, s_2) = (1.0, 0.60) measured [0.3235, -0.4144], formula [0.3235, -0.4144]
+figure written: docs/theory/law_primer_orbits.png

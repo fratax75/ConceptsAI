@@ -518,6 +518,16 @@ each sentence. More steps, each one under control.
   and the dilation), then §1 onwards point by point; the user's questions in place; checks in `check_law_primer.py`.
 - **12-29, 15:45 (user, 14:29).** Closing question recorded in the primer (languages as algebras; surprise shaped by earlier training): a
   conjecture with its test — two learners, two initial algebras, one stream, compared on the law reached — for the code after the pure game.
+- **12-29, 14:50 (new chat; user, 14:32).** `law_primer.md` 0.3, step 3: the practical steps of the reduction, (a)–(d), worked for the shift, the turn and the
+  dilation of the plane, checks 0g and 0h of `check_law_primer.py`, figure `docs/theory/law_primer_orbits.png`. (a) The chart from the flow: the flow applied to
+  a transverse section (Olver 1.29), $(x,y)$, $(\theta,r)$, $(\ln r,\theta)$; $Q\sigma=1$, $Q\eta=0$ and $\Psi_s\circ\Phi=\Phi(\sigma+s,\eta)$ exact. (b) The law in
+  the chart: a letter is a strict symmetry iff the coefficients are free of $\sigma$, weak iff they are $e^{c\sigma}$ times functions of the invariants; Helmholtz
+  strict for the shift and the turn, Laplace weak with $c=-2$ for the dilation, Helmholtz not even weak (the $\kappa^2c=0$ of check 0d). (c) The 1D law
+  along each letter: $p^2+(\kappa^2-k_y^2)$, $p^2+m^2$ on the circle with the Casimir in the transverse Bessel law, $e^{-2\sigma}(p^2-m^2)$ with $r^{\pm m}$.
+  (d) The orbits plotted: in the plane, in the chart (a translation), and the Gram matrix of the orbit (a function of $s-s'$ for the shift and the turn, the
+  turn's wrapping round; for the dilation only under $d^2x/r^2$, the flat measure of its chart: a letter is unitary for the measures its flow preserves);
+  the word $e^{s_1p_x}e^{s_2J}$ a surface, the parallelogram defect $2a\sin(b/2)=0.2474$ against $ab=0.25$, the Gram matrix of a word a function of the
+  differences iff the letters commute. No change to the code or the manuscript. **Stopped for the user's review; next, §1 onwards point by point.**
 
 ### Start text for the next chat (12-29)
 

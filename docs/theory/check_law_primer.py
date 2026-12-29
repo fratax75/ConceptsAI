@@ -217,4 +217,273 @@ coef, *_ = np.linalg.lstsq(H, rhs, rcond=None)
 roots = np.roots(np.r_[1, -coef[::-1]])
 P('  roots of the recurrence e^{i kappa h} ->  kappa =', np.round(np.sort(np.angle(roots) / h), 6), ' [the values +-1, +-2 of the law, recovered from 12 samples]')
 
+
+P('\n== 0g. The chart of a letter from its flow (0.3, step 3): the shift, the turn and the dilation of the plane ==')
+# A letter Q = a(x,y) p_x + b(x,y) p_y. Its flow Psi_s is the solution of (x', y') = (a, b). The chart (Olver, proof of Prop. 1.29): take a curve
+# Sigma(eta) transverse to the field and set Phi(sigma, eta) = Psi_sigma(Sigma(eta)); then sigma is the coordinate along the letter (Q sigma = 1),
+# eta the invariant (Q eta = 0), and in the chart Q = d/dsigma. Below: the flow checked against the field, the chart from the section, the two
+# verifications, the flow in the chart (a translation of sigma), the Helmholtz or Laplace law rewritten in the chart, and the 1D laws along sigma.
+sg, s_ = sp.symbols('sigma s', real=True)
+X_, Y_ = sp.symbols('x y', real=True)
+kap_, ky_ = sp.symbols('kappa k_y', positive=True)
+mm = sp.symbols('m', integer=True, positive=True)
+eta_r = sp.symbols('eta', positive=True)      # eta = r > 0 for the turn
+eta_a = sp.symbols('eta', real=True)          # eta = y, or eta = theta, for the shift and the dilation
+letters = {
+    'shift p_x':  dict(v=(sp.S(1), sp.S(0)), flow=lambda s, x, y: (x + s, y),
+                       section=lambda e: (sp.S(0), e), eta_sym=eta_a,                  # the y axis
+                       sigma=X_, eta=Y_, law='Helmholtz'),
+    'turn J':     dict(v=(-Y_, X_), flow=lambda s, x, y: (x * sp.cos(s) - y * sp.sin(s), x * sp.sin(s) + y * sp.cos(s)),
+                       section=lambda e: (e, sp.S(0)), eta_sym=eta_r,                  # the positive x axis, eta = r
+                       sigma=sp.atan2(Y_, X_), eta=sp.sqrt(X_**2 + Y_**2), law='Helmholtz'),
+    'dilation D': dict(v=(X_, Y_), flow=lambda s, x, y: (sp.exp(s) * x, sp.exp(s) * y),
+                       section=lambda e: (sp.cos(e), sp.sin(e)), eta_sym=eta_a,        # the unit circle, eta = theta
+                       sigma=sp.log(X_**2 + Y_**2) / 2, eta=sp.atan2(Y_, X_), law='Laplace'),
+}
+Fs, Fe, Fss, Fse, Fee, F0 = sp.symbols('F_sigma F_eta F_sigmasigma F_sigmaeta F_etaeta F')
+def law_in_chart(sigma, eta, Phi, kap2):
+    """The operator p_x^2 + p_y^2 + kap2 written in the chart (sigma, eta), by the chain rule, as coefficients of F_sigmasigma, ..., F."""
+    sx, sy, ex, ey = [sp.diff(f, v) for f in (sigma, eta) for v in (X_, Y_)]
+    def d2(f_x_s, f_x_e, f_xx_s, f_xx_e):   # second derivative of F(sigma(x,y), eta(x,y)) in one variable
+        return f_xx_s * Fs + f_xx_e * Fe + f_x_s**2 * Fss + 2 * f_x_s * f_x_e * Fse + f_x_e**2 * Fee
+    expr = d2(sx, ex, sp.diff(sigma, X_, 2), sp.diff(eta, X_, 2)) + d2(sy, ey, sp.diff(sigma, Y_, 2), sp.diff(eta, Y_, 2)) + kap2 * F0
+    expr = expr.subs({X_: Phi[0], Y_: Phi[1]}, simultaneous=True)
+    return {name: sp.simplify(sp.trigsimp(expr.coeff(sym))) for name, sym in
+            [('F_ss', Fss), ('F_se', Fse), ('F_ee', Fee), ('F_s', Fs), ('F_e', Fe), ('F', F0)]}
+def apply_chart_law(co, Fn, e):
+    return (co['F_ss'] * sp.diff(Fn, sg, 2) + co['F_se'] * sp.diff(Fn, sg, e) + co['F_ee'] * sp.diff(Fn, e, 2)
+            + co['F_s'] * sp.diff(Fn, sg) + co['F_e'] * sp.diff(Fn, e) + co['F'] * Fn)
+charts = {}
+for name, L in letters.items():
+    a, b, flow, e = L['v'], L['v'][1], L['flow'], L['eta_sym']
+    a = L['v'][0]
+    # (1) the flow solves (x', y') = (a, b) and starts at the identity
+    fx, fy = flow(s_, X_, Y_)
+    at_flow = {X_: fx, Y_: fy}
+    ode = tuple(sp.simplify(sp.diff(f, s_) - c.subs(at_flow, simultaneous=True)) for f, c in ((fx, a), (fy, b)))
+    ic = (sp.simplify(fx.subs(s_, 0) - X_), sp.simplify(fy.subs(s_, 0) - Y_))
+    # (2) the chart from the flow and the section: Phi(sigma, eta) = Psi_sigma(Sigma(eta))
+    Phi = tuple(sp.simplify(c) for c in flow(sg, *L['section'](e)))
+    # (3) sigma along, eta invariant: Q sigma = 1, Q eta = 0, with Q = a p_x + b p_y
+    Qs = sp.simplify(a * sp.diff(L['sigma'], X_) + b * sp.diff(L['sigma'], Y_))
+    Qe = sp.simplify(a * sp.diff(L['eta'], X_) + b * sp.diff(L['eta'], Y_))
+    # (4) the flow in the chart: Psi_s(Phi(sigma, eta)) = Phi(sigma + s, eta)
+    moved = flow(s_, *Phi)
+    shifted = tuple(c.subs(sg, sg + s_) for c in Phi)
+    in_chart = tuple(sp.simplify(sp.expand_trig(m_ - c)) for m_, c in zip(moved, shifted))
+    P(f'{name}: v = {L["v"]};  flow Psi_s(x,y) = {flow(s_, X_, Y_)};  dPsi/ds - v(Psi) = {ode}, Psi_0 - id = {ic}')
+    P(f'   chart from the section Sigma(eta) = {L["section"](e)}:  (x, y) = Phi(sigma, eta) = {Phi}')
+    P(f'   coordinate along, sigma = {L["sigma"]}: Q sigma = {Qs};   invariant, eta = {L["eta"]}: Q eta = {Qe}   [so Q = d/dsigma in the chart]')
+    P(f'   the flow in the chart, Psi_s(Phi(sigma, eta)) - Phi(sigma + s, eta) = {in_chart}   [a translation of sigma by s: the frame parameter is the coordinate]')
+    # (5) the law in the chart
+    kap2 = kap_**2 if L['law'] == 'Helmholtz' else sp.S(0)
+    co = law_in_chart(L['sigma'], L['eta'], Phi, kap2)
+    P(f'   the {L["law"]} law p_x^2 + p_y^2 + {kap2} in the chart: ' + ', '.join(f'{k}: {v}' for k, v in co.items() if v != 0))
+    # [d/dsigma, L] = (d/dsigma of each coefficient) times its derivative: zero iff the coefficients are free of sigma; c L iff they are e^{c sigma} times functions of eta
+    dco = {k: sp.simplify(sp.diff(v, sg)) for k, v in co.items()}
+    ratios = {sp.simplify(dco[k] / co[k]) for k in co if co[k] != 0}
+    P(f'   [d/dsigma, L] in the chart: d/dsigma of the coefficients = {[v for v in dco.values() if v != 0] or 0};  ratio to the coefficients = {ratios}'
+      + ('   [strict: [Q, L] = 0]' if ratios == {0} else f'   [weak: [Q, L] = c L with c = {ratios}]'))
+    charts[name] = (Phi, co)
+# (6) the 1D laws along sigma, after the separation along the commuting set
+g, u = sp.Function('g'), sp.Function('u')
+Phi, co = charts['shift p_x']
+P('shift: with p_y = i k_y, F = e^{i k_y eta} g(sigma):', sp.simplify(apply_chart_law(co, sp.exp(I * ky_ * eta_a) * g(sg), eta_a) / sp.exp(I * ky_ * eta_a)),
+  '= 0: the sine law p^2 + (kappa^2 - k_y^2) along the shift (check 0c); in the set {p_x, p_y} both coordinates are along letters')
+Phi, co = charts['turn J']
+bessel = sp.simplify(apply_chart_law(co, sp.exp(I * mm * sg) * g(eta_r), eta_r) / sp.exp(I * mm * sg))
+P('turn: with J = i m, F = e^{i m sigma} g(eta):', bessel, '= 0: Bessel in the invariant eta = r (check 0c), m an integer because sigma is an angle')
+# along sigma, with a transverse mode u(eta) obeying Bessel's law: substitute u'' from it
+expr = apply_chart_law(co, g(sg) * u(eta_r), eta_r)
+u_pp = sp.solve(bessel.subs(g(eta_r), u(eta_r)).doit(), sp.Derivative(u(eta_r), (eta_r, 2)))[0]
+along = sp.simplify(expr.subs(sp.Derivative(u(eta_r), (eta_r, 2)), u_pp) * eta_r**2 / u(eta_r))
+P('   with a transverse mode u(eta) obeying Bessel\'s law, F = g(sigma) u(eta):  eta^2 L F / u =', along,
+  '= 0: the law along the turn is p^2 + m^2 on the circle, modes e^{+-i m sigma}')
+Phi, co = charts['dilation D']
+P('dilation: with J = i m, F = e^{i m eta} g(sigma):', sp.simplify(apply_chart_law(co, sp.exp(I * mm * eta_a) * g(sg), eta_a) / sp.exp(I * mm * eta_a)),
+  '= 0: the law along the dilation is e^{-2 sigma}(p^2 - m^2), modes e^{+-m sigma} = r^{+-m}, real exponents; {D, J} commute, both coordinates are along letters')
+P('   check: e^{m sigma} e^{i m eta} = r^m e^{i m theta} is harmonic:', sp.simplify(apply_chart_law(co, sp.exp(mm * sg) * sp.exp(I * mm * eta_a), eta_a)))
+# the dilation is not a symmetry of Helmholtz, even weakly: [D, Delta + kappa^2] = -2 Delta is not c (Delta + kappa^2)
+co_h = law_in_chart(letters['dilation D']['sigma'], letters['dilation D']['eta'], charts['dilation D'][0], kap_**2)
+dco = {k: sp.simplify(sp.diff(v, sg) / v) for k, v in co_h.items() if v != 0}
+P('   Helmholtz in the chart of the dilation: d/dsigma of the coefficients over the coefficients =', dco,
+  "[not one constant: [D, Delta + kappa^2] = -2 Delta is not c (Delta + kappa^2); the equation kappa^2 c = 0 of check 0d]")
+
+P('\n== 0h. The orbit of a record under one letter and under a word (0.3, step 3), with the figure law_primer_orbits.png ==')
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+# the record: two Gaussian bumps of different width and height, off the origin, evaluated exactly on any grid (no interpolation)
+C1, W1, C2, W2, A2 = np.array([1.2, 0.3]), 0.30, np.array([1.8, 0.8]), 0.20, 0.6
+def record(x, y):
+    return np.exp(-((x - C1[0])**2 + (y - C1[1])**2) / (2 * W1**2)) + A2 * np.exp(-((x - C2[0])**2 + (y - C2[1])**2) / (2 * W2**2))
+# the flows on points; the operator side is e^{sQ} z = z o Psi_s
+flows = {'shift': lambda s, x, y: (x + s, y),
+         'shift_y': lambda s, x, y: (x, y + s),
+         'turn': lambda s, x, y: (x * np.cos(s) - y * np.sin(s), x * np.sin(s) + y * np.cos(s)),
+         'dilation': lambda s, x, y: (np.exp(s) * x, np.exp(s) * y)}
+def orbit_point(z, word, x, y):
+    """(e^{s_1 Q_1} ... e^{s_n Q_n} z)(x, y) = z(Psi^{Q_n}_{s_n}(... Psi^{Q_1}_{s_1}(x, y))): the operators compose in the order of the word,
+    the point flows in the reverse order; word = [(letter, s), ...] read left to right."""
+    for letter, s in word:
+        x, y = flows[letter](s, x, y)
+    return z(x, y)
+h = 0.02
+ax1 = np.arange(-4 + h / 2, 4, h)                     # cell centres: no grid point at the origin
+GX, GY = np.meshgrid(ax1, ax1)
+R2 = GX**2 + GY**2
+def inner(f, g_, measure=None):
+    w = 1.0 if measure is None else measure
+    return float(np.sum(w * f * g_) * h * h)
+def centroid(f):
+    return np.array([np.sum(GX * f), np.sum(GY * f)]) / np.sum(f)
+z0 = record(GX, GY)
+P(f'record z: two Gaussian bumps at {C1.tolist()} (width {W1}) and {C2.tolist()} (width {W2}, height {A2}); grid step {h}, |z|^2 = {inner(z0, z0):.6f}, centroid {np.round(centroid(z0), 4).tolist()}')
+params = {'shift': np.linspace(-1.5, 1.5, 13), 'turn': np.linspace(0, 2 * np.pi, 25)[:-1], 'dilation': np.linspace(-0.6, 0.6, 13)}
+orbits, grams = {}, {}
+for letter, ss in params.items():
+    Z = np.array([orbit_point(record, [(letter, s)], GX, GY) for s in ss])
+    orbits[letter] = Z
+    G = np.einsum('iab,jab->ij', Z, Z) * h * h / inner(z0, z0)
+    grams[letter] = G
+    n2 = np.diag(G); ds = ss[1] - ss[0]; mid = len(ss) // 2
+    speed = np.array([np.sqrt(inner(Z[i + 1] - Z[i], Z[i + 1] - Z[i])) / ds for i in range(len(ss) - 1)])
+    # is the Gram matrix a function of s - s' (constant along the diagonals)?
+    dev = max(np.ptp(np.diag(G, k)) for k in range(len(ss)))
+    P(f'{letter}: s = {ss[0]:.3f} .. {ss[-1]:.3f}, step {ds:.4f};  |e^{{sQ}} z|^2 / |z|^2 at s = ({ss[0]:.2f}, {ss[mid]:.2f}, {ss[-1]:.2f}): '
+      f'{n2[0]:.4f}, {n2[mid]:.4f}, {n2[-1]:.4f};  |e^{{(s+ds)Q}} z - e^{{sQ}} z| / ds at the first, middle, last interval: {speed[0]:.4f}, {speed[mid]:.4f}, {speed[-1]:.4f};  '
+      f'Gram matrix <e^{{sQ}}z, e^{{s\'Q}}z>/|z|^2: largest variation along a diagonal {dev:.1e}' + (' [a function of s - s\']' if dev < 1e-6 else ' [not a function of s - s\']'))
+    if letter == 'turn':
+        P(f'   turn: G(s, s + pi) = {G[0, mid]:.2e}, G(s, s + 2 pi - ds) = G(s, s - ds) = {G[0, -1]:.4f} = {G[0, 1]:.4f}: the orbit closes (circulant)')
+    if letter == 'dilation':
+        Gd = np.array([[inner(Z[i], Z[j], 1 / R2) for j in range(len(ss))] for i in range(len(ss))]) / inner(z0, z0, 1 / R2)
+        devd = max(np.ptp(np.diag(Gd, k)) for k in range(len(ss)))
+        P(f'   the flat measure gives |e^{{sD}} z|^2 = e^{{-2s}} |z|^2: e^{{-2s}} at s = {ss[0]:.2f}, {ss[-1]:.2f} is {np.exp(-2*ss[0]):.4f}, {np.exp(-2*ss[-1]):.4f};  '
+          f'with the measure d^2x / r^2 = dsigma dtheta, flat in the chart of the dilation: |e^{{sD}} z|^2 / |z|^2 = '
+          + ', '.join(f'{Gd[i, i]:.4f}' for i in (0, mid, len(ss) - 1)) + f', and the Gram matrix varies along a diagonal by at most {devd:.1e}: the dilation is unitary for its own measure')
+# the word e^{a p_x} e^{b J} e^{-a p_x} e^{-b J}: the parallelogram does not close; the defect is a shift, e^{ab [p_x, J]} = e^{ab p_y} to first order
+a_, b_ = 0.5, 0.5
+def legs(X, Y):
+    return [[(Y, -b_)], [(X, -a_), (Y, -b_)], [(Y, b_), (X, -a_), (Y, -b_)], [(X, a_), (Y, b_), (X, -a_), (Y, -b_)]]
+path_nc = np.array([centroid(z0)] + [centroid(orbit_point(record, w, GX, GY)) for w in legs('shift', 'turn')])
+path_c = np.array([centroid(z0)] + [centroid(orbit_point(record, w, GX, GY)) for w in legs('shift', 'shift_y')])
+defect = path_nc[-1] - path_nc[0]
+exact = -a_ * np.array([1 - np.cos(b_), np.sin(b_)])
+P(f'word e^{{a p_x}} e^{{b J}} e^{{-a p_x}} e^{{-b J}} z with a = b = {a_}: the centroid returns displaced by {np.round(defect, 5).tolist()};  '
+  f'exact (the group commutator of the shift and the turn is the translation by -a(1 - cos b, sin b)): {np.round(exact, 5).tolist()};  '
+  f'first order e^{{ab [p_x, J]}} = e^{{ab p_y}}: (0, -ab) = (0, {-a_*b_});  |defect| = {np.linalg.norm(defect):.5f}, 2 a sin(b/2) = {2*a_*np.sin(b_/2):.5f}')
+P(f'word e^{{a p_x}} e^{{b p_y}} e^{{-a p_x}} e^{{-b p_y}} z (commuting letters): the centroid returns displaced by {np.round(path_c[-1] - path_c[0], 6).tolist()}')
+# the orbit of a word of two letters is a surface; its Gram matrix is a function of the differences (s_1 - s_1', s_2 - s_2') iff the letters commute
+S1, S2 = np.linspace(-1.0, 1.0, 5), np.linspace(-0.6, 0.6, 5)
+def word_gram(Q1, Q2):
+    Zw = np.array([orbit_point(record, [(Q1, s1), (Q2, s2)], GX, GY) for s1 in S1 for s2 in S2])
+    G = np.einsum('iab,jab->ij', Zw, Zw) * h * h / inner(z0, z0)
+    n1, n2_ = len(S1), len(S2)
+    # group the entries by the pair of differences and take the spread within each group
+    groups = {}
+    for i in range(n1 * n2_):
+        for j in range(n1 * n2_):
+            key = (i // n2_ - j // n2_, i % n2_ - j % n2_)
+            groups.setdefault(key, []).append(G[i, j])
+    return G, max(np.ptp(v) for v in groups.values())
+Gw_nc, dev_nc = word_gram('shift', 'turn')
+Gw_c, dev_c = word_gram('shift', 'shift_y')
+P(f'word e^{{s_1 p_x}} e^{{s_2 J}} z over s_1 in {S1.tolist()}, s_2 in {np.round(S2, 2).tolist()}: 25 records; the Gram matrix varies within a class of equal '
+  f'(s_1 - s_1\', s_2 - s_2\') by up to {dev_nc:.3f} [not a function of the differences];  for e^{{s_1 p_x}} e^{{s_2 p_y}} z (commuting) by {dev_c:.1e}')
+word_cent = np.array([[centroid(orbit_point(record, [('shift', s1), ('turn', s2)], GX, GY)) for s2 in S2] for s1 in S1])
+rot = lambda t: np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]])
+P(f'   its centroid is R(-s_2) c - s_1 e_x: at (s_1, s_2) = ({S1[-1]}, {S2[-1]:.2f}) measured {np.round(word_cent[-1, -1], 4).tolist()}, '
+  f'formula {np.round(rot(S2[-1]) @ centroid(z0) - np.array([S1[-1], 0]), 4).tolist()}')
+
+# ---- the figure ----
+blue, orange, aqua, ink, ink2 = '#257de0', '#f47230', '#00b894', '#191919', '#666666'
+ramp = LinearSegmentedColormap.from_list('blues', ['#84b9f3', '#257de0', '#0e3d7e'])
+gram_cmap = LinearSegmentedColormap.from_list('blues_seq', ['#ffffff', '#cce3fd', '#257de0', '#0e3d7e'])
+plt.rcParams.update({'font.size': 9, 'axes.edgecolor': ink2, 'axes.labelcolor': ink, 'xtick.color': ink2, 'ytick.color': ink2,
+                     'axes.spines.top': False, 'axes.spines.right': False})
+fig, axes = plt.subplots(4, 3, figsize=(12, 15.5))
+chart_names = {'shift': (r'$\sigma=x$', r'$\eta=y$', lambda x, y: (x, y)),
+               'turn': (r'$\sigma=\theta$', r'$\eta=r$', lambda x, y: (np.arctan2(y, x), np.hypot(x, y))),
+               'dilation': (r'$\sigma=\ln r$', r'$\eta=\theta$', lambda x, y: (0.5 * np.log(x**2 + y**2), np.arctan2(y, x)))}
+chart_grids = {'shift': (ax1, ax1),
+               'turn': (np.linspace(-np.pi, np.pi, 361), np.linspace(0.05, 3.2, 200)),
+               'dilation': (np.linspace(-1.6, 1.6, 321), np.linspace(-np.pi, np.pi, 361))}
+chart_to_plane = {'shift': lambda sg_, et_: (sg_, et_),
+                  'turn': lambda sg_, et_: (et_ * np.cos(sg_), et_ * np.sin(sg_)),
+                  'dilation': lambda sg_, et_: (np.exp(sg_) * np.cos(et_), np.exp(sg_) * np.sin(et_))}
+level = 0.3
+for row, letter in enumerate(['shift', 'turn', 'dilation']):
+    ss, Z = params[letter], orbits[letter]
+    cols = ramp((ss - ss[0]) / (ss[-1] - ss[0]))
+    # column 1: the orbit in the plane, with the flow lines of the letter and the centroid curve
+    ax = axes[row, 0]
+    if letter == 'shift':
+        for yy_ in np.arange(-3, 3.1, 0.5): ax.plot([-3.5, 3.5], [yy_, yy_], color='#dddddd', lw=0.6, zorder=0)
+    elif letter == 'turn':
+        for rr_ in np.arange(0.5, 3.6, 0.5): ax.add_patch(plt.Circle((0, 0), rr_, fill=False, ec='#dddddd', lw=0.6, zorder=0))
+    else:
+        for th_ in np.arange(0, 2 * np.pi, np.pi / 8): ax.plot([0, 3.5 * np.cos(th_)], [0, 3.5 * np.sin(th_)], color='#dddddd', lw=0.6, zorder=0)
+    for f, c in zip(Z, cols): ax.contour(GX, GY, f, levels=[level], colors=[c], linewidths=1.2)
+    cent = np.array([centroid(f) for f in Z])
+    ax.plot(cent[:, 0], cent[:, 1], color=orange, lw=1.5, zorder=3)
+    ax.scatter(cent[:, 0], cent[:, 1], color=orange, s=10, zorder=4)
+    ax.set_aspect('equal'); ax.set_xlim(-3.5, 3.5); ax.set_ylim(-3.5, 3.5); ax.set_xlabel('$x$'); ax.set_ylabel('$y$')
+    ax.set_title(f'{letter}: the orbit $e^{{sQ}}z$ in the plane (centroid in orange)', loc='left', fontsize=10, color=ink)
+    # column 2: the same orbit in the chart of the letter: a translation of sigma
+    ax = axes[row, 1]
+    sgrid, egrid = chart_grids[letter]
+    SG, ET = np.meshgrid(sgrid, egrid)
+    PX, PY = chart_to_plane[letter](SG, ET)
+    for s, c in zip(ss, cols):
+        f = orbit_point(record, [(letter, s)], PX, PY)
+        ax.contour(SG, ET, f, levels=[level], colors=[c], linewidths=1.2)
+    cs = np.array([chart_names[letter][2](*ci) for ci in cent])
+    ax.plot(cs[:, 0], cs[:, 1], color=orange, lw=1.5, zorder=3); ax.scatter(cs[:, 0], cs[:, 1], color=orange, s=10, zorder=4)
+    ax.set_xlabel(chart_names[letter][0]); ax.set_ylabel(chart_names[letter][1])
+    if letter == 'shift': ax.set_aspect('equal'); ax.set_xlim(-3.5, 3.5); ax.set_ylim(-3.5, 3.5)
+    if letter == 'turn': ax.set_xlim(-np.pi, np.pi); ax.set_ylim(0, 3.2); ax.set_xticks([-np.pi, 0, np.pi]); ax.set_xticklabels([r'$-\pi$', '0', r'$\pi$'])
+    if letter == 'dilation': ax.set_xlim(-1.6, 1.6); ax.set_ylim(-np.pi, np.pi); ax.set_yticks([-np.pi, 0, np.pi]); ax.set_yticklabels([r'$-\pi$', '0', r'$\pi$'])
+    ax.set_title(r'in its chart: the translation $\tilde z(\sigma+s,\eta)$', loc='left', fontsize=10, color=ink)
+    # column 3: the Gram matrix of the orbit, <e^{sQ}z, e^{s'Q}z> / |z|^2
+    ax = axes[row, 2]
+    G = grams[letter]
+    ext = (ss[0] - (ss[1] - ss[0]) / 2, ss[-1] + (ss[1] - ss[0]) / 2)
+    im = ax.imshow(G, origin='lower', extent=(*ext, *ext), cmap=gram_cmap, vmin=0, vmax=max(1.0, G.max()), interpolation='nearest')
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04); cb.outline.set_visible(False)
+    ax.set_xlabel("$s'$"); ax.set_ylabel('$s$')
+    if letter == 'turn':
+        ax.set_xticks([0, np.pi, 2 * np.pi]); ax.set_xticklabels(['0', r'$\pi$', r'$2\pi$']); ax.set_yticks([0, np.pi, 2 * np.pi]); ax.set_yticklabels(['0', r'$\pi$', r'$2\pi$'])
+    ax.set_title(r"the orbit's Gram matrix $\langle e^{sQ}z,e^{s'Q}z\rangle/|z|^2$", loc='left', fontsize=10, color=ink)
+# row 4: the word
+ax = axes[3, 0]
+for i, s1 in enumerate(S1):
+    for j, s2 in enumerate(S2):
+        f = orbit_point(record, [('shift', s1), ('turn', s2)], GX, GY)
+        ax.contour(GX, GY, f, levels=[level], colors=[ramp(j / (len(S2) - 1))], linewidths=0.9, linestyles=['solid' if i == 2 else 'dashed'])
+ax.plot(word_cent[:, :, 0].T, word_cent[:, :, 1].T, color=orange, lw=0.8); ax.plot(word_cent[:, :, 0], word_cent[:, :, 1], color=orange, lw=0.8)
+ax.set_aspect('equal'); ax.set_xlim(-3.5, 3.5); ax.set_ylim(-3.5, 3.5); ax.set_xlabel('$x$'); ax.set_ylabel('$y$')
+ax.set_title(r'word $e^{s_1p_x}e^{s_2J}z$: a surface (colour $s_2$; dashed $s_1\neq0$)', loc='left', fontsize=10, color=ink)
+ax = axes[3, 1]
+ax.plot(path_c[:, 0], path_c[:, 1], color=aqua, lw=2, marker='o', ms=4, label=r'$e^{ap_x}e^{bp_y}e^{-ap_x}e^{-bp_y}z$: closes')
+ax.plot(path_nc[:, 0], path_nc[:, 1], color=blue, lw=2, marker='o', ms=4, label=r'$e^{ap_x}e^{bJ}e^{-ap_x}e^{-bJ}z$: does not')
+ax.annotate('', xy=path_nc[-1], xytext=path_nc[0], arrowprops=dict(arrowstyle='->', color=orange, lw=1.5))
+ax.text(*(path_nc[-1] + np.array([0.04, 0.03])), f'defect {np.linalg.norm(defect):.3f}\n($ab={a_*b_}$)', fontsize=8, color=ink)
+ax.set_aspect('equal'); ax.set_xlabel('$x$'); ax.set_ylabel('$y$'); ax.legend(fontsize=8, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.16), ncol=1)
+ax.set_title(f'the parallelogram of two letters, $a=b={a_}$', loc='left', fontsize=10, color=ink)
+ax = axes[3, 2]
+im = ax.imshow(Gw_nc, origin='lower', cmap=gram_cmap, vmin=0, vmax=1, interpolation='nearest')
+cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04); cb.outline.set_visible(False)
+ticks = np.arange(len(S1)) * len(S2) + (len(S2) - 1) / 2
+ax.set_xticks(ticks); ax.set_xticklabels([f'$s_1={v:g}$' for v in S1], fontsize=7); ax.set_yticks(ticks); ax.set_yticklabels([f'{v:g}' for v in S1], fontsize=7)
+for k in range(1, len(S1)): ax.axhline(k * len(S2) - 0.5, color='white', lw=0.8); ax.axvline(k * len(S2) - 0.5, color='white', lw=0.8)
+ax.set_xlabel(r"$(s_1', s_2')$, $s_2'$ within each block"); ax.set_ylabel(r'$(s_1, s_2)$')
+ax.set_title("the word's Gram matrix, in blocks of $s_1$", loc='left', fontsize=10, color=ink)
+fig.suptitle('The orbit of one record under the shift, the turn and the dilation (rows 1 to 3) and under a word (row 4); contour at 0.3 of the peak, colour = the parameter $s$',
+             fontsize=10, color=ink, x=0.01, ha='left')
+fig.tight_layout(rect=(0, 0, 1, 0.985))
+fig.savefig('docs/theory/law_primer_orbits.png', dpi=150)
+P('figure written: docs/theory/law_primer_orbits.png')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

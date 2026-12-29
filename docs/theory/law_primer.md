@@ -11,7 +11,7 @@ the starting point first.*
 ## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
 *Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
-what is learned is a flow, not a scalar function. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure). Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
 the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
 ### 0.1 The proposition: what is learned is a transformer
@@ -163,8 +163,7 @@ Daubechies' lectures, from memory, NOT READ, to read before citing). So the user
 along which a record is decomposed, and wavelet analysis is the case of the affine algebra, from the algebraic side. In this theory the mother
 function is the **held record** and the transform coefficients are the **frame**: the game computes, by alignment, the position of each datum on
 the orbit $\{e^{s\cdot Q}F_0\}$, which is the transform of the stream over the orbit of its held record, and the law fixes which family the mother
-function is in. (To do in the next chat, as the practical side of 0.3: plot the orbit of a record under one letter and under a word, for the
-shift, the turn and the dilation.)
+function is in. (The orbits are plotted in 0.3 (d), figure `law_primer_orbits.png`.)
 
 **The names of the values.** The Galois group of $p^2+w^2$ is the torus $\{\mathrm{diag}(c,c^{-1})\}$, whose compact form is the circle of phases
 $c=e^{iwt}$, the image of the shift on the two modes (§2): a continuous periodic orbit, the circle topology of 3.1. A *discrete* cycle (two states,
@@ -194,9 +193,62 @@ set, not for the whole algebra at once; and the law alone fixes no finite family
    $\phi=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $L$ becomes on $g$ a law in **one coordinate** with the $\lambda_i$ as
    parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c): Helmholtz with $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$
    in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
-3. **The game in one coordinate** *(the practical steps of this reduction — the chart of a letter from its flow, the law rewritten in it, the orbit of a record under a letter and under a word, plotted — are to be worked in the next chat)*, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
+3. **The game in one coordinate**, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
    factorisation, the group, the fit. The transformer along the letter is the step $S$ of 3.1; the record of the game, $\ell(s)$, is a density along
    the coordinate, the only scalar in sight, and it enters the 1D law as its coefficient (0.8).
+
+**The practical steps of the reduction** (12-29; checks 0g and 0h; figure `law_primer_orbits.png`), worked for the three letters of the plane,
+$p_x$, $J=xp_y-yp_x$ and $D=xp_x+yp_y$. Notation: $\sigma$ is the coordinate along the letter (the $s$ of step 1 once the chart is built), $\eta$
+the transverse coordinate.
+
+(a) *The chart of a letter from its flow.* The flow $\Psi_s$ of $Q=\mathbf v\cdot\mathbf p$ solves $\dot{\mathbf x}=\mathbf v(\mathbf x)$ from $\Psi_0=\mathrm{id}$
+(checked against the field: $(x+s,y)$, the rotation by $s$, $e^s\mathbf x$). The chart is the construction of the flow box (Olver Prop. 1.29): choose a
+curve $\Sigma(\eta)$ transverse to the field and set $\Phi(\sigma,\eta)=\Psi_\sigma(\Sigma(\eta))$; then $\sigma$ is the coordinate along the letter,
+$Q\sigma=1$, $\eta$ its invariant, $Q\eta=0$, and $Q=\partial_\sigma$ in the chart. With the $y$ axis, the positive $x$ axis and the unit circle as the
+sections: $(\sigma,\eta)=(x,y)$ for the shift; $(\theta,r)$ for the turn, $\sigma=\mathrm{atan2}(y,x)$, $\eta=\sqrt{x^2+y^2}$; $(\ln r,\theta)$ for the
+dilation, $\sigma=\tfrac12\ln(x^2+y^2)$ (check 0g: $Q\sigma=1$ and $Q\eta=0$ exactly for the three). In the chart the flow is the translation
+$\Psi_s(\Phi(\sigma,\eta))=\Phi(\sigma+s,\eta)$ (check 0g), the statement of step 1 that the frame parameter is the coordinate; on the operator side,
+$e^{sQ}z=z\circ\Psi_s$ is $\tilde z(\sigma+s,\eta)$ for the record written in the chart, $\tilde z=z\circ\Phi$. The domains: the whole plane for the
+shift; the plane without the origin, where the field vanishes, for the turn and the dilation, with $\sigma$ an angle for the turn (the circle) and
+$\sigma=\ln r\in\mathbb R$ for the dilation, the fixed point sent to $-\infty$: the two topologies of 3.1. In general the inverse of $\Phi$ is what the
+chart costs: $\sigma(\mathbf x)$, the flow time from the section, and the invariants $\eta(\mathbf x)$, the first integrals of $dx_1/v_1=\dots=dx_N/v_N$;
+closed form for these three and for the 1D flows of check 0b, numerical otherwise (`Implementation`, plan §3a).
+
+(b) *The law rewritten in the chart.* By the chain rule $L$ becomes an operator in $\partial_\sigma,\partial_\eta$ with coefficients $a_\alpha(\sigma,\eta)$,
+and since $Q=\partial_\sigma$ there, $[Q,L]=\sum_\alpha(\partial_\sigma a_\alpha)\,\partial^\alpha$: **a letter is a strict symmetry of a law iff, in the letter's
+chart, the coefficients of the law do not depend on $\sigma$; a weak one, $[Q,L]=cL$ with $c$ constant, iff every coefficient is $e^{c\sigma}$ times a
+function of the invariants** (for $c$ a function, $e^{\int c\,d\sigma}$). Worked (check 0g): Helmholtz in the chart of the shift is itself, $\partial_\sigma^2+\partial_\eta^2+\kappa^2$; in the chart of
+the turn it is $\partial_\eta^2+\eta^{-1}\partial_\eta+\eta^{-2}\partial_\sigma^2+\kappa^2$, coefficients in $\eta=r$ only, strict; the Laplace law in the chart
+of the dilation is $e^{-2\sigma}(\partial_\sigma^2+\partial_\eta^2)$, weak with $c=-2$ (the fourth, weak letter of the plane's Laplacian found by
+`symmetries()`, `algebra.md` §11.5); Helmholtz in the same chart carries $e^{-2\sigma}$ on the derivatives and $\kappa^2$ constant, two rates, so the
+dilation is not a symmetry of Helmholtz even weakly, the equation $\kappa^2c=0$ of check 0d seen from the chart.
+
+(c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
+$g(\sigma)$ is the sine law $p^2+(\kappa^2-k_y^2)$; both coordinates of the chart are along letters. Turn, set $\{J\}$, maximal in $e(2)$: with $J=im$
+the law separates into Bessel's law in the invariant $\eta=r$ with $m$ as parameter (check 0c), and, for a transverse mode $u(\eta)$ obeying it, the
+law along the letter is $p^2+m^2$ on the circle, $m$ an integer because $\sigma$ is an angle (check 0g: $\eta^2L(gu)/u=g''+m^2g$ exactly). Dilation:
+$D$ and $J$ commute and the log-polar chart straightens both, $D=\partial_\sigma$, $J=\partial_\eta$; with $J=im$ the Laplace law along the dilation is
+$e^{-2\sigma}(p^2-m^2)$, modes $e^{\pm m\sigma}=r^{\pm m}$ with real exponents (check 0g; $r^me^{im\theta}$ is harmonic). So along its own coordinate each
+of the three letters has a law of order two with constant coefficients, up to the weak factor: the sine law with $k_x$ continuous and tied to $k_y$ by
+the Casimir, the sine law with $m$ an integer, and $p^2-m^2$ with real roots; the three differ in the domain of $\sigma$ and in the spectrum the domain
+allows, not in the form of the law, and for the turn the Casimir relation sits in the transverse law (Bessel), not along the letter.
+
+(d) *The orbit of a record, plotted* (figure; check 0h; a record of two Gaussian bumps off the origin, moved exactly, with no interpolation). Under
+one letter: in the plane the copies slide along the flow lines of the letter and the centroid traces a line, a circle, a ray; in the chart of the
+letter the same copies are the translations of $\tilde z$ along $\sigma$ (rows 1–3, columns 1 and 2). As a curve in the space of records (column 3):
+the Gram matrix $\langle e^{sQ}z,e^{s'Q}z\rangle$ depends on $s-s'$ alone for the shift and the turn (its variation along a diagonal $5\times10^{-8}$ and
+$10^{-14}$): the orbit is traced at constant speed ($1.2935$ and $1.8163$ per unit of $s$ at every interval) and constant norm, and is the same seen
+from any of its points, the constant invariants of 0.2(v); the turn's wraps round, $G(s,s+2\pi-\Delta s)=G(s,s-\Delta s)=0.6751$, the closed orbit of
+the circle. For the dilation under the flat measure $d^2x$ the norm is $e^{-2s}\|z\|^2$ ($3.32$ and $0.30$ at $s=\mp0.6$) and the Gram matrix is not a
+function of $s-s'$; under the measure $d\sigma\,d\theta=d^2x/r^2$, the flat measure of its own chart, the norm is constant to $10^{-4}$ and the Gram matrix
+is a function of $s-s'$ again. A letter is unitary for the measures its flow preserves, those whose density in its chart does not depend on $\sigma$
+($r\,dr\,d\theta$ for the turn is one, so the turn is unitary for the pixels' measure; $d^2x=e^{2\sigma}d\sigma\,d\theta$ for the dilation is not); the kind read by
+`Concept::kind()` through the flat-measure adjoint of `PolynomialOperator` is the kind with respect to $d^2x$, the measure of the pixels. Under a
+word: the orbit of $e^{s_1p_x}e^{s_2J}$ is a surface (row 4; its centroid is $R(-s_2)\mathbf c-s_1\mathbf e_x$, checked); the parallelogram
+$e^{ap_x}e^{bJ}e^{-ap_x}e^{-bJ}$ does not close, its defect being the translation by $-a(1-\cos b,\sin b)$, of length $2a\sin(b/2)=0.2474$ for
+$a=b=0.5$ against the $ab=0.25$ of the first order $e^{ab[p_x,J]}=e^{abp_y}$, while $e^{ap_x}e^{bp_y}e^{-ap_x}e^{-bp_y}$ closes to $0$; and the Gram matrix
+of the word's orbit is a function of the differences $(s_1-s_1',s_2-s_2')$ for the commuting pair ($7\times10^{-16}$) and not for the shift with the
+turn (variation $0.335$). The Gram matrix is computed with no chart, and whether two letters commute is read in it.
 
 What stays $N$-dimensional, and where it lives. (i) The **algebra of letters**: which letters, which commuting sets, their charts, and the structure
 constants that relate the 1D games of different sets (the turn does not commute with the shifts; the change of chart from Cartesian to polar is the
@@ -414,7 +466,7 @@ the family $V$ without choosing its basis, which is why the factorisation is don
 over the orbit of a fixed function, wavelets being the affine algebra's case, and in this theory the mother function is the held record and the
 coefficients are the frame; the circle is the compact form of the torus and the image of the shift on the modes, a discrete cycle is a finite
 group $\mathbb Z/n$; "mass" is Wigner's, and the user's rule for names is adopted; the pipeline is as he wrote it; capacity later. Practical steps of
-the reduction (0.3) to be worked in the next chat, with the orbit plots.
+the reduction: 0.3 (a)–(d), worked 12-29 with the orbit plots.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
