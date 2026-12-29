@@ -508,3 +508,11 @@ each sentence. More steps, each one under control.
   family and is the spectral analysis done once (Prony, check 0f recovers $\pm1,\pm2$ from 12 samples); (v) curves, orbits and capacity — the
   orbit of a letter has constant invariants (helix, curvature and torsion checked), Casimir values label the family and commuting letters the
   modes, orbit dimension ≤ letters, capacity to be defined (two counts), word length as the open exponential count. Questions recorded.
+- **12-29, 15:30 (user, 14:16).** Last round on §0 in this chat: (vi) of 0.2 — the two routes (Prony: frame known, values fitted; the game: law chosen,
+  frame found by continuity alone), the game working in the family without a basis; the transform of an algebra as the decomposition over the
+  orbit of a fixed function (wavelets = the affine algebra $\{p,sp\}$; Grossmann–Morlet–Paul 1985 and Daubechies NOT READ, from memory), in this
+  theory the held record as mother function and the frame as the coefficients; the names of the values (torus and its circle, $\mathbb Z/n$ for
+  discrete cycles, "mass" from Wigner, the user's rule: the name of a Casimir value is the name of what the law fixes); the pipeline stream → law
+  (evidence) → letters and Galois group → game; capacity later. **Handover to the next chat:** start from `docs/theory/law_primer.md` as in the
+  repository; first the practical steps of 0.3 (the chart of a letter from its flow, the law rewritten in it, orbit plots for the shift, the turn
+  and the dilation), then §1 onwards point by point; the user's questions in place; checks in `check_law_primer.py`.

@@ -144,6 +144,40 @@ plane's $e(2)$, the plane waves of one $\kappa$ being labelled by a continuous a
 Neither is exponential in $K\cdot D$; an exponential count in a network comes from the depth of compositions, which here would be the *length of
 words*, an open question to test, not to state. Recorded as the user's conjecture, with these two counts as what the code can measure first.
 
+(vi) *Two routes, the transform of an algebra, and the names of the values* (the user's last round on §0, 12-29). Two routes lead to a learner, and
+they differ by what is known. **Prony's route**: the frame is known (samples at known positions $s$), the values of the law are not; a law that
+annihilates the samples is fitted — the "labels" of this route are the known positions. **The game's route**: the law is chosen, so its family and
+its letters are known, and the frame is not; the game finds it by the continuity of the stream alone, with no position given. The learner of the
+paper uses both in turn: a training sequence with a known frame fixes the law (Eq. 1; the values can also be left to the record and adjusted by
+the game), and practice is the game. On the game's side the factorisation is not seen, and it is nevertheless done: the factors of the law are a
+basis of the family $V$ (the modes), the held record is a vector of $V$ and the frame its position on the orbit, so the game works in $V$ without
+choosing a basis of it — the point and operator pictures of 0.1 once more. The user's remark is kept: letters that push data in the straightened
+coordinate are the clearer picture for text, and the factorisation theory is what makes it exact.
+
+**The transform of an algebra.** The decomposition of a record along one letter is the harmonic analysis of that letter's Casimirs (i): Fourier for
+the shift. For an algebra with more letters the same construction is the decomposition of a record over the **orbit of a fixed function under the
+group**: for the affine algebra $\{p,\,sp\}$ (shift and dilation, the weak symmetries of the free law $p^2$, check 0b and `symmetries()`) it is the
+**wavelet transform** — a mother function shifted and dilated — for the Heisenberg algebra the Gabor transform, for $so(3)$ the spherical harmonics,
+for $e(2)$ the plane waves and Bessel functions of 0.3 (the coherent states of square-integrable representations: Grossmann–Morlet–Paul 1985,
+Daubechies' lectures, from memory, NOT READ, to read before citing). So the user's question has a yes: the curves the letters trace are the orbits
+along which a record is decomposed, and wavelet analysis is the case of the affine algebra, from the algebraic side. In this theory the mother
+function is the **held record** and the transform coefficients are the **frame**: the game computes, by alignment, the position of each datum on
+the orbit $\{e^{s\cdot Q}F_0\}$, which is the transform of the stream over the orbit of its held record, and the law fixes which family the mother
+function is in. (To do in the next chat, as the practical side of 0.3: plot the orbit of a record under one letter and under a word, for the
+shift, the turn and the dilation.)
+
+**The names of the values.** The Galois group of $p^2+w^2$ is the torus $\{\mathrm{diag}(c,c^{-1})\}$, whose compact form is the circle of phases
+$c=e^{iwt}$, the image of the shift on the two modes (§2): a continuous periodic orbit, the circle topology of 3.1. A *discrete* cycle (two states,
+sleep and eat) is the finite group $\mathbb Z/n$, the Galois group of $y'=\frac{m}{n}\frac ys$ ($\mathbb Z/2$ for $s^{1/2}$, Singer's example, §2): the
+group of the law says which of the two the data show. The value $w^2$ of the sine law is a frequency squared; in the paper the name **mass** for a
+Casimir value comes from Wigner (the Casimir $p_\mu p^\mu=m^2$ of the Poincaré algebra; `algebra.md`), the classical picture of a circular orbit
+whose radius is set by the energy at rate $w$ is the oscillator's phase-space orbit, the same circle seen on points. The user's view is adopted:
+**the name of a Casimir value is the name of what the law fixes in its family** (mass and spin for Poincaré, wavenumber for $e(2)$, $j$ for $so(3)$),
+and the names relate to the structure of the algebra, not to the data. The pipeline, as now written: stream → the law by the weak equation (the
+evidence, Eq. 1, the human's minimisation of surprise; for a machine the criteria of (iii) can be added) → the letters by the determining system,
+and the Galois group of the 1D law along each letter → the game for the frame and the alignment. Capacity (the spacing of the orbits and what can
+be encoded on them) is left for later, at the user's request.
+
 ### 0.3 From $N$ coordinates to one
 
 The letters do not commute, and the straightening of 11.1(a) — every letter a shift in its own chart — holds for one letter, or for a commuting
@@ -160,7 +194,7 @@ set, not for the whole algebra at once; and the law alone fixes no finite family
    $\phi=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $L$ becomes on $g$ a law in **one coordinate** with the $\lambda_i$ as
    parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c): Helmholtz with $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$
    in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
-3. **The game in one coordinate**, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
+3. **The game in one coordinate** *(the practical steps of this reduction — the chart of a letter from its flow, the law rewritten in it, the orbit of a record under a letter and under a word, plotted — are to be worked in the next chat)*, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
    factorisation, the group, the fit. The transformer along the letter is the step $S$ of 3.1; the record of the game, $\ell(s)$, is a density along
    the coordinate, the only scalar in sight, and it enters the 1D law as its coefficient (0.8).
 
@@ -367,6 +401,20 @@ and its spectrum. (2) Right on curves and on "any algebra, the same game", with 
 the commuting letters' eigenvalues label the modes; the dimension of the orbit is bounded by the number of letters, not by the number of
 Casimirs; the orbit of a letter has constant invariants (a helix for a screw motion, check 0f); capacity needs a definition, two counts are given,
 neither exponential in $K\cdot D$; word length is where an exponential count could come from, open.
+
+**Questions (user, 12-29, last round on §0).** (1) Two ways to learn: Prony, which needs the samples with their positions (labels), and the game,
+which needs a chosen law and the continuity of the output alone; the game does the factorisation from another perspective without forming it;
+any algebra, the simplest being $p^2+c^2$ with Fourier as its factorisation; pushing letters as the clearer picture for text. (2) The law chosen by
+the human's minimisation of surprise, a weak master equation; a machine can do better. (3) The names of the values: the torus of $p^2+w^2$, its
+circle, "mass", the baby's two-stage cycle; the pipeline data → law → letters and group → game; the curves of the letters as an algebraic wavelet
+analysis? (4) Capacity: later.
+
+**Answers.** All in (vi) of 0.2: the two routes differ by what is known (the frame or the law) and the learner uses both in turn; the game works in
+the family $V$ without choosing its basis, which is why the factorisation is done and not seen; the transform of an algebra is the decomposition
+over the orbit of a fixed function, wavelets being the affine algebra's case, and in this theory the mother function is the held record and the
+coefficients are the frame; the circle is the compact form of the torus and the image of the shift on the modes, a discrete cycle is a finite
+group $\mathbb Z/n$; "mass" is Wigner's, and the user's rule for names is adopted; the pipeline is as he wrote it; capacity later. Practical steps of
+the reduction (0.3) to be worked in the next chat, with the orbit plots.
 
 ## 1. The ring of the law: division and factorisation
 
