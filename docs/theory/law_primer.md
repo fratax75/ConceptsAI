@@ -416,6 +416,18 @@ coefficients are the frame; the circle is the compact form of the torus and the 
 group $\mathbb Z/n$; "mass" is Wigner's, and the user's rule for names is adopted; the pipeline is as he wrote it; capacity later. Practical steps of
 the reduction (0.3) to be worked in the next chat, with the orbit plots.
 
+**Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
+unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
+texts that mean the same in different languages — are languages different algebras that were chosen — and what generated the different sense of
+surprise in those populations: what they had seen and trained on in images before?
+
+**Answer (a conjecture, with its test).** In the theory's terms the mechanism exists: the law the evidence selects depends on the prior of the
+record (the Gibbs prior in the invariants, 3.2) and on the letters the learner already has (the adapted basis grows from what came before, (iii)),
+so two learners with different initial algebras, given the same stream, can settle on different laws — that is the theory's version of the
+hypothesis that earlier training (images) shaped the surprise. Whether languages are different algebras, and whether parallel texts would reveal
+it, is a test and not a fact: the experiment is two learners, two initial algebras, one stream, compared on the law they reach; it is recorded in
+the plan for the code, after the pure game. Nothing in the sources read speaks to the populations; the paper would state only what the test shows.
+
 ## 1. The ring of the law: division and factorisation
 
 **Primer.** A *ring* is a set in which one can add and multiply, with the usual rules except that the product need not commute. The polynomials in one

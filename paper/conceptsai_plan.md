@@ -516,3 +516,18 @@ each sentence. More steps, each one under control.
   (evidence) → letters and Galois group → game; capacity later. **Handover to the next chat:** start from `docs/theory/law_primer.md` as in the
   repository; first the practical steps of 0.3 (the chart of a letter from its flow, the law rewritten in it, orbit plots for the shift, the turn
   and the dilation), then §1 onwards point by point; the user's questions in place; checks in `check_law_primer.py`.
+- **12-29, 15:45 (user, 14:29).** Closing question recorded in the primer (languages as algebras; surprise shaped by earlier training): a
+  conjecture with its test — two learners, two initial algebras, one stream, compared on the law reached — for the code after the pure game.
+
+### Start text for the next chat (12-29)
+
+> We continue ConceptsAI (repo `fratax75/ConceptsAI`, branch `main`; pull first). Read `paper/conceptsai_plan.md` (rules, build log, handover),
+> then `docs/theory/law_primer.md` in full: it is the base for revising the theory of the paper and we go through it point by point; my
+> questions are answered in place under the point they concern ("Question (user, date) / Answer"), every claim with a number comes from
+> `docs/theory/check_law_primer.py` or `check_law_primer_symmetries.cpp`, results in the `.txt` files next to them. §0 is settled except the
+> practical steps of the reduction to one coordinate (0.3, step 3): start there — the chart of a letter from its flow, the law rewritten in it,
+> and the orbit of a record under one letter and under a word, plotted, for the shift, the turn and the dilation — then §1 onwards. Rules as
+> always: one step at a time, stop after each and wait for my review; no change to the code or the manuscript until the primer is settled
+> (then the code: right division, GCRD/LCLM, Ore's transform, the eigenring in `PolynomialOperator`; the algebra of a connection; then the
+> rewrite of 3.2–3.4 in 1D); the manuscript is archived before any edit; references read before cited (status in the bib comments); plan
+> copies kept identical (`paper/`, `/home/claude/`, project doc) with a build-log entry at each step; British spelling; facts, no conclusions.
