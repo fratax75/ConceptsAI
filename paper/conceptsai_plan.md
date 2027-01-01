@@ -528,6 +528,17 @@ each sentence. More steps, each one under control.
   turn's wrapping round; for the dilation only under $d^2x/r^2$, the flat measure of its chart: a letter is unitary for the measures its flow preserves);
   the word $e^{s_1p_x}e^{s_2J}$ a surface, the parallelogram defect $2a\sin(b/2)=0.2474$ against $ab=0.25$, the Gram matrix of a word a function of the
   differences iff the letters commute. No change to the code or the manuscript. **Stopped for the user's review; next, §1 onwards point by point.**
+- **2027-01-01, 20:50 (user, 20:39).** The user's point on 0.2: the game needs a set of letters, not the values of the law; the letters come from
+  which Casimirs, so the learner's first part has to source the Casimirs (the algebra) from the evidence on the training sequence, where the frames
+  are easy to get — the master equation's place (§5–§6); Prony not a step of the learner; whether the first part needs values as well is open.
+  `law_primer.md` 0.2: the stale "Eq. 1" (the old field equation) corrected to Eq. 4 (the evidence), the count $L_n$ after Eq. 5, the closure
+  Eq. 16, the record's invariants from the spectrum of the operator (Eq. 12); (iv) and (vi) reworded (the closure holds the record, the law is its
+  spectrum read after the game; the learner's two parts are teaching and practice, the values an input of neither); new (vii): the strict letters
+  of a Casimir do not see its value and only the scaling letters do (check 0d), so the alphabet needs the Casimir up to its unit; the paper's
+  evidence selects letters within a given alphabet (Section 3, $L_n$, the prototype's numbers); the selection of the alphabet itself is the open
+  strong form, with the facts towards it (the rule of the Casimir, the Casimir as a metric with Killing letters, Hellmann–Feynman sourcing a
+  quadratic law's coefficients, the ladder of the invariants). Question and answer recorded under §0. No change to the code or the manuscript.
+  **The user goes ahead with §1.**
 
 ### Start text for the next chat (12-29)
 

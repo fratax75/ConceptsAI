@@ -11,7 +11,7 @@ the starting point first.*
 ## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
 *Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
-what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure). Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
 the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
 ### 0.1 The proposition: what is learned is a transformer
@@ -116,12 +116,13 @@ against number of letters on known flows, which decides whether an expansion bet
 
 (iv) *The game and the law, on the example* (the user's reading of 12-27, made exact). To learn the record $F=\cos s+3\cos2s$ with the shift: the
 game uses one letter, $e^{s(t)p}$, and fits the frame $s(t)$ so that $e^{-s(t)p}$ brings each datum back to the **held record** $F(x_0)$ — the game
-moves, and only moves. What makes the held record learnable from finitely many numbers is the **law**, $(p^2+1)(p^2+4)F=0$: it says that $F$ lies in
-a space of dimension four, so that one datum fixes it. The law is not implemented by the game; it is found once, from the stream (Eq. 1 of the
-paper, the law of least oscillation), and finding a constant-coefficient law that annihilates the samples *is* the spectral analysis, done once as a
-law rather than at every step — in the constant-coefficient case it is linear prediction, Prony's method (check 0f: the values $\pm1,\pm2$
-recovered from twelve samples; Prony 1795, NOT READ, to cite if used). So: the law holds the family and its spectrum, the game holds the position
-on the orbit; the two together are the learner, and the spectral analysis has not disappeared, it has become the law. The reading "the letters
+moves, and only moves; the held record itself is learned by the closure (Eq. 16 of the paper) from the posterior. The **law**,
+$(p^2+1)(p^2+4)F=0$, says what the held record is once learned: it lies in a space of dimension four, so that four numbers fix it. The game does
+not use the law, and the learner does not find it first (corrected 01-01, (vii)): the law is the spectrum of the held record along the letter, a
+reading of the record after the game, when wanted — for constant coefficients linear prediction, Prony's method (check 0f: the values
+$\pm1,\pm2$ recovered from twelve samples; Prony 1795, NOT READ, to cite if used), and for the record of the 1D game the invariants $\kappa_n$,
+which come out of the spectrum of the operator of the evidence, $\lambda_n=D\kappa_n^2$ (Eq. 12). So: the letters move, the closure holds the
+record, and the law is what the record's spectrum is called. The reading "the letters
 only move, like toys into a moulded shape" is right: in its own chart every letter is an additive move, and the differences between the kinds
 (shift, turn, dilation) are seen in the topology of the orbit (the line, the circle, the half line with its fixed point: `algebra.md` §11.1(d), the
 two topologies of 3.1) and in the commutators with the other letters (`algebra_primer.md` §6), not in the move itself.
@@ -148,8 +149,9 @@ words*, an open question to test, not to state. Recorded as the user's conjectur
 they differ by what is known. **Prony's route**: the frame is known (samples at known positions $s$), the values of the law are not; a law that
 annihilates the samples is fitted — the "labels" of this route are the known positions. **The game's route**: the law is chosen, so its family and
 its letters are known, and the frame is not; the game finds it by the continuity of the stream alone, with no position given. The learner of the
-paper uses both in turn: a training sequence with a known frame fixes the law (Eq. 1; the values can also be left to the record and adjusted by
-the game), and practice is the game. On the game's side the factorisation is not seen, and it is nevertheless done: the factors of the law are a
+paper (Section 3, Eq. 4) is of the second kind in both of its parts: in teaching the sequence has temporal continuity, so that the frames are easy
+to follow, and the letters are chosen by the evidence; in practice the game is played with the letters chosen; the values of the law are an
+input of neither ((vii), 01-01). On the game's side the factorisation is not seen, and it is nevertheless done: the factors of the law are a
 basis of the family $V$ (the modes), the held record is a vector of $V$ and the frame its position on the orbit, so the game works in $V$ without
 choosing a basis of it — the point and operator pictures of 0.1 once more. The user's remark is kept: letters that push data in the straightened
 coordinate are the clearer picture for text, and the factorisation theory is what makes it exact.
@@ -172,10 +174,42 @@ group of the law says which of the two the data show. The value $w^2$ of the sin
 Casimir value comes from Wigner (the Casimir $p_\mu p^\mu=m^2$ of the Poincaré algebra; `algebra.md`), the classical picture of a circular orbit
 whose radius is set by the energy at rate $w$ is the oscillator's phase-space orbit, the same circle seen on points. The user's view is adopted:
 **the name of a Casimir value is the name of what the law fixes in its family** (mass and spin for Poincaré, wavenumber for $e(2)$, $j$ for $so(3)$),
-and the names relate to the structure of the algebra, not to the data. The pipeline, as now written: stream → the law by the weak equation (the
-evidence, Eq. 1, the human's minimisation of surprise; for a machine the criteria of (iii) can be added) → the letters by the determining system,
-and the Galois group of the 1D law along each letter → the game for the frame and the alignment. Capacity (the spacing of the orbits and what can
+and the names relate to the structure of the algebra, not to the data. The pipeline, as now written: stream → the Casimir, i.e. the algebra, by the
+evidence (Eq. 4, the minimisation of surprise, with the count of concepts $L_n$; for a machine the criteria of (iii) can be added; the mechanism
+to be made precise, (vii)) → the letters by the determining system, and the Galois group of the 1D law along each letter → the game for the
+frames and the alignment; the values of the Casimir, when wanted, read from the held record. Capacity (the spacing of the orbits and what can
 be encoded on them) is left for later, at the user's request.
+
+(vii) *The two parts of the learner: the Casimir, not its values* (the user's point of 01-01). To play the game one needs a set of letters
+and nothing else: the frames $s_k(t)$ are found by alignment, the held record by the closure (Eq. 16) from the posterior, and $e^{s_kQ_k}$ moves
+any record whatever its spectrum — a general record is a superposition over all values of the Casimir (an image, over all $\kappa$ of
+$\Delta$), and a law with a value annihilates one sector of it only. So the values of the law are not an input of the game, and the first part of
+the learner has to fix the **alphabet**, i.e. the Casimir. What a Casimir fixes with and without its value, a fact of the determining system:
+the strict letters do not see the value, $[X,C-c]=[X,C]$; the weak ones do, since $[X,C]=\lambda C$ gives $[X,C-c]=\lambda(C-c)+\lambda c$, so a
+value $c\neq0$ removes the scaling letters — the equation $\kappa^2c=0$ of check 0d, the Laplacian's fourth, weak letter $D$ that Helmholtz loses
+(0.3 (b)); and a Casimir without a value is fixed up to a constant factor, the choice of a unit (the normalised law of `Concept`). So the
+alphabet needs the Casimir and not its value, up to the scaling letters; the value labels the family and sets the scale, and when it is wanted it
+is read from the held record ((iv): the $\kappa_n$ from the spectrum of the operator of the evidence; Prony along one letter with constant
+coefficients). Where the choice of letters is in the paper now (Section 3, the two steps and Eq. 4): the second step chooses, among the letters of
+the alphabet to which the known concepts belong, the ones that account for what is left, shown one at a time by a teacher's sequence and found by
+the evidence, with the count of concepts $L_n=L[\hat\theta_n]-\tfrac12d_n\ln B$ and the number of concepts the $n$ of largest $L_n$; the
+prototype's numbers are this mechanism at work (a turn in the data gains $1.53\times10^5$ in $\ln p$, a turn not in the data costs $\ln17$,
+plan §5). This selects letters *within an alphabet that is given*. The user's point is the step before it: the alphabet itself, the Casimir and
+with it the algebra, is to be selected by the same evidence, driven by the data, and this is the master equation's place; §5–§6 give the weak
+form (the algebra from the law, Prop. 1.31 and `from_law`; the law from the algebra, Thm. 11.30; each fixes the other up to the gauge) and the
+data enter only through the evidence. What exists towards the strong form, as facts: (a) the rule of the Casimir (`check_casimir_as_pheromone.py`,
+memory note §10): the Casimir of the letters already learned sources the next letter as the one that keeps it, the turn being the unique affine
+letter after the shifts that keeps the Laplacian — `from_law` on the Casimir so far; (b) the quadratic Casimir of the motions is a metric on the
+record's coordinates and its letters are the Killing fields (`algebra.md` 11.1(c)–(d)): the unknowns of a quadratic Casimir are the coefficients of
+a metric, and the metric fixes the algebra (flat $e(2)$, sphere $so(3)$, half plane $sl_2$, generic none); (c) Hellmann–Feynman (Eq. 9) sources the
+coefficients of a quadratic law of the step from the stress of the posterior, $\partial\lambda_0/\partial D^{kl}=\langle p_kp_l\rangle$ (11.1(e);
+script C: at the maximiser of the evidence $\langle\Delta^2\rangle_{\rm post}=\langle\Delta^2\rangle_K$), the weak form, coefficient by
+coefficient; (d) the ladder of the invariants, $6\to2\to1\to1$ as the letters are added (`check_ladder_of_algebras.py`): a letter learned demotes an
+invariant to an amount. What is not there: the evidence written as a function of the Casimir, whose stationarity in the Casimir's coefficients
+selects the algebra; and since the type of the algebra changes by jumps with the metric, the choice among algebras is a comparison of evidences
+with the count $L_n$, as the paper compares numbers of concepts. Recorded as the item to formulate at §5–§6 and §8. Whether the first part of the
+learner needs the value as well as the Casimir is left open, as the user says, with the facts above as what is known: the strict alphabet does
+not need it, the scale and the family do.
 
 ### 0.3 From $N$ coordinates to one
 
@@ -461,12 +495,29 @@ the human's minimisation of surprise, a weak master equation; a machine can do b
 circle, "mass", the baby's two-stage cycle; the pipeline data → law → letters and group → game; the curves of the letters as an algebraic wavelet
 analysis? (4) Capacity: later.
 
-**Answers.** All in (vi) of 0.2: the two routes differ by what is known (the frame or the law) and the learner uses both in turn; the game works in
+**Answers.** All in (vi) of 0.2: the two routes differ by what is known (the frame or the law) and the learner uses both in turn (superseded on this point by (vii), 01-01: the learner's two parts are teaching and practice, and the values are an input of neither); the game works in
 the family $V$ without choosing its basis, which is why the factorisation is done and not seen; the transform of an algebra is the decomposition
 over the orbit of a fixed function, wavelets being the affine algebra's case, and in this theory the mother function is the held record and the
 coefficients are the frame; the circle is the compact form of the torus and the image of the shift on the modes, a discrete cycle is a finite
 group $\mathbb Z/n$; "mass" is Wigner's, and the user's rule for names is adopted; the pipeline is as he wrote it; capacity later. Practical steps of
 the reduction: 0.3 (a)–(d), worked 12-29 with the orbit plots.
+
+**Question (user, 01-01).** 0.2 cites Eq. 1 of the paper for fixing the law, an old numbering. On the point itself: to play the game one needs
+only a set of letters of the algebra, then the frames $s_k(t)$; to know the letters one needs to know which Casimirs, not the values of the law,
+since any superposition of letters gives a decomposition $e^{s_{k_1}Q_{k_1}}e^{s_{k_2}Q_{k_2}}\cdots$ in the letters of the algebra the Casimir
+sourced; so Prony is not needed to fit values at this stage. Humans use the training sequence first; ideally all one needs is which concepts to
+bring in, the minimal set that represents the data; the only quantity maximised is the evidence, so the Casimirs have to come from the analysis
+of the evidence, and a mechanism to choose them, hence the algebra, from the minimisation of surprise driven by the data is what the master
+equation has to give (§5–§6). The learner has two parts: it sources the algebra (the Casimirs) on a training sequence where the frames are easy
+to get, then plays; whether the first part needs a law or just Casimirs is to be found, since Casimirs fix the algebra but acquire values with
+respect to the data.
+
+**Answer.** Eq. 1 is now the law of the samples; the evidence is Eq. 4, the count of concepts follows Eq. 5, the closure is Eq. 16 (corrected in
+(iv) and (vi)). The point is taken into 0.2 as (vii), with (iv) and (vi) reworded: the game needs the letters and not the values; the law is the
+spectrum of the held record, read after the game when wanted, not a step of the learner; the strict letters of a Casimir do not depend on its value
+and only the scaling letters do (check 0d), so the alphabet needs the Casimir up to its unit; the paper's evidence already selects letters within
+a given alphabet (Eq. 4, $L_n$, the prototype's numbers), and the selection of the alphabet itself is the open strong form, with the facts (a)–(d)
+of (vii) as what exists towards it; the value's role is left open as the user says.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
