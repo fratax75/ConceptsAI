@@ -650,4 +650,65 @@ for name, (v1, v2), y_of_xc, region in [
         P(f'   y_1 - ln r = {d} = a function of the invariant y/x alone: {sp.simplify(d.subs(yp, I * xp)) if False else sp.simplify(d - (-sp.log(1 + (yp/xp)**2) / 2))} residual'
           '   [the freedom y_1 -> y_1 + g(I) again; and the convenient function of the invariant, f(c) = atan(c) = theta]')
 
+
+P('\n== 0k. The weak letters (0.3 (b), the user\'s questions of 01-02, 16:41): what they do to a law, whether strict and weak close, the Killing signs ==')
+X_, Y_ = sp.symbols('x y', real=True)
+F = sp.Function('F')(X_, Y_)
+def lap(f): return sp.diff(f, X_, 2) + sp.diff(f, Y_, 2)
+def vf(a, b): return (a, b)
+def act(V, f): return V[0] * sp.diff(f, X_) + V[1] * sp.diff(f, Y_)
+def brk(V, W): return (sp.expand(act(V, W[0]) - act(W, V[0])), sp.expand(act(V, W[1]) - act(W, V[1])))
+def c_of(V):
+    """[V, Delta] F = c(x, y) Delta F: returns c if the commutator is a multiple of the Laplacian, else None."""
+    R = sp.expand(act(V, lap(F)) - lap(act(V, F)))
+    c = sp.simplify(R.coeff(sp.Derivative(F, (X_, 2))))
+    return c if sp.simplify(R - c * lap(F)) == 0 else None
+fields = {'p_x': vf(1, 0), 'p_y': vf(0, 1), 'J': vf(-Y_, X_), 'D': vf(X_, Y_),
+          'K_1': vf(X_**2 - Y_**2, 2 * X_ * Y_), 'K_2': vf(2 * X_ * Y_, Y_**2 - X_**2)}
+cs = {n: c_of(V) for n, V in fields.items()}
+P('(1) [Q, Delta] = c Delta, with c: ' + ', '.join(f'{n}: {c}' for n, c in cs.items())
+  + '   [strict: p_x, p_y, J; weak with c constant: D; weak with c a function: K_1, K_2 (the code\'s weak system allows a polynomial c, check 0d)]')
+# (2) what a weak letter does to a law with a value: e^{s ad_D}(Delta - c0) = e^{-2s} Delta - c0 = e^{-2s}(Delta - e^{2s} c0): the value is scaled
+s_, c0 = sp.symbols('s c_0', real=True)
+# e^{s ad_D} Delta by the series: ad_D Delta = [D, Delta] = -2 Delta, so e^{s ad_D} Delta = e^{-2s} Delta
+P(f'(2) e^{{sD}}(Delta - c_0)e^{{-sD}} = e^{{-2s}}Delta - c_0 = e^{{-2s}}(Delta - e^{{2s}} c_0): the value c_0 is carried to e^{{2s}} c_0; '
+  f'on a law with the factors prod_k (Delta - c_k) it gives prod_k (e^{{-2s}} Delta - c_k), another law of the family unless every c_k = 0')
+# (3) closure: the commutator of two weak letters is weak with c_12 = Q_1 c_2 - Q_2 c_1
+names = list(fields)
+bad = []
+for i, n1 in enumerate(names):
+    for n2 in names[i + 1:]:
+        B = brk(fields[n1], fields[n2])
+        cB = c_of(B)
+        pred = sp.simplify(act(fields[n1], cs[n2]) - act(fields[n2], cs[n1]))
+        if cB is None or sp.simplify(cB - pred) != 0:
+            bad.append((n1, n2, cB, pred))
+P(f'(3) all 15 commutators of the six are again multiples of the Laplacian, with c_12 = Q_1 c_2 - Q_2 c_1 (Jacobi): {"yes" if not bad else bad};  '
+  f'examples: [D, p_x] = {brk(fields["D"], fields["p_x"])} (c = {c_of(brk(fields["D"], fields["p_x"]))}, strict), '
+  f'[p_x, K_1] = {brk(fields["p_x"], fields["K_1"])} (c = {c_of(brk(fields["p_x"], fields["K_1"]))}: weak, so with c a function the strict letters are not an ideal), '
+  f'[K_1, K_2] = {brk(fields["K_1"], fields["K_2"])}')
+# (4) the Killing form: e(2) = {p_x, p_y, J} and the similitude algebra {p_x, p_y, J, D}; eigenvalue signs
+def killing(basis):
+    n = len(basis)
+    # structure constants by solving [e_i, e_j] = sum_k f_ij^k e_k on the components (polynomial identities)
+    import itertools
+    coeffs = sp.symbols(f'f0:{n}')
+    f = sp.zeros(n, n * n)
+    ad = [sp.zeros(n, n) for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            B = brk(basis[i], basis[j])
+            exprs = [sp.expand(B[0] - sum(coeffs[k] * basis[k][0] for k in range(n))), sp.expand(B[1] - sum(coeffs[k] * basis[k][1] for k in range(n)))]
+            eqs = [c for e in exprs for c in sp.Poly(e, X_, Y_).coeffs()]      # every monomial's coefficient must vanish
+            sol = sp.solve(eqs, coeffs, dict=True)
+            sol = sol[0] if sol else {}
+            for k in range(n):
+                ad[i][k, j] = sol.get(coeffs[k], 0)
+    K = sp.Matrix(n, n, lambda i, j: (ad[i] * ad[j]).trace())
+    return K, sorted(K.eigenvals().items(), key=lambda kv: kv[0])
+for label, names_ in [('e(2) = {p_x, p_y, J}', ['p_x', 'p_y', 'J']), ('similitude {p_x, p_y, J, D}', ['p_x', 'p_y', 'J', 'D'])]:
+    K, ev = killing([fields[n] for n in names_])
+    P(f'(4) Killing form of {label}: eigenvalues {", ".join(f"{v} (x{m})" for v, m in ev)}   '
+      + ('[a turn (negative), two shifts (zero)]' if len(names_) == 3 else '[the dilation adds the positive sign, a stretch]'))
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

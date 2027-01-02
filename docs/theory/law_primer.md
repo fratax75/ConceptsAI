@@ -353,6 +353,15 @@ member; the topology of its 1D game (the line) is what the game sees of the kind
 is a question about the data: the paper's hand-held video has no zoom ("a dilation then adds nothing"), and a stream in which something
 approaches the camera has a dilation that $E(2)$ cannot undo. The choice that keeps (vii): source the letters from the weak system, whose $c=0$
 solutions are the strict ones, and let the evidence keep or drop the dilation by its Occam term; $[Q,C]=0$ alone is a learner that cannot zoom.
+Three more facts (user, 01-02, 16:41; check 0k). The weak letters are Olver's symmetries on solutions, $[X,L]=\lambda(\mathbf x)L$ up to a multiplier
+(his heat equation has the dilation and the Galilean boost this way; from memory), the strict ones the case $\lambda=0$. A weak letter acts on the
+family of laws, $e^{sD}(\Delta-c_0)e^{-sD}=e^{-2s}(\Delta-e^{2s}c_0)$, so on a record's law $\prod_k(\Delta-c_k)$ it gives $\prod_k(e^{-2s}\Delta-c_k)$, another
+member unless every $c_k=0$: a letter of the member $c_0=0$ and of the family as a set, what a zoom does to the scale of every sector. Strict and
+weak close into one Lie algebra, $[Q_1,Q_2]$ weak with $c_{12}=Q_1c_2-Q_2c_1$ (the 15 commutators of $p_x,p_y,J,D,K_1,K_2$ checked); with $c$ constant
+the strict letters are an ideal and at most one scale letter lies beyond them; with $c$ a function (the code's system) the special conformal
+$K_{1,2}$ join, $c=-4x,-4y$, and the strict letters are no ideal ($[p_x,K_1]$ weak, $c=-4$). The Killing form of $e(2)$ has the signs $(-,0,0)$, a
+turn and two shifts; the dilation adds $+2$, the stretch. So: source from $[Q,C]=cC$; the value of the strict letters' law is read from the data;
+the weak letters have none to read, their law being the bare Casimir, and they move the values of the others; the evidence decides their use.
 
 (c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart, with $c=-\kappa^2$ the eigenvalue of the Laplacian. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
 $g(\sigma)$ is the sine law $p^2+(\kappa^2-k_y^2)$; both coordinates of the chart are along letters. Turn, set $\{J\}$, maximal in $e(2)$: with $J=im$
@@ -678,6 +687,15 @@ the line's topology, an equivalent solution for that value — so work from $[Q,
 strict letters as transformations (the norm argument; $D$ a derivation of $e(2)$, not a member; the 1D topology is what the game sees, not what
 the letter does); whether a stream needs the dilation is a question about the data (no zoom in the paper's video; approach to a camera is a
 zoom). Recommended: the weak system for sourcing, the evidence for keeping; $[Q,C]=0$ alone is a learner that cannot zoom.
+
+**Question (user, 01-02, 16:41).** So the weak letters are the law of the bare Casimir, which might be a factor $C\prod_k(C+p_k)$ of a record's law; the
+data decide; do they exist in the algebra and close it? Not noticed in Olver. The Killing form needs them for the signs the strict algebra cannot
+represent. Source from $[Q,C]=cC$, strict ($c=0$) and weak; the law of the strict to be found, that of the weak set by the Casimir; their use a
+fitting problem for the game — right?
+
+**Answer.** Right, with one rewording: a weak letter is not a letter of a product law with nonzero factors; it acts on the family of laws, carrying
+$c_0$ to $e^{2s}c_0$ (the zoom of every sector), and is a letter of the member $c_0=0$ alone. They close with the strict ones (Jacobi), they are
+Olver's symmetries on solutions, and they bring the positive Killing sign (check 0k). The rest as stated: in (b).
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of

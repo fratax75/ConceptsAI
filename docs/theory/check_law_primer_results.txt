@@ -119,3 +119,10 @@ turn J, region y > 0, c = x^2 + y^2: dy/dx = v_2/v_1 solved by y = sqrt(c - x**2
    y_1 - atan2(y, x): gradient (0, 0), value at (1, 1): -pi/2   [a constant on the region: the freedom y_1 -> y_1 + g(I); on y < 0 the other branch of the root gives the other sign, and atan2 glues the two]
 dilation D, region x > 0, c = y/x: dy/dx = v_2/v_1 solved by y = c*x (residual 0); invariant I = y/x, Q I = 0;  y_1 = int dx / v_1(x, c) = log(x) -> log(x), Q y_1 = 1
    y_1 - ln r = log(x) - log(x**2 + y**2)/2 = a function of the invariant y/x alone: 0 residual   [the freedom y_1 -> y_1 + g(I) again; and the convenient function of the invariant, f(c) = atan(c) = theta]
+
+== 0k. The weak letters (0.3 (b), the user's questions of 01-02, 16:41): what they do to a law, whether strict and weak close, the Killing signs ==
+(1) [Q, Delta] = c Delta, with c: p_x: 0, p_y: 0, J: 0, D: -2, K_1: -4*x, K_2: -4*y   [strict: p_x, p_y, J; weak with c constant: D; weak with c a function: K_1, K_2 (the code's weak system allows a polynomial c, check 0d)]
+(2) e^{sD}(Delta - c_0)e^{-sD} = e^{-2s}Delta - c_0 = e^{-2s}(Delta - e^{2s} c_0): the value c_0 is carried to e^{2s} c_0; on a law with the factors prod_k (Delta - c_k) it gives prod_k (e^{-2s} Delta - c_k), another law of the family unless every c_k = 0
+(3) all 15 commutators of the six are again multiples of the Laplacian, with c_12 = Q_1 c_2 - Q_2 c_1 (Jacobi): yes;  examples: [D, p_x] = (-1, 0) (c = 0, strict), [p_x, K_1] = (2*x, 2*y) (c = -4: weak, so with c a function the strict letters are not an ideal), [K_1, K_2] = (0, 0)
+(4) Killing form of e(2) = {p_x, p_y, J}: eigenvalues -2 (x1), 0 (x2)   [a turn (negative), two shifts (zero)]
+(4) Killing form of similitude {p_x, p_y, J, D}: eigenvalues -2 (x1), 0 (x2), 2 (x1)   [the dilation adds the positive sign, a stretch]

@@ -572,6 +572,11 @@ each sentence. More steps, each one under control.
   line topology is what the game sees, not what the letter does); whether a stream needs the dilation is a question about the data (no zoom in the
   paper's video; approach to a camera is a zoom). Recommended: source from the weak system, let the evidence keep or drop; $[Q,C]=0$ alone is a
   learner that cannot zoom. **Stopped for the user's decision.**
+- **01-02, 18:10 (user, 16:41).** The user's reading confirmed with one rewording (in (b); check 0k): a weak letter acts on the family of laws,
+  $e^{sD}(\Delta-c_0)e^{-sD}=e^{-2s}(\Delta-e^{2s}c_0)$, a letter of the member $c_0=0$ alone; strict and weak close into one algebra (Jacobi,
+  $c_{12}=Q_1c_2-Q_2c_1$; the six conformal letters of the plane checked), the strict ones an ideal only for constant $c$; they are Olver's symmetries
+  on solutions; the Killing form of $e(2)$ has signs $(-,0,0)$ and the dilation adds $+2$. Agreed: source from $[Q,C]=cC$, the value of the strict
+  letters from the data, the weak letters with the bare Casimir, their use decided by the evidence. **Stopped.**
 
 ### Start text for the next chat (12-29)
 
