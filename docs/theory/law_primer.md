@@ -345,6 +345,14 @@ coordinates one works in (`symmetries(law, degree, weak)`; check 0d in Cartesian
 the dilation is never a letter; the alphabet of the bare Casimir that contains the paper's third kind is the weak system's, the strict letters being
 its $c=0$ solutions. By Jacobi, $[C,[Q_1,Q_2]]=(c_1c_2-c_2c_1)C=0$: $c$ vanishes on every commutator, the strict letters are its kernel and contain
 the derived algebra, and the commutator of a weak letter with anything is strict ($[D,p_x]=-p_x$).
+Are the weak letters needed (user, 01-02, 16:28)? Three facts. A weak letter is a letter of one law only, $C-c_0$ with $c_0=0$, since
+$[Q,C-c_0]=c(C-c_0)+cc_0$ needs $cc_0=0$; not of a law with any other value. It cannot be replaced by strict letters as a transformation, whatever
+the form of its 1D law: the strict letters of the Laplacian are unitary for the measure of the pixels, $e^{sD}$ is not, $\|e^{sD}\mathbf z\|^2=e^{-2s}\|\mathbf z\|^2$
+(0.3 (d)), so a zoomed record has a norm no shift or turn reaches, and $[D,p_x]=-p_x$ says $D$ acts on $e(2)$ from outside, a derivation, not a
+member; the topology of its 1D game (the line) is what the game sees of the kind, not what the letter does to records. Whether a stream needs it
+is a question about the data: the paper's hand-held video has no zoom ("a dilation then adds nothing"), and a stream in which something
+approaches the camera has a dilation that $E(2)$ cannot undo. The choice that keeps (vii): source the letters from the weak system, whose $c=0$
+solutions are the strict ones, and let the evidence keep or drop the dilation by its Occam term; $[Q,C]=0$ alone is a learner that cannot zoom.
 
 (c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart, with $c=-\kappa^2$ the eigenvalue of the Laplacian. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
 $g(\sigma)$ is the sine law $p^2+(\kappa^2-k_y^2)$; both coordinates of the chart are along letters. Turn, set $\{J\}$, maximal in $e(2)$: with $J=im$
@@ -661,6 +669,15 @@ not work in that chart, so should one be fine?
 coordinates, not from the chart, which only displays the criterion; one never needs the chart to find letters, only to play the 1D game along
 one. The consequence: $[C,Q]=0$ never yields the dilation; the alphabet of the bare Casimir that includes it is the weak system's, the strict
 letters its $c=0$ part; $c$ vanishes on commutators (Jacobi), so the strict letters contain the derived algebra. Added to (b).
+
+**Question (user, 01-02, 16:28).** The algebra of a Casimir has strong and weak letters; the strong exist for any value, the weak for specific
+values only; since the strong letter gives the same factor of the 1D law, the weak ones look superfluous — the dilation a multiplicative shift with
+the line's topology, an equivalent solution for that value — so work from $[Q,C]=0$ only? But then zoom is never needed: opinion wanted.
+
+**Answer.** One correction and three facts, in (b): weak letters belong to the law of value zero only ($cc_0=0$); they are not replaceable by
+strict letters as transformations (the norm argument; $D$ a derivation of $e(2)$, not a member; the 1D topology is what the game sees, not what
+the letter does); whether a stream needs the dilation is a question about the data (no zoom in the paper's video; approach to a camera is a
+zoom). Recommended: the weak system for sourcing, the evidence for keeping; $[Q,C]=0$ alone is a learner that cannot zoom.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of

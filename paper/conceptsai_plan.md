@@ -567,6 +567,11 @@ each sentence. More steps, each one under control.
   any coordinates (not from the chart, which only displays the criterion; not from $[C,Q]=0$, which has the strict solutions only); so $[C,Q]=0$
   never yields the dilation, and the alphabet of the bare Casimir that includes the paper's third kind is the weak system's; by Jacobi $c$
   vanishes on commutators, the strict letters contain the derived algebra. **Stopped for the user's review.**
+- **01-02, 17:50 (user, 16:28).** Are the weak letters needed? In (b): weak letters belong to the law of value zero only ($cc_0=0$); not replaceable
+  by strict letters as transformations (the norm changes under $e^{sD}$, strict letters are unitary; $D$ is a derivation of $e(2)$, not a member; the
+  line topology is what the game sees, not what the letter does); whether a stream needs the dilation is a question about the data (no zoom in the
+  paper's video; approach to a camera is a zoom). Recommended: source from the weak system, let the evidence keep or drop; $[Q,C]=0$ alone is a
+  learner that cannot zoom. **Stopped for the user's decision.**
 
 ### Start text for the next chat (12-29)
 
