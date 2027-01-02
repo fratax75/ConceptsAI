@@ -583,6 +583,8 @@ each sentence. More steps, each one under control.
   record at once (the conjugation distributes over the factors; a word of letters scales all by $e^{2\sum s_i}$; no letter scales one sector
   alone); the commutators spelled out, $[Q,c]=Q(c)$ and Jacobi giving $c_{12}=Q_1c_2-Q_2c_1$, with the table of the six letters of the plane. Check 0j's
   invariant renamed (it shadowed the imaginary unit). **Stopped.**
+- **01-02, 19:10 (user, 18:53).** What $c_{12}$ is for, in (b): closure of the algebra with every word's scale known, and whether the scale separates
+  from the motions (constant $c$: the strict letters an ideal, the zoom movable to one end of a word, the normal form of `Algebra::word`). **Stopped.**
 
 ### Start text for the next chat (12-29)
 

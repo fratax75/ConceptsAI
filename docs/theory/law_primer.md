@@ -379,7 +379,12 @@ plane: $[p_x,p_y]=0$, $[p_x,J]=p_y$, $[p_y,J]=-p_x$, $[p_x,D]=p_x$, $[p_y,D]=p_y
 $[J,K_1]=-K_2$, $[J,K_2]=K_1$, $[D,K_1]=K_1$, $[D,K_2]=K_2$, $[K_1,K_2]=0$, with $c=0,0,0,-2,-4x,-4y$ for $p_x,p_y,J,D,K_1,K_2$; e.g. $[p_x,K_1]=2D$ has
 $c_{12}=p_x(-4x)-K_1(0)=-4=2c_D$, and $[p_x,D]=p_x$ has $c_{12}=p_x(-2)-D(0)=0$, strict. With $c$ constant every $c_{12}$ vanishes, so the strict
 letters are an ideal and at most one scale letter lies beyond them; with $c$ a function (the code's system) the special conformal $K_{1,2}$ join,
-and the strict letters are no ideal. The Killing form of $e(2)$ has the signs $(-,0,0)$, a
+and the strict letters are no ideal. What $c_{12}$ is for (user, 01-02, 18:53): not a new letter nor a new $c$ of one, but the words. It says the commutator of two
+letters is a letter of the same family with a $c$ given by a formula, so the algebra closes without solving the determining system again and every
+word carries a known scale; and it says whether the scale separates from the motions: with constant $c$ the strict letters are an ideal, $D$
+normalises them, and any word can be written with the zoom at one end, $e^{ap_x}e^{sD}=e^{sD}e^{ae^sp_x}$, a word of motions with rescaled amounts
+after it (the normal form of `Algebra::word`; the scale of a word the sum of the scales of its letters, commutators changing no scale); with $c$ a
+function, $[p_x,K_1]=2D$, the motions do not separate from the rest. The Killing form of $e(2)$ has the signs $(-,0,0)$, a
 turn and two shifts; the dilation adds $+2$, the stretch. So: source from $[Q,C]=cC$; the value of the strict letters' law is read from the data;
 the weak letters have none to read, their law being the bare Casimir, and they move the values of the others; the evidence decides their use.
 
@@ -725,6 +730,12 @@ read, and how does $c_{12}=Q_1c_2-Q_2c_1$ enter?
 term lands in $e^{2s}c_k$ — the conjugation distributes over the product; a word of letters is one group element, the shifts and turns leave the
 values, so it scales all sectors by $e^{2\sum s_i}$; no letter scales one sector alone (check 0l (2)). The commutators: in (b), with the derivation
 by Jacobi and $[Q,c]=Q(c)$, and the table of the six (check 0l (3)).
+
+**Question (user, 01-02, 18:53).** The mathematics of $c_{12}$ is clear, but what does it give beyond the single $c_k$, which are already known?
+
+**Answer.** Nothing about single letters; two things about words: the algebra closes with every word's scale known without solving the
+determining system again, and, for constant $c$, the scale separates from the motions (the strict letters an ideal, the zoom movable to one end of
+any word, the normal form of `Algebra::word`), which fails when $c$ is a function. In (b).
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
