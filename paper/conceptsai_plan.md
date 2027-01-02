@@ -563,6 +563,10 @@ each sentence. More steps, each one under control.
   the two freedoms $f(I)$ and $y_1+g(I)$, the method local with the turn's two branches glued by atan2; check 0j); (b) restated around the Casimir,
   no value, with the one piece of information strict/weak carries: the weak letters belong to the Casimir without value and move the value between
   sectors ($e^{sD}$: $\kappa\to e^s\kappa$), a value fixed drops them. Questions and answers recorded under §0. **Stopped for the user's review.**
+- **01-02, 17:30 (user, 16:11).** Clarification on (b), in place: the weak letters come from the determining system $[C,Q]=cC$ with $c$ unknown, in
+  any coordinates (not from the chart, which only displays the criterion; not from $[C,Q]=0$, which has the strict solutions only); so $[C,Q]=0$
+  never yields the dilation, and the alphabet of the bare Casimir that includes the paper's third kind is the weak system's; by Jacobi $c$
+  vanishes on commutators, the strict letters contain the derived algebra. **Stopped for the user's review.**
 
 ### Start text for the next chat (12-29)
 

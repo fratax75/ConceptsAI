@@ -339,6 +339,12 @@ of the dilation has $e^{-2\sigma}$ on the derivatives and $\kappa^2$ constant, t
 itself, $\partial_\sigma^2+\partial_\eta^2$; in the chart of the turn it is $\partial_\eta^2+\eta^{-1}\partial_\eta+\eta^{-2}\partial_\sigma^2$, coefficients in $\eta=r$ only, strict;
 in the chart of the dilation it is $e^{-2\sigma}(\partial_\sigma^2+\partial_\eta^2)$, weak with $c=-2$ (the fourth, weak letter found by `symmetries()`,
 `algebra.md` §11.5).
+Where the weak letters come from (user's question, 01-02, 16:11): not from the chart, which only displays the criterion, and not from $[C,Q]=0$,
+which has the strict solutions only; they are the solutions of the determining system with $c$ as one more unknown, $[C,Q]=cC$, in whatever
+coordinates one works in (`symmetries(law, degree, weak)`; check 0d in Cartesian coordinates: $c=-2a_x=-2b_y$ and $\kappa^2c=0$). So with $[C,Q]=0$
+the dilation is never a letter; the alphabet of the bare Casimir that contains the paper's third kind is the weak system's, the strict letters being
+its $c=0$ solutions. By Jacobi, $[C,[Q_1,Q_2]]=(c_1c_2-c_2c_1)C=0$: $c$ vanishes on every commutator, the strict letters are its kernel and contain
+the derived algebra, and the commutator of a weak letter with anything is strict ($[D,p_x]=-p_x$).
 
 (c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart, with $c=-\kappa^2$ the eigenvalue of the Laplacian. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
 $g(\sigma)$ is the sine law $p^2+(\kappa^2-k_y^2)$; both coordinates of the chart are along letters. Turn, set $\{J\}$, maximal in $e(2)$: with $J=im$
@@ -646,6 +652,15 @@ the turn needing its two branches glued by $\mathrm{atan2}$ — rewritten in you
 against weak does carry the one piece of information of (vii): the weak letters are those of the Casimir without its value and not of any law
 made from it, since they move the value between sectors ($e^{sD}$ carries $\kappa$ to $e^s\kappa$); with a value fixed only the strict letters
 remain. Kept, shortened, said in those terms.
+
+**Question (user, 01-02, 16:11).** On (b): the strict letters from $[C,Q]=0$ are those of the Casimir at any value; the weak ones, $[C,Q]=cC$, do not
+hold for a law with a general value; they are not found by setting $[C,Q]=0$ — correct? Do they arise in the straightened chart? Normally one does
+not work in that chart, so should one be fine?
+
+**Answer.** Correct on the first two; on the third, the weak letters come from the determining system $[C,Q]=cC$ with $c$ unknown, in any
+coordinates, not from the chart, which only displays the criterion; one never needs the chart to find letters, only to play the 1D game along
+one. The consequence: $[C,Q]=0$ never yields the dilation; the alphabet of the bare Casimir that includes it is the weak system's, the strict
+letters its $c=0$ part; $c$ vanishes on commutators (Jacobi), so the strict letters contain the derived algebra. Added to (b).
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
