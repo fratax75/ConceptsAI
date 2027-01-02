@@ -539,6 +539,20 @@ each sentence. More steps, each one under control.
   strong form, with the facts towards it (the rule of the Casimir, the Casimir as a metric with Killing letters, Hellmann–Feynman sourcing a
   quadratic law's coefficients, the ladder of the invariants). Question and answer recorded under §0. No change to the code or the manuscript.
   **The user goes ahead with §1.**
+- **01-02, 14:40 (user, 13:36).** Two points. (1) The working statement of 0.1 on mixtures replaced by a pointer to §5–§6 in the user's words:
+  the two algebras of a law, point symmetries (frames, the pure game) and the Galois group (a superposition of solutions is a point of the solution
+  space moved by the Galois algebra, not a mixture of concepts), to be developed when he reaches §5. (2) His question on (iv): the modes of the
+  letters from the factorised law against the solitons of the game, the Lax from the algebra, and whether the hierarchy holding to an order only
+  means the route is not the real one. Answered in `law_primer.md` 0.2 (viii) with check 0i (sympy, exact): the potential of the game is the
+  autocorrelation of the held record along the letter and obeys the record's law (the law is the Fourier spectrum of $\ell$; no Prony; even about
+  the frame); the invariants $\kappa_n$ are the scattering data of the same $\ell$, another transform, and the two spectra do not match (the
+  soliton's Fourier spectrum $2\pi D\omega/\sinh(\pi\omega/2\kappa)$, continuous; a finite law has no bound level; Mathieu all gaps open); the first
+  Lax operator is the letter, exact at every order, and the higher ones are the fractional powers of the law, $(\mathcal L^{1/2})_+=p$,
+  $4(\mathcal L^{3/2})_+=$ the paper's $M$ with Eq. 11 recovered, which hold to $\gamma^4$ only and the algebra does not ask for; the one-soliton's
+  commuting operator $M_3-\kappa^2p$ obeys $M^2=\mathcal L(\mathcal L-\kappa^2)^2$, the invariants for roots (the exact form of "the Lax from the
+  algebra"; Burchnall–Chaundy, Novikov, Krichever, Gelfand–Dickey, Ince, Suris, NOT READ, flagged); what could regain integrability at finite
+  step is a law of the step or a background other than the Gaussian (Suris's families, McMillan), open. Question and answer recorded under §0.
+  No change to the code or the manuscript. **Stopped for the user's review (first iteration on this point).**
 
 ### Start text for the next chat (12-29)
 

@@ -486,4 +486,121 @@ fig.tight_layout(rect=(0, 0, 1, 0.985))
 fig.savefig('docs/theory/law_primer_orbits.png', dpi=150)
 P('figure written: docs/theory/law_primer_orbits.png')
 
+
+P('\n== 0i. The two spectra of a record (0.2 (viii), 01-02): the potential of the game, the Lax operators from the law, the commuting operator of a soliton ==')
+# (a) The potential of the game for a pure state in a Gaussian background, unitary letter: ell(s) = <z_t, e^{sQ} zbar>/v + const, and for
+#     z_t = e^{s_t Q} zbar it is C(s - s_t)/v with C(tau) = <zbar, e^{tau Q} zbar> the autocorrelation of the held record along the letter.
+#     On the example of (iv), zbar = cos(sigma) + 3 cos(2 sigma) on the circle, letter = the shift of sigma:
+sig, tau = sp.symbols('sigma tau', real=True)
+zbar = sp.cos(sig) + 3 * sp.cos(2 * sig)
+C = sp.simplify(sp.integrate(zbar * zbar.subs(sig, sig + tau), (sig, 0, 2 * sp.pi)) / (2 * sp.pi))
+law_C = sp.simplify(sp.diff(C, tau, 4) + 5 * sp.diff(C, tau, 2) + 4 * C)
+P(f'(a) zbar = {zbar}: autocorrelation C(tau) = {C};  (p^2+1)(p^2+4) C = {law_C};  C(-tau) - C(tau) = {sp.simplify(C.subs(tau, -tau) - C)}'
+  '   [the potential obeys the law of the record, with the powers |a_n|^2 as coefficients and no phase; it is even about the frame]')
+# (b) The one-soliton potential has a continuous Fourier spectrum: int 2 k^2 sech^2(k s) e^{i w s} ds = 2 pi w / sinh(pi w / 2k)
+import mpmath as mp
+mp.mp.dps = 30
+k_ = mp.mpf(1)
+rows = []
+for w_ in (mp.mpf('0.7'), mp.mpf('1.9'), mp.mpf('3.3')):
+    num = mp.quad(lambda x: 2 * k_**2 * mp.sech(k_ * x)**2 * mp.cos(w_ * x), [-mp.inf, mp.inf])
+    closed = 2 * mp.pi * w_ / mp.sinh(mp.pi * w_ / (2 * k_))
+    rows.append(f'w = {float(w_)}: {mp.nstr(num, 12)} vs {mp.nstr(closed, 12)}')
+P('(b) Fourier transform of the soliton 2 kappa^2 sech^2(kappa s), kappa = 1, against 2 pi w / sinh(pi w / 2 kappa): ' + '; '.join(rows)
+  + '   [no finite law annihilates it: its spectrum along the letter is continuous, of width kappa]')
+# (c) Pseudo-differential operators: an operator is {n: c_n(s)} = sum c_n p^n, n in Z, truncated below at NMIN. Product rule:
+#     (f p^m)(g p^n) = sum_j binom(m, j) f g^{(j)} p^{m+n-j}, with the generalised binomial for negative m.
+s__ = sp.symbols('s', real=True)
+u = sp.Function('u')(s__)
+NMIN = -5
+def gbinom(m, j):
+    r = sp.Integer(1)
+    for i in range(j):
+        r *= (m - i)
+    return r / sp.factorial(j)
+def mul(A, B):
+    out_ = {}
+    for m_, f in A.items():
+        for n_, g in B.items():
+            j = 0
+            while m_ + n_ - j >= NMIN:
+                c = gbinom(m_, j) * f * sp.diff(g, s__, j)
+                if c != 0:
+                    out_[m_ + n_ - j] = sp.expand(out_.get(m_ + n_ - j, 0) + c)
+                if m_ >= 0 and j >= m_:
+                    break
+                j += 1
+    return {k: v for k, v in out_.items() if v != 0}
+def add(A, B, cb=1):
+    out_ = dict(A)
+    for k, v in B.items():
+        out_[k] = sp.expand(out_.get(k, 0) + cb * v)
+    return {k: v for k, v in out_.items() if v != 0}
+def pos(A):
+    return {k: v for k, v in A.items() if k >= 0}
+def show(A):
+    return ' + '.join(f'({sp.factor(v)}) p^{k}' for k, v in sorted(A.items(), reverse=True)) or '0'
+L = {2: sp.Integer(1), 0: u}
+# the square root L^{1/2} = p + sum_{j>=1} a_j p^{-j}, solved order by order from (L^{1/2})^2 = L
+a = [sp.Function(f'a{j}')(s__) for j in range(1, 1 - NMIN)]
+S = {1: sp.Integer(1)}
+for j, aj in enumerate(a, start=1):
+    S[-j] = aj
+SS = mul(S, S)
+sol = {}
+for j, aj in enumerate(a, start=1):
+    eq = sp.expand(SS.get(1 - j, 0) - L.get(1 - j, 0)).subs(sol)
+    sol[aj] = sp.solve(eq, aj)[0]
+    # derivatives of earlier a's must be substituted too
+    sol = {k: sp.expand(v.subs(sol).doit()) for k, v in sol.items()}
+S = {k: sp.expand(v.subs(sol).doit()) for k, v in S.items()}
+P('(c) L = p^2 + u.  L^{1/2} = ' + show({k: v for k, v in S.items() if k >= -3}) + ' + ...;  (L^{1/2})_+ = ' + show(pos(S)) + '   [the first Lax operator is the letter]')
+L32 = mul(L, S)
+M3 = pos(L32)
+comm = add(mul(M3, L), mul(L, M3), -1)
+P('   M_3 = (L^{3/2})_+ = ' + show(M3) + ';   [M_3, L] = ' + show(comm) + '   [a multiplication: the KdV flow u_a = 4 [M_3, L], i.e. u_a = u\'\'\' + 6 u u\']')
+# the paper: M = 4 p^3 + (3/D)(ell p + p ell) with ell = D u; Eq. 11: ell_a = ell\'\'\' + (6/D) ell ell\'
+D_ = sp.symbols('D', positive=True)
+M_paper = {3: sp.Integer(4), 1: sp.Integer(6) * u, 0: 3 * sp.diff(u, s__)}   # 4p^3 + 3(u p + p u) = 4 p^3 + 6 u p + 3 u'
+diff_M = add(M_paper, {k: 4 * v for k, v in M3.items()}, -1)
+kdv = sp.expand(D_ * 4 * comm[0])                       # d ell / da = D * d u / da = D * 4 [M_3, L]
+ell_ = D_ * u
+kdv_paper = sp.expand(sp.diff(ell_, s__, 3) + 6 / D_ * ell_ * sp.diff(ell_, s__))
+P(f'   the paper\'s M = 4p^3 + (3/D)(ell p + p ell) minus 4 M_3 = {show(diff_M)};   Eq. 11, ell_a = ell\'\'\' + (6/D) ell ell\', minus D * 4 [M_3, L]: {sp.simplify(kdv_paper - kdv)}'
+  '   [the second Lax operator of the paper is 4 (L^{3/2})_+: the hierarchy is generated by the fractional powers of the law]')
+# (d) The one-soliton: u = 2 kappa^2 sech^2(kappa s), written in T = tanh(kappa s) with T' = kappa (1 - T^2): M = M_3 - kappa^2 p commutes with L,
+#     and M^2 = L (L - kappa^2)^2: the algebraic relation of the commuting pair, whose roots 0, kappa^2, kappa^2 are the edge of the continuum and the invariant.
+T, kap = sp.symbols('T kappa', positive=True)
+def dT(f, n=1):
+    for _ in range(n):
+        f = sp.expand(sp.diff(f, T) * kap * (1 - T**2))
+    return f
+def mulT(A, B):           # differential operators with polynomial coefficients in T (positive powers of p only)
+    out_ = {}
+    for m_, f in A.items():
+        for n_, g in B.items():
+            for j in range(m_ + 1):
+                c = sp.binomial(m_, j) * f * dT(g, j)
+                out_[m_ + n_ - j] = sp.expand(out_.get(m_ + n_ - j, 0) + c)
+    return {k: v for k, v in out_.items() if v != 0}
+def addT(A, B, cb=1):
+    out_ = dict(A)
+    for k, v in B.items():
+        out_[k] = sp.expand(out_.get(k, 0) + cb * v)
+    return {k: v for k, v in out_.items() if v != 0}
+uT = 2 * kap**2 * (1 - T**2)
+LT = {2: sp.Integer(1), 0: uT}
+M3T = {3: sp.Integer(1), 1: sp.Rational(3, 2) * uT, 0: sp.Rational(3, 4) * dT(uT)}
+MT = addT(M3T, {1: kap**2}, -1)
+commT = addT(mulT(MT, LT), mulT(LT, MT), -1)
+M2 = mulT(MT, MT)
+L2 = mulT(LT, LT); L3 = mulT(L2, LT)
+curve = addT(addT(L3, {k: -2 * kap**2 * v for k, v in L2.items()}), {k: kap**4 * v for k, v in LT.items()})
+P(f'(d) one-soliton u = 2 kappa^2 sech^2(kappa s):  [M_3 - kappa^2 p, L] = {show(commT)};   (M_3 - kappa^2 p)^2 - L (L - kappa^2)^2 = {show(addT(M2, curve, -1))}'
+  '   [the commuting operator of the record and its relation with the law; roots of R(lambda) = lambda (lambda - kappa^2)^2: 0 and the invariant kappa^2, twice]')
+# and the same relation at u = 0 (the free case: p (p^2 - kappa^2) squared)
+L0 = {2: sp.Integer(1)}; M0 = {3: sp.Integer(1), 1: -kap**2}
+P(f'   at u = 0: M^2 - L (L - kappa^2)^2 = {show(addT(mulT(M0, M0), addT(addT(mulT(mulT(L0, L0), L0), {k: -2 * kap**2 * v for k, v in mulT(L0, L0).items()}), {k: kap**4 * v for k, v in L0.items()}), -1))}'
+  '   [the relation is the same for every record in the isospectral class]')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

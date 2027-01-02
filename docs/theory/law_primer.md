@@ -11,7 +11,7 @@ the starting point first.*
 ## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
 *Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
-what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01; 0.2 (viii), the two spectra of a record, and 0.1's mixtures deferred to §5–§6, 01-02. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
 the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
 ### 0.1 The proposition: what is learned is a transformer
@@ -41,13 +41,13 @@ are the same letters in two pictures (the kicked map and the step $S$ of 3.1 are
 side, where the letters compose linearly, and read on the point side, where the records move. Choosing a basis of functions — matrices, as networks
 do — fixes a representation and loses the analytic core; it is done last, in numerics (`implementation`).
 
-**Working statement (user, 12-27; no theorem, the position of the paper until the pure game is complete).** The problem is not the networks' one
-of mapping many records to one label (all the letters A to one class); it is to find the **held record**: the same record, always, in the set,
-which the transformer $e^{s(t)Q_{\rm tot}}$ moves along its orbit and the game aligns to the data each time; there is no label known in advance,
-and whatever labels appear come from the analysis. In this problem a *mixture* of pure states is identified by a probability density of the record
-being a superposition of pure states, and a reduction of dimension, if ever necessary — from the infinite space of the record $\mathbf x$ (or
-$\mathbf z$ in the paper) to a finite open domain — can only be made by a probability density, never by a transformation (the early formulation
-had it the other way). To be implemented after the pure-state game, not before.
+**Several pure states together (user, 12-27, 01-02): deferred to §5–§6.** The problem is to find the **held record**, the same record always,
+which the transformer $e^{s(t)Q_{\rm tot}}$ moves along its orbit and the game aligns to the data each time, with no label known in advance. What
+"several pure states together" is, the user's working statement of 12-27 had as a mixture by a density of records, with any reduction of dimension
+made by a density and never by a transformation, to be implemented after the pure game. The two algebras of a law (§6) are where the answer is
+to be studied: the point symmetries, the frames, which `from_law` computes and the pure game uses; and the Galois group of the law, the linear
+transformations of the solution space that keep every algebraic relation among the solutions — a superposition of solutions is a point of the
+solution space, moved by the Galois algebra and not by the frames, and the law sources it. The user takes this up when he reaches §5.
 
 ### 0.2 The algebra of letters
 
@@ -121,8 +121,8 @@ $(p^2+1)(p^2+4)F=0$, says what the held record is once learned: it lies in a spa
 not use the law, and the learner does not find it first (corrected 01-01, (vii)): the law is the spectrum of the held record along the letter, a
 reading of the record after the game, when wanted — for constant coefficients linear prediction, Prony's method (check 0f: the values
 $\pm1,\pm2$ recovered from twelve samples; Prony 1795, NOT READ, to cite if used), and for the record of the 1D game the invariants $\kappa_n$,
-which come out of the spectrum of the operator of the evidence, $\lambda_n=D\kappa_n^2$ (Eq. 12). So: the letters move, the closure holds the
-record, and the law is what the record's spectrum is called. The reading "the letters
+which come out of the spectrum of the operator of the evidence, $\lambda_n=D\kappa_n^2$ (Eq. 12) — a second spectrum of the record, of another
+kind than its law's ((viii), 01-02). So: the letters move, the closure holds the record, and the law is what the record's spectrum is called. The reading "the letters
 only move, like toys into a moulded shape" is right: in its own chart every letter is an additive move, and the differences between the kinds
 (shift, turn, dilation) are seen in the topology of the orbit (the line, the circle, the half line with its fixed point: `algebra.md` §11.1(d), the
 two topologies of 3.1) and in the commutators with the other letters (`algebra_primer.md` §6), not in the move itself.
@@ -143,7 +143,7 @@ differs between algebras is the family of records they hold exactly (plane waves
 representation of $so(3)$ with Casimir $j(j+1)$, polynomial in the labels by Weyl's dimension formula, from memory, to cite; infinite for the
 plane's $e(2)$, the plane waves of one $\kappa$ being labelled by a continuous angle) and the dimension of the orbit (at most the number of letters).
 Neither is exponential in $K\cdot D$; an exponential count in a network comes from the depth of compositions, which here would be the *length of
-words*, an open question to test, not to state. Recorded as the user's conjecture, with these two counts as what the code can measure first.
+words*, an open question to test, not to state. Recorded as the user's conjecture, with these two counts as what the code can measure first. (The modes of the letter and the invariants of the evidence are two spectra of one record, (viii).)
 
 (vi) *Two routes, the transform of an algebra, and the names of the values* (the user's last round on §0, 12-29). Two routes lead to a learner, and
 they differ by what is known. **Prony's route**: the frame is known (samples at known positions $s$), the values of the law are not; a law that
@@ -210,6 +210,66 @@ selects the algebra; and since the type of the algebra changes by jumps with the
 with the count $L_n$, as the paper compares numbers of concepts. Recorded as the item to formulate at §5–§6 and §8. Whether the first part of the
 learner needs the value as well as the Casimir is left open, as the user says, with the facts above as what is known: the strict alphabet does
 not need it, the scale and the family do.
+
+(viii) *The two spectra of a record: the modes of the letter and the invariants of the evidence* (the user's point of 01-02; check 0i).
+Facts, in the 1D game of 3.1, for the held record $\bar{\mathbf z}$ of a pure state, a unitary letter $Q$ and a Gaussian background of variance $v$.
+
+1. *The potential of the game is the autocorrelation of the held record along the letter.* $\ell(\mathbf z_t,s)=-\frac1{2v}\|\mathbf z_t-e^{sQ}\bar{\mathbf z}\|^2
++{\rm const}=\frac1v\langle\mathbf z_t,e^{sQ}\bar{\mathbf z}\rangle+{\rm const}$, the norm of $e^{sQ}\bar{\mathbf z}$ being constant for a unitary letter, and for
+$\mathbf z_t=e^{s_tQ}\bar{\mathbf z}+\boldsymbol\epsilon$ it is $\frac1vC(s-s_t)$ plus the noise term, with $C(\tau)=\langle\bar{\mathbf z},e^{\tau Q}\bar{\mathbf z}\rangle$
+the Gram function of the orbit of 0.3 (d). With the held record expanded in the modes of the letter, $\bar{\mathbf z}=\sum_na_n\phi_n$, $Q\phi_n=ik_n\phi_n$:
+$C(\tau)=\sum_n|a_n|^2e^{ik_n\tau}$, the same $k_n$ with the powers $|a_n|^2$ for coefficients and no phase (the relation of Wiener and Khinchin), and
+$C$ is even. So **the potential obeys the law of the record along the letter**: on the example of (iv), $C(\tau)=\frac12\cos\tau+\frac92\cos2\tau$,
+annihilated by $(p^2+1)(p^2+4)$ (check 0i (a)). The law is in the game's own potential, as its Fourier spectrum; Prony is not needed: the user's
+point, with its mechanism. The phases of the $a_n$, the places of the structures along the orbit, are not in $C$; only the frame $s_t$ shifts it,
+and the potential of a pure state is even about the true frame. (For the dilation, not unitary for $d^2x$, the norm term $-\frac1{2v}e^{-2s}\|\bar{\mathbf z}\|^2$
+stays in $\ell$, a one-sided wall.)
+
+2. *The invariants $\kappa_n$ of the evidence are another spectrum of the same potential.* They are the bound levels of $\mathcal L=Dp^2+\ell$ (Eq. 12),
+the scattering data of $\ell$, a nonlinear transform of it; the $k_n$ are its Fourier support, a linear one. The two do not coincide: the one-soliton
+$\ell=2D\kappa^2\,{\rm sech}^2\kappa s$ has one bound level, $D\kappa^2$, and the continuous Fourier spectrum $\hat\ell(\omega)=2\pi D\omega/\sinh(\pi\omega/2\kappa)$
+(check 0i (b)), of width $\kappa$: no finite law annihilates it, and the modes of the letter of a soliton record form a continuum whose width is the
+invariant. Conversely a potential with a finite Fourier spectrum does not decay and has no bound level on the line (bands, Hill's equation), and
+on the circle the simplest one, $\cos m\theta$, gives Mathieu's equation, all of whose gaps are open (Ince 1922, from memory, NOT READ): the record
+with the simplest law along the turn is the farthest from finite-gap. The Fourier transform is the linearisation of the scattering transform at
+small $\ell$ (the approximation of Born, the reflection proportional to $\hat\ell(2k)$ at first order; standard, from memory); the solitons and the gaps
+are the part with no linear counterpart. So the check the user proposes — whether the spectrum of the modes from the factorised law and the
+spectrum of the game's solitons match — is answered on paper: they do not, and need not; they are two transforms of the one potential, Fourier's
+and the scattering transform, and the game holds both, the first as its potential and the second as its evidence.
+
+3. *Which linear evolution the game keeps at every order, and which to an order only.* Under the letter itself both spectra move trivially, at every
+step size: $e^{ap}\mathcal Se^{-ap}$ is $\mathcal S$ with $\ell(s-a)$, exactly; the first Lax operator of Eq. 11, $M=p$, is the letter, and the Lax equation
+with it is the invariance of the evidence under the frame, the algebra's own statement; the modes of the letter take the phases $e^{ik_na}$, the
+solitons' places move together. The higher flows of Eq. 11 ($M=4p^3+\dots$) are not in the algebra of the letters: they are generated by the law of
+the game, as the positive parts of its fractional powers, $M_{2k+1}\propto(\mathcal L^{(2k+1)/2})_+$ (Gelfand and Dickey 1976, from memory, NOT READ):
+check 0i (c) finds $(\mathcal L^{1/2})_+=p$, the letter, and $4(\mathcal L^{3/2})_+=4p^3+\frac3D(\ell p+p\ell)$, the paper's $M$, with $[M,\mathcal L]$ the KdV of
+Eq. 11 exactly. Under these flows the scattering data move trivially and the Fourier modes mix (the term $\ell\ell'$): integrability is the
+linearisation of a nonlinear flow by the scattering transform, not by Fourier's. So the linear evolution that the algebra of letters demands, along
+the letter, is retrieved by the game at every order; what holds to $\gamma^4$ only (scripts A, B; `algebra.md` §11.2) is the higher hierarchy, which
+the algebra does not demand and which exists because the small-step law is a differential operator of order two. At finite step $\mathcal S$ is not a
+differential operator: its isospectral deformations $e^{aM}\mathcal Se^{-aM}$ exist for every $M$ and keep the evidence, and what is lost is their
+locality in the record (the obstruction at $\gamma^6$, script B). So the suspicion separates into two statements: the first flow, the letter's, is
+exact at every order; the higher ones, the law's, hold to an order, and the algebra of the letters does not ask for them.
+
+4. *The Lax from the algebra: the commuting operator of a record.* The records fixed by invariants and places are those whose law has a commuting
+operator: for the one-soliton, $M=M_3-\kappa^2p$ commutes with $\mathcal L$, and the two obey the relation $M^2=\mathcal L(\mathcal L-\kappa^2)^2$ (check 0i (d);
+the same relation as at $\ell=0$). Commuting ordinary differential operators always obey such a relation (Burchnall and Chaundy 1923, from memory,
+NOT READ), its curve being the spectral curve; for the $N$-gap records of the circle the commuting operator has order $2N+1$ and the record is a
+stationary point of the $N$-th flow (Novikov 1974, in the bib, NOT READ; Krichever 1977, NOT READ). So "the Lax from the algebra" has an exact
+form: the centraliser of the law in the ring of §1 is larger than the polynomials in the law exactly for these records, and the relation among the
+commuting operators is the Casimir of that commutative algebra, with the edge of the continuum and the invariants for roots — the values of a
+record are the roots of a law of the pair $(\mathcal L,M)$, as the values of a Casimir are the roots of the law of the letters. This ties the user's two
+points of the day: the ring of the law (§1: right division, the centraliser) is where the commuting operators live; §5 is where the algebra of the
+solutions lives.
+
+5. *Integrability at every order.* What survives at finite step exactly: the evidence as $\lambda_0$ (Eq. 8), the invariance under the letter, the
+scattering data of $\mathcal S$ and the records without reflection (script D), and the potential as the autocorrelation. What does not: a local
+hierarchy for the soliton record. For the classical limit of the kicked game (the map $s'=s+2Dp'$, $p'=p+\ell'$ of 3.1) the maps of the standard
+type with a polynomial integral are three families (Suris 1989, from memory, NOT READ), McMillan's rational one among them, whose kick is the
+derivative of $\ln(1+bs^2)$, the log-likelihood of a heavy-tailed background (plan §3a); whether the ${\rm sech}^2$ kick falls in one of the three
+families is to be checked when Suris is read. Whether a law of the step, or a background, other than the Gaussian gives the finite-step game an
+exact hierarchy is open; it is the one direction in which "integrable at all orders" could be regained.
+To read before any use: Gelfand–Dickey 1976, Burchnall–Chaundy 1923, Novikov 1974, Krichever 1977, Ince 1922, Suris 1989, McMillan 1971.
 
 ### 0.3 From $N$ coordinates to one
 
@@ -518,6 +578,30 @@ spectrum of the held record, read after the game when wanted, not a step of the 
 and only the scaling letters do (check 0d), so the alphabet needs the Casimir up to its unit; the paper's evidence already selects letters within
 a given alphabet (Eq. 4, $L_n$, the prototype's numbers), and the selection of the alphabet itself is the open strong form, with the facts (a)–(d)
 of (vii) as what exists towards it; the value's role is left open as the user says.
+
+**Question (user, 01-02).** (1) The working statement of 0.1 on mixtures can be dropped or referred to §5–§6: the two algebras of a law, the
+point symmetries (frames, the pure game, `from_law`) and the Galois group (the linear transformations of the solution space keeping every algebraic
+relation; a torus for $p^2+\omega^2$, $SL_2$ for Airy), say that a superposition of solutions is a point of the solution space moved by the Galois
+algebra, not a mixture of concepts: the general object behind "several pure states together", which the law sources; to be developed at §5.
+(2) On (iv): no Prony, and better, the spectra of the modes come out of the game (Eq. 12); but that is the soliton, whose coefficients have the
+trivial evolution. From the factorised law $\prod_n(p^2+k_n^2)$ the modes evolve by a linear eigenvalue problem; in the game the problem is
+nonlinear (the frame unknown, $e^{sQ}$ nonlinear in $s$) yet there is still a linear eigenvalue problem, the Lax equation, behind the soliton. There
+must then be a relation between the soliton evolution and the mode eigenvalues of the linear problem — between the Lax operator of the 1D
+nonlinear equation and the mode equation from the algebra with its Casimirs — and the Lax, or part of it, should be inferable from the algebra
+without the game. The paper's Lax holds to an order only; if the modes of the letters evolve with a spectrum from a linear eigenvalue problem, the
+nonlinear game must retrieve the same linear evolution at every order, so the route may not be the real one; or else it is the solitary wave that
+has the trivial evolution and complete integrability is lost to the nonlinearity. A check: whether the spectrum of the modes from the factorised law
+and the one from the game's solitons match. Then the game sources the law from its own soliton analysis, no Prony, and only the Casimirs are fixed.
+
+**Answer.** (1) Done: the working statement is replaced by a pointer to §5–§6, in the user's words. (2) In (viii), with check 0i. The potential of
+the game is the autocorrelation of the held record along the letter and obeys the record's law (the law is in the game, as the Fourier spectrum
+of $\ell$: no Prony); the invariants $\kappa_n$ are the scattering data of the same $\ell$, another transform, nonlinear, and the two spectra do not
+match, on paper (the soliton has a continuous Fourier spectrum of width $\kappa$; a finite law has no bound level, and all gaps open on the circle);
+the linear evolution the algebra demands, along the letter, is the first Lax flow and holds at every order exactly, while the higher flows are the
+law's, by its fractional powers, and are the ones that hold to an order only — so the route is consistent and the second alternative is the
+case; the commuting operator of a record and its relation $M^2=R(\mathcal L)$, with the invariants for roots, is the exact form of "the Lax from the
+algebra"; and what could regain integrability at finite step is a law of the step or a background other than the Gaussian (Suris's families),
+open.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
