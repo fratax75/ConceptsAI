@@ -577,6 +577,8 @@ each sentence. More steps, each one under control.
   $c_{12}=Q_1c_2-Q_2c_1$; the six conformal letters of the plane checked), the strict ones an ideal only for constant $c$; they are Olver's symmetries
   on solutions; the Killing form of $e(2)$ has signs $(-,0,0)$ and the dilation adds $+2$. Agreed: source from $[Q,C]=cC$, the value of the strict
   letters from the data, the weak letters with the bare Casimir, their use decided by the evidence. **Stopped.**
+- **01-02, 18:20 (user, 17:06).** The notation $e^{sD}(\Delta-c_0)e^{-sD}$ explained in (b): the law read after the move (the adjoint action on
+  operators, above points and records), by the chain rule; a turn leaves the law and its value, a zoom scales the value. **Stopped.**
 
 ### Start text for the next chat (12-29)
 

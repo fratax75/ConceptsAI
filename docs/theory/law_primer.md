@@ -331,7 +331,11 @@ in $\partial_\sigma,\partial_\eta$ with coefficients $a_\alpha(\sigma,\eta)$, an
 commutes with the Casimir iff, in the letter's chart, the coefficients of the Casimir do not depend on $\sigma$.** No value is needed, and the same
 then holds for every law $C-c$ made from it, since $[Q,C-c]=[Q,C]$. The weak case, $[Q,C]=cC$ with $c$ constant, iff every coefficient is $e^{c\sigma}$
 times a function of the invariants (for $c$ a function, $e^{\int c\,d\sigma}$), is what the dilation is: $e^{sD}\Delta e^{-sD}=e^{-2s}\Delta$, so $e^{sD}$ carries
-the sector of value $\kappa$ to the sector of value $e^s\kappa$ (the plane wave $e^{i\kappa x}$ to $e^{i\kappa e^sx}$). A weak letter is in the algebra of no law
+the sector of value $\kappa$ to the sector of value $e^s\kappa$ (the plane wave $e^{i\kappa x}$ to $e^{i\kappa e^sx}$). The notation (user, 01-02, 17:06):
+$e^{sQ}Le^{-sQ}$ is the law read after the move — if $Lf=0$ then the moved record $e^{sQ}f$ obeys $e^{sQ}Le^{-sQ}$ — the action of the letter on
+operators, one level above its action on points ($\mathbf x\mapsto e^s\mathbf x$) and on records ($f\mapsto f(e^s\mathbf x)$); the adjoint of `algebra_primer.md`
+§1. By the chain rule each derivative scales by $e^{-s}$ under the zoom, hence $e^{-2s}\Delta$; a turn gives $e^{sJ}(\Delta-c_0)e^{-sJ}=\Delta-c_0$, the
+same law with the same value, which is what strict means. A weak letter is in the algebra of no law
 $C-c$, since it moves the value ($[X,C-c]=\lambda(C-c)+\lambda c$, (vii)), but it is in the algebra of the Casimir taken without its value. This is the
 information the distinction carries, and it is the one of (vii): the alphabet of the Casimir without a value has the weak letters in addition to
 the strict ones, and they are the letters that change the unit; fixing a value drops them (check 0d, $\kappa^2c=0$; check 0g, Helmholtz in the chart
