@@ -754,4 +754,70 @@ for i, n1 in enumerate(names):
         rows.append(f'[{n1}, {n2}] = {name_of(B)} (c = {c_of(B)} = {n1}({cs[n2]}) - {n2}({cs[n1]}))')
 P('(3) ' + ';  '.join(rows))
 
+
+P('\n== 0m. The weak algebra of the Laplacian, [Q, Delta] = c(x) Delta, in d = 1, 2, 3 by polynomial degree (the user\'s point of 01-02, 19:18): the conformal ladder ==')
+import itertools
+def weak_count(d, N, multiplier=False):
+    xs = sp.symbols(f'x1:{d+1}', real=True)
+    Fd = sp.Function('F')(*xs)
+    monos = [sp.Mul(*[x**e for x, e in zip(xs, es)]) for deg in range(N + 1) for es in itertools.product(range(deg + 1), repeat=d) if sum(es) == deg]
+    unknowns = []
+    comps = []
+    for i in range(d):
+        cs_ = sp.symbols(f'a{i}_0:{len(monos)}'); unknowns += list(cs_)
+        comps.append(sum(c_ * m_ for c_, m_ in zip(cs_, monos)))
+    cc_ = sp.symbols(f'c_0:{len(monos)}'); unknowns += list(cc_)
+    cfun = sum(c_ * m_ for c_, m_ in zip(cc_, monos))
+    mu = sp.S(0)
+    if multiplier:                                   # a scalar part: Q = v . p + mu(x), the conformal weight
+        mm_ = sp.symbols(f'm_0:{len(monos)}'); unknowns += list(mm_)
+        mu = sum(c_ * m_ for c_, m_ in zip(mm_, monos))
+    lapF = sum(sp.diff(Fd, x, 2) for x in xs)
+    QF = sum(a * sp.diff(Fd, x) for a, x in zip(comps, xs)) + mu * Fd
+    E = sp.expand(sum(a * sp.diff(lapF, x) for a, x in zip(comps, xs)) + mu * lapF - sum(sp.diff(QF, x, 2) for x in xs) - cfun * lapF)
+    eqs = []
+    rest = E
+    for dv in E.atoms(sp.Derivative):
+        coeff = sp.expand(E.coeff(dv))
+        rest = sp.expand(rest - coeff * dv)
+        eqs += sp.Poly(coeff, *xs).coeffs() if coeff != 0 else []
+    coeff0 = sp.expand(rest.coeff(Fd))                # the zero-order term, present with a multiplier
+    eqs += sp.Poly(coeff0, *xs).coeffs() if coeff0 != 0 else []
+    M = sp.Matrix([[sp.diff(e, u) for u in unknowns] for e in eqs])
+    return len(unknowns) - M.rank()
+rows = []
+for d in (1, 2, 3):
+    rows.append(f'd = {d}: ' + ', '.join(f'degree <= {N}: {weak_count(d, N)}' for N in range(4)))
+P('\n'.join(rows))
+P('   [d = 1: the affine pair {p, s p} and no more (f\'\' = 0); d = 2: two letters a degree, z^{n+1} and i z^{n+1}, the Witt ladder, 2(N+1) at degree <= N;'
+  ' d = 3: 3, 7, 7, 7: the special conformal letters are missing, because in d >= 3 they act with a multiplier on the record (the conformal weight (d-2)/2)]')
+rows = []
+for d in (1, 2, 3):
+    rows.append(f'd = {d}, with a scalar part mu(x): ' + ', '.join(f'degree <= {N}: {weak_count(d, N, True)}' for N in range(4)))
+P('\n'.join(rows))
+P('   [+1 everywhere: the constant multiplier, the gain of the record, a letter of every law; d = 3: 4, 8, 11, 11 = the 10 of so(4,1) (Liouville, (d+1)(d+2)/2) plus the gain;'
+  ' in the plane the weight is zero and the multiplier brings only the gain]')
+# the holomorphic form in d = 2: Q_f = Re f d_x + Im f d_y with f = z^{n+1}, c = -2 Re f', and [Q_f, Q_g] = Q_{f g' - g f'}
+zc = sp.symbols('z')
+def Qf(fz):
+    fxy = sp.expand(fz.subs(zc, X_ + sp.I * Y_))
+    return (sp.re(fxy), sp.im(fxy))
+ladder = []
+for n in range(-1, 3):
+    for lab, fz in ((f'z^{n+1}', zc**(n + 1)), (f'i z^{n+1}', sp.I * zc**(n + 1))):
+        Q = Qf(fz)
+        cQ = c_of(Q)
+        pred = sp.simplify(-2 * sp.re(sp.expand(sp.diff(fz, zc).subs(zc, X_ + sp.I * Y_))))
+        ladder.append(f'n = {n}, f = {lab}: Q = {Q}, c = {cQ} (= -2 Re f\': {sp.simplify(cQ - pred) == 0})')
+P('   the rungs: ' + ';  '.join(ladder))
+m_, n_ = 1, 2
+Qm, Qn = Qf(zc**(m_ + 1)), Qf(zc**(n_ + 1))
+B = brk(Qm, Qn)
+Qmn = Qf(zc**(m_ + n_ + 1))
+P(f'   [Q_{m_}, Q_{n_}] - ({n_}-{m_}) Q_{m_+n_} = {(sp.simplify(B[0] - (n_ - m_) * Qmn[0]), sp.simplify(B[1] - (n_ - m_) * Qmn[1]))}   [the Witt relation [Q_m, Q_n] = (n - m) Q_{{m+n}}]')
+# not on the ladder: the shear and the anisotropic zoom
+for lab, Q in (('shear y d_x', (Y_, sp.S(0))), ('anisotropic zoom x d_x', (X_, sp.S(0)))):
+    R = sp.expand(act(Q, lap(F)) - lap(act(Q, F)))
+    P(f'   {lab}: [Q, Delta] F = {R}: not a multiple of Delta F; the affine letters beyond the similitudes are on no rung')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

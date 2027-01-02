@@ -585,6 +585,12 @@ each sentence. More steps, each one under control.
   invariant renamed (it shadowed the imaginary unit). **Stopped.**
 - **01-02, 19:10 (user, 18:53).** What $c_{12}$ is for, in (b): closure of the algebra with every word's scale known, and whether the scale separates
   from the motions (constant $c$: the strict letters an ideal, the zoom movable to one end of a word, the normal form of `Algebra::word`). **Stopped.**
+- **01-02, 19:45 (user, 19:18).** The user's point: the weak algebra of the Laplacian in the plane is the conformal one, $Q_f$ with $f$ holomorphic,
+  the Witt ladder $z^{n+1}$; a way to build the library. `law_primer.md` 0.2 (ix) with check 0m: rung by rung confirmed ($c=-2\,\mathrm{Re}f'$,
+  $[Q_m,Q_n]=(n-m)Q_{m+n}$, $2(N+1)$ letters at degree $\le N$); the correction that in $d\ge3$ the special conformal letters need a multiplier on
+  the record (3, 7, 7, 7 without, 4, 8, 11, 11 with: Liouville's 10 plus the gain; 1D: the affine pair without, $sl(2)$ plus the gain with — the
+  scalar part of `symmetries()`, code item of 12-20); the shear and the anisotropic zoom on no rung (no perspective from the Laplacian); the cut at
+  degree 2 closed (Möbius), the rung $n=2$ opening the whole ladder. Virasoro from memory, NOT READ. **Stopped; the user's last point of the day.**
 
 ### Start text for the next chat (12-29)
 

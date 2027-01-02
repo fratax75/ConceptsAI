@@ -132,3 +132,17 @@ dilation D, region x > 0, c = y/x: dy/dx = v_2/v_1 solved by y = c*x (residual 0
     turn, on a generic cubic g: Delta[g(R_-s x)] evaluated at R_s x, minus Delta g: 0   [= 0: the chain rule with R^T R = 1, the law unchanged, strict]
 (2) f = e^{i k1 x} + e^{i k2 y}: (Delta + k1^2)(Delta + k2^2) f = 0;  the zoomed record f(e^s x): (Delta + e^{2s} k1^2)(Delta + e^{2s} k2^2) f(e^s x) = 0;  (Delta + e^{2s} k1^2)(Delta + k2^2) f(e^s x) = -kappa_2**2*(kappa_1 - kappa_2)*(kappa_1 + kappa_2)*(exp(s) - 1)*(exp(s) + 1)*exp(2*s)*exp(I*kappa_2*y*exp(s))   [one zoom scales every sector by the same factor; no letter scales one sector alone]
 (3) [p_x, p_y] = 0 (c = 0 = p_x(0) - p_y(0));  [p_x, J] = p_y (c = 0 = p_x(0) - J(0));  [p_x, D] = p_x (c = 0 = p_x(-2) - D(0));  [p_x, K_1] = 2*D (c = -4 = p_x(-4*x) - K_1(0));  [p_x, K_2] = -2*J (c = 0 = p_x(-4*y) - K_2(0));  [p_y, J] = -p_x (c = 0 = p_y(0) - J(0));  [p_y, D] = p_y (c = 0 = p_y(-2) - D(0));  [p_y, K_1] = 2*J (c = 0 = p_y(-4*x) - K_1(0));  [p_y, K_2] = 2*D (c = -4 = p_y(-4*y) - K_2(0));  [J, D] = 0 (c = 0 = J(-2) - D(0));  [J, K_1] = -K_2 (c = 4*y = J(-4*x) - K_1(0));  [J, K_2] = K_1 (c = -4*x = J(-4*y) - K_2(0));  [D, K_1] = K_1 (c = -4*x = D(-4*x) - K_1(-2));  [D, K_2] = K_2 (c = -4*y = D(-4*y) - K_2(-2));  [K_1, K_2] = 0 (c = 0 = K_1(-4*y) - K_2(-4*x))
+
+== 0m. The weak algebra of the Laplacian, [Q, Delta] = c(x) Delta, in d = 1, 2, 3 by polynomial degree (the user's point of 01-02, 19:18): the conformal ladder ==
+d = 1: degree <= 0: 1, degree <= 1: 2, degree <= 2: 2, degree <= 3: 2
+d = 2: degree <= 0: 2, degree <= 1: 4, degree <= 2: 6, degree <= 3: 8
+d = 3: degree <= 0: 3, degree <= 1: 7, degree <= 2: 7, degree <= 3: 7
+   [d = 1: the affine pair {p, s p} and no more (f'' = 0); d = 2: two letters a degree, z^{n+1} and i z^{n+1}, the Witt ladder, 2(N+1) at degree <= N; d = 3: 3, 7, 7, 7: the special conformal letters are missing, because in d >= 3 they act with a multiplier on the record (the conformal weight (d-2)/2)]
+d = 1, with a scalar part mu(x): degree <= 0: 2, degree <= 1: 3, degree <= 2: 4, degree <= 3: 4
+d = 2, with a scalar part mu(x): degree <= 0: 3, degree <= 1: 5, degree <= 2: 7, degree <= 3: 9
+d = 3, with a scalar part mu(x): degree <= 0: 4, degree <= 1: 8, degree <= 2: 11, degree <= 3: 11
+   [+1 everywhere: the constant multiplier, the gain of the record, a letter of every law; d = 3: 4, 8, 11, 11 = the 10 of so(4,1) (Liouville, (d+1)(d+2)/2) plus the gain; in the plane the weight is zero and the multiplier brings only the gain]
+   the rungs: n = -1, f = z^0: Q = (1, 0), c = 0 (= -2 Re f': True);  n = -1, f = i z^0: Q = (0, 1), c = 0 (= -2 Re f': True);  n = 0, f = z^1: Q = (x, y), c = -2 (= -2 Re f': True);  n = 0, f = i z^1: Q = (-y, x), c = 0 (= -2 Re f': True);  n = 1, f = z^2: Q = (x**2 - y**2, 2*x*y), c = -4*x (= -2 Re f': True);  n = 1, f = i z^2: Q = (-2*x*y, x**2 - y**2), c = 4*y (= -2 Re f': True);  n = 2, f = z^3: Q = (x**3 - 3*x*y**2, 3*x**2*y - y**3), c = -6*x**2 + 6*y**2 (= -2 Re f': True);  n = 2, f = i z^3: Q = (-3*x**2*y + y**3, x**3 - 3*x*y**2), c = 12*x*y (= -2 Re f': True)
+   [Q_1, Q_2] - (2-1) Q_3 = (0, 0)   [the Witt relation [Q_m, Q_n] = (n - m) Q_{m+n}]
+   shear y d_x: [Q, Delta] F = -2*Derivative(F(x, y), x, y): not a multiple of Delta F; the affine letters beyond the similitudes are on no rung
+   anisotropic zoom x d_x: [Q, Delta] F = -2*Derivative(F(x, y), (x, 2)): not a multiple of Delta F; the affine letters beyond the similitudes are on no rung

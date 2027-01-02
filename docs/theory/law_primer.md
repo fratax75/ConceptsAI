@@ -11,7 +11,7 @@ the starting point first.*
 ## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
 *Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
-what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01; 0.2 (viii), the two spectra of a record, and 0.1's mixtures deferred to §5–§6, 01-02; 0.3 step 2 and (a), (b) revised on the user's questions, 01-02. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01; 0.2 (viii), the two spectra of a record, and 0.1's mixtures deferred to §5–§6, 01-02; 0.3 step 2 and (a), (b) revised on the user's questions, 01-02; 0.2 (ix), the conformal ladder, 01-02. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
 the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
 ### 0.1 The proposition: what is learned is a transformer
@@ -275,6 +275,26 @@ derivative of $\ln(1+bs^2)$, the log-likelihood of a heavy-tailed background (pl
 families is to be checked when Suris is read. Whether a law of the step, or a background, other than the Gaussian gives the finite-step game an
 exact hierarchy is open; it is the one direction in which "integrable at all orders" could be regained.
 To read before any use: Gelfand–Dickey 1976, Burchnall–Chaundy 1923, Novikov 1974, Krichever 1977, Ince 1922, Suris 1989, McMillan 1971.
+
+(ix) *The weak algebra of a Casimir as a ladder: the conformal algebra of the plane* (the user's point of 01-02, 19:18; check 0m). In the plane,
+the solutions of $[Q,\Delta]=c(\mathbf x)\Delta$ with $Q$ a vector field are $Q_f=\mathrm{Re}f\,\partial_x+\mathrm{Im}f\,\partial_y$, $f$ holomorphic (the equations of check 0d
+are those of Cauchy and Riemann), with $c=-2\,\mathrm{Re}f'$ and $[Q_f,Q_g]=Q_{fg'-gf'}$; for $f=z^{n+1}$ the relations of Witt, $[Q_m,Q_n]=(n-m)Q_{m+n}$.
+Two letters a rung, $z^{n+1}$ and $iz^{n+1}$: the shifts at $n=-1$ (the eye's letters), the dilation and the turn at $n=0$, the special conformal $K_1,K_2$
+at $n=1$ ($K_2=Q_{-iz^2}$), cubic fields at $n=2$; $2(N+1)$ letters at degree $\le N$ (2, 4, 6, 8; the code's 4 and 6 continue). The $c$ of rung $n$ is
+$-2(n+1)\mathrm{Re}\,z^n$, the local rate of magnification: from $n=1$ on a zoom that varies with the place, the angles kept. **Dimension.** Liouville's
+$so(d+1,1)$, of dimension $(d+1)(d+2)/2$, is the algebra of conformal Killing fields; as letters of the Laplacian the special conformal ones in $d\ge3$
+need a multiplier on the record, the conformal weight $(d-2)/2$, zero in the plane: without it the count in $d=3$ is 3, 7, 7, 7 (the similitudes), with
+a scalar part $\mu(\mathbf x)$ in the ansatz 4, 8, 11, 11, Liouville's 10 plus the constant multiplier, the gain of the record, a letter of every law; in
+$d=1$ the pure vector fields give $\{p,sp\}$ alone, the pair of the wavelets (vi), and with the multiplier $sl(2)$ plus the gain (2, 3, 4, 4). The scalar
+part is the code item of 12-20 for `symmetries()`; `PolynomialOperator` holds it as a table entry with no $p$. **Not on the ladder.** The shear and
+the anisotropic zoom, $[y\partial_x,\Delta]=-2\partial_x\partial_y$, $[x\partial_x,\Delta]=-2\partial_x^2$: the affine letters beyond the similitudes, hence the perspective
+letters of a camera, are on no rung, and the affine algebra has no Casimir to grow from (the ladder's count 1); a library grown from the Laplacian
+climbs the conformal ladder, and what a camera does beyond the similitude comes from the stream (`from_rule`) or from another law. **How it grows.**
+The cut at degree 2 is closed, the six of Möbius, $so(3,1)$ (`G13`); the cut at degree 3 is not, and with the shift the rung $n=2$ alone generates
+every rung ($[Q_{-1},Q_2]=3Q_1$, $[Q_1,Q_2]=Q_3$, …): the first rung past Möbius opens the whole ladder, and the degree cut of `Algebra::close` is what
+stops it — the growth rule of (iii) with its canonical example. The physics is that of conformal field theory in two dimensions, the algebra of Witt
+and its central extension, Virasoro (from memory, NOT READ for the paper); here the letters act on records as vector fields, a true representation
+with no central term.
 
 ### 0.3 From $N$ coordinates to one
 
@@ -736,6 +756,16 @@ by Jacobi and $[Q,c]=Q(c)$, and the table of the six (check 0l (3)).
 **Answer.** Nothing about single letters; two things about words: the algebra closes with every word's scale known without solving the
 determining system again, and, for constant $c$, the scale separates from the motions (the strict letters an ideal, the zoom movable to one end of
 any word, the normal form of `Algebra::word`), which fails when $c$ is a function. In (b).
+
+**Question (user, 01-02, 19:18).** The weak formulation $[C,Q]=c(x,y)C$ in the plane has for general solution any conformal map,
+$Q=\mathrm{Re}f\,\partial_x+\mathrm{Im}f\,\partial_y$ with $f$ holomorphic; the letters of the primer are the expansion in $z^{n+1}$: $n=-1$ the eye's $p_x,p_y$,
+$n=0$ the turn and the dilation, $n=1$ the special conformal $K_1,K_2$, and in general $[Q_m,Q_n]=(n-m)Q_{m+n}$, an infinite set; in $d\ge3$ Liouville
+restricts to $so(d+1,1)$ of dimension $(d+1)(d+2)/2$. Deep physics; a way of building the algebra library?
+
+**Answer.** Right for the plane, checked rung by rung, with $c=-2\,\mathrm{Re}f'$ (the other order of the commutator gives the user's sign); the
+correction: in $d\ge3$ the special conformal letters of the Laplacian need a multiplier on the record (the conformal weight), and in 1D the pure
+vector fields give the affine pair alone; the ladder holds no shear and no perspective; the cut at degree 2 is closed (Möbius) and the rung $n=2$
+opens the whole ladder. Recorded as (ix); a way to build the library within those bounds.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
