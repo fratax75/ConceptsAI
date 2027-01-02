@@ -633,12 +633,12 @@ for name, (v1, v2), y_of_xc, region in [
     # (ii) the invariant: the constant of dy/dx = v2/v1, checked as Q I = 0
     ode_rhs = sp.simplify((v2 / v1).subs(yp, y_of_xc(xp, cc)))
     ode_ok = sp.simplify(sp.diff(y_of_xc(xp, cc), xp) - ode_rhs)
-    I = sp.solve(sp.Eq(yp, y_of_xc(xp, cc)), cc)[0]
+    Inv = sp.solve(sp.Eq(yp, y_of_xc(xp, cc)), cc)[0]
     # (iii) the coordinate along: int dx / v1(x, y(x, c)), then c -> I
     v1c = v1.subs(yp, y_of_xc(xp, cc))
     y1 = sp.integrate(1 / v1c, xp)
-    y1x = sp.simplify(y1.subs(cc, I))
-    P(f'{name}, region {region}: dy/dx = v_2/v_1 solved by y = {y_of_xc(xp, cc)} (residual {ode_ok}); invariant I = {I}, Q I = {Qf(I)};  '
+    y1x = sp.simplify(y1.subs(cc, Inv))
+    P(f'{name}, region {region}: dy/dx = v_2/v_1 solved by y = {y_of_xc(xp, cc)} (residual {ode_ok}); invariant I = {Inv}, Q I = {Qf(Inv)};  '
       f'y_1 = int dx / v_1(x, c) = {y1} -> {y1x}, Q y_1 = {Qf(y1x)}')
     if name == 'turn J':
         th = sp.atan2(yp, xp)
@@ -647,7 +647,7 @@ for name, (v1, v2), y_of_xc, region in [
           '   [a constant on the region: the freedom y_1 -> y_1 + g(I); on y < 0 the other branch of the root gives the other sign, and atan2 glues the two]')
     if name == 'dilation D':
         d = sp.simplify(y1x - sp.log(xp**2 + yp**2) / 2)
-        P(f'   y_1 - ln r = {d} = a function of the invariant y/x alone: {sp.simplify(d.subs(yp, I * xp)) if False else sp.simplify(d - (-sp.log(1 + (yp/xp)**2) / 2))} residual'
+        P(f'   y_1 - ln r = {d} = a function of the invariant y/x alone: {sp.simplify(d - (-sp.log(1 + (yp/xp)**2) / 2))} residual'
           '   [the freedom y_1 -> y_1 + g(I) again; and the convenient function of the invariant, f(c) = atan(c) = theta]')
 
 
@@ -710,5 +710,48 @@ for label, names_ in [('e(2) = {p_x, p_y, J}', ['p_x', 'p_y', 'J']), ('similitud
     K, ev = killing([fields[n] for n in names_])
     P(f'(4) Killing form of {label}: eigenvalues {", ".join(f"{v} (x{m})" for v, m in ev)}   '
       + ('[a turn (negative), two shifts (zero)]' if len(names_) == 3 else '[the dilation adds the positive sign, a stretch]'))
+
+
+P('\n== 0l. The chain rule behind e^{sQ} L e^{-sQ}, one zoom on a record of several sectors, and the commutator table of the six letters (user, 01-02, 18:21) ==')
+g = sp.Function('g')
+# (1) the zoom: (e^{-sD} g)(x) = g(e^{-s} x); Delta of it by the chain rule; then e^{sD} evaluates at e^{s} x
+gz = g(sp.exp(-s_) * X_, sp.exp(-s_) * Y_)
+lap_gz = sp.diff(gz, X_, 2) + sp.diff(gz, Y_, 2)
+back = sp.simplify(lap_gz.subs({X_: sp.exp(s_) * X_, Y_: sp.exp(s_) * Y_}, simultaneous=True).doit())
+P(f'(1) zoom: Delta[g(e^-s x, e^-s y)] = {sp.simplify(lap_gz)};  evaluated at e^s x (the e^{{sD}} in front): {back}   [= e^{{-2s}} Delta g: each derivative scales by e^{{-s}}]')
+# the turn: (e^{-sJ} g)(x) = g(R_{-s} x); the Laplacian of a rotated function is the rotated Laplacian (R orthogonal)
+acoef = sp.symbols('a0:10')
+gpoly = sum(a_ * X_**i * Y_**j for a_, (i, j) in zip(acoef, [(i, j) for i in range(4) for j in range(4) if i + j <= 3]))
+gr = gpoly.subs({X_: X_ * sp.cos(s_) + Y_ * sp.sin(s_), Y_: -X_ * sp.sin(s_) + Y_ * sp.cos(s_)}, simultaneous=True)
+lap_gr = sp.diff(gr, X_, 2) + sp.diff(gr, Y_, 2)
+back_r = sp.simplify(lap_gr.subs({X_: X_ * sp.cos(s_) - Y_ * sp.sin(s_), Y_: X_ * sp.sin(s_) + Y_ * sp.cos(s_)}, simultaneous=True))
+P(f'    turn, on a generic cubic g: Delta[g(R_-s x)] evaluated at R_s x, minus Delta g: {sp.simplify(back_r - lap(gpoly))}   [= 0: the chain rule with R^T R = 1, the law unchanged, strict]')
+# (2) one zoom on a record with two sectors: f = e^{i k1 x} + e^{i k2 y}; the zoomed record obeys every factor scaled by the same e^{2s}
+k1, k2 = sp.symbols('kappa_1 kappa_2', positive=True)
+f2 = sp.exp(sp.I * k1 * X_) + sp.exp(sp.I * k2 * Y_)
+fz = f2.subs({X_: sp.exp(s_) * X_, Y_: sp.exp(s_) * Y_}, simultaneous=True)
+def law2(c1, c2, h):
+    h1 = lap(h) - c1 * h
+    return sp.simplify(lap(h1) - c2 * h1)
+P(f'(2) f = e^{{i k1 x}} + e^{{i k2 y}}: (Delta + k1^2)(Delta + k2^2) f = {law2(-k1**2, -k2**2, f2)};  the zoomed record f(e^s x): '
+  f'(Delta + e^{{2s}} k1^2)(Delta + e^{{2s}} k2^2) f(e^s x) = {law2(-sp.exp(2*s_)*k1**2, -sp.exp(2*s_)*k2**2, fz)};  '
+  f'(Delta + e^{{2s}} k1^2)(Delta + k2^2) f(e^s x) = {sp.factor(law2(-sp.exp(2*s_)*k1**2, -k2**2, fz))}'
+  '   [one zoom scales every sector by the same factor; no letter scales one sector alone]')
+# (3) the commutator table of the six letters, with c for each, and c_12 = Q_1 c_2 - Q_2 c_1 read off
+def name_of(V):
+    # express V in the basis of the six, by coefficient matching
+    cs_ = sp.symbols('a0:6')
+    exprs = [sp.expand(V[0] - sum(cs_[k] * fields[n][0] for k, n in enumerate(names))), sp.expand(V[1] - sum(cs_[k] * fields[n][1] for k, n in enumerate(names)))]
+    eqs = [c for e in exprs for c in (sp.Poly(e, X_, Y_).coeffs() if e != 0 else [])]
+    sol = sp.solve(eqs, cs_, dict=True)
+    sol = sol[0] if sol else {}
+    terms = [f'{sol.get(cs_[k], 0)}*{n}' for k, n in enumerate(names) if sol.get(cs_[k], 0) != 0]
+    return ' + '.join(terms).replace('1*', '').replace('+ -', '- ') or '0'
+rows = []
+for i, n1 in enumerate(names):
+    for n2 in names[i + 1:]:
+        B = brk(fields[n1], fields[n2])
+        rows.append(f'[{n1}, {n2}] = {name_of(B)} (c = {c_of(B)} = {n1}({cs[n2]}) - {n2}({cs[n1]}))')
+P('(3) ' + ';  '.join(rows))
 
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

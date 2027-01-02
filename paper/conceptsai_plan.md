@@ -579,6 +579,10 @@ each sentence. More steps, each one under control.
   letters from the data, the weak letters with the bare Casimir, their use decided by the evidence. **Stopped.**
 - **01-02, 18:20 (user, 17:06).** The notation $e^{sD}(\Delta-c_0)e^{-sD}$ explained in (b): the law read after the move (the adjoint action on
   operators, above points and records), by the chain rule; a turn leaves the law and its value, a zoom scales the value. **Stopped.**
+- **01-02, 19:00 (user, 18:21).** In (b), with check 0l: the chain rule written out for the zoom and the turn; one zoom scales every sector of a
+  record at once (the conjugation distributes over the factors; a word of letters scales all by $e^{2\sum s_i}$; no letter scales one sector
+  alone); the commutators spelled out, $[Q,c]=Q(c)$ and Jacobi giving $c_{12}=Q_1c_2-Q_2c_1$, with the table of the six letters of the plane. Check 0j's
+  invariant renamed (it shadowed the imaginary unit). **Stopped.**
 
 ### Start text for the next chat (12-29)
 

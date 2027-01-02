@@ -335,7 +335,16 @@ the sector of value $\kappa$ to the sector of value $e^s\kappa$ (the plane wave 
 $e^{sQ}Le^{-sQ}$ is the law read after the move — if $Lf=0$ then the moved record $e^{sQ}f$ obeys $e^{sQ}Le^{-sQ}$ — the action of the letter on
 operators, one level above its action on points ($\mathbf x\mapsto e^s\mathbf x$) and on records ($f\mapsto f(e^s\mathbf x)$); the adjoint of `algebra_primer.md`
 §1. By the chain rule each derivative scales by $e^{-s}$ under the zoom, hence $e^{-2s}\Delta$; a turn gives $e^{sJ}(\Delta-c_0)e^{-sJ}=\Delta-c_0$, the
-same law with the same value, which is what strict means. A weak letter is in the algebra of no law
+same law with the same value, which is what strict means. The chain rule, written out (user, 01-02, 18:21; check 0l (1)): $(e^{-sD}g)(\mathbf x)=g(e^{-s}\mathbf x)$;
+$\partial_x[g(e^{-s}\mathbf x)]=e^{-s}(\partial_xg)(e^{-s}\mathbf x)$, and twice, $\Delta[g(e^{-s}\mathbf x)]=e^{-2s}(\Delta g)(e^{-s}\mathbf x)$; then $e^{sD}$ in front evaluates at
+$e^s\mathbf x$, so $e^{sD}\Delta e^{-sD}g=e^{-2s}\Delta g$. For a turn, $(e^{-sJ}g)(\mathbf x)=g(R_{-s}\mathbf x)$, $\partial_i[g\circ R]=R_{ji}(\partial_jg)\circ R$, and
+$\Delta[g\circ R]=R_{ji}R_{ki}(\partial_j\partial_kg)\circ R=(\Delta g)\circ R$ because $R^TR=1$; $e^{sJ}$ in front undoes the $\circ R$: $e^{sJ}\Delta e^{-sJ}=\Delta$. One zoom
+on a record of several sectors (user's question; check 0l (2)): the record is a sum over its sectors, $f=\sum_kf_k$ with $(\Delta-c_k)f_k=0$, the zoom is
+linear, $e^{sD}f=\sum_ke^{sD}f_k$, and each term lands in the sector $e^{2s}c_k$ — every value scaled at once by the same factor, as every wavelength of
+an image scales under one zoom. On the law this is the conjugation distributing over the product, $e^{sD}\prod_k(\Delta-c_k)e^{-sD}=\prod_ke^{sD}(\Delta-c_k)e^{-sD}$
+(insert $e^{-sD}e^{sD}=1$ between the factors): on $f=e^{i\kappa_1x}+e^{i\kappa_2y}$, the zoomed record obeys $(\Delta+e^{2s}\kappa_1^2)(\Delta+e^{2s}\kappa_2^2)$ and not
+$(\Delta+e^{2s}\kappa_1^2)(\Delta+\kappa_2^2)$. A word $e^{s_1D}e^{ap_x}e^{s_2D}\cdots$ is one element of the group (BCH), the shifts and turns leave every value, so
+it scales every sector by $e^{2(s_1+s_2+\cdots)}$; no letter scales one sector and not another, which would be a filter, not a motion. A weak letter is in the algebra of no law
 $C-c$, since it moves the value ($[X,C-c]=\lambda(C-c)+\lambda c$, (vii)), but it is in the algebra of the Casimir taken without its value. This is the
 information the distinction carries, and it is the one of (vii): the alphabet of the Casimir without a value has the weak letters in addition to
 the strict ones, and they are the letters that change the unit; fixing a value drops them (check 0d, $\kappa^2c=0$; check 0g, Helmholtz in the chart
@@ -361,9 +370,16 @@ Three more facts (user, 01-02, 16:41; check 0k). The weak letters are Olver's sy
 (his heat equation has the dilation and the Galilean boost this way; from memory), the strict ones the case $\lambda=0$. A weak letter acts on the
 family of laws, $e^{sD}(\Delta-c_0)e^{-sD}=e^{-2s}(\Delta-e^{2s}c_0)$, so on a record's law $\prod_k(\Delta-c_k)$ it gives $\prod_k(e^{-2s}\Delta-c_k)$, another
 member unless every $c_k=0$: a letter of the member $c_0=0$ and of the family as a set, what a zoom does to the scale of every sector. Strict and
-weak close into one Lie algebra, $[Q_1,Q_2]$ weak with $c_{12}=Q_1c_2-Q_2c_1$ (the 15 commutators of $p_x,p_y,J,D,K_1,K_2$ checked); with $c$ constant
-the strict letters are an ideal and at most one scale letter lies beyond them; with $c$ a function (the code's system) the special conformal
-$K_{1,2}$ join, $c=-4x,-4y$, and the strict letters are no ideal ($[p_x,K_1]$ weak, $c=-4$). The Killing form of $e(2)$ has the signs $(-,0,0)$, a
+weak close into one Lie algebra, $[Q_1,Q_2]$ weak with $c_{12}=Q_1c_2-Q_2c_1$; spelled out (user, 01-02, 18:21; check 0l (3)): the letters are vector
+fields, $[Q_1,Q_2]=(Q_1v_2^i-Q_2v_1^i)\partial_i$, a vector field again; "weak with $c$" means $[Q,\Delta]=c(\mathbf x)\Delta$; by Jacobi
+$[[Q_1,Q_2],\Delta]=[Q_1,[Q_2,\Delta]]-[Q_2,[Q_1,\Delta]]=[Q_1,c_2\Delta]-[Q_2,c_1\Delta]$, and a vector field past a function gives its derivative,
+$[Q,c]=Q(c)$, so $[Q_1,c_2\Delta]=(Q_1c_2)\Delta+c_2c_1\Delta$, $[Q_2,c_1\Delta]=(Q_2c_1)\Delta+c_1c_2\Delta$, and the difference is $(Q_1c_2-Q_2c_1)\Delta$: the
+products $c_1c_2$ cancel, and $c_{12}$ is the derivative of $c_2$ along $Q_1$ minus that of $c_1$ along $Q_2$. The table of the six letters of the
+plane: $[p_x,p_y]=0$, $[p_x,J]=p_y$, $[p_y,J]=-p_x$, $[p_x,D]=p_x$, $[p_y,D]=p_y$, $[J,D]=0$, $[p_x,K_1]=2D$, $[p_x,K_2]=-2J$, $[p_y,K_1]=2J$, $[p_y,K_2]=2D$,
+$[J,K_1]=-K_2$, $[J,K_2]=K_1$, $[D,K_1]=K_1$, $[D,K_2]=K_2$, $[K_1,K_2]=0$, with $c=0,0,0,-2,-4x,-4y$ for $p_x,p_y,J,D,K_1,K_2$; e.g. $[p_x,K_1]=2D$ has
+$c_{12}=p_x(-4x)-K_1(0)=-4=2c_D$, and $[p_x,D]=p_x$ has $c_{12}=p_x(-2)-D(0)=0$, strict. With $c$ constant every $c_{12}$ vanishes, so the strict
+letters are an ideal and at most one scale letter lies beyond them; with $c$ a function (the code's system) the special conformal $K_{1,2}$ join,
+and the strict letters are no ideal. The Killing form of $e(2)$ has the signs $(-,0,0)$, a
 turn and two shifts; the dilation adds $+2$, the stretch. So: source from $[Q,C]=cC$; the value of the strict letters' law is read from the data;
 the weak letters have none to read, their law being the bare Casimir, and they move the values of the others; the evidence decides their use.
 
@@ -700,6 +716,15 @@ fitting problem for the game — right?
 **Answer.** Right, with one rewording: a weak letter is not a letter of a product law with nonzero factors; it acts on the family of laws, carrying
 $c_0$ to $e^{2s}c_0$ (the zoom of every sector), and is a letter of the member $c_0=0$ alone. They close with the strict ones (Jacobi), they are
 Olver's symmetries on solutions, and they bring the positive Killing sign (check 0k). The rest as stated: in (b).
+
+**Question (user, 01-02, 18:21).** Add the chain-rule computation to the note. Does one weak letter change one factor, $e^{2s}\Delta-c_k$, or all
+of them at once, $\prod_k(e^{-2s}\Delta-c_k)$ — to change every factor must one apply $e^{s_1D}e^{ap_x}e^{s_2D}\cdots$ in order? And how do the commutators
+read, and how does $c_{12}=Q_1c_2-Q_2c_1$ enter?
+
+**Answer.** Chain rule in (b). One zoom changes every sector at once, by the same factor: the record is a sum over sectors, the zoom is linear, each
+term lands in $e^{2s}c_k$ — the conjugation distributes over the product; a word of letters is one group element, the shifts and turns leave the
+values, so it scales all sectors by $e^{2\sum s_i}$; no letter scales one sector alone (check 0l (2)). The commutators: in (b), with the derivation
+by Jacobi and $[Q,c]=Q(c)$, and the table of the six (check 0l (3)).
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
