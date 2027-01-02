@@ -553,6 +553,16 @@ each sentence. More steps, each one under control.
   algebra"; Burchnall–Chaundy, Novikov, Krichever, Gelfand–Dickey, Ince, Suris, NOT READ, flagged); what could regain integrability at finite
   step is a law of the step or a background other than the Gaussian (Suris's families, McMillan), open. Question and answer recorded under §0.
   No change to the code or the manuscript. **Stopped for the user's review (first iteration on this point).**
+- **01-02, 17:10 (user, 15:45).** The user's second round. (viii) confirmed: the expansion of $C$ in modes needs no Gaussian (the Gaussian only makes
+  the potential linear in the modes; other backgrounds add the harmonics of the $k_n$, check 0i (a')); points 2–5 of (viii) settled, no change to the
+  paper for them. **Manuscript edited at his word** (archived `archive/games_of_concepts_before_modes_paragraph_2027-01-02.tex`): one paragraph after
+  Eq. 10, the potential as a function of the modes of the concept, inline mathematics, equation numbers unchanged, 23 pages, logs clean, `.aux` and
+  `equations.dox` regenerated; `equation_check.md` §59. §0.3 revised on his questions: step 2 needs the Casimir as an operator only, the value one
+  more eigenvalue (the reduction needs no law in advance); the three letters are of two algebras ($e(2)$; the similitude algebra, no polynomial
+  Casimir) and the chart needs the letter alone; (a) rewritten in his characteristic steps (invariants from $dx_i/dx_1=v_i/v_1$, $y_1=\int dx_1/v_1$,
+  the two freedoms $f(I)$ and $y_1+g(I)$, the method local with the turn's two branches glued by atan2; check 0j); (b) restated around the Casimir,
+  no value, with the one piece of information strict/weak carries: the weak letters belong to the Casimir without value and move the value between
+  sectors ($e^{sD}$: $\kappa\to e^s\kappa$), a value fixed drops them. Questions and answers recorded under §0. **Stopped for the user's review.**
 
 ### Start text for the next chat (12-29)
 

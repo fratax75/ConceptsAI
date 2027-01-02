@@ -3745,3 +3745,16 @@ mckean1975 added NOT READ, to be read), fixed by their band edges and places, th
 of the orbits as what the game sees of the kind of a concept, with no metric told (a compact concept brings the record back; the roots of its law on the unit
 circle, a shift's real or zero: `generators_and_laws.md` §4). From the user's thread of 12-18 in `algebra_primer.md` §2. The count of the parameters of an $N$-gap
 potential at a fixed period, and the cnoidal record of $\mathcal S$ at finite step, are left for the code of the turn's game. 23 pages, logs clean.
+
+## 59. The potential as a function of the modes of the concept (2027-01-02, user's decision of 15:45)
+
+Archive `archive/games_of_concepts_before_modes_paragraph_2027-01-02.tex`. In 3.1, between the paragraph of Eq. 10 (the small-step limit) and the Lax
+paragraph, one paragraph with inline mathematics only (the equation numbers 11 to 16 unchanged): the held record expanded in the modes of the concept,
+$\bar{\mathbf z}=\sum_na_n\boldsymbol\varphi_n$, $Q\boldsymbol\varphi_n=ik_n\boldsymbol\varphi_n$, moved by phases alone; the potential depends on the frame through the phases,
+whatever the background, with its spectrum in the sums and differences of the $k_n$; for a concept that keeps the norm and a Gaussian background it is
+linear in them, $\ell=\frac1v\langle\mathbf z_t,e^{sQ}\bar{\mathbf z}\rangle$, and for a record seen at $s_t$ it is $\frac1vC(s-s_t)$ with
+$C(\tau)=\langle\bar{\mathbf z},e^{\tau Q}\bar{\mathbf z}\rangle=\sum_n|a_n|^2e^{ik_n\tau}$ the autocorrelation along the concept: the spectrum of the record, the powers
+for coefficients, no phase, even about the frame; closing sentence: this spectrum is linear in the record, the one the evidence reads below is not. From
+`docs/theory/law_primer.md` 0.2 (viii) 1, checks 0i (a), (a') of `check_law_primer.py` (the example $\cos\sigma+3\cos2\sigma$: $C=\frac12\cos\tau+\frac92\cos2\tau$
+annihilated by $(p^2+1)(p^2+4)$; with a background that is a function of the norm of the residual, $G(C)$, the harmonics $0$ to $4$). The modes written
+$\boldsymbol\varphi_n$, distinct from the $\boldsymbol\phi$ of 3.3. 23 pages, logs clean, `.aux` and `docs/equations.dox` regenerated (page numbers only).

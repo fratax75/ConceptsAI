@@ -603,4 +603,51 @@ L0 = {2: sp.Integer(1)}; M0 = {3: sp.Integer(1), 1: -kap**2}
 P(f'   at u = 0: M^2 - L (L - kappa^2)^2 = {show(addT(mulT(M0, M0), addT(addT(mulT(mulT(L0, L0), L0), {k: -2 * kap**2 * v for k, v in mulT(L0, L0).items()}), {k: kap**4 * v for k, v in L0.items()}), -1))}'
   '   [the relation is the same for every record in the isospectral class]')
 
+
+# (a') the background need not be Gaussian for the connection with the modes: the s-dependence of ell enters through e^{sQ} zbar = sum a_n e^{i k_n s} phi_n,
+#      so ell is a function of the phases and its spectrum lies in the sums and differences of the k_n. With a background that depends on the residual
+#      through its norm, ell = G(C(s - s_t)); for G quadratic on the example: C^2 has the frequencies {0, 1, 2, 3, 4}, the lattice of {1, 2} to second order.
+from sympy.simplify.fu import TR8
+C2 = sp.expand(TR8(sp.expand(C**2)))                 # products of cosines into cosines of sums and differences
+freqs = sorted({abs(int(t.args[0].coeff(tau))) for t in C2.atoms(sp.cos)} | ({0} if C2.as_independent(tau)[0] != 0 else set()))
+def annihilates(lawroots, f):
+    g = f
+    for k_ in lawroots:
+        g = sp.diff(g, tau, 2) + k_**2 * g if k_ else sp.diff(g, tau)
+    return sp.simplify(g)
+P(f"(a') a background that is a function of the norm of the residual gives ell = G(C): for G(C) = C^2 on the example, C^2 = {C2}; its frequencies {freqs};  "
+  f"(p^2+1)(p^2+4) C^2 = {annihilates([1, 2], C2)} [the record's law no longer annihilates it];  p (p^2+1)(p^2+4)(p^2+9)(p^2+16) C^2 = {annihilates([0, 1, 2, 3, 4], C2)}"
+  "   [the spectrum of the potential lies in the lattice of the k_n; it is the k_n themselves for a Gaussian background and a unitary letter]")
+
+P('\n== 0j. The chart of a letter by the characteristic equations (0.3 (a), the user\'s recipe of 01-02): invariants from dx_2/dx_1 = v_2/v_1, the coordinate along from int dx_1 / v_1 ==')
+# Recipe: (i) the characteristic equations dx_1/v_1 = ... = dx_N/v_N = dy_1; (ii) integrate the N-1 equations dx_i/dx_1 = v_i/v_1: their constants of
+# integration are the invariants I_i(x) = c_i; (iii) write x_2..x_N in terms of x_1 and the c_i, substitute into v_1 and integrate y_1 = int dx_1/v_1;
+# (iv) replace the c_i by I_i(x). Then Q y_1 = 1, Q I_i = 0. Here N = 2, x_1 = x, and the region is chosen so that v_1 does not vanish.
+xp, yp = sp.symbols('x y', positive=True)         # the first quadrant: v_1 = -y of the turn and v_1 = x of the dilation do not vanish
+cc = sp.symbols('c', positive=True)
+for name, (v1, v2), y_of_xc, region in [
+        ('shift p_x', (sp.S(1), sp.S(0)), lambda x, c: c, 'the whole plane'),
+        ('turn J', (-yp, xp), lambda x, c: sp.sqrt(c - x**2), 'y > 0, c = x^2 + y^2'),
+        ('dilation D', (xp, yp), lambda x, c: c * x, 'x > 0, c = y/x')]:
+    Qf = lambda f: sp.simplify(v1 * sp.diff(f, xp) + v2 * sp.diff(f, yp))
+    # (ii) the invariant: the constant of dy/dx = v2/v1, checked as Q I = 0
+    ode_rhs = sp.simplify((v2 / v1).subs(yp, y_of_xc(xp, cc)))
+    ode_ok = sp.simplify(sp.diff(y_of_xc(xp, cc), xp) - ode_rhs)
+    I = sp.solve(sp.Eq(yp, y_of_xc(xp, cc)), cc)[0]
+    # (iii) the coordinate along: int dx / v1(x, y(x, c)), then c -> I
+    v1c = v1.subs(yp, y_of_xc(xp, cc))
+    y1 = sp.integrate(1 / v1c, xp)
+    y1x = sp.simplify(y1.subs(cc, I))
+    P(f'{name}, region {region}: dy/dx = v_2/v_1 solved by y = {y_of_xc(xp, cc)} (residual {ode_ok}); invariant I = {I}, Q I = {Qf(I)};  '
+      f'y_1 = int dx / v_1(x, c) = {y1} -> {y1x}, Q y_1 = {Qf(y1x)}')
+    if name == 'turn J':
+        th = sp.atan2(yp, xp)
+        d = y1x - th
+        P(f'   y_1 - atan2(y, x): gradient ({sp.simplify(sp.diff(d, xp))}, {sp.simplify(sp.diff(d, yp))}), value at (1, 1): {sp.simplify(d.subs({xp: 1, yp: 1}))}'
+          '   [a constant on the region: the freedom y_1 -> y_1 + g(I); on y < 0 the other branch of the root gives the other sign, and atan2 glues the two]')
+    if name == 'dilation D':
+        d = sp.simplify(y1x - sp.log(xp**2 + yp**2) / 2)
+        P(f'   y_1 - ln r = {d} = a function of the invariant y/x alone: {sp.simplify(d.subs(yp, I * xp)) if False else sp.simplify(d - (-sp.log(1 + (yp/xp)**2) / 2))} residual'
+          '   [the freedom y_1 -> y_1 + g(I) again; and the convenient function of the invariant, f(c) = atan(c) = theta]')
+
 open('docs/theory/check_law_primer_results.txt', 'w').write('\n'.join(out) + '\n')

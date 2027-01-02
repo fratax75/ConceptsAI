@@ -11,7 +11,7 @@ the starting point first.*
 ## 0. The foundation: the transformer, its letters, and the reduction to one coordinate
 
 *Revised 12-25 and 12-27 after the user's questions (recorded at the end of this section); rewritten 12-27 after his statement of the proposition:
-what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01; 0.2 (viii), the two spectra of a record, and 0.1's mixtures deferred to §5–§6, 01-02. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
+what is learned is a flow, not a scalar function; the practical steps of 0.3 worked 12-29 (checks 0g, 0h, figure); 0.2 (vii), the Casimir and not its values, 01-01; 0.2 (viii), the two spectra of a record, and 0.1's mixtures deferred to §5–§6, 01-02; 0.3 step 2 and (a), (b) revised on the user's questions, 01-02. Written to be the base of the theory in the paper. Notation: $s$ is the parameter of a flow, as in
 the paper; after straightening it is also the coordinate along the letter, which is why one symbol serves.*
 
 ### 0.1 The proposition: what is learned is a transformer
@@ -214,16 +214,21 @@ not need it, the scale and the family do.
 (viii) *The two spectra of a record: the modes of the letter and the invariants of the evidence* (the user's point of 01-02; check 0i).
 Facts, in the 1D game of 3.1, for the held record $\bar{\mathbf z}$ of a pure state, a unitary letter $Q$ and a Gaussian background of variance $v$.
 
-1. *The potential of the game is the autocorrelation of the held record along the letter.* $\ell(\mathbf z_t,s)=-\frac1{2v}\|\mathbf z_t-e^{sQ}\bar{\mathbf z}\|^2
-+{\rm const}=\frac1v\langle\mathbf z_t,e^{sQ}\bar{\mathbf z}\rangle+{\rm const}$, the norm of $e^{sQ}\bar{\mathbf z}$ being constant for a unitary letter, and for
-$\mathbf z_t=e^{s_tQ}\bar{\mathbf z}+\boldsymbol\epsilon$ it is $\frac1vC(s-s_t)$ plus the noise term, with $C(\tau)=\langle\bar{\mathbf z},e^{\tau Q}\bar{\mathbf z}\rangle$
-the Gram function of the orbit of 0.3 (d). With the held record expanded in the modes of the letter, $\bar{\mathbf z}=\sum_na_n\phi_n$, $Q\phi_n=ik_n\phi_n$:
-$C(\tau)=\sum_n|a_n|^2e^{ik_n\tau}$, the same $k_n$ with the powers $|a_n|^2$ for coefficients and no phase (the relation of Wiener and Khinchin), and
-$C$ is even. So **the potential obeys the law of the record along the letter**: on the example of (iv), $C(\tau)=\frac12\cos\tau+\frac92\cos2\tau$,
-annihilated by $(p^2+1)(p^2+4)$ (check 0i (a)). The law is in the game's own potential, as its Fourier spectrum; Prony is not needed: the user's
-point, with its mechanism. The phases of the $a_n$, the places of the structures along the orbit, are not in $C$; only the frame $s_t$ shifts it,
-and the potential of a pure state is even about the true frame. (For the dilation, not unitary for $d^2x$, the norm term $-\frac1{2v}e^{-2s}\|\bar{\mathbf z}\|^2$
-stays in $\ell$, a one-sided wall.)
+1. *The potential of the game is a function of the modes of the letter; for a Gaussian background it is the autocorrelation of the held record.*
+The dependence of $\ell(\mathbf z_t,s)$ on the frame comes through $e^{sQ}\bar{\mathbf z}$ alone, and with the held record expanded in the modes of the letter,
+$\bar{\mathbf z}=\sum_na_n\phi_n$, $Q\phi_n=ik_n\phi_n$, the frame moves it by phases, $e^{sQ}\bar{\mathbf z}=\sum_na_ne^{ik_ns}\phi_n$: for any background the
+potential is a function of the phases of the modes, and its spectrum in $s$ lies in the sums and differences of the $k_n$ (the user's point, 01-02:
+the expansion in modes needs no background, and it is what connects with the algebra). For a Gaussian background of variance $v$ and a unitary
+letter the potential is linear in $e^{sQ}\bar{\mathbf z}$: $\ell(\mathbf z_t,s)=-\frac1{2v}\|\mathbf z_t-e^{sQ}\bar{\mathbf z}\|^2+{\rm const}=\frac1v\langle\mathbf z_t,e^{sQ}\bar{\mathbf z}\rangle+{\rm const}$,
+and for $\mathbf z_t=e^{s_tQ}\bar{\mathbf z}+\boldsymbol\epsilon$ it is $\frac1vC(s-s_t)$ plus the noise term, with $C(\tau)=\langle\bar{\mathbf z},e^{\tau Q}\bar{\mathbf z}\rangle=\sum_n|a_n|^2e^{ik_n\tau}$
+the autocorrelation of the held record along the letter, the Gram function of the orbit of 0.3 (d): the same $k_n$, the powers $|a_n|^2$ for
+coefficients and no phase (the relation of Wiener and Khinchin), and $C$ even. So **the potential obeys the law of the record along the letter**: on
+the example of (iv), $C(\tau)=\frac12\cos\tau+\frac92\cos2\tau$, annihilated by $(p^2+1)(p^2+4)$ (check 0i (a)). For a background that depends on the
+residual through its norm, $\ell=G(C(s-s_t))$ with $G=\ln p_e$ read as a function of $C$, and the harmonics appear: for $G$ quadratic the example's
+potential has the frequencies $0,1,2,3,4$, annihilated by $p(p^2+1)(p^2+4)(p^2+9)(p^2+16)$ and not by the record's law (check 0i (a')). The law is in
+the game's own potential, as its Fourier spectrum; Prony is not needed. The phases of the $a_n$, the places of the structures along the orbit, are
+not in $C$; only the frame $s_t$ shifts it, and the potential of a pure state is even about the true frame. (For the dilation, not unitary for $d^2x$,
+the norm term $-\frac1{2v}e^{-2s}\|\bar{\mathbf z}\|^2$ stays in $\ell$, a one-sided wall.) Put into the manuscript after Eq. 10 on 01-02 (user).
 
 2. *The invariants $\kappa_n$ of the evidence are another spectrum of the same potential.* They are the bound levels of $\mathcal L=Dp^2+\ell$ (Eq. 12),
 the scattering data of $\ell$, a nonlinear transform of it; the $k_n$ are its Fourier support, a linear one. The two do not coincide: the one-soliton
@@ -281,43 +286,61 @@ set, not for the whole algebra at once; and the law alone fixes no finite family
    the shifts, polar for the turn; for $e(2)$ the maximal commuting sets are $\{p_x,p_y\}$ and $\{J\}$, not conjugate, so the plane has two kinds of
    chart). Along a letter the transformer is a translation of its coordinate, $y\mapsto y+s$: **the frame parameter $s$ of the letter is the
    coordinate along it**, and the two meanings of $s$ coincide.
-2. **The law along the set**: add the eigen-equations $Q_i\phi=\lambda_i\phi$ to $L$, on the functions $\phi$ of the operator side. The system
-   $\{L,Q_1-\lambda_1,\dots,Q_r-\lambda_r\}$ is integrable — its compatibility, the zero-curvature condition (D.4), is $[Q_i,Q_j]=0$ and $[L,Q_i]=0$ — and of
+2. **The Casimir along the set**: add the eigen-equations $Q_i\phi=\lambda_i\phi$ to the eigen-equation of the Casimir, $C\phi=c\phi$, on the
+   functions $\phi$ of the operator side. What is needed is the Casimir as an operator, not a law (user, 01-02): $[C,Q_i]=0$ for every letter
+   whatever the value, and the value $c$ enters as one more eigenvalue, a label on the same footing as the $\lambda_i$. The system
+   $\{C-c,Q_1-\lambda_1,\dots,Q_r-\lambda_r\}$ is integrable — its compatibility, the zero-curvature condition (D.4), is $[Q_i,Q_j]=0$ and $[C,Q_i]=0$ — and of
    finite rank (Def. D.4, D.7), so the Picard–Vessiot theory holds for it (Sec. D.2); in the common chart it separates,
-   $\phi=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $L$ becomes on $g$ a law in **one coordinate** with the $\lambda_i$ as
-   parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c): Helmholtz with $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$
-   in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
+   $\phi=e^{\lambda_1y_1}\cdots e^{\lambda_ry_r}g$, and when the set is maximal $C$ becomes on $g$ a law in **one coordinate** with the $\lambda_i$ and $c$ as
+   parameters, tied by the Casimir relation ($k_x^2+k_y^2=\kappa^2$). Worked (check 0c, with $\kappa$ a free symbol, i.e. the Casimir's eigen-equation):
+   the Laplacian with $p_y=ik_y$ is the sine law $p_x^2+(\kappa^2-k_y^2)$ in $x$; with $p_\theta=im$ it is Bessel's law in $r$, solved by $J_m(\kappa r)$.
+   A held record is a superposition over values of $c$ ((viii) 1: an image, over all $\kappa$); the reduction needs no value in advance, and the sectors
+   of a record are read from the data as the $\lambda_i$ are.
 3. **The game in one coordinate**, along each letter in its own coordinate $s$, with the theory of §1–§7 for the 1D law: the ring, division, the
    factorisation, the group, the fit. The transformer along the letter is the step $S$ of 3.1; the record of the game, $\ell(s)$, is a density along
    the coordinate, the only scalar in sight, and it enters the 1D law as its coefficient (0.8).
 
-**The practical steps of the reduction** (12-29; checks 0g and 0h; figure `law_primer_orbits.png`), worked for the three letters of the plane,
-$p_x$, $J=xp_y-yp_x$ and $D=xp_x+yp_y$. Notation: $\sigma$ is the coordinate along the letter (the $s$ of step 1 once the chart is built), $\eta$
-the transverse coordinate.
+**The practical steps of the reduction** (12-29, revised 01-02; checks 0g, 0h, 0j; figure `law_primer_orbits.png`), worked for the three letters
+of the plane that are the paper's three kinds, $p_x$, $J=xp_y-yp_x$ and $D=xp_x+yp_y$. They belong to two algebras (user's question, 01-02): $p_x$
+and $J$ to $e(2)$, whose Casimir is the Laplacian; $D$ to the similitude algebra $\{p_x,p_y,J,D\}$, which has no polynomial Casimir (the ladder's
+count 1 with the dilation is the constant alone, `check_ladder_of_algebras.py`) and for which the Laplacian is a weak invariant, $[D,\Delta]=-2\Delta$.
+The chart of a letter depends on the letter alone; the Casimir in the chart depends on which algebra the letter is taken in, which is why $D$ is
+worked with the Laplacian and not with Helmholtz. Notation: $\sigma$ is the coordinate along the letter (the $s$ of step 1 once the chart is
+built), $\eta$ the transverse coordinate.
 
-(a) *The chart of a letter from its flow.* The flow $\Psi_s$ of $Q=\mathbf v\cdot\mathbf p$ solves $\dot{\mathbf x}=\mathbf v(\mathbf x)$ from $\Psi_0=\mathrm{id}$
-(checked against the field: $(x+s,y)$, the rotation by $s$, $e^s\mathbf x$). The chart is the construction of the flow box (Olver Prop. 1.29): choose a
-curve $\Sigma(\eta)$ transverse to the field and set $\Phi(\sigma,\eta)=\Psi_\sigma(\Sigma(\eta))$; then $\sigma$ is the coordinate along the letter,
-$Q\sigma=1$, $\eta$ its invariant, $Q\eta=0$, and $Q=\partial_\sigma$ in the chart. With the $y$ axis, the positive $x$ axis and the unit circle as the
-sections: $(\sigma,\eta)=(x,y)$ for the shift; $(\theta,r)$ for the turn, $\sigma=\mathrm{atan2}(y,x)$, $\eta=\sqrt{x^2+y^2}$; $(\ln r,\theta)$ for the
-dilation, $\sigma=\tfrac12\ln(x^2+y^2)$ (check 0g: $Q\sigma=1$ and $Q\eta=0$ exactly for the three). In the chart the flow is the translation
-$\Psi_s(\Phi(\sigma,\eta))=\Phi(\sigma+s,\eta)$ (check 0g), the statement of step 1 that the frame parameter is the coordinate; on the operator side,
-$e^{sQ}z=z\circ\Psi_s$ is $\tilde z(\sigma+s,\eta)$ for the record written in the chart, $\tilde z=z\circ\Phi$. The domains: the whole plane for the
-shift; the plane without the origin, where the field vanishes, for the turn and the dilation, with $\sigma$ an angle for the turn (the circle) and
-$\sigma=\ln r\in\mathbb R$ for the dilation, the fixed point sent to $-\infty$: the two topologies of 3.1. In general the inverse of $\Phi$ is what the
-chart costs: $\sigma(\mathbf x)$, the flow time from the section, and the invariants $\eta(\mathbf x)$, the first integrals of $dx_1/v_1=\dots=dx_N/v_N$;
-closed form for these three and for the 1D flows of check 0b, numerical otherwise (`Implementation`, plan §3a).
+(a) *The chart of a letter from its flow, by the characteristic equations* (the user's steps, 01-02; Olver Ch. 1–2; check 0j). For
+$Q=\mathbf v\cdot\mathbf p$, in a region where $v_1\neq0$: (i) the characteristic equations $dx_1/v_1=dx_2/v_2=\dots=dx_N/v_N=dy_1$; (ii) integrate the
+$N-1$ equations $dx_i/dx_1=v_i/v_1$ (one ODE for $N=2$, a coupled system for $N>2$), whose constants of integration, written as $I_i(\mathbf x)=c_i$, are
+the invariants, $QI_i=0$; (iii) write $x_2,\dots,x_N$ in terms of $x_1$ and the $c_i$, substitute into $v_1$ and integrate $y_1=\int dx_1/v_1(x_1,c_2,\dots,c_N)$;
+(iv) replace the $c_i$ by $I_i(\mathbf x)$: $y_1(\mathbf x)$ is the coordinate along, $Qy_1=1$, $(y_1,I_2,\dots,I_N)$ is the chart, and $Q=\partial_{y_1}$ in
+it. Two freedoms: the invariants may be replaced by any functions $f_i(I_2,\dots,I_N)$ that keep the chart invertible (Jacobian nonzero), and $y_1$ by
+$y_1+g(I_2,\dots,I_N)$, the choice of the origin of $\sigma$ on each orbit — which is the choice of the transverse section in the construction by the flow
+(12-29, check 0g: $\Phi(\sigma,\eta)=\Psi_\sigma(\Sigma(\eta))$ gives the same chart). Worked (check 0j): shift, $dy/dx=0$, $I=y$, $y_1=x$; turn,
+$dy/dx=-x/y$, $I=x^2+y^2$, $y_1=\int dx/(-\sqrt{c-x^2})=-\arcsin(x/r)$ on $y>0$, where it is $\theta-\pi/2$ and $Qy_1=1$ — on $y<0$ the other branch of the
+root gives the other sign, and $\mathrm{atan2}(y,x)$ glues the two: the characteristic method is local, and the chart of the turn needs its two
+branches; dilation, $dy/dx=y/x$, $I=y/x$, $y_1=\int dx/x=\ln x$ on $x>0$, $Qy_1=1$, and $\ln x=\ln r-\tfrac12\ln(1+I^2)$, the freedom $g(I)$, with $\ln r$ the
+choice that is even in $\theta$ and $f(I)=\arctan I=\theta$ the convenient invariant. In the chart the flow is the translation
+$\Psi_s(\Phi(\sigma,\eta))=\Phi(\sigma+s,\eta)$ (check 0g), the statement of step 1 that the frame parameter is the coordinate; on the operator side
+$e^{sQ}z=z\circ\Psi_s$ is $\tilde z(\sigma+s,\eta)$ for the record written in the chart, $\tilde z=z\circ\Phi$. The domains: the whole plane for the shift;
+the plane without the origin, where the field vanishes, for the turn and the dilation, with $\sigma$ an angle for the turn (the circle) and
+$\sigma=\ln r\in\mathbb R$ for the dilation, the fixed point sent to $-\infty$: the two topologies of 3.1. The cost of the chart is the integrations
+(ii) and (iii) and the inversion (iv): closed form for these three and for the 1D flows of check 0b, numerical otherwise (`Implementation`, plan §3a).
 
-(b) *The law rewritten in the chart.* By the chain rule $L$ becomes an operator in $\partial_\sigma,\partial_\eta$ with coefficients $a_\alpha(\sigma,\eta)$,
-and since $Q=\partial_\sigma$ there, $[Q,L]=\sum_\alpha(\partial_\sigma a_\alpha)\,\partial^\alpha$: **a letter is a strict symmetry of a law iff, in the letter's
-chart, the coefficients of the law do not depend on $\sigma$; a weak one, $[Q,L]=cL$ with $c$ constant, iff every coefficient is $e^{c\sigma}$ times a
-function of the invariants** (for $c$ a function, $e^{\int c\,d\sigma}$). Worked (check 0g): Helmholtz in the chart of the shift is itself, $\partial_\sigma^2+\partial_\eta^2+\kappa^2$; in the chart of
-the turn it is $\partial_\eta^2+\eta^{-1}\partial_\eta+\eta^{-2}\partial_\sigma^2+\kappa^2$, coefficients in $\eta=r$ only, strict; the Laplace law in the chart
-of the dilation is $e^{-2\sigma}(\partial_\sigma^2+\partial_\eta^2)$, weak with $c=-2$ (the fourth, weak letter of the plane's Laplacian found by
-`symmetries()`, `algebra.md` §11.5); Helmholtz in the same chart carries $e^{-2\sigma}$ on the derivatives and $\kappa^2$ constant, two rates, so the
-dilation is not a symmetry of Helmholtz even weakly, the equation $\kappa^2c=0$ of check 0d seen from the chart.
+(b) *The Casimir rewritten in the chart, and what strict against weak says* (user's question, 01-02). By the chain rule $C$ becomes an operator
+in $\partial_\sigma,\partial_\eta$ with coefficients $a_\alpha(\sigma,\eta)$, and since $Q=\partial_\sigma$ there, $[Q,C]=\sum_\alpha(\partial_\sigma a_\alpha)\,\partial^\alpha$: **a letter
+commutes with the Casimir iff, in the letter's chart, the coefficients of the Casimir do not depend on $\sigma$.** No value is needed, and the same
+then holds for every law $C-c$ made from it, since $[Q,C-c]=[Q,C]$. The weak case, $[Q,C]=cC$ with $c$ constant, iff every coefficient is $e^{c\sigma}$
+times a function of the invariants (for $c$ a function, $e^{\int c\,d\sigma}$), is what the dilation is: $e^{sD}\Delta e^{-sD}=e^{-2s}\Delta$, so $e^{sD}$ carries
+the sector of value $\kappa$ to the sector of value $e^s\kappa$ (the plane wave $e^{i\kappa x}$ to $e^{i\kappa e^sx}$). A weak letter is in the algebra of no law
+$C-c$, since it moves the value ($[X,C-c]=\lambda(C-c)+\lambda c$, (vii)), but it is in the algebra of the Casimir taken without its value. This is the
+information the distinction carries, and it is the one of (vii): the alphabet of the Casimir without a value has the weak letters in addition to
+the strict ones, and they are the letters that change the unit; fixing a value drops them (check 0d, $\kappa^2c=0$; check 0g, Helmholtz in the chart
+of the dilation has $e^{-2\sigma}$ on the derivatives and $\kappa^2$ constant, two rates). Worked (check 0g): the Laplacian in the chart of the shift is
+itself, $\partial_\sigma^2+\partial_\eta^2$; in the chart of the turn it is $\partial_\eta^2+\eta^{-1}\partial_\eta+\eta^{-2}\partial_\sigma^2$, coefficients in $\eta=r$ only, strict;
+in the chart of the dilation it is $e^{-2\sigma}(\partial_\sigma^2+\partial_\eta^2)$, weak with $c=-2$ (the fourth, weak letter found by `symmetries()`,
+`algebra.md` §11.5).
 
-(c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
+(c) *The 1D law along each letter.* Separate along the commuting set (step 2), in the chart, with $c=-\kappa^2$ the eigenvalue of the Laplacian. Shift, set $\{p_x,p_y\}$: with $p_y=ik_y$ the law on
 $g(\sigma)$ is the sine law $p^2+(\kappa^2-k_y^2)$; both coordinates of the chart are along letters. Turn, set $\{J\}$, maximal in $e(2)$: with $J=im$
 the law separates into Bessel's law in the invariant $\eta=r$ with $m$ as parameter (check 0c), and, for a transverse mode $u(\eta)$ obeying it, the
 law along the letter is $p^2+m^2$ on the circle, $m$ an integer because $\sigma$ is an angle (check 0g: $\eta^2L(gu)/u=g''+m^2g$ exactly). Dilation:
@@ -602,6 +625,27 @@ law's, by its fractional powers, and are the ones that hold to an order only —
 case; the commuting operator of a record and its relation $M^2=R(\mathcal L)$, with the invariants for roots, is the exact form of "the Lax from the
 algebra"; and what could regain integrability at finite step is a law of the step or a background other than the Gaussian (Suris's families),
 open.
+
+**Question (user, 01-02, second round).** On (viii): the expansion of $C(\tau)$ in modes needs no Gaussian background, and that is what connects
+with the algebra — correct? Point 1 to go into the paper after Eq. 10; points 2–5 need no change there (4 once §5–§6 are worked; 5 is the cases
+already stated as integrable). On 0.3: step 1 clear; step 2, is the law needed or only the Casimir, since $[C,Q_k]=[L,Q_k]=0$, so that §5–§6 source
+a Casimir and everything follows from it; step 3 clear; the practical steps — the plane's algebra is $\{p_x,p_y,J\}$, and $D$ is not invariant under
+the Laplacian: three letters of different algebras? (a) the derivation by Olver's characteristic steps is clearer (the $N$ equations
+$dx_1/v_1=\dots=dy_1$; the $N-1$ invariants from $dx_1/v_1=dx_i/v_i$; $y_1=\int dx_1/v_1(x_1,c_i)$; the $c_i$ replaced; any invertible $f(c_i)$
+without poles for the invariants) — right? (b) is the law needed or just a Casimir, and does strict against weak carry information, since we
+work with the letters of the algebra, which commute with the Casimir; if not, drop it.
+
+**Answer.** Correct: the expansion in modes is a property of the record and the letter; the Gaussian is needed only for the potential to be linear
+in them, $\ell=C/v$, and any other background gives a function of the phases with the harmonics of the $k_n$ ((viii) 1 rewritten, check 0i (a')); the
+paragraph is in the manuscript after Eq. 10, archived first (`equation_check.md` §59). Step 2: the Casimir as an operator suffices, the value being
+one more eigenvalue, a label like the $\lambda_i$ (rewritten). The three letters are the paper's three kinds, of two algebras, $e(2)$ and the
+similitude algebra, which has no polynomial Casimir; the chart needs the letter alone, the Casimir in the chart needs the algebra (said at the
+head of the practical steps). (a) Your steps are right, with three precisions: a region where $v_1\neq0$; the two freedoms, $f_i(I)$ on the invariants
+(invertible) and $y_1+g(I)$ on the coordinate along, the latter being the choice of the section in the flow construction; and the method is local,
+the turn needing its two branches glued by $\mathrm{atan2}$ — rewritten in your steps, check 0j. (b) The Casimir suffices, with no value; and strict
+against weak does carry the one piece of information of (vii): the weak letters are those of the Casimir without its value and not of any law
+made from it, since they move the value between sectors ($e^{sD}$ carries $\kappa$ to $e^s\kappa$); with a value fixed only the strict letters
+remain. Kept, shortened, said in those terms.
 
 **Question (user, 12-29, closing).** Different algebras use different families of functions from different laws and approximate the same
 unknown differently. With the pipeline (law by evidence and surprise), can we read the "law" of different languages from training sequences of
